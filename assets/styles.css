@@ -238,11 +238,12 @@ svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 .card-host{min-height:0;max-width:880px;margin:0 auto}
 
 /* question card */
-qcard_Rpadding:34px 38px;
+.qcard{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:34px 38px;
   box-shadow:var(--shadow);animation:cardIn .4s cubic-bezier(.2,.7,.3,1) both;position:relative;overflow:hidden;max-width:880px;margin:0 auto
 }
 @keyframes cardIn{from{opacity:0;transform:translateY(14px) scale(.995)}to{opacity:1;transform:none}}
-.qcard::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(var(--primary),var(--primary-2))}
 .qhead{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
 .badge{font-size:11px;letter-spacing:1.6px;text-transform:uppercase;font-weight:700;padding:5px 11px;border-radius:999px;background:color-mix(in srgb,var(--primary) 10%,var(--surface));color:var(--primary)}
 .badge.tf{background:color-mix(in srgb,var(--violet) 12%,var(--surface));color:var(--violet)}

@@ -159,8 +159,7 @@ python3 -m http.server 8080
 │   └── screens/             # README 与页面使用的界面截图
 ├── data/questions.json      # 223 题结构化题库
 ├── library/                 # 课件 PDF、导图、复习资料与源码
-├── README.md
-└── HANDOFF.md               # 项目交接与维护说明
+└── README.md
 ```
 
 ## 兼容性与性能

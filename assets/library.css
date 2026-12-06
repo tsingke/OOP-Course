@@ -466,3 +466,14 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
   color:#082033;box-shadow:0 10px 24px -12px color-mix(in srgb,var(--primary-2) 75%,transparent)
 }
 .code-card:hover .cc-open{box-shadow:0 12px 28px -10px color-mix(in srgb,var(--primary-2) 85%,transparent)}
+
+/* ---------- 全站卡片等高与底部对齐 ---------- */
+.slide-grid,.feature-grid,.reading-grid,.code-grid{grid-auto-rows:1fr}
+.lib-card .card-btns{margin-top:auto}
+.feature-card .fbody{display:flex;flex-direction:column}
+.feature-card .fbody .card-btns{margin-top:auto}
+.reading-card{height:100%}
+.reading-card img{height:100%;min-height:160px;object-fit:cover}
+.reading-card .rbody{display:flex;flex-direction:column}
+.reading-card .rbody .card-btns{margin-top:auto}
+.code-card .cc-open{margin-top:auto}

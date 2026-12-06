@@ -722,3 +722,10 @@ html[data-theme="dark"][data-color-theme="zichen"]{--primary:#a78bfa;--primary-2
   white-space:nowrap;line-height:1;letter-spacing:.3px;
   pointer-events:none
 }
+
+/* ---------- 全站网格对齐统一 ---------- */
+.feature-grid,.resource-grid,.chapter-grid{grid-auto-rows:1fr}
+.resource-card .rc-more{margin-top:auto}
+.chapter-card .ch-body em{margin-top:auto}
+.dash-col .dash-card{flex:1}
+.faq-grid,.team-row{grid-auto-rows:1fr}

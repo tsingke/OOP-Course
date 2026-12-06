@@ -362,6 +362,7 @@
   }
 
   function closeViewer() {
+    if (presenting) exitPresent();
     viewer.hidden = true;
     document.body.style.overflow = '';
     if (pdfState.task) { try { pdfState.task.destroy(); } catch (e) {} }
@@ -416,6 +417,154 @@
   }, { passive: true });
 
   function openPdf(item) { showViewer(item); }
+
+  /* ---------- 全屏演示与激光笔 ---------- */
+  var presentBtn = $('#presentBtn'), laserBtn = $('#laserBtn');
+  var laserCanvas = $('#laserCanvas'), laserCtx = laserCanvas ? laserCanvas.getContext('2d') : null;
+  var presenting = false, laserOn = false, laserPoints = [], laserRAF = null;
+
+  function resizeLaser() {
+    if (!laserCanvas) return;
+    var w = viewer.clientWidth, h = viewer.clientHeight;
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    laserCanvas.width = Math.round(w * dpr);
+    laserCanvas.height = Math.round(h * dpr);
+    laserCanvas.style.width = w + 'px';
+    laserCanvas.style.height = h + 'px';
+    laserCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function setLaser(on) {
+    laserOn = !!on;
+    if (laserBtn) laserBtn.classList.toggle('active', laserOn);
+    viewer.classList.toggle('laser', laserOn);
+    laserPoints = [];
+    if (laserCtx) laserCtx.clearRect(0, 0, laserCanvas.width, laserCanvas.height);
+    if (laserOn) resizeLaser();
+  }
+
+  function laserLoop() {
+    var now = performance.now();
+    laserPoints = laserPoints.filter(function (p) { return now - p.t < 700; });
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    laserCtx.clearRect(0, 0, laserCanvas.width / dpr, laserCanvas.height / dpr);
+    laserCtx.save();
+    laserCtx.globalCompositeOperation = 'lighter';
+    laserPoints.forEach(function (p) {
+      var age = (now - p.t) / 700;
+      var a = Math.max(0, 1 - age);
+      var rad = 7 + (1 - a) * 5;
+      var g = laserCtx.createRadialGradient(p.x, p.y, 0, p.x, p.y, rad * 2.2);
+      g.addColorStop(0, 'rgba(255,90,90,' + (0.9 * a) + ')');
+      g.addColorStop(0.45, 'rgba(255,40,60,' + (0.35 * a) + ')');
+      g.addColorStop(1, 'rgba(255,0,0,0)');
+      laserCtx.fillStyle = g;
+      laserCtx.beginPath();
+      laserCtx.arc(p.x, p.y, rad * 2.2, 0, Math.PI * 2);
+      laserCtx.fill();
+    });
+    laserCtx.restore();
+    if (laserPoints.length) laserRAF = requestAnimationFrame(laserLoop);
+    else laserRAF = null;
+  }
+
+  function renderPresentPage(n) {
+    var pe = pdfState.pageEls[n - 1];
+    if (!pe || !pdfState.doc) return;
+    var availW = pdfPages.clientWidth - 32;
+    var availH = pdfPages.clientHeight - 32;
+    pdfState.doc.getPage(n).then(function (page) {
+      var base = page.getViewport({ scale: 1 });
+      var scale = Math.min(availW / base.width, availH / base.height);
+      var vp = page.getViewport({ scale: scale });
+      var canvas = pe.querySelector('canvas');
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(vp.width * dpr);
+      canvas.height = Math.round(vp.height * dpr);
+      canvas.style.width = Math.round(vp.width) + 'px';
+      canvas.style.height = Math.round(vp.height) + 'px';
+      var ctx = canvas.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      page.render({ canvasContext: ctx, viewport: vp }).promise.catch(function () {});
+    });
+  }
+
+  function setPresentPage(n) {
+    if (!pdfState.doc) return;
+    n = Math.min(Math.max(n, 1), pdfState.doc.numPages);
+    pdfState.current = n;
+    pageInput.value = n;
+    pdfState.pageEls.forEach(function (pe, i) { pe.classList.toggle('current', i + 1 === n); });
+    renderPresentPage(n);
+    updateThumbActive();
+  }
+
+  function enterPresent() {
+    if (presenting) return;
+    if (!pdfState.doc) {
+      stateText.textContent = '资料加载中，请稍候再进入演示…';
+      stateBox.hidden = false;
+      return;
+    }
+    presenting = true;
+    viewer.classList.add('presenting');
+    if (presentBtn) presentBtn.classList.add('active');
+    setPresentPage(pdfState.current || 1);
+    resizeLaser();
+    if (viewer.requestFullscreen) {
+      var p = viewer.requestFullscreen();
+      if (p && p.catch) p.catch(function () {});
+    }
+  }
+
+  function exitPresent() {
+    if (!presenting) return;
+    presenting = false;
+    viewer.classList.remove('presenting');
+    setLaser(false);
+    if (presentBtn) presentBtn.classList.remove('active');
+    if (document.fullscreenElement && document.exitFullscreen) {
+      var p = document.exitFullscreen();
+      if (p && p.catch) p.catch(function () {});
+    }
+    pdfState.rendered.clear();
+    pdfState.pageEls.forEach(function (pe) {
+      var c = pe.querySelector('canvas');
+      c.width = 0; c.height = 0; c.style.width = ''; c.style.height = '';
+      pe.classList.remove('current');
+    });
+    layoutPages();
+    renderPage(pdfState.current);
+    renderVisible();
+  }
+
+  if (presentBtn) presentBtn.addEventListener('click', function () { presenting ? exitPresent() : enterPresent(); });
+  if (laserBtn) laserBtn.addEventListener('click', function () { setLaser(!laserOn); });
+  document.addEventListener('fullscreenchange', function () {
+    if (!document.fullscreenElement && presenting) exitPresent();
+  });
+  viewer.addEventListener('pointermove', function (e) {
+    if (!laserOn || !presenting) return;
+    var r = laserCanvas.getBoundingClientRect();
+    laserPoints.push({ x: e.clientX - r.left, y: e.clientY - r.top, t: performance.now() });
+    if (!laserRAF) laserRAF = requestAnimationFrame(laserLoop);
+  });
+  viewer.addEventListener('pointerdown', function (e) {
+    if (!laserOn || !presenting) return;
+    var r = laserCanvas.getBoundingClientRect();
+    var x = e.clientX - r.left, y = e.clientY - r.top, now = performance.now();
+    for (var i = 0; i < 12; i++) laserPoints.push({ x: x, y: y, t: now - i * 20 });
+    if (!laserRAF) laserRAF = requestAnimationFrame(laserLoop);
+  });
+  pdfPages.addEventListener('click', function (e) {
+    if (!presenting) return;
+    var r = pdfPages.getBoundingClientRect();
+    if (e.clientX - r.left < r.width / 2) setPresentPage(pdfState.current - 1);
+    else setPresentPage(pdfState.current + 1);
+  });
+  window.addEventListener('resize', function () {
+    if (presenting) { resizeLaser(); renderPresentPage(pdfState.current); }
+  });
 
   $('#zoomIn').addEventListener('click', function () { setZoom(1.15); });
   $('#zoomOut').addEventListener('click', function () { setZoom(1 / 1.15); });
@@ -567,12 +716,24 @@
       return;
     }
     if (e.key === 'Escape') {
+      if (!viewer.hidden && presenting) { exitPresent(); return; }
       if (!viewer.hidden) closeViewer();
       else if (!lightbox.hidden) closeLightbox();
       else if (!codeModal.hidden) closeCode();
       return;
     }
     if (!viewer.hidden) {
+      if (presenting) {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ' || e.key === 'PageDown') {
+          e.preventDefault(); setPresentPage(pdfState.current + 1); return;
+        }
+        if (e.key === 'ArrowLeft' || e.key === 'ArrowUp' || e.key === 'PageUp') {
+          e.preventDefault(); setPresentPage(pdfState.current - 1); return;
+        }
+        if (e.key === 'Escape') { exitPresent(); return; }
+        if (e.key === 'l' || e.key === 'L') { setLaser(!laserOn); return; }
+        return;
+      }
       if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); gotoPage(pdfState.current + 1); }
       if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); gotoPage(pdfState.current - 1); }
       if (e.key === '+' || e.key === '=') { e.preventDefault(); setZoom(1.15); }

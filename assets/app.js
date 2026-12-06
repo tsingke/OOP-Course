@@ -404,7 +404,7 @@
             <svg viewBox="0 0 24 24"><path d="M6 4h12v17l-6-4-6 4V4Z"/></svg>
           </button>
         </div>
-        ${q.type === 'fill' ? '' : `<p class="stem">${stemHTML(q)}</p>`}
+        ${q.type === 'fill' ? '' : `<div class="stem">${stemHTML(q)}</div>`}
         ${body}
         <div class="actions-row">
           ${fb}

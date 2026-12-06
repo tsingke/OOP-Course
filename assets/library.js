@@ -24,6 +24,7 @@
     if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(0) + ' KB';
     return (bytes / 1024 / 1024).toFixed(1) + ' MB';
   }
+  function richInline(text) { return window.Rich ? window.Rich.inline(text) : esc(text); }
   function cleanName(name) { return name.replace(/_/g, ' ').replace(/\s+/g, ' ').trim(); }
 
   /* ---------- 渲染 ---------- */
@@ -39,8 +40,8 @@
           '<div class="play"><span><svg viewBox="0 0 24 24"><path d="m8 5 11 7-11 7Z"/></svg></span></div>' +
         '</div>' +
         '<div class="card-body">' +
-          '<h3 class="card-title">' + esc(item.title) + '</h3>' +
-          '<p class="card-desc">' + esc(item.desc || '') + '</p>' +
+          '<h3 class="card-title">' + richInline(item.title) + '</h3>' +
+          '<p class="card-desc">' + richInline(item.desc || '') + '</p>' +
           '<div class="card-meta">' + meta.join('') + '</div>' +
           '<div class="card-btns">' +
             '<button class="mini-btn primary" data-open="' + item.id + '">在线预览</button>' +
@@ -56,8 +57,8 @@
         '<div class="fthumb"><img src="' + item.thumb + '" alt="" loading="lazy"></div>' +
         '<div class="fbody">' +
           '<span class="fbadge">' + (kind === 'mindmap' ? 'MIND MAP' : 'REVIEW GUIDE') + '</span>' +
-          '<h3>' + esc(item.title) + '</h3>' +
-          '<p>' + esc(item.desc || '') + '</p>' +
+          '<h3>' + richInline(item.title) + '</h3>' +
+          '<p>' + richInline(item.desc || '') + '</p>' +
           '<div class="card-meta"><span><b>' + item.pages + '</b> 页</span><span>' + fmtSize(item.size) + '</span></div>' +
           '<div class="card-btns">' +
             '<button class="mini-btn primary" data-open="' + item.id + '">在线预览</button>' +
@@ -73,8 +74,8 @@
         '<img src="' + item.thumb + '" alt="' + esc(item.title) + '" loading="lazy">' +
         '<div class="rbody">' +
           '<span class="fbadge">REFERENCE</span>' +
-          '<h3>' + esc(item.title) + '</h3>' +
-          '<p>' + esc(item.desc || '') + '</p>' +
+          '<h3>' + richInline(item.title) + '</h3>' +
+          '<p>' + richInline(item.desc || '') + '</p>' +
           '<div class="card-btns"><button class="mini-btn primary" data-open="' + item.id + '">查看大图</button>' +
           '<a class="mini-btn" href="' + item.file + '" download>下载图片</a></div>' +
         '</div>' +
@@ -89,8 +90,8 @@
           '<div class="cc-icon"><svg viewBox="0 0 24 24"><path d="m8 9-3 3 3 3M16 9l3 3-3 3M13 6l-2 12"/></svg></div>' +
           '<span class="cc-label">SOURCE CODE</span>' +
         '</div>' +
-        '<h3>' + esc(item.title) + '</h3>' +
-        '<p>' + esc(item.desc || '') + '</p>' +
+        '<h3>' + richInline(item.title) + '</h3>' +
+        '<p>' + richInline(item.desc || '') + '</p>' +
         '<div class="cc-meta"><span><b>' + item.chapters.length + '</b> 章</span><span><b>' + total + '</b> 个源文件</span><span>' + fmtSize(item.size) + '</span></div>' +
         '<span class="cc-open">打开源码浏览器 →</span>' +
       '</article>';
@@ -133,6 +134,7 @@
     libSections.innerHTML = html;
     libEmpty.hidden = items.length > 0;
     bindCards();
+    if (window.Rich) window.Rich.scan(libSections);
   }
 
   function bindCards() {

@@ -577,25 +577,31 @@ svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 }
 #spa-practice .float-chip{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.35);color:#fff}
 
-/* ---------- 答题布局：题卡列与题目导航等高对齐 ---------- */
+/* ---------- Markdown 富文本与公式 ---------- */
+.rich-text p{margin:0 0 6px}
+.rich-text p:last-child{margin-bottom:0}
+.rich-text ul,.rich-text ol{margin:6px 0;padding-left:20px}
+.rich-text li{margin:2px 0}
+.rich-text code{font-family:var(--mono);background:var(--surface-2);border:1px solid var(--line);padding:1px 5px;border-radius:5px;font-size:.92em}
+.rich-text pre{background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:12px 14px;overflow:auto}
+.rich-text pre code{border:0;background:none;padding:0}
+.rich-text table{width:100%;border-collapse:collapse;margin:8px 0;font-size:12.5px}
+.rich-text th,.rich-text td{border:1px solid var(--line);padding:6px 9px;text-align:left}
+.rich-text th{background:var(--surface-2);font-weight:600}
+.rich-text blockquote{margin:8px 0;padding:6px 12px;border-left:3px solid var(--primary);color:var(--muted);background:var(--surface-2);border-radius:0 8px 8px 0}
+.rich-text img{max-width:100%;border-radius:8px}
+.katex{font-size:1.04em}
+.katex-display{margin:8px 0;overflow-x:auto;overflow-y:hidden}
+
+/* 答题布局：题卡列宽度不变，右栏导航加宽，由左栏收窄补偿 */
 @media (min-width:981px){
-  .practice-body{
-    grid-template-columns:minmax(0,1fr) 288px;
-    align-items:stretch
-  }
-  .practice-main{
-    display:flex;flex-direction:column;
-    min-height:clamp(560px, calc(100vh - 260px), 840px)
-  }
-  .practice-main .pager{margin-top:auto;padding-top:26px}
-  .qgrid-panel{
-    position:sticky;top:96px;height:auto;
-    display:flex;flex-direction:column;
-    contain:size;contain-intrinsic-size:auto 640px
-  }
-  .qgrid-panel .qgrid{
-    flex:1;min-height:0;max-height:none;overflow:auto;
-    align-content:start
-  }
+  .layout{grid-template-columns:244px minmax(0,1fr)}
+  .practice-body{grid-template-columns:minmax(0,1fr) 274px}
+}
+
+/* 题目导航：高度随题卡列同步（JS 设置高度），内部滚动，不改变中间布局 */
+@media (min-width:981px){
+  .qgrid-panel{display:flex;flex-direction:column}
+  .qgrid-panel .qgrid{flex:1;min-height:0;max-height:none;overflow:auto;align-content:start}
   .qgrid-panel .qgrid-head,.qgrid-panel .qgrid-legend{flex:none}
 }

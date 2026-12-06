@@ -334,11 +334,16 @@
     return `<span class="diff" title="难度 ${n}/3">${[1, 2, 3].map(i => `<i class="${i <= n ? 'on' : ''}"></i>`).join('')}</span>`;
   }
 
+  function richInline(text) {
+    return window.Rich ? Rich.inline(text) : esc(text);
+  }
+  function richBlock(text) {
+    return window.Rich ? Rich.md(text) : esc(text).replace(/\n/g, '<br>');
+  }
   function stemHTML(q) {
-    let s = esc(q.stem);
-    s = s.replace(/\{\{blank\}\}/g, '<span class="blank">?</span>');
-    s = s.replace(/\n/g, '<br>');
-    return s;
+    var raw = String(q.stem || '').replace(/\{\{blank\}\}/g, ' <span class="blank">?</span> ');
+    if (window.Rich) return Rich.md(raw);
+    return esc(q.stem).replace(/\{\{blank\}\}/g, '<span class="blank">?</span>').replace(/\n/g, '<br>');
   }
 
   function renderCard(q) {
@@ -357,12 +362,12 @@
           else if (a.value === L) cls += ' is-wrong';
         }
         return `<button class="${cls}" data-opt="${L}" ${a ? 'disabled' : ''}>
-          <span class="letter">${L}</span><span>${esc(o)}</span></button>`;
+          <span class="letter">${L}</span><span>${richInline(o)}</span></button>`;
       }).join('')}</div>`;
     } else if (q.type === 'fill') {
       const pieces = q.stem.split('{{blank}}');
       const vals = a && Array.isArray(a.value) ? a.value : [];
-      body = `<div class="fill-row" id="fillRow">${pieces.map((p, i) => `${esc(p)}${i < pieces.length - 1 ? `<input class="fill-input" data-idx="${i}" placeholder="第 ${i + 1} 空" value="${esc(vals[i] || '')}" ${a ? 'disabled' : ''}>` : ''}`).join('')}</div>
+      body = `<div class="fill-row" id="fillRow">${pieces.map((p, i) => `${richInline(p)}${i < pieces.length - 1 ? `<input class="fill-input" data-idx="${i}" placeholder="第 ${i + 1} 空" value="${esc(vals[i] || '')}" ${a ? 'disabled' : ''}>` : ''}`).join('')}</div>
         ${a ? '' : '<div style="margin-top:16px"><button class="btn primary" id="submitFill">提交答案</button></div>'}`;
     } else if (q.type === 'tf') {
       body = `<div class="tf-row">
@@ -373,7 +378,7 @@
       const given = (q.given || []).map(c => codeBlockHTML(c, '题目代码')).join('');
       body = `${given ? `<div class="given-wrap">${given}</div>` : ''}<div class="program-hint">
         <div class="hint-head" id="hintHead">✦ 思路提示 <span style="margin-left:auto;font-size:11px;color:var(--faint)">点击展开</span></div>
-        <div class="hint-body" id="hintBody" hidden>${esc(q.hint)}</div>
+        <div class="hint-body" id="hintBody" hidden>${richBlock(q.hint)}</div>
       </div>
       <div id="solutionHost">${a ? solutionHTML(q) : `<div class="self-mark">
         <p>先独立完成本题（编写并运行程序），再完成自评以解锁参考实现与解析。</p>
@@ -393,7 +398,7 @@
         <div class="qhead">
           <span class="badge ${badgeCls}">${typeLabel}</span>
           <span class="qno">No. ${String(q.number).padStart(2, '0')}</span>
-          <span class="knowledge">${esc(q.knowledge)}</span>
+          <span class="knowledge">${richInline(q.knowledge)}</span>
           ${diffDots(q.difficulty)}
           <button class="bookmark-btn ${isBookmarked(q.id) ? 'on' : ''}" id="bookmarkBtn" title="收藏">
             <svg viewBox="0 0 24 24"><path d="M6 4h12v17l-6-4-6 4V4Z"/></svg>
@@ -412,6 +417,7 @@
 
     bindCard(q, a);
     if (window.Prism) window.Prism.highlightAllUnder($('#cardHost'));
+    if (window.Rich) window.Rich.math($('#cardHost'));
   }
 
   function bindCard(q, a) {
@@ -529,9 +535,9 @@
       </div>
       <div class="explain-body">
         ${ans ? `<div class="answer-row"><span class="answer-caption">正确答案</span>${ans}</div>` : ''}
-        <div class="explain-item"><h4>考察知识点</h4><p>${esc(q.knowledge)}</p></div>
-        <div class="explain-item"><h4>答案解析</h4><p>${esc(q.explanation)}</p></div>
-        ${q.extension ? `<div class="explain-item"><h4>范例拓展</h4><p>${esc(q.extension)}</p></div>` : ''}
+        <div class="explain-item"><h4>考察知识点</h4><div class="rich-text">${richBlock(q.knowledge)}</div></div>
+        <div class="explain-item"><h4>答案解析</h4><div class="rich-text">${richBlock(q.explanation)}</div></div>
+        ${q.extension ? `<div class="explain-item"><h4>范例拓展</h4><div class="rich-text">${richBlock(q.extension)}</div></div>` : ''}
       </div>
     </div>`;
   }
@@ -571,9 +577,9 @@
       <div class="explain-body">
         ${codes || '<p class="muted-line">本题为概念分析题，无参考代码。</p>'}
         ${result}
-        <div class="explain-item"><h4>考察知识点</h4><p>${esc(q.knowledge)}</p></div>
-        <div class="explain-item"><h4>答案解析</h4><p>${esc(q.explanation)}</p></div>
-        ${q.extension ? `<div class="explain-item"><h4>范例拓展</h4><p>${esc(q.extension)}</p></div>` : ''}
+        <div class="explain-item"><h4>考察知识点</h4><div class="rich-text">${richBlock(q.knowledge)}</div></div>
+        <div class="explain-item"><h4>答案解析</h4><div class="rich-text">${richBlock(q.explanation)}</div></div>
+        ${q.extension ? `<div class="explain-item"><h4>范例拓展</h4><div class="rich-text">${richBlock(q.extension)}</div></div>` : ''}
         <div class="solution-mark">
           <span>完成自评，记录本题学习状态</span>
           <button class="btn primary sm" data-mark="mastered">已掌握</button>
@@ -878,6 +884,20 @@
       $('#imgLightboxClose').onclick = closeLb;
       lb.onclick = e => { if (e.target === lb) closeLb(); };
       document.addEventListener('keydown', e => { if (e.key === 'Escape' && !lb.hidden) closeLb(); });
+    }
+
+    /* 题目导航高度与题卡列同步，底部对齐且不压缩中间模块 */
+    var mainEl = $('.practice-main'), panelEl = $('.qgrid-panel');
+    if (mainEl && panelEl && 'ResizeObserver' in window) {
+      var syncPanel = function () {
+        if (innerWidth < 981) { panelEl.style.height = ''; return; }
+        var h = Math.max(420, Math.round(mainEl.getBoundingClientRect().height));
+        panelEl.style.height = h + 'px';
+      };
+      var ro = new ResizeObserver(syncPanel);
+      ro.observe(mainEl);
+      window.addEventListener('resize', syncPanel);
+      syncPanel();
     }
 
     /* 供单页外壳路由调用 */

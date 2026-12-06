@@ -11,7 +11,7 @@
   box-shadow:inset 0 -2px 0 color-mix(in srgb,var(--primary) 55%,transparent)
 }
 .mainnav .chev{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s;opacity:.7}
-.mainnav .nav-item:hover .chev,.mainnav .nav-item:focus-within .chev{transform:rotate(180deg)}
+.mainnav .nav-item:hover .chev{transform:rotate(180deg)}
 
 .submenu{
   position:absolute;left:0;top:calc(100% + 9px);min-width:196px;padding:7px;
@@ -19,8 +19,7 @@
   box-shadow:var(--shadow-lg);opacity:0;visibility:hidden;transform:translateY(7px);
   transition:opacity .2s ease,transform .2s ease,visibility .2s;z-index:50
 }
-.mainnav .nav-item:hover>.submenu,
-.mainnav .nav-item:focus-within>.submenu{opacity:1;visibility:visible;transform:translateY(0)}
+.mainnav .nav-item:hover>.submenu{opacity:1;visibility:visible;transform:translateY(0)}
 .submenu::before{content:"";position:absolute;left:0;right:0;top:-10px;height:10px}
 .submenu a{
   display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:9px;
@@ -60,4 +59,42 @@
   .menu-toggle{display:grid}
   .topbar{gap:10px}
   .top-actions{margin-left:auto}
+}
+
+/* ---------- 导航字体美化 ---------- */
+.brand-text strong{
+  font-family:var(--display);font-size:15px;font-weight:800;letter-spacing:.6px;
+  background:linear-gradient(100deg,var(--ink) 30%,color-mix(in srgb,var(--primary) 78%,var(--ink)));
+  -webkit-background-clip:text;background-clip:text;color:transparent
+}
+[data-theme="dark"] .brand-text strong{
+  background:linear-gradient(100deg,#f2f7ff 20%,var(--primary-2) 100%);
+  -webkit-background-clip:text;background-clip:text
+}
+.brand-text em{font-size:10px;letter-spacing:2.6px;color:var(--faint);font-weight:500}
+
+.mainnav .nav-link{font-weight:500;letter-spacing:.4px;position:relative}
+.mainnav .nav-item.is-active>.nav-link{box-shadow:none}
+.mainnav .nav-item.is-active>.nav-link::after{
+  content:"";position:absolute;left:14px;right:14px;bottom:3px;height:2px;border-radius:2px;
+  background:linear-gradient(90deg,var(--primary),var(--primary-2))
+}
+.mainnav .nav-link:hover{letter-spacing:.4px}
+.submenu a{font-weight:500}
+.submenu a span em{letter-spacing:.3px}
+
+/* 点击后立即收起二级菜单，直到鼠标移出 */
+.mainnav .nav-item.suppress-hover>.submenu{
+  opacity:0!important;visibility:hidden!important;transform:translateY(7px)!important;pointer-events:none!important
+}
+@media (max-width:980px){
+  .mainnav .nav-item.suppress-hover>.submenu{display:none!important}
+}
+
+/* 点击导航链接后，鼠标离开导航区前不展开任何二级菜单 */
+.mainnav.nav-suppressed .submenu{
+  opacity:0!important;visibility:hidden!important;transform:translateY(7px)!important;pointer-events:none!important
+}
+@media (max-width:980px){
+  .mainnav.nav-suppressed .submenu{display:none!important}
 }

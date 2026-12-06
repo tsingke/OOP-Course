@@ -487,3 +487,51 @@ svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 }
 
 .mode-badge{font-size:11px;letter-spacing:1px;color:var(--muted);border:1px solid var(--line);background:var(--surface);padding:5px 10px;border-radius:999px}
+
+/* 单页整合：练习视图的概览横幅（避免与首页 hero 冲突，取消倾斜） */
+#spa-practice .hero{
+  position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:20px;
+  border-radius:20px;padding:46px 46px 40px;overflow:hidden;color:#fff;
+  background:radial-gradient(1200px 600px at 85% -10%,rgba(56,189,248,.45),transparent 60%),
+             linear-gradient(135deg,#071a34 0%,#0a2f67 48%,#0e5a8a 100%);
+  box-shadow:var(--shadow-lg)
+}
+#spa-practice .hero::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);
+  background-size:44px 44px;mask-image:radial-gradient(600px 400px at 70% 20%,#000,transparent 80%)
+}
+#spa-practice .eyebrow{font-size:11.5px;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.62);margin:0 0 14px;background:none;border:0;padding:0}
+#spa-practice .hero h1{font-family:var(--display);font-size:clamp(34px,4.4vw,56px);line-height:1.14;margin:0 0 14px;letter-spacing:.5px;font-weight:800;background:none;color:#fff;-webkit-background-clip:initial;background-clip:initial}
+#spa-practice .hero h1 span{background:linear-gradient(90deg,#7dd3fc,#a5b4fc);-webkit-background-clip:text;background-clip:text;color:transparent}
+#spa-practice .hero-sub{font-size:14.5px;color:rgba(255,255,255,.72);max-width:470px;margin:0 0 26px}
+#spa-practice .hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+#spa-practice .hero .btn.ghost{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18);color:#eaf2ff;backdrop-filter:blur(6px)}
+#spa-practice .hero .btn.ghost:hover{background:rgba(255,255,255,.14)}
+#spa-practice .hero-meta{display:flex;gap:22px;margin-top:30px;font-size:12px;color:rgba(255,255,255,.5)}
+#spa-practice .hero-visual{position:relative;display:flex;align-items:center;justify-content:center;min-height:280px;animation:none}
+#spa-practice .code-card{
+  position:relative;width:min(100%,380px);border-radius:12px;padding:16px 18px 18px;
+  background:rgba(8,20,40,.72);border:1px solid rgba(125,211,252,.22);
+  box-shadow:0 30px 60px -30px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.08);
+  backdrop-filter:blur(10px);transform:none;animation:quizFloat 7s ease-in-out infinite
+}
+@keyframes quizFloat{0%,100%{transform:none}50%{transform:translateY(-8px)}}
+#spa-practice .code-dots{display:flex;gap:6px;margin-bottom:12px}
+#spa-practice .code-dots i{width:9px;height:9px;border-radius:50%;background:#ff5f57}
+#spa-practice .code-dots i:nth-child(2){background:#febc2e}
+#spa-practice .code-dots i:nth-child(3){background:#28c840}
+#spa-practice .code-card pre{margin:0;font-family:var(--mono);font-size:12.5px;line-height:1.9;color:#cfe3ff;white-space:pre-wrap}
+#spa-practice .code-card .k{color:#7dd3fc}
+#spa-practice .code-card .t{color:#c4b5fd}
+#spa-practice .code-card .f{color:#fca5a5}
+#spa-practice .code-glow{position:absolute;inset:auto 18px -18px;height:40px;background:radial-gradient(50% 100% at 50% 0,rgba(56,189,248,.45),transparent);filter:blur(16px)}
+#spa-practice .float-chip{
+  position:absolute;padding:7px 14px;border-radius:999px;font-size:12.5px;font-weight:600;color:#eaf4ff;
+  background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.20);backdrop-filter:blur(8px);
+  animation:none
+}
+#spa-practice .chip-a{top:-4%;right:-2%}
+#spa-practice .chip-b{bottom:26%;left:-7%}
+#spa-practice .chip-c{bottom:-6%;right:8%}

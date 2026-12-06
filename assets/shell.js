@@ -1,100 +1,84 @@
-/* 单页外壳路由：固定导航，内容 iframe 自动加载 */
+/* 单页视图路由：导航固定，内容区切换 */
 (function () {
   'use strict';
-  var frame = document.getElementById('viewFrame');
-  var frameWrap = document.querySelector('.shell-frame');
-  var KEY = 'oop-landing-theme';
   var root = document.documentElement;
+  var KEY = 'oop-landing-theme';
 
-  /* 主题：外壳与内嵌页面同步 */
   var saved = null;
   try { saved = localStorage.getItem(KEY); } catch (e) {}
   var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
   var theme = saved || (prefersDark ? 'dark' : 'light');
   root.setAttribute('data-theme', theme);
+
   function setTheme(t) {
     theme = t;
     root.setAttribute('data-theme', t);
     try { localStorage.setItem(KEY, t); } catch (e) {}
-    try {
-      var doc = frame.contentDocument;
-      if (doc) doc.documentElement.setAttribute('data-theme', t);
-      if (frame.contentWindow && frame.contentWindow.__setTheme) frame.contentWindow.__setTheme(t);
-    } catch (e) {}
   }
   var themeBtn = document.getElementById('themeBtn');
   if (themeBtn) themeBtn.addEventListener('click', function () {
     setTheme(theme === 'dark' ? 'light' : 'dark');
   });
 
-  var VIEWS = {
-    home: { src: 'home.html', nav: 'home' },
-    library: { src: 'library.html', nav: 'library' },
-    practice: { src: 'practice.html', nav: 'practice' },
-    stats: { src: 'practice.html', nav: 'stats' },
-    contact: { src: 'contact.html', nav: 'contact' }
-  };
+  var VIEWS = { home: 1, library: 1, practice: 1, stats: 1, contact: 1 };
 
   function parse() {
     var h = (location.hash || '').replace(/^#/, '');
     if (!h) return { view: 'home', sub: '' };
     var parts = h.split('/');
-    var view = VIEWS[parts[0]] ? parts[0] : 'home';
-    return { view: view, sub: parts[1] || '' };
+    return { view: VIEWS[parts[0]] ? parts[0] : 'home', sub: parts[1] || '' };
   }
 
-  function srcFor(view, sub) {
-    if (view === 'library') return 'library.html?embed=1' + (sub ? '#' + sub : '');
-    if (view === 'practice') return 'practice.html?embed=1' + (sub ? '&part=' + sub : '');
-    if (view === 'stats') return 'practice.html?embed=1#stats';
-    if (view === 'contact') return 'contact.html?embed=1' + (sub ? '#' + sub : '');
-    return 'home.html?embed=1';
+  function showView(view) {
+    var target = view === 'stats' ? 'practice' : view;
+    document.querySelectorAll('.spa-view').forEach(function (el) {
+      el.hidden = el.id !== 'spa-' + target;
+    });
   }
 
   function highlight(view) {
-    var items = document.querySelectorAll('.mainnav .nav-item');
-    items.forEach(function (el) { el.classList.remove('is-active'); });
-    var map = {
-      home: '#home',
-      library: '#library',
-      practice: '#practice',
-      stats: '#stats',
-      contact: '#contact'
-    };
-    var target = map[view] || '#home';
-    var link = document.querySelector('.mainnav a[href="' + target + '"]');
+    document.querySelectorAll('.mainnav .nav-item').forEach(function (el) {
+      el.classList.remove('is-active');
+    });
+    var map = { home: '#home', library: '#library', practice: '#practice', stats: '#stats', contact: '#contact' };
+    var link = document.querySelector('.mainnav a[href="' + (map[view] || '#home') + '"]');
     if (link) {
       var item = link.classList.contains('nav-item') ? link : link.parentElement;
       if (item) item.classList.add('is-active');
     }
   }
 
-  var lastSrc = '';
   function apply() {
     var st = parse();
-    var src = srcFor(st.view, st.sub);
-    if (src !== lastSrc) {
-      lastSrc = src;
-      frame.src = src;
+    showView(st.view);
+    if (st.view === 'library') {
+      if (window.Library) window.Library.setCategory(st.sub || 'all');
+    } else if (st.view === 'practice') {
+      if (st.sub && window.__startPart) window.__startPart(st.sub);
+      else if (window.__showPracticeHome) window.__showPracticeHome();
+    } else if (st.view === 'stats') {
+      if (window.__showStats) window.__showStats();
+    } else if (st.view === 'contact' && st.sub) {
+      setTimeout(function () {
+        var el = document.getElementById(st.sub);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 80);
     }
     highlight(st.view);
-    // 切换视图后回到内容顶部（iframe 内部）
-    if (frame.contentWindow) {
-      try { frame.contentWindow.scrollTo({ top: 0, behavior: 'auto' }); } catch (e) {}
-    }
-    // 移动端关闭菜单
+    window.scrollTo({ top: 0, behavior: 'auto' });
     var nav = document.getElementById('mainnav');
     if (nav) nav.classList.remove('is-open');
   }
 
-  frame.addEventListener('load', function () {
-    try {
-      var doc = frame.contentDocument;
-      if (doc) doc.documentElement.setAttribute('data-theme', theme);
-      if (frame.contentWindow && frame.contentWindow.__setTheme) frame.contentWindow.__setTheme(theme);
-    } catch (e) {}
-  });
-
   window.addEventListener('hashchange', apply);
-  apply();
+
+  window.SPA = {
+    apply: apply,
+    setNav: function (v) { highlight(v); },
+    navigate: function (hash) { location.hash = hash; }
+  };
+
+  // 等首屏脚本完成初始化后再应用路由
+  if (document.readyState === 'complete') apply();
+  else window.addEventListener('load', apply);
 })();

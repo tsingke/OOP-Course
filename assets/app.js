@@ -208,16 +208,8 @@
     $$('.view').forEach(el => el.hidden = el.id !== 'view-' + v);
     $$('.navlink').forEach(b => b.classList.toggle('is-active', b.dataset.view === v));
     $$('#sideNav .side-link').forEach(b => b.classList.toggle('is-active', b.dataset.view === v));
-    /* 同步全站主导航高亮：答题模块 / 学习统计 */
-    const navItems = $$('.mainnav .nav-item');
-    navItems.forEach(el => el.classList.remove('is-active'));
-    if (v === 'stats') {
-      const statLink = $('.mainnav a[href="practice.html#stats"]');
-      if (statLink) statLink.classList.add('is-active');
-    } else {
-      const practiceLink = $('.mainnav .has-menu > .nav-link[href="practice.html"]');
-      if (practiceLink) practiceLink.parentElement.classList.add('is-active');
-    }
+    /* 同步单页外壳导航高亮 */
+    if (window.SPA && window.SPA.setNav) window.SPA.setNav(v === 'stats' ? 'stats' : 'practice');
     window.scrollTo({ top: 0, behavior: 'smooth' });
     if (v === 'stats') renderStats();
     if (v === 'home') { renderHome(); updateGlobalStats(); }
@@ -743,7 +735,8 @@
       else if (b.dataset.mode) startMode(b.dataset.mode);
     });
     $$('[data-mode]').forEach(b => b.addEventListener('click', () => startMode(b.dataset.mode)));
-    $('#brand').onclick = e => { e.preventDefault(); location.href = 'index.html'; };
+    const brandEl = $('#brand');
+    if (brandEl) brandEl.onclick = e => { e.preventDefault(); location.href = 'index.html'; };
     $('#startBtn').onclick = () => startPart('choice');
     $('#prevBtn').onclick = () => { cancelAutoNext(); if (index > 0) { index--; renderPractice(); } };
     $('#nextBtn').onclick = () => { cancelAutoNext(); if (index < list.length - 1) { index++; renderPractice(); } else toast('已经是最后一题'); };
@@ -788,7 +781,8 @@
       } catch (err) { $('#authError').textContent = err.message; }
     };
     $('#authModal').addEventListener('click', e => { if (e.target.id === 'authModal') e.currentTarget.hidden = true; });
-    $('#exportBtn').onclick = () => { $('#exportModal').hidden = false; };
+    const exportBtn = $('#exportBtn');
+    if (exportBtn) exportBtn.onclick = () => { $('#exportModal').hidden = false; };
     $('#closeExport').onclick = () => { $('#exportModal').hidden = true; };
     $$('.export-opt').forEach(b => b.onclick = () => { exportData(b.dataset.format); $('#exportModal').hidden = true; });
     $('#exportModal').addEventListener('click', e => { if (e.target.id === 'exportModal') e.currentTarget.hidden = true; });
@@ -821,16 +815,10 @@
       document.addEventListener('keydown', e => { if (e.key === 'Escape' && !lb.hidden) closeLb(); });
     }
 
-    /* 导航与页内路由：供全站导航直接切换题型 / 统计 */
+    /* 供单页外壳路由调用 */
     window.__startPart = part => { if (['choice', 'fill', 'tf', 'program'].includes(part)) startPart(part); };
     window.__showStats = () => setView('stats');
-    const params = new URLSearchParams(location.search);
-    const partParam = params.get('part');
-    if (['choice', 'fill', 'tf', 'program'].includes(partParam)) {
-      startPart(partParam);
-    } else if (location.hash === '#stats') {
-      setView('stats');
-    }
+    window.__showPracticeHome = () => setView('home');
   }
 
   boot();

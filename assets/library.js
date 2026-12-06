@@ -4,6 +4,7 @@
 
   var DATA = null;
   var activeCat = 'all';
+  var pendingCat = null;
   var query = '';
   var libSections = document.getElementById('libSections');
   var libEmpty = document.getElementById('libEmpty');
@@ -443,16 +444,17 @@
       stats[2].textContent = data.items.length;
       stats[3].textContent = '2';
     }
-    var hash = (location.hash || '').replace('#', '');
-    if (['slides', 'mindmap', 'review', 'reading', 'code'].indexOf(hash) >= 0) {
-      activeCat = hash;
-      $$('.lib-tab').forEach(function (t) { t.classList.toggle('is-on', t.dataset.cat === hash); });
-    }
     render();
-    if (hash) {
-      var body = document.querySelector('.lib-body');
-      if (body) body.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
+    window.Library = {
+      setCategory: function (cat) {
+        if (!DATA) { pendingCat = cat; return; }
+        if (['slides', 'mindmap', 'review', 'reading', 'code'].indexOf(cat) < 0) cat = 'all';
+        activeCat = cat;
+        $$('.lib-tab').forEach(function (t) { t.classList.toggle('is-on', t.dataset.cat === cat); });
+        render();
+      }
+    };
+    if (pendingCat) window.Library.setCategory(pendingCat);
   }).catch(function () {
     libSections.innerHTML = '<div class="lib-empty"><h3>资料清单加载失败</h3><p>请检查网络后刷新页面重试。</p></div>';
     libEmpty.hidden = true;

@@ -54,5 +54,41 @@
     });
   }
 
+
+  // 点击任意导航链接后收起二级菜单：短时间内不展开，鼠标移动或离开后恢复
+  if (nav) {
+    var clickedItem = null;
+    var suppressed = false;
+    var suppressTimer = null;
+    function clearSuppress() {
+      suppressed = false;
+      clickedItem = null;
+      nav.classList.remove('nav-suppressed');
+      clearTimeout(suppressTimer);
+    }
+    function suppress(item) {
+      suppressed = true;
+      clickedItem = item;
+      nav.classList.add('nav-suppressed');
+      clearTimeout(suppressTimer);
+      suppressTimer = setTimeout(clearSuppress, 1800);
+    }
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest ? e.target.closest('.mainnav a') : null;
+      if (!a) return;
+      suppress(a.closest('.nav-item'));
+      nav.querySelectorAll('.has-menu').forEach(function (i) { i.classList.remove('is-expanded'); });
+      nav.classList.remove('is-open');
+      if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+    });
+    document.addEventListener('mousemove', function (e) {
+      if (!suppressed) return;
+      if (!nav.contains(e.target)) { clearSuppress(); return; }
+      var item = e.target.closest ? e.target.closest('.nav-item') : null;
+      if (item && item !== clickedItem) clearSuppress();
+    });
+  }
+
   window.NavMenu = { close: closeNav };
+  window.__navLoaded = 'v6';
 })();

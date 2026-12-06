@@ -10,6 +10,21 @@
 <link rel="stylesheet" href="assets/nav.css">
 <link rel="stylesheet" href="assets/shell.css">
 <script>if(window.self!==window.top||location.search.indexOf('embed=1')>=0)document.documentElement.classList.add('embedded');</script>
+<script>
+(function () {
+  if (document.documentElement.classList.contains('embedded')) return;
+  var file = location.pathname.split('/').pop();
+  var map = { 'home.html': '#home', 'library.html': '#library', 'practice.html': '#practice', 'contact.html': '#contact' };
+  var hash = map[file];
+  if (!hash) return;
+  if (file === 'practice.html') {
+    var p = new URLSearchParams(location.search).get('part');
+    if (p) hash += '/' + p;
+    else if (location.hash === '#stats') hash = '#stats';
+  }
+  location.replace('index.html' + hash);
+})();
+</script>
 </head>
 <body>
 <main>

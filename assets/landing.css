@@ -425,12 +425,12 @@ b,strong{font-weight:700}
 .chapter-card:hover .ch-cover img{transform:scale(1.045)}
 .ch-no{
   position:absolute;left:12px;top:12px;font-family:var(--sans);font-size:11px;font-weight:700;
-  color:#fff;background:linear-gradient(135deg,#f7a928,#ee7f2d);
+  color:#fff;background:linear-gradient(135deg,var(--primary),var(--primary-2));
   border:1px solid rgba(255,255,255,.28);
-  box-shadow:0 6px 16px -6px rgba(238,127,45,.75);
+  box-shadow:0 6px 16px -6px color-mix(in srgb,var(--primary) 72%,transparent);
   padding:4px 10px;border-radius:8px;letter-spacing:1.2px;opacity:1;line-height:1.2
 }
-.chapter-card:hover .ch-no{background:linear-gradient(135deg,#fbbf24,#f97316)}
+.chapter-card:hover .ch-no{background:linear-gradient(135deg,color-mix(in srgb,var(--primary) 88%,#fff),var(--primary-2))}
 .ch-body{padding:15px 18px 17px;display:flex;flex-direction:column;gap:5px}
 .ch-body h3{margin:0;font-size:14.5px;line-height:1.4}
 .ch-body p{margin:0;font-size:12.5px;color:var(--muted);line-height:1.62}

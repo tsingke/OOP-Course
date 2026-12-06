@@ -819,6 +819,8 @@
     window.__startPart = part => { if (['choice', 'fill', 'tf', 'program'].includes(part)) startPart(part); };
     window.__showStats = () => setView('stats');
     window.__showPracticeHome = () => setView('home');
+    /* 数据就绪后重新应用当前路由（防止首屏 hash 早于模块初始化） */
+    if (window.SPA && window.SPA.apply) window.SPA.apply();
   }
 
   boot();

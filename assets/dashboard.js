@@ -39,7 +39,7 @@
           return p[0].toFixed(1) + ',' + p[1].toFixed(1);
         }).join(' '),
         fill: 'none',
-        stroke: 'rgba(99,102,241,0.20)',
+        stroke: 'rgba(18,96,168,0.18)',
         'stroke-width': 1
       }, gGrid);
     });
@@ -47,23 +47,23 @@
       var p = point(i, R);
       el('line', {
         x1: cx, y1: cy, x2: p[0], y2: p[1],
-        stroke: 'rgba(99,102,241,0.14)', 'stroke-width': 1
+        stroke: 'rgba(18,96,168,0.13)', 'stroke-width': 1
       }, gGrid);
     });
 
     // 章节覆盖（紫色底层）
     el('polygon', {
       points: poly(chapters),
-      fill: 'rgba(168,85,247,0.12)',
-      stroke: '#a855f7',
+      fill: 'rgba(245,179,1,0.14)',
+      stroke: '#f5b301',
       'stroke-width': 1.6
     }, svg).style.opacity = reduce ? 1 : 0;
 
     // 题库分布（青色主线）
     var area = el('polygon', {
       points: poly(bank),
-      fill: 'rgba(59,91,253,0.14)',
-      stroke: '#3b5bfd',
+      fill: 'rgba(18,96,168,0.16)',
+      stroke: '#1260a8',
       'stroke-width': 2
     }, svg);
     area.style.opacity = reduce ? 1 : 0;
@@ -73,7 +73,7 @@
       var p = point(i, R * v / 100);
       el('circle', {
         cx: p[0].toFixed(1), cy: p[1].toFixed(1), r: 3,
-        fill: '#ffffff', stroke: '#3b5bfd', 'stroke-width': 1.8
+        fill: '#ffffff', stroke: '#1260a8', 'stroke-width': 1.8
       }, svg);
     });
     LABELS.forEach(function (label, i) {

@@ -753,10 +753,6 @@
       clearTimeout(sTimer);
       sTimer = setTimeout(() => { filters.search = e.target.value.trim(); applyFilters(); }, 200);
     };
-    $('#themeBtn').onclick = () => {
-      state.theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-      document.documentElement.dataset.theme = state.theme; save();
-    };
     $$('.auth-tabs button').forEach(b => b.onclick = () => openAuth(b.dataset.tab));
     $('#loginForm').onsubmit = async e => {
       e.preventDefault();

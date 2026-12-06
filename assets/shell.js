@@ -20,6 +20,46 @@
     setTheme(theme === 'dark' ? 'light' : 'dark');
   });
 
+  /* 多配色主题 */
+  var CKEY = 'oop-color-theme';
+  var COLORS = ['blue', 'navy', 'teal', 'violet'];
+  var colorTheme = 'blue';
+  try { colorTheme = localStorage.getItem(CKEY) || 'blue'; } catch (e) {}
+  if (COLORS.indexOf(colorTheme) < 0) colorTheme = 'blue';
+  function applyColor(name) {
+    colorTheme = name;
+    root.setAttribute('data-color-theme', name);
+    try { localStorage.setItem(CKEY, name); } catch (e) {}
+    document.querySelectorAll('[data-color-theme-set]').forEach(function (b) {
+      b.classList.toggle('is-on', b.getAttribute('data-color-theme-set') === name);
+    });
+  }
+  applyColor(colorTheme);
+
+  var paletteBtn = document.getElementById('paletteBtn');
+  var paletteMenu = document.getElementById('paletteMenu');
+  if (paletteBtn && paletteMenu) {
+    paletteBtn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      paletteMenu.hidden = !paletteMenu.hidden;
+    });
+    document.addEventListener('click', function (e) {
+      if (!paletteMenu.hidden && !paletteMenu.contains(e.target) && e.target !== paletteBtn) {
+        paletteMenu.hidden = true;
+      }
+    });
+    paletteMenu.querySelectorAll('[data-color-theme-set]').forEach(function (b) {
+      b.addEventListener('click', function (e) {
+        e.stopPropagation();
+        applyColor(b.getAttribute('data-color-theme-set'));
+        paletteMenu.hidden = true;
+      });
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') paletteMenu.hidden = true;
+    });
+  }
+
   var VIEWS = { home: 1, library: 1, practice: 1, stats: 1, contact: 1 };
 
   function parse() {

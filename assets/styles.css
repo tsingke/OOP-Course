@@ -539,3 +539,35 @@ svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 /* 练习概览：去除毛玻璃与动画，避免合并页面中的渲染伪影 */
 #spa-practice .code-card{backdrop-filter:none;-webkit-backdrop-filter:none;animation:none}
 #spa-practice .float-chip{backdrop-filter:none;-webkit-backdrop-filter:none;animation:none}
+
+/* 练习概览：提亮配色，跟随主题主色，保留深色代码卡 */
+#spa-practice .hero{
+  background:
+    radial-gradient(900px 420px at 90% -12%,rgba(255,255,255,.30),transparent 60%),
+    radial-gradient(700px 400px at 4% 112%,color-mix(in srgb,var(--primary-2) 55%,transparent),transparent 65%),
+    linear-gradient(118deg,var(--primary) 0%,color-mix(in srgb,var(--primary) 72%,#1e40af) 48%,var(--primary-2) 100%);
+  box-shadow:0 26px 60px -36px color-mix(in srgb,var(--primary) 62%,transparent)
+}
+#spa-practice .hero::after{
+  background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px)
+}
+#spa-practice .hero h1{color:#fff}
+#spa-practice .hero h1 span{background:linear-gradient(90deg,#ffffff,#dff3ff 60%,#fff7cc);-webkit-background-clip:text;background-clip:text;color:transparent}
+#spa-practice .hero-sub{color:rgba(255,255,255,.86)}
+#spa-practice .hero-meta{color:rgba(255,255,255,.66)}
+#spa-practice .eyebrow{color:rgba(255,255,255,.82)}
+#spa-practice .hero .btn.primary{
+  background:#fff;color:color-mix(in srgb,var(--primary) 88%,#0b2a55);
+  box-shadow:0 16px 36px -18px rgba(0,0,0,.45)
+}
+#spa-practice .hero .btn.primary:hover{background:#f4fbff;color:color-mix(in srgb,var(--primary) 92%,#0b2a55)}
+#spa-practice .hero .btn.primary svg{stroke:currentColor}
+#spa-practice .hero .btn.ghost{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.5);color:#fff;backdrop-filter:blur(6px)}
+#spa-practice .hero .btn.ghost:hover{background:rgba(255,255,255,.22);border-color:rgba(255,255,255,.75)}
+#spa-practice .code-card{
+  background:linear-gradient(160deg,#0d1b34,#0a1528 60%,#0b2347);
+  border-color:rgba(255,255,255,.20);
+  box-shadow:0 30px 60px -30px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.08)
+}
+#spa-practice .float-chip{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.35);color:#fff}

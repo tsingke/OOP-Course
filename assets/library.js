@@ -26,22 +26,6 @@
   }
   function cleanName(name) { return name.replace(/_/g, ' ').replace(/\s+/g, ' ').trim(); }
 
-  /* ---------- 主题 ---------- */
-  (function theme() {
-    var key = 'oop-landing-theme';
-    var root = document.documentElement;
-    var saved = null;
-    try { saved = localStorage.getItem(key); } catch (e) {}
-    var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-    root.setAttribute('data-theme', saved || (prefersDark ? 'dark' : 'light'));
-    var btn = document.getElementById('themeBtn');
-    if (btn) btn.addEventListener('click', function () {
-      var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-      root.setAttribute('data-theme', next);
-      try { localStorage.setItem(key, next); } catch (e) {}
-    });
-  })();
-
   /* ---------- 渲染 ---------- */
   function cardHTML(item) {
     var meta = [];

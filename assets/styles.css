@@ -491,7 +491,7 @@ svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
   .footer{flex-direction:column;gap:6px}
 }
 
-.mode-badge{font-size:11px;letter-spacing:1px;color:var(--muted);border:1px solid var(--line);background:var(--surface);padding:5px 10px;border-radius:999px}
+.mode-badge{font-size:11px;letter-spacing:1px;color:var(--muted);border:1px solid var(--line);background:var(--surface);padding:5px 10px;border-radius:999px;white-space:nowrap}
 
 /* 单页整合：练习视图的概览横幅（避免与首页 hero 冲突，取消倾斜） */
 #spa-practice .hero{

@@ -2,91 +2,96 @@
 
 # 面向对象程序设计 · 课程学习平台
 
-**课程资料 · 在线练习 · 学习统计 · 答疑反馈，一站式课程学习平台**
+**把课程讲义、在线练习与学习数据，装进一个无需登录的网页。**
 
-[![在线访问](https://img.shields.io/badge/在线访问-tsingke.github.io%2FOOP--Course-155eef)](https://tsingke.github.io/OOP-Course/)
-[![题库](https://img.shields.io/badge/题库-223%20道-0ea5e9)](https://tsingke.github.io/OOP-Course/#practice)
-[![课件](https://img.shields.io/badge/课件-6%20章%20%C2%B7%20499%20页-10b981)](https://tsingke.github.io/OOP-Course/#library)
-[![资料](https://img.shields.io/badge/资料-12%20项-f59e0b)](https://tsingke.github.io/OOP-Course/#library)
-[![主题](https://img.shields.io/badge/配色-4%20款%20%C2%B7%20深浅模式-8b5cf6)](https://tsingke.github.io/OOP-Course/)
+[![在线访问](https://img.shields.io/badge/在线访问-tsingke.github.io%2FOOP--Course-155EEF?style=for-the-badge&logo=github&logoColor=white)](https://tsingke.github.io/OOP-Course/)
+[![题库](https://img.shields.io/badge/题库-223%20道-0EA5E9?style=for-the-badge)](https://tsingke.github.io/OOP-Course/#practice)
+[![课件](https://img.shields.io/badge/课件-6%20章%20·%20499%20页-10B981?style=for-the-badge)](https://tsingke.github.io/OOP-Course/#library)
+[![技术栈](https://img.shields.io/badge/技术栈-HTML%20·%20CSS%20·%20JS-F59E0B?style=for-the-badge)](https://tsingke.github.io/OOP-Course/)
+[![授权](https://img.shields.io/badge/授权-课程学习使用-8B5CF6?style=for-the-badge)](#版权与致谢)
 
-**课程建设：张庆科（tsingke@sdnu.edu.cn）· 山东师范大学**
+<img src="assets/screens/show-home.jpg" alt="面向对象程序设计课程学习平台首页" width="92%">
+
+<sub>固定导航 · 单页切换 · 零依赖静态站点</sub>
 
 </div>
 
-![课程首页](assets/screens/show-home.jpg)
+## 这个平台解决什么问题
 
-## 目录
+一门课的讲义散在网盘里，练习册躺在 PDF 里，错题记在纸上，进度只能靠自己估。这个平台把它们收进同一个页面：**打开浏览器就能读、能练、能看进度**，不需要注册账号，也不需要安装任何软件。
 
-- [项目简介](#项目简介)
-- [核心特色](#核心特色)
-- [界面预览](#界面预览)
-- [题库与资料](#题库与资料)
-- [功能详情](#功能详情)
-- [技术栈](#技术栈)
-- [快速开始](#快速开始)
-- [部署](#部署)
-- [目录结构](#目录结构)
-- [数学公式与 Markdown](#数学公式与-markdown)
-- [版权与联系](#版权与联系)
-
-## 项目简介
-
-面向对象程序设计课程学习平台，把课程讲义、思维导图、复习指导、教材源码与在线练习整合为一个纯静态站点。五个模块在同一页面内切换，顶部导航始终固定，不刷新、不跳页：
-
-| 模块 | 内容 |
-| --- | --- |
-| **首页** | 课程介绍、章节目录、数据看板（雷达图 / 题型分布 / 章节篇幅） |
-| **课程资料** | 课件讲义、思维导图、复习总结、范例代码、推荐阅读 |
-| **答题练习** | 单选、填空、判断、程序设计四类题型，即时判分与解析 |
-| **学习统计** | 完成度、正确率、连续学习、题型与难度分布 |
-| **联系我们** | 课程咨询、习题勘误、平台建议与反馈表单 |
-
-无需注册登录，打开浏览器即可使用；进度保存在本机浏览器，可随时导出备份。
+面向对象程序设计课程学习平台把 6 章 499 页课件、223 道自测题、两版教材源码与学习统计整合为一个纯静态单页应用。首页、课程资料、答题练习、学习统计、联系我们五个模块在同一文档内切换，顶部导航固定不重建。学习记录保存在本机浏览器，可随时导出备份。
 
 ## 核心特色
 
-- **固定导航的单页应用**：品牌左、菜单居中、操作右；内容区原地切换，导航不重建。
-- **课程资料库**：6 章课件（499 页）内置 PDF 阅读器——左侧页面缩略图、右侧连续滚动、按需渲染，支持全屏演示与激光笔。
-- **真实的代码体验**：教材源码逐文件浏览，C++ 语法高亮、行号、深海 / 暗夜 / 浅色三套代码配色，复制与整包下载。
-- **完整答题闭环**：答对自动跳题、答错停留解析；未作答锁定解析，作答后展示知识点、答案分析与范例拓展。
-- **程序题深度呈现**：思路提示、参考实现高亮代码、32 道题运行结果截图，点击可放大。
-- **四款配色主题**：青衿 · 学术蓝、苍葭 · 青碧、缃叶 · 秋金、紫宸 · 紫微，与深浅模式独立组合，选择自动记忆。
-- **数学公式与 Markdown**：自托管 KaTeX + marked，题干、选项、解析支持 `$…$`、`$$…$$` 公式与 Markdown 排版。
-- **专业导出**：学习记录一键导出 JSON / CSV / Markdown；CSV 中文表头与题型，Markdown 含概览、分题型统计与答题明细。
-- **零依赖纯静态**：HTML / CSS / JavaScript，无构建步骤、无第三方运行时，可直接托管在 GitHub Pages、Gitee Pages 或任意静态服务器。
+- **单页应用，零刷新切换**：品牌、导航与操作区固定，内容区原地切换；hash 路由直达任一模块，刷新后仍停留在原位置。
+- **内置 PDF 阅读器**：左侧页面缩略图、右侧连续滚动，滚动停止后按需渲染当前页；支持缩放、页码跳转、全屏演示与激光笔。线上 PDF 经线性化处理，配合 Range 流式加载，首屏无需等待整本课件。
+- **完整的答题闭环**：单选点选即判、填空逐空校验、判断双按钮作答；答对自动跳题、答错停留解析。未作答锁定解析，作答后展示正确答案、知识点与拓展。
+- **程序设计题深度呈现**：思路提示、参考实现、C++ 语法高亮、行号与复制下载，32 道题附运行结果截图，点击可放大。
+- **学习统计与专业导出**：完成度、正确率、连续学习天数、题型与难度分布；一键导出 JSON / CSV / Markdown，CSV 使用中文表头与 ✅ / ❌ 状态，Excel 打开不乱码。
+- **四款配色 × 深浅模式**：青衿 · 学术蓝、苍葭 · 青碧、缃叶 · 秋金、紫宸 · 紫微，与深浅色独立组合并自动记忆。
+- **公式与 Markdown**：题干、选项、解析支持 `$…$`、`$$…$$` 公式与 Markdown 排版，由自托管 KaTeX 与 marked + DOMPurify 渲染。
+- **全部资源自托管**：PDF.js、Prism、KaTeX、marked、DOMPurify 均放在仓库内，不依赖外部 CDN，校内网络与离线环境同样可用。
 
 ## 界面预览
 
-| 课程首页 | 课程资料库 |
-| --- | --- |
-| ![课程首页](assets/screens/show-home.jpg) | ![课程资料库](assets/screens/show-library.jpg) |
+<table>
+  <tr>
+    <td width="50%"><img src="assets/screens/show-home.jpg" alt="课程首页与数据看板" width="100%"></td>
+    <td width="50%"><img src="assets/screens/show-library.jpg" alt="课程资料库" width="100%"></td>
+  </tr>
+  <tr>
+    <td align="center"><sub><b>课程首页</b> · 章节图卡与数据看板</sub></td>
+    <td align="center"><sub><b>课程资料库</b> · 课件、导图、复习与源码</sub></td>
+  </tr>
+</table>
 
-| PDF 阅读器（缩略图 + 连续滚动） | 全屏演示与激光笔 |
-| --- | --- |
-| ![PDF 阅读器](assets/screens/show-viewer.jpg) | ![全屏演示](assets/screens/show-present.jpg) |
+<table>
+  <tr>
+    <td width="50%"><img src="assets/screens/show-viewer.jpg" alt="PDF 阅读器" width="100%"></td>
+    <td width="50%"><img src="assets/screens/show-present.jpg" alt="全屏演示模式" width="100%"></td>
+  </tr>
+  <tr>
+    <td align="center"><sub><b>PDF 阅读器</b> · 缩略图 + 连续滚动 + 按需渲染</sub></td>
+    <td align="center"><sub><b>全屏演示</b> · 单页适屏、键盘翻页、激光笔</sub></td>
+  </tr>
+</table>
 
-| 选择题练习 | 程序设计题（代码 + 运行结果） |
-| --- | --- |
-| ![选择题练习](assets/screens/show-practice.jpg) | ![程序设计题](assets/screens/show-program.jpg) |
+<table>
+  <tr>
+    <td width="50%"><img src="assets/screens/show-practice.jpg" alt="选择题练习与答案解析" width="100%"></td>
+    <td width="50%"><img src="assets/screens/show-program.jpg" alt="程序设计题参考代码与运行结果" width="100%"></td>
+  </tr>
+  <tr>
+    <td align="center"><sub><b>选择题练习</b> · 即时判分与逐项解析</sub></td>
+    <td align="center"><sub><b>程序设计题</b> · 参考代码与运行结果</sub></td>
+  </tr>
+</table>
 
-| 学习统计 | 联系我们 |
-| --- | --- |
-| ![学习统计](assets/screens/show-stats.jpg) | ![联系我们](assets/screens/show-contact.jpg) |
+<table>
+  <tr>
+    <td width="50%"><img src="assets/screens/show-stats.jpg" alt="学习统计" width="100%"></td>
+    <td width="50%"><img src="assets/screens/show-contact.jpg" alt="联系我们" width="100%"></td>
+  </tr>
+  <tr>
+    <td align="center"><sub><b>学习统计</b> · 完成度、正确率与题型分布</sub></td>
+    <td align="center"><sub><b>联系我们</b> · 课程咨询、勘误与平台建议</sub></td>
+  </tr>
+</table>
 
-**教材源码浏览器**：章节与文件双栏导航，支持文件搜索、行号、复制与单文件下载。
+**教材源码浏览器**：章节与文件双栏导航，支持文件搜索、C++ 高亮、行号、复制、单文件下载与整包 ZIP。
 
-![源码浏览器](assets/screens/show-code.jpg)
+<img src="assets/screens/show-code.jpg" alt="教材源码浏览器" width="100%">
 
 ## 题库与资料
 
-| 题型 | 数量 | 说明 |
-| --- | --- | --- |
-| 单选题 | 100 | 概念、语法与程序阅读，题干内嵌代码高亮展示 |
+| 题型 | 数量 | 呈现方式 |
+| :--- | ---: | :--- |
+| 单选题 | 100 | 题干可内嵌代码，选项即时判分 |
 | 填空题 | 30 | 逐空校验，聚焦关键词与术语 |
-| 判断题 | 60 | 易混概念辨析，答错自动进入错题本 |
+| 判断题 | 60 | 易混概念辨析，答错进入错题本 |
 | 程序设计题 | 33 | 思路提示、参考实现、32 张运行结果截图 |
-| **合计** | **223** | |
+| **合计** | **223** | 覆盖概念、语法、程序阅读与综合设计 |
 
 课程资料共 12 项：
 
@@ -96,117 +101,105 @@
 - 推荐阅读 2 项（教材封面、C++ 之父签名）
 - 教材源码 2 套（第 2 版 9 章 141 文件、第 3 版 7 章 195 文件）
 
-## 功能详情
+## 技术实现
 
-**答题**
-
-- 单选点选即判、填空逐空校验、判断双按钮作答；答对约 1 秒后自动进入下一题，答错停留本页。
-- 未作答时解析按钮禁用；作答后自动展开答案、知识点、解析与拓展。
-- 题号导航按作答状态着色，点击直达；支持搜索、难度筛选、随机 20 题、错题本与收藏。
-- 键盘：`←` `→` `↑` `↓` 切题，`Enter` 下一题，`A–D` 选择，`F` 收藏。
-
-**资料阅读**
-
-- PDF 阅读器：左侧缩略图、右侧连续滚动、滚动停止后按需渲染当前页；支持缩放、页码跳转、全屏演示与激光笔（快捷键 `L`）。
-- 全屏演示：单页适屏、方向键 / 空格翻页、工具栏自动隐藏。
-- 图片资料：工具栏含缩放、下载与说明，点击空白关闭。
-- 源码浏览器：章节 + 文件列表、文件搜索、C++ 高亮、行号、复制、单文件下载与整包 ZIP。
-
-**统计与导出**
-
-- 完成度环、正确率、连续学习天数、题型 / 难度分布、最近作答。
-- 导出 JSON / CSV / Markdown；CSV 使用中文表头与题型，结果列带 ✅ / ❌ 状态，Excel 打开不乱码。
-
-## 技术栈
-
-| 能力 | 实现 |
-| --- | --- |
-| 页面架构 | 原生 HTML / CSS / JavaScript，单页视图切换与 hash 路由 |
-| PDF 阅读 | 自托管 PDF.js，线性化 PDF + Range 流式加载 + 按需渲染 |
-| 代码高亮 | 自托管 Prism（C++），三套代码配色 |
-| 数学公式 | 自托管 KaTeX（含字体），支持行内与独立公式 |
-| Markdown | marked + DOMPurify 安全净化 |
-| 数据存储 | localStorage（作答、收藏、主题、导出） |
-| 部署 | GitHub Pages / Gitee Pages / Docker（NAS 完整版） |
-
-所有第三方库均自托管于 `assets/`，不依赖外部 CDN，离线与校内网络环境同样可用。
+| 能力 | 方案 | 实现要点 |
+| :--- | :--- | :--- |
+| 页面架构 | 原生 HTML / CSS / JavaScript | 单页视图切换、hash 路由、无框架无构建 |
+| PDF 阅读 | 自托管 PDF.js | 线性化 PDF、Range 流式加载、按需渲染、缩略图 |
+| 代码高亮 | 自托管 Prism | C++ 语法、行号、三套代码配色、复制与下载 |
+| 数学公式 | 自托管 KaTeX | 行内与独立公式，字体随仓库分发 |
+| Markdown | marked + DOMPurify | 先解析再净化，代码块中的 `$` 与反斜杠不误解析 |
+| 数据存储 | localStorage | 作答、收藏、主题与进度均在本机，可导出迁移 |
+| 部署 | 静态托管 | GitHub Pages / Gitee Pages / 任意静态服务器 |
 
 ## 快速开始
 
+仓库根目录即站点根目录，克隆后启动任意静态服务器即可：
+
 ```bash
-# 仅预览静态站点
+git clone https://github.com/tsingke/OOP-Course.git
+cd OOP-Course
 python3 -m http.server 8080
-# 浏览器打开 http://localhost:8080
 ```
 
-- `index.html`：平台入口（首页、资料库、练习、统计、联系单页切换）
-- `library.html`、`practice.html`、`contact.html`、`home.html`：内容模块源文件（构建时合并进 `index.html`）
+浏览器打开 <http://localhost:8080>。无需 Node、无需构建、无需数据库。
 
-重新生成发布目录：
-
-```bash
-./scripts/build_pages.sh
-```
-
-脚本会同步页面与资源到 `docs/`、生成 PDF 缩略图与知识库清单、线性化 PDF，并写入站点。
+也可以直接把仓库部署到任意静态托管平台，所有资源均使用相对路径。
 
 ## 部署
 
-**GitHub Pages（已上线）**
+**GitHub Pages（当前线上）**
 
 <https://tsingke.github.io/OOP-Course/>
 
-- 仓库根目录即站点根目录，所有资源使用相对路径。
-- 更新后推送 `docs/` 所在仓库的 `main` 分支。
+推送 `main` 分支后自动发布，仓库根目录即站点根目录。
 
 **Gitee Pages（镜像）**
 
-- 计划部署地址：`https://tsingke.gitee.io/oop-course/`
-- 部署步骤见 [GITEE部署说明.md](GITEE部署说明.md)。
+计划地址 `https://tsingke.gitee.io/oop-course/`，内容与 GitHub Pages 一致，部署完成后会在本 README 更新入口。
 
-**NAS 完整版**
+**班级同步版（可选，非公开）**
 
-带账号登录、作答跨设备同步与班级统计的完整版部署在校内 NAS，由课程负责人管理；公开仓库仅包含静态站点，不含学生名单与数据库。
+带账号登录、跨设备同步与班级统计的版本由课程负责人私有部署；学生名单与数据库不进入本仓库。
 
 ## 目录结构
 
-```
+```text
 .
-├── index.html               # 平台入口（单页应用）
+├── index.html               # 单页应用入口：首页 / 资料 / 练习 / 统计 / 联系
 ├── assets/
-│   ├── styles.css           # 应用样式与深浅色
-│   ├── app.js               # 答题、统计、导出、公式渲染
-│   ├── library.js           # 资料库、PDF 阅读器、代码浏览器
-│   ├── landing.css          # 首页与知识库视觉
-│   ├── nav.css / shell.js   # 全站固定导航与路由
+│   ├── app.js               # 答题、统计、导出与公式渲染
+│   ├── library.js           # 资料库、PDF 阅读器、源码浏览器
+│   ├── styles.css           # 应用样式、深浅色与响应式
+│   ├── nav.css / shell.js   # 固定导航与 hash 路由
 │   ├── code.css / code-theme.js  # 代码高亮与三套配色
 │   ├── katex/ marked/ purify/    # 自托管公式与 Markdown
 │   ├── pdfjs/ prism/        # 自托管 PDF.js 与代码高亮
-│   └── screens/             # 界面截图
+│   └── screens/             # README 与页面使用的界面截图
 ├── data/questions.json      # 223 题结构化题库
-├── library/                 # 课件、导图、复习、源码等源资料
-├── scripts/                 # 题库生成、资料构建、发布脚本
-├── docs/                    # GitHub Pages 发布目录
-└── README.md
+├── library/                 # 课件 PDF、导图、复习资料与源码
+├── README.md
+└── HANDOFF.md               # 项目交接与维护说明
 ```
 
-## 数学公式与 Markdown
+## 兼容性与性能
 
-题干、选项、解析、拓展与资料说明支持：
+- 面向桌面端 Chrome、Edge、Safari、Firefox 设计，窄屏自动收起侧栏，保留核心阅读与答题能力。
+- PDF 线性化后首屏只渲染当前窗口约 3 页，长文档滚动时按需补渲染。
+- 题库、代码与公式资源全部本地化；首次访问后可在弱网或离线环境继续使用已缓存内容。
+- 作答记录写入 `localStorage`，不向任何第三方服务发送。
 
-- 行内公式：`$E=mc^2$`、`\(\frac{\pi}{4}\)`
-- 独立公式：`$$\int_0^1 x^2\,dx$$`、`\[ ... \]`
-- Markdown：标题、列表、粗体、表格、引用、代码块与链接
+## 路线图
 
-公式使用 KaTeX 渲染，Markdown 经 marked 解析并由 DOMPurify 净化；代码块内的 `$` 与反斜杠不会被误解析。
+- [x] 单页应用、课程资料库、PDF 阅读器与全屏演示
+- [x] 223 题题库、即时判分、错题本、收藏与学习统计
+- [x] 四款配色、深浅模式、公式与 Markdown 渲染
+- [x] JSON / CSV / Markdown 学习记录导出
+- [ ] Gitee Pages 镜像上线
+- [ ] 解析内容按知识点持续人工润色
+- [ ] 班级同步版（私有部署）功能完善
 
-## 版权与联系
+## 参与与反馈
+
+- 发现题干、选项、答案或解析有误，欢迎提交 [Issue](https://github.com/tsingke/OOP-Course/issues)，请注明题型、题号与判断依据。
+- 课程咨询、教学合作与平台建议，可发送邮件至 <tsingke@sdnu.edu.cn>。
+- 如果这个项目对你的课程学习或教学有帮助，欢迎点一个 ⭐ Star。
+
+## 作者
+
+**张庆科**
+
+山东师范大学 · 计算机与人工智能学院
+
+课程建设 · 平台设计 · 题库整理
+
+[Email](mailto:tsingke@sdnu.edu.cn) · [GitHub](https://github.com/tsingke)
+
+## 版权与致谢
 
 本平台及配套《面向对象程序设计综合辅导与练习》资料仅供课程学习使用。未经作者书面许可，不得用于商业出版、复制、发行或网络传播。
 
 **版权所有 © 2026 张庆科 保留所有权利。**
 
-- 课程建设：张庆科（tsingke@sdnu.edu.cn）· 山东师范大学
-- 在线反馈：<https://tsingke.github.io/OOP-Course/#contact>
-
-如果这个项目对课程学习有帮助，欢迎点一个 ⭐ Star。
+特别感谢开源社区提供的 PDF.js、Prism、KaTeX、marked 与 DOMPurify。

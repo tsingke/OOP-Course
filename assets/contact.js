@@ -29,7 +29,11 @@
   var errorEl = document.getElementById('cfError');
   if (!form) return;
 
-  form.addEventListener('submit', function (e) {
+  var MESSAGES_ENDPOINT = (window.OOP_MESSAGES_ENDPOINT || '').trim();
+  var submitBtn = form.querySelector('button[type="submit"]');
+  if (MESSAGES_ENDPOINT && submitBtn) submitBtn.textContent = '提交留言';
+
+  form.addEventListener('submit', async function (e) {
     e.preventDefault();
     errorEl.hidden = true;
     var data = new FormData(form);
@@ -41,6 +45,27 @@
 
     if (!name) { errorEl.textContent = '请填写你的姓名。'; errorEl.hidden = false; return; }
     if (content.length < 5) { errorEl.textContent = '请填写不少于 5 个字的信息内容。'; errorEl.hidden = false; return; }
+
+    if (MESSAGES_ENDPOINT) {
+      var label = submitBtn ? submitBtn.textContent : '';
+      if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = '正在提交…'; }
+      try {
+        var res = await fetch(MESSAGES_ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ type: type, name: name, sid: sid, contact: contact, content: content, page: location.href })
+        });
+        if (!res.ok) throw new Error('submit failed');
+        toast('留言已提交，教师将在后台统一查看');
+        form.reset();
+      } catch (err) {
+        errorEl.textContent = '提交失败，请稍后重试，或直接发送邮件至 tsingke@sdnu.edu.cn。';
+        errorEl.hidden = false;
+      } finally {
+        if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = label || '提交留言'; }
+      }
+      return;
+    }
 
     var subject = '【课程反馈】' + type + ' · ' + name;
     var body = [
@@ -73,10 +98,20 @@
       }, 320);
     }
   }
+  function focusForm(type) {
+    selectType(type, true);
+    var card = document.querySelector('.form-card');
+    if (card) {
+      card.classList.remove('flash');
+      void card.offsetWidth;
+      card.classList.add('flash');
+      setTimeout(function () { card.classList.remove('flash'); }, 1400);
+    }
+  }
   var coop = document.getElementById('toCoop');
-  if (coop) coop.addEventListener('click', function () { selectType('课程咨询', true); });
+  if (coop) coop.addEventListener('click', function () { focusForm('课程咨询'); });
   var corr = document.getElementById('toCorrection');
-  if (corr) corr.addEventListener('click', function () { selectType('习题勘误', true); });
+  if (corr) corr.addEventListener('click', function () { focusForm('习题勘误'); });
   var plat = document.getElementById('toPlatform');
-  if (plat) plat.addEventListener('click', function () { selectType('平台建议', true); });
+  if (plat) plat.addEventListener('click', function () { focusForm('平台建议'); });
 })();

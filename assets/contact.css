@@ -216,3 +216,10 @@
   .teacher-strip{flex-wrap:wrap;gap:12px}
   .teacher-strip .btn{width:100%}
 }
+
+/* 模块按钮跳转表单时的高亮反馈 */
+.form-card{transition:box-shadow .3s,border-color .3s}
+.form-card.flash{
+  border-color:color-mix(in srgb,var(--primary) 45%,var(--line));
+  box-shadow:0 0 0 4px color-mix(in srgb,var(--primary) 16%,transparent),var(--shadow)
+}

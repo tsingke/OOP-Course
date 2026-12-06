@@ -1,0 +1,3711 @@
+{
+ "meta": {
+  "title": "面向对象程序设计综合辅导与练习",
+  "subtitle": "2026—2027 学年第一学期 · 在线习题集",
+  "author": "张庆科 王红 康春萌",
+  "total": 223,
+  "version": "1.0.0"
+ },
+ "parts": [
+  {
+   "id": "choice",
+   "name": "单选题",
+   "en": "Single Choice",
+   "desc": "100 道选择题，覆盖面向对象概念与 C++ 语法细节",
+   "count": 100
+  },
+  {
+   "id": "fill",
+   "name": "填空题",
+   "en": "Fill in the Blanks",
+   "desc": "30 道填空题，聚焦关键字与术语的准确表达",
+   "count": 30
+  },
+  {
+   "id": "tf",
+   "name": "判断题",
+   "en": "True or False",
+   "desc": "60 道判断题，训练对易混概念的辨析能力",
+   "count": 60
+  },
+  {
+   "id": "program",
+   "name": "程序设计题",
+   "en": "Programming",
+   "desc": "33 道程序设计题，从类设计到综合多态应用",
+   "count": 33
+  }
+ ],
+ "questions": [
+  {
+   "id": "c1",
+   "part": "choice",
+   "type": "choice",
+   "number": 1,
+   "stem": "面向对象程序设计的特征不包括",
+   "options": [
+    "封装性",
+    "兼容性",
+    "继承性",
+    "多态性"
+   ],
+   "answer": "B",
+   "difficulty": 1,
+   "knowledge": "面向对象三大特征",
+   "explanation": "正确答案为 B。本题考查「面向对象三大特征」。正确选项是“兼容性”。建议结合课程中关于「面向对象三大特征」的定义与典型例子理解，排除明显不符合题意的选项。",
+   "extension": ""
+  },
+  {
+   "id": "c2",
+   "part": "choice",
+   "type": "choice",
+   "number": 2,
+   "stem": "关于C++与C语言的关系描述中，错误的是",
+   "options": [
+    "C++语言与C语言是兼容的",
+    "C语言是C++语言的一个子集",
+    "C++和C语言都是面向对象的",
+    "C++对C语言进行了一些改进"
+   ],
+   "answer": "C",
+   "difficulty": 1,
+   "knowledge": "C++ 语言基础",
+   "explanation": "正确答案为 C。本题考查「C++ 语言基础」。正确选项是“C++和C语言都是面向对象的”。建议结合课程中关于「C++ 语言基础」的定义与典型例子理解，排除明显不符合题意的选项。",
+   "extension": "把题目与课程中的语法点对应起来，先判断考查的是概念、语法还是程序行为。"
+  },
+  {
+   "id": "c3",
+   "part": "choice",
+   "type": "choice",
+   "number": 3,
+   "stem": "在下列各种高级语言中, 不属于面向对象程序设计编程语言的是",
+   "options": [
+    "C",
+    "Java",
+    "C++",
+    "Python"
+   ],
+   "answer": "A",
+   "difficulty": 2,
+   "knowledge": "C++ 语言基础",
+   "explanation": "正确答案为 A。本题考查「C++ 语言基础」。正确选项是“C”。建议结合课程中关于「C++ 语言基础」的定义与典型例子理解，排除明显不符合题意的选项。",
+   "extension": "把题目与课程中的语法点对应起来，先判断考查的是概念、语法还是程序行为。"
+  },
+  {
+   "id": "c4",
+   "part": "choice",
+   "type": "choice",
+   "number": 4,
+   "stem": "C++通过下列哪种特性防止程序中变量命名冲突问题",
+   "options": [
+    "强制转换",
+    "名字空间",
+    "布尔类型",
+    "函数重载"
+   ],
+   "answer": "B",
+   "difficulty": 1,
+   "knowledge": "函数重载",
+   "explanation": "正确答案为 B。本题考查「函数重载」。正确选项是“名字空间”。建议结合课程中关于「函数重载」的定义与典型例子理解，排除明显不符合题意的选项。",
+   "extension": "重载只看参数个数、类型和顺序，返回值类型不能作为重载依据。"
+  },
+  {
+   "id": "c5",
+   "part": "choice",
+   "type": "choice",
+   "number": 5,
+   "stem": "要求函数func()实现不太复杂的功能，且执行速度较快，可以将其设计为",
+   "options": [
+    "内联函数",
+    "重载函数",
+    "递归函数",
+    "嵌套函数"
+   ],
+   "answer": "A",
+   "difficulty": 2,
+   "knowledge": "函数重载",
+   "explanation": "正确答案为 A。本题考查「函数重载」。正确选项是“内联函数”。建议结合课程中关于「函数重载」的定义与典型例子理解，排除明显不符合题意的选项。",
+   "extension": "重载只看参数个数、类型和顺序，返回值类型不能作为重载依据。"
+  },
+  {
+   "id": "c6",
+   "part": "choice",
+   "type": "choice",
+   "number": 6,
+   "stem": "C++对C作了很多改进，从面向过程成为面向对象的主要原因是",
+   "options": [
+    "引进了类和对象的概念",
+    "增加了一些新的运算符",
+    "规定函数必须用原型",
+    "允许函数重载，并允许设置参数默认值"
+   ],
+   "answer": "A",
+   "difficulty": 2,
+   "knowledge": "函数重载",
+   "explanation": "正确答案为 A。本题考查「函数重载」。正确选项是“引进了类和对象的概念”。建议结合课程中关于「函数重载」的定义与典型例子理解，排除明显不符合题意的选项。",
+   "extension": "重载只看参数个数、类型和顺序，返回值类型不能作为重载依据。"
+  },
+  {
+   "id": "c7",
+   "part": "choice",
+   "type": "choice",
+   "number": 7,
+   "stem": "假如有定义\"int a[5]; int *p;\",则下面的赋值语句不正确的是",
+   "options": [
+    "p = a;",
+    "p =&a[0];",
+    "p = new int[5];",
+    "p = b[5];"
+   ],
+   "answer": "D",
+   "difficulty": 2,
+   "knowledge": "指针与动态内存",
+   "explanation": "正确答案为 D。本题考查「指针与动态内存」。正确选项是“p = b[5];”。建议结合课程中关于「指针与动态内存」的定义与典型例子理解，排除明显不符合题意的选项。",
+   "extension": "new 与 delete 必须成对出现，数组要用 delete[]，防止内存泄漏。"
+  },
+  {
+   "id": "c8",
+   "part": "choice",
+   "type": "choice",
+   "number": 8,
+   "stem": "假如有定义int** p = NULL,则下面的赋值语句正确的是",
+   "options": [
+    "p = new int;",
+    "p = new int[10];",
+    "p = new int*;",
+    "p = new int**;"
+   ],
+   "answer": "C",
+   "difficulty": 2,
+   "knowledge": "指针与动态内存",
+   "explanation": "正确答案为 C。本题考查「指针与动态内存」。正确选项是“p = new int*;”。建议结合课程中关于「指针与动态内存」的定义与典型例子理解，排除明显不符合题意的选项。",
+   "extension": "new 与 delete 必须成对出现，数组要用 delete[]，防止内存泄漏。"
+  },
+  {
+   "id": "c9",
+   "part": "choice",
+   "type": "choice",
+   "number": 9,
+   "stem": "下列设置默认值的函数原型声明中错误的是。",
+   "options": [
+    "int func(int x, int y, int z);",
+    "int func(int x=1, int y=2, int z);",
+    "int func(int x, int y=2, int z=3);",
+    "int func(int x=1, int y=2, int z=3)"
+   ],
+   "answer": "B",
+   "difficulty": 2,
+   "knowledge": "C++ 语言基础",
+   "explanation": "正确答案为 B。本题考查「C++ 语言基础」。正确选项是“int func(int x=1, int y=2, int z);”。建议结合课程中关于「C++ 语言基础」的定义与典型例子理解，排除明显不符合题意的选项。",
+   "extension": "把题目与课程中的语法点对应起来，先判断考查的是概念、语法还是程序行为。"
+  },
+  {
+   "id": "c10",
+   "part": "choice",
+   "type": "choice",
+   "number": 10,
+   "stem": "C++中，局部变量可以隐藏全局变量，那么在有同名全局变量和局部变量的情形时，可以采用下面哪种特性实现对全局变量的访问。",
+   "options": [
+    "域解析符",
+    "类运算符",
+    "函数重载",
+    "变量引用"
+   ],
+   "answer": "A",
+   "difficulty": 2,
+   "knowledge": "函数重载",
+   "explanation": "正确答案为 A。本题考查「函数重载」。正确选项是“域解析符”。建议结合课程中关于「函数重载」的定义与典型例子理解，排除明显不符合题意的选项。",
+   "extension": "重载只看参数个数、类型和顺序，返回值类型不能作为重载依据。"
+  },
+  {
+   "id": "c11",
+   "part": "choice",
+   "type": "choice",
+   "number": 11,
+   "stem": "下列不符合函数重载条件要求的是。",
+   "options": [
+    "函数的参数类型不同",
+    "函数的参数个数不同",
+    "函数的参数顺序不同",
+    "函数的返回类型不同"
+   ],
+   "answer": "D",
+   "difficulty": 1,
+   "knowledge": "函数重载",
+   "explanation": "正确答案为 D。本题考查「函数重载」。正确选项是“函数的返回类型不同”。建议结合课程中关于「函数重载」的定义与典型例子理解，排除明显不符合题意的选项。",
+   "extension": "重载只看参数个数、类型和顺序，返回值类型不能作为重载依据。"
+  },
+  {
+   "id": "c12",
+   "part": "choice",
+   "type": "choice",
+   "number": 12,
+   "stem": "主函数内使用f(10)调用下列各重载函数时,将导致二义性结果的是。",
+   "options": [
+    "void f(int x) 和 void f(double x);",
+    "void f(const int& x) 和 void f(in x, int y=0);",
+    "void f(int x) 和 void f(double x, double y);",
+    "void f(int x) 和 void f(double x,char *y);"
+   ],
+   "answer": "B",
+   "difficulty": 2,
+   "knowledge": "函数重载",
+   "explanation": "正确答案为 B。本题考查「函数重载」。正确选项是“void f(const int& x) 和 void f(in x, int y=0);”。建议结合课程中关于「函数重载」的定义与典型例子理解，排除明显不符合题意的选项。",
+   "extension": "重载只看参数个数、类型和顺序，返回值类型不能作为重载依据。"
+  },
+  {
+   "id": "c13",
+   "part": "choice",
+   "type": "choice",
+   "number": 13,
+   "stem": "已知数组arr的定义如下，下列语句中输出结果不是2的为。 [代码]",
+   "options": [
+    "cout << *arr + 1 << endl;",
+    "cout << *(arr+1) << endl;",
+    "cout << arr[1] << endl;",
+    "cout << *arr << endl;"
+   ],
+   "answer": "D",
+   "difficulty": 3,
+   "knowledge": "数组与字符串",
+   "explanation": "正确答案为 D。本题考查「数组与字符串」。正确选项是“cout << *arr << endl;”。建议结合课程中关于「数组与字符串」的定义与典型例子理解，排除明显不符合题意的选项。",
+   "extension": "数组名会退化为指针，传参时通常还要额外传入长度。"
+  },
+  {
+   "id": "c14",
+   "part": "choice",
+   "type": "choice",
+   "number": 14,
+   "stem": "在说明\"const char *ptr;\"中，这里的ptr确切含义应该是。",
+   "options": [
+    "指向字符的指针",
+    "指向字符的常量指针",
+    "指向字符串的常量指针",
+    "指向字符串常量的普通指针"
+   ],
+   "answer": "D",
+   "difficulty": 2,
+   "knowledge": "常成员与 const",
+   "explanation": "正确答案为 D。本题考查「常成员与 const」。正确选项是“指向字符串常量的普通指针”。建议结合课程中关于「常成员与 const」的定义与典型例子理解，排除明显不符合题意的选项。",
+   "extension": "const 成员函数不能修改数据成员，常对象只能调用常成员函数。"
+  },
+  {
+   "id": "c15",
+   "part": "choice",
+   "type": "choice",
+   "number": 15,
+   "stem": "程序中已有定义 const char *p =“Tsinghua”;下面语句中错误的是。",
+   "options": [
+    "cout << p ;",
+    "p[1]= ‘q’;",
+    "p = “SDNU” ;",
+    "p = new char[4];"
+   ],
+   "answer": "B",
+   "difficulty": 2,
+   "knowledge": "常成员与 const",
+   "explanation": "正确答案为 B。本题考查「常成员与 const」。正确选项是“p[1]= ‘q’;”。建议结合课程中关于「常成员与 const」的定义与典型例子理解，排除明显不符合题意的选项。",
+   "extension": "const 成员函数不能修改数据成员，常对象只能调用常成员函数。"
+  },
+  {
+   "id": "c16",
+   "part": "choice",
+   "type": "choice",
+   "number": 16,
+   "stem": "阅读如下程序，程序输出结果为。 [代码]",
+   "options": [
+    "10;",
+    "20;",
+    "30;",
+    "40;"
+   ],
+   "answer": "A",
+   "difficulty": 3,
+   "knowledge": "C++ 语言基础",
+   "explanation": "正确答案为 A。本题考查「C++ 语言基础」。正确选项是“10;”。建议结合课程中关于「C++ 语言基础」的定义与典型例子理解，排除明显不符合题意的选项。",
+   "extension": "把题目与课程中的语法点对应起来，先判断考查的是概念、语法还是程序行为。"
+  },
+  {
+   "id": "c17",
+   "part": "choice",
+   "type": "choice",
+   "number": 17,
+   "stem": "C++函数原型为int& func(int& m, int& n);下列错误的是",
+   "options": [
+    "int x=1, y=2; func(x,y)=3;",
+    "int x=1, y=2, int z=func(x, y+=x);",
+    "int x=1, y=2; func(x,4) = y;",
+    "int x=1, y=2; x=func(x,y);"
+   ],
+   "answer": "B",
+   "difficulty": 2,
+   "knowledge": "C++ 语言基础",
+   "explanation": "正确答案为 B。本题考查「C++ 语言基础」。正确选项是“int x=1, y=2, int z=func(x, y+=x);”。建议结合课程中关于「C++ 语言基础」的定义与典型例子理解，排除明显不符合题意的选项。",
+   "extension": "把题目与课程中的语法点对应起来，先判断考查的是概念、语法还是程序行为。"
+  },
+  {
+   "id": "c18",
+   "part": "choice",
+   "type": "choice",
+   "number": 18,
+   "stem": "下面进行正确的引用定义是。",
+   "options": [
+    "int &a[10];",
+    "int &*p;",
+    "int &&pp;",
+    "int i, &p=i;"
+   ],
+   "answer": "D",
+   "difficulty": 1,
+   "knowledge": "引用类型",
+   "explanation": "正确答案为 D。本题考查「引用类型」。正确选项是“int i, &p=i;”。建议结合课程中关于「引用类型」的定义与典型例子理解，排除明显不符合题意的选项。",
+   "extension": "引用必须初始化且不能更换绑定对象，适合做输出参数，避免拷贝。"
+  },
+  {
+   "id": "c19",
+   "part": "choice",
+   "type": "choice",
+   "number": 19,
+   "stem": "有关C++引用特性的叙述正确的是。",
+   "options": [
+    "引用在内存中占有独立存储空间",
+    "引用就是某个单一变量的别名",
+    "无法通过变量的引用修改变量值",
+    "声明引用时无须立即进行初始化"
+   ],
+   "answer": "B",
+   "difficulty": 1,
+   "knowledge": "引用类型",
+   "explanation": "正确答案为 B。本题考查「引用类型」。正确选项是“引用就是某个单一变量的别名”。建议结合课程中关于「引用类型」的定义与典型例子理解，排除明显不符合题意的选项。",
+   "extension": "引用必须初始化且不能更换绑定对象，适合做输出参数，避免拷贝。"
+  },
+  {
+   "id": "c20",
+   "part": "choice",
+   "type": "choice",
+   "number": 20,
+   "stem": "在C++源程序中，关于语句 int *p = new int(5);的语句描述正确的是。",
+   "options": [
+    "用指针p申请了连续5个int型的空间，但未向动态空间内初始化赋初值;",
+    "用指针p申请了1个int型的空间，同时向该动态空间内赋入初始值为5;",
+    "用指针p申请了1个int型的空间，同时为指针p赋入初始数值为5;",
+    "该语句存在语法错误;"
+   ],
+   "answer": "B",
+   "difficulty": 2,
+   "knowledge": "指针与动态内存",
+   "explanation": "正确答案为 B。本题考查「指针与动态内存」。正确选项是“用指针p申请了1个int型的空间，同时向该动态空间内赋入初始值为5;”。建议结合课程中关于「指针与动态内存」的定义与典型例子理解，排除明显不符合题意的选项。",
+   "extension": "new 与 delete 必须成对出现，数组要用 delete[]，防止内存泄漏。"
+  },
+  {
+   "id": "c21",
+   "part": "choice",
+   "type": "choice",
+   "number": 21,
+   "stem": "下列语句中错误的是。",
+   "options": [
+    "int* p = new int;",
+    "int* p = new int(10) ;",
+    "int* p = new int[10]0;",
+    "int** p = new int**;"
+   ],
+   "answer": "D",
+   "difficulty": 2,
+   "knowledge": "指针与动态内存",
+   "explanation": "正确答案为 D。本题考查「指针与动态内存」。正确选项是“int** p = new int**;”。建议结合课程中关于「指针与动态内存」的定义与典型例子理解，排除明显不符合题意的选项。",
+   "extension": "new 与 delete 必须成对出现，数组要用 delete[]，防止内存泄漏。"
+  },
+  {
+   "id": "c22",
+   "part": "choice",
+   "type": "choice",
+   "number": 22,
+   "stem": "有关函数重载的叙述中错误的是。",
+   "options": [
+    "函数重载就是用相同的函数名定义多个函数",
+    "重载函数的返回值类型必须不同",
+    "重载函数的参数列表必须不同",
+    "重载函数的参数可以带有默认值"
+   ],
+   "answer": "B",
+   "difficulty": 1,
+   "knowledge": "函数重载",
+   "explanation": "正确答案为 B。本题考查「函数重载」。正确选项是“重载函数的返回值类型必须不同”。建议结合课程中关于「函数重载」的定义与典型例子理解，排除明显不符合题意的选项。",
+   "extension": "重载只看参数个数、类型和顺序，返回值类型不能作为重载依据。"
+  },
+  {
+   "id": "c23",
+   "part": "choice",
+   "type": "choice",
+   "number": 23,
+   "stem": "在主函数内通过语句 f(10) 调用下列函数时, 将导致二义性结果的是。",
+   "options": [
+    "void f(int x) 和 void f(double x);",
+    "void f(const int x) 和 void f(int &x);",
+    "void f(int x) 和 void f(int x, char *y);",
+    "void f(int x) 和 void f(double x, double y);"
+   ],
+   "answer": "B",
+   "difficulty": 2,
+   "knowledge": "常成员与 const",
+   "explanation": "正确答案为 B。本题考查「常成员与 const」。正确选项是“void f(const int x) 和 void f(int &x);”。建议结合课程中关于「常成员与 const」的定义与典型例子理解，排除明显不符合题意的选项。",
+   "extension": "const 成员函数不能修改数据成员，常对象只能调用常成员函数。"
+  },
+  {
+   "id": "c24",
+   "part": "choice",
+   "type": "choice",
+   "number": 24,
+   "stem": "下列有关运算符重载的叙述中,正确的是。",
+   "options": [
+    "重载运算符时可以改变其优先级。",
+    "重载运算符时可以改变其结合性。",
+    "c++可以通过运算符重载创造新的运算符。",
+    "运算符函数的名称总是以operator为前缀。"
+   ],
+   "answer": "D",
+   "difficulty": 2,
+   "knowledge": "运算符重载",
+   "explanation": "正确答案为 D。本题考查「运算符重载」。正确选项是“运算符函数的名称总是以operator为前缀。”。建议结合课程中关于「运算符重载」的定义与典型例子理解，排除明显不符合题意的选项。",
+   "extension": "优先用成员函数重载赋值、下标等运算符，用友元函数重载需要对称处理的运算符。"
+  },
+  {
+   "id": "c25",
+   "part": "choice",
+   "type": "choice",
+   "number": 25,
+   "stem": "有如下语句序列: char str[ 10 ]; cin >> str; 当从键盘输入\"I love sdnu\" 时， 字符串str中存储的内容为：。",
+   "options": [
+    "\"I love sdnu\"",
+    "\"I love sdn\"",
+    "\"I love\"",
+    "\"I\""
+   ],
+   "answer": "D",
+   "difficulty": 3,
+   "knowledge": "数组与字符串",
+   "explanation": "正确答案为 D。本题考查「数组与字符串」。正确选项是“\"I\"”。建议结合课程中关于「数组与字符串」的定义与典型例子理解，排除明显不符合题意的选项。",
+   "extension": "数组名会退化为指针，传参时通常还要额外传入长度。"
+  },
+  {
+   "id": "c26",
+   "part": "choice",
+   "type": "choice",
+   "number": 26,
+   "stem": "为了提高函数调用的实际运行速度，可以将简单的函数定义为。",
+   "options": [
+    "内联函数",
+    "重载函数",
+    "静态函数",
+    "构造函数"
+   ],
+   "answer": "A",
+   "difficulty": 2,
+   "knowledge": "函数重载",
+   "explanation": "正确答案为 A。本题考查「函数重载」。正确选项是“内联函数”。建议结合课程中关于「函数重载」的定义与典型例子理解，排除明显不符合题意的选项。",
+   "extension": "重载只看参数个数、类型和顺序，返回值类型不能作为重载依据。"
+  },
+  {
+   "id": "c27",
+   "part": "choice",
+   "type": "choice",
+   "number": 27,
+   "stem": "有关C++异常处理的过程不包括。",
+   "options": [
+    "try语句块检查异常",
+    "throw函数块抛出异常",
+    "catch函数块捕捉异常",
+    "return语句返回异常"
+   ],
+   "answer": "D",
+   "difficulty": 1,
+   "knowledge": "异常处理",
+   "explanation": "正确答案为 D。本题考查「异常处理」。正确选项是“return语句返回异常”。建议结合课程中关于「异常处理」的定义与典型例子理解，排除明显不符合题意的选项。",
+   "extension": "try 中抛出异常，catch 按类型捕获；确保异常发生时资源能够正确释放。"
+  },
+  {
+   "id": "c28",
+   "part": "choice",
+   "type": "choice",
+   "number": 28,
+   "stem": "已知函数func的原型为 void func(int a, int *p, int &r)，变量x，y，z的定义形式为：int x, y, z ;, 下列调用语句中正确的是。",
+   "options": [
+    "func(x,&y,z);",
+    "func(x,y,z);",
+    "func(x,y, &z);",
+    "func(&x,&y,&z);"
+   ],
+   "answer": "A",
+   "difficulty": 3,
+   "knowledge": "C++ 语言基础",
+   "explanation": "正确答案为 A。本题考查「C++ 语言基础」。正确选项是“func(x,&y,z);”。建议结合课程中关于「C++ 语言基础」的定义与典型例子理解，排除明显不符合题意的选项。",
+   "extension": "把题目与课程中的语法点对应起来，先判断考查的是概念、语法还是程序行为。"
+  },
+  {
+   "id": "c29",
+   "part": "choice",
+   "type": "choice",
+   "number": 29,
+   "stem": "下列有关类和对象的描述不正确的是。",
+   "options": [
+    "对象是类的一个实例",
+    "一个类只能有一个对象",
+    "任何一个对象只能隶属于一个具体的类",
+    "类和对象的关系同数据类型与变量的关系相似"
+   ],
+   "answer": "B",
+   "difficulty": 1,
+   "knowledge": "类与对象",
+   "explanation": "正确答案为 B。本题考查「类与对象」。正确选项是“一个类只能有一个对象”。建议结合课程中关于「类与对象」的定义与典型例子理解，排除明显不符合题意的选项。",
+   "extension": ""
+  },
+  {
+   "id": "c30",
+   "part": "choice",
+   "type": "choice",
+   "number": 30,
+   "stem": "下列有关类的说法中不正确的是。",
+   "options": [
+    "类中的成员函数可以访问和修改类内的私有数据。",
+    "类在本质上是用户自定义的数据类型，对象则是类的一个变量。",
+    "在类中，如果不做访问属性说明，则所有的数据成员均为私有属性。",
+    "在类中，如果不做访问属性说明，则所有的成员函数均为公有属性。"
+   ],
+   "answer": "D",
+   "difficulty": 2,
+   "knowledge": "类与对象",
+   "explanation": "正确答案为 D。本题考查「类与对象」。正确选项是“在类中，如果不做访问属性说明，则所有的成员函数均为公有属性。”。建议结合课程中关于「类与对象」的定义与典型例子理解，排除明显不符合题意的选项。",
+   "extension": ""
+  },
+  {
+   "id": "c31",
+   "part": "choice",
+   "type": "choice",
+   "number": 31,
+   "stem": "在C++中每个类含有的构造函数的个数为：。",
+   "options": [
+    "只能有一个",
+    "可以有多个",
+    "可以有非公有的",
+    "只可有默认的。"
+   ],
+   "answer": "B",
+   "difficulty": 1,
+   "knowledge": "构造与析构",
+   "explanation": "正确答案为 B。本题考查「构造与析构」。正确选项是“可以有多个”。建议结合课程中关于「构造与析构」的定义与典型例子理解，排除明显不符合题意的选项。",
+   "extension": "画出对象从创建到销毁的完整过程，标注每个阶段调用的构造函数与析构函数。"
+  },
+  {
+   "id": "c32",
+   "part": "choice",
+   "type": "choice",
+   "number": 32,
+   "stem": "假如已定义类A，则在类外对类A的构造函数和析构函数进行正确定义的是。",
+   "options": [
+    "void A::A(); void A:: ();",
+    "A::A(参数); A:: (参数);",
+    "A::A(参数); A:: ();",
+    "void A::A(参数); void A:: (参数);"
+   ],
+   "answer": "C",
+   "difficulty": 2,
+   "knowledge": "构造与析构",
+   "explanation": "正确答案为 C。本题考查「构造与析构」。正确选项是“A::A(参数); A:: ();”。建议结合课程中关于「构造与析构」的定义与典型例子理解，排除明显不符合题意的选项。",
+   "extension": "画出对象从创建到销毁的完整过程，标注每个阶段调用的构造函数与析构函数。"
+  },
+  {
+   "id": "c33",
+   "part": "choice",
+   "type": "choice",
+   "number": 33,
+   "stem": "若有如下类的声明： [代码] 那么执行语句： Myclass x, y(2), z[3], *p[2]; Myclass &r = x; 程序的输出结果为",
+   "options": [
+    "**",
+    "****",
+    "*****",
+    "*******"
+   ],
+   "answer": "C",
+   "difficulty": 3,
+   "knowledge": "类与对象",
+   "explanation": "正确答案为 C。本题考查「类与对象」。正确选项是“*****”。建议结合课程中关于「类与对象」的定义与典型例子理解，排除明显不符合题意的选项。",
+   "extension": ""
+  },
+  {
+   "id": "c34",
+   "part": "choice",
+   "type": "choice",
+   "number": 34,
+   "stem": "类Student的拷贝构造函数的声明语句为。",
+   "options": [
+    "Student& Student (const Student other) ;",
+    "Student Student(const Student other);",
+    "Student(const Student &other);",
+    "Student(Student *other);"
+   ],
+   "answer": "C",
+   "difficulty": 2,
+   "knowledge": "拷贝构造与深拷贝",
+   "explanation": "正确答案为 C。本题考查「拷贝构造与深拷贝」。正确选项是“Student(const Student &other);”。建议结合课程中关于「拷贝构造与深拷贝」的定义与典型例子理解，排除明显不符合题意的选项。",
+   "extension": "当类中含有指针成员时，务必实现深拷贝，避免两个对象共享同一块堆内存。"
+  },
+  {
+   "id": "c35",
+   "part": "choice",
+   "type": "choice",
+   "number": 35,
+   "stem": "通常类的拷贝构造函数的形式参数是。",
+   "options": [
+    "该类的某个对象名称;",
+    "该类的某个对象指针;",
+    "该类的某个对象引用;",
+    "该类的某个对象成员;"
+   ],
+   "answer": "C",
+   "difficulty": 1,
+   "knowledge": "拷贝构造与深拷贝",
+   "explanation": "正确答案为 C。本题考查「拷贝构造与深拷贝」。正确选项是“该类的某个对象引用;”。建议结合课程中关于「拷贝构造与深拷贝」的定义与典型例子理解，排除明显不符合题意的选项。",
+   "extension": "当类中含有指针成员时，务必实现深拷贝，避免两个对象共享同一块堆内存。"
+  },
+  {
+   "id": "c36",
+   "part": "choice",
+   "type": "choice",
+   "number": 36,
+   "stem": "下列关于类的拷贝构造函数的描述正确的是。",
+   "options": [
+    "通过拷贝构造函数可以实现不同类对象间数据的拷贝;",
+    "不能在拷贝构造函数内直接访问类内私有成员变量;",
+    "系统默认拷贝构造函数无法完成动态内存资源的拷贝;",
+    "拷贝构造函数的形式参数可以为该类的某个对象;"
+   ],
+   "answer": "C",
+   "difficulty": 2,
+   "knowledge": "拷贝构造与深拷贝",
+   "explanation": "正确答案为 C。本题考查「拷贝构造与深拷贝」。正确选项是“系统默认拷贝构造函数无法完成动态内存资源的拷贝;”。建议结合课程中关于「拷贝构造与深拷贝」的定义与典型例子理解，排除明显不符合题意的选项。",
+   "extension": "当类中含有指针成员时，务必实现深拷贝，避免两个对象共享同一块堆内存。"
+  },
+  {
+   "id": "c37",
+   "part": "choice",
+   "type": "choice",
+   "number": 37,
+   "stem": "假设a表示Book类的的一个对象，且赋有初始值，当执行语句Book b = a; 时，则编译系统会。",
+   "options": [
+    "程序执行出错，出现异常；",
+    "自动调用无参构造函数；",
+    "自动调用赋值运算符函数；",
+    "自动调用拷贝构造函数；"
+   ],
+   "answer": "D",
+   "difficulty": 2,
+   "knowledge": "拷贝构造与深拷贝",
+   "explanation": "正确答案为 D。本题考查「拷贝构造与深拷贝」。正确选项是“自动调用拷贝构造函数；”。建议结合课程中关于「拷贝构造与深拷贝」的定义与典型例子理解，排除明显不符合题意的选项。",
+   "extension": "当类中含有指针成员时，务必实现深拷贝，避免两个对象共享同一块堆内存。"
+  },
+  {
+   "id": "c38",
+   "part": "choice",
+   "type": "choice",
+   "number": 38,
+   "stem": "若Time表示一个时间类，该类的普通成员函数隐含的第一个形式参数为this,则this参数的类型为。",
+   "options": [
+    "Time",
+    "Time&",
+    "Time*",
+    "int"
+   ],
+   "answer": "C",
+   "difficulty": 2,
+   "knowledge": "类与对象",
+   "explanation": "正确答案为 C。本题考查「类与对象」。正确选项是“Time*”。建议结合课程中关于「类与对象」的定义与典型例子理解，排除明显不符合题意的选项。",
+   "extension": ""
+  },
+  {
+   "id": "c39",
+   "part": "choice",
+   "type": "choice",
+   "number": 39,
+   "stem": "某程序的头文件内容如下，在所有描述的函数中，函数第一形参隐藏this指针的函数是。 [代码]",
+   "options": [
+    "f1",
+    "f2",
+    "f3",
+    "f4"
+   ],
+   "answer": "C",
+   "difficulty": 3,
+   "knowledge": "指针与动态内存",
+   "explanation": "正确答案为 C。本题考查「指针与动态内存」。正确选项是“f3”。建议结合课程中关于「指针与动态内存」的定义与典型例子理解，排除明显不符合题意的选项。",
+   "extension": "new 与 delete 必须成对出现，数组要用 delete[]，防止内存泄漏。"
+  },
+  {
+   "id": "c40",
+   "part": "choice",
+   "type": "choice",
+   "number": 40,
+   "stem": "执行下面的程序，将输出结果为。 [代码]",
+   "options": [
+    "m = 100; m = 200;",
+    "m = 100; const: m = 200;",
+    "const: m = 100 ; const: m = 200;",
+    "const: m = 100 ; m = 200;"
+   ],
+   "answer": "B",
+   "difficulty": 3,
+   "knowledge": "常成员与 const",
+   "explanation": "正确答案为 B。本题考查「常成员与 const」。正确选项是“m = 100; const: m = 200;”。建议结合课程中关于「常成员与 const」的定义与典型例子理解，排除明显不符合题意的选项。",
+   "extension": "const 成员函数不能修改数据成员，常对象只能调用常成员函数。"
+  },
+  {
+   "id": "c41",
+   "part": "choice",
+   "type": "choice",
+   "number": 41,
+   "stem": "下列程序中，错误的语句是：。 [代码]",
+   "options": [
+    "语句1",
+    "语句2",
+    "语句3",
+    "语句4"
+   ],
+   "answer": "C",
+   "difficulty": 3,
+   "knowledge": "C++ 语言基础",
+   "explanation": "正确答案为 C。本题考查「C++ 语言基础」。正确选项是“语句3”。建议结合课程中关于「C++ 语言基础」的定义与典型例子理解，排除明显不符合题意的选项。",
+   "extension": "把题目与课程中的语法点对应起来，先判断考查的是概念、语法还是程序行为。"
+  },
+  {
+   "id": "c42",
+   "part": "choice",
+   "type": "choice",
+   "number": 42,
+   "stem": "下列有关友元函数的说法，不正确的是。",
+   "options": [
+    "友元函数可以访问类的私有数据成员；",
+    "友元函数可以提高程序的运行效率；",
+    "友元函数实现时在类外或类内均可实现；",
+    "友元函数声明和定义都需要添加friend修饰；"
+   ],
+   "answer": "D",
+   "difficulty": 2,
+   "knowledge": "友元",
+   "explanation": "正确答案为 D。本题考查「友元」。正确选项是“友元函数声明和定义都需要添加friend修饰；”。建议结合课程中关于「友元」的定义与典型例子理解，排除明显不符合题意的选项。",
+   "extension": "友元打破了封装，但能在必要时提高访问效率，使用时要克制。"
+  },
+  {
+   "id": "c43",
+   "part": "choice",
+   "type": "choice",
+   "number": 43,
+   "stem": "下列关于常成员函数的说法中，不正确的是。",
+   "options": [
+    "常对象只能调用常成员函数；",
+    "常对象的数据成员均为常数据成员；",
+    "常成员函数不允许调用类的普通成员函数；",
+    "常数据成员必须在类构造函数初始化列表内进行初始化；"
+   ],
+   "answer": "B",
+   "difficulty": 2,
+   "knowledge": "构造与析构",
+   "explanation": "正确答案为 B。本题考查「构造与析构」。正确选项是“常对象的数据成员均为常数据成员；”。建议结合课程中关于「构造与析构」的定义与典型例子理解，排除明显不符合题意的选项。",
+   "extension": "画出对象从创建到销毁的完整过程，标注每个阶段调用的构造函数与析构函数。"
+  },
+  {
+   "id": "c44",
+   "part": "choice",
+   "type": "choice",
+   "number": 44,
+   "stem": "关于使用const关键字修饰的对象的描述，错误的是。",
+   "options": [
+    "该对象中的函数都是const函数",
+    "该对象可以用一般的成员函数来访问",
+    "该对象可直接访问const成员函数",
+    "该对象不能直接访问普通的成员函数"
+   ],
+   "answer": "A",
+   "difficulty": 2,
+   "knowledge": "常成员与 const",
+   "explanation": "正确答案为 A。本题考查「常成员与 const」。正确选项是“该对象中的函数都是const函数”。建议结合课程中关于「常成员与 const」的定义与典型例子理解，排除明显不符合题意的选项。",
+   "extension": "const 成员函数不能修改数据成员，常对象只能调用常成员函数。"
+  },
+  {
+   "id": "c45",
+   "part": "choice",
+   "type": "choice",
+   "number": 45,
+   "stem": "下列是对类的静态数据成员的描述，正确的是。",
+   "options": [
+    "静态数据成员被类所有，并可以被类的所有对象所共享；",
+    "类的每个对象在其内存空间内均存储一份静态数据成员；",
+    "静态数据成员无论公有属性还是私有属性都可以在类内初始化；",
+    "可以通过“类名::静态成员变量”方式访问所有类内的静态数据成员；"
+   ],
+   "answer": "A",
+   "difficulty": 2,
+   "knowledge": "静态成员",
+   "explanation": "正确答案为 A。本题考查「静态成员」。正确选项是“静态数据成员被类所有，并可以被类的所有对象所共享；”。建议结合课程中关于「静态成员」的定义与典型例子理解，排除明显不符合题意的选项。",
+   "extension": "静态成员属于类而不属于对象，所有对象共享同一份数据。"
+  },
+  {
+   "id": "c46",
+   "part": "choice",
+   "type": "choice",
+   "number": 46,
+   "stem": "下列函数中,只能访问类的静态成员变量的是。",
+   "options": [
+    "构造函数；",
+    "析构函数；",
+    "友元函数；",
+    "静态函数；"
+   ],
+   "answer": "D",
+   "difficulty": 1,
+   "knowledge": "构造与析构",
+   "explanation": "正确答案为 D。本题考查「构造与析构」。正确选项是“静态函数；”。建议结合课程中关于「构造与析构」的定义与典型例子理解，排除明显不符合题意的选项。",
+   "extension": "画出对象从创建到销毁的完整过程，标注每个阶段调用的构造函数与析构函数。"
+  },
+  {
+   "id": "c47",
+   "part": "choice",
+   "type": "choice",
+   "number": 47,
+   "stem": "下列函数中,只能不能访问类的静态成员变量的是。",
+   "options": [
+    "构造函数；",
+    "析构函数；",
+    "友元函数；",
+    "静态函数；"
+   ],
+   "answer": "C",
+   "difficulty": 1,
+   "knowledge": "构造与析构",
+   "explanation": "正确答案为 C。本题考查「构造与析构」。正确选项是“友元函数；”。建议结合课程中关于「构造与析构」的定义与典型例子理解，排除明显不符合题意的选项。",
+   "extension": "画出对象从创建到销毁的完整过程，标注每个阶段调用的构造函数与析构函数。"
+  },
+  {
+   "id": "c48",
+   "part": "choice",
+   "type": "choice",
+   "number": 48,
+   "stem": "静态成员遵循类的其他成员所遵循的访问限制，除了。",
+   "options": [
+    "静态成员函数",
+    "静态数据成员初始化",
+    "私有静态数据成员",
+    "公有静态数据成员"
+   ],
+   "answer": "B",
+   "difficulty": 1,
+   "knowledge": "静态成员",
+   "explanation": "正确答案为 B。本题考查「静态成员」。正确选项是“静态数据成员初始化”。建议结合课程中关于「静态成员」的定义与典型例子理解，排除明显不符合题意的选项。",
+   "extension": "静态成员属于类而不属于对象，所有对象共享同一份数据。"
+  },
+  {
+   "id": "c49",
+   "part": "choice",
+   "type": "choice",
+   "number": 49,
+   "stem": "下面程序在进行编译时，哪几行无法编译通过。 [代码]",
+   "options": [
+    "1 2 3 4",
+    "1 2 3",
+    "1 3 4",
+    "2 4 5"
+   ],
+   "answer": "C",
+   "difficulty": 3,
+   "knowledge": "C++ 语言基础",
+   "explanation": "正确答案为 C。本题考查「C++ 语言基础」。正确选项是“1 3 4”。建议结合课程中关于「C++ 语言基础」的定义与典型例子理解，排除明显不符合题意的选项。",
+   "extension": "把题目与课程中的语法点对应起来，先判断考查的是概念、语法还是程序行为。"
+  },
+  {
+   "id": "c50",
+   "part": "choice",
+   "type": "choice",
+   "number": 50,
+   "stem": "下列代码声明了三个类, 关于这些类之间关系的描述错误的是 [代码]",
+   "options": [
+    "类Person 是类Undergraduate的基类",
+    "类Undergraduate从类Student公有继承",
+    "类Student是类Person的派生类",
+    "类Undergraduate是类Person的派生类"
+   ],
+   "answer": "B",
+   "difficulty": 3,
+   "knowledge": "继承与派生",
+   "explanation": "正确答案为 B。本题考查「继承与派生」。正确选项是“类Undergraduate从类Student公有继承”。建议结合课程中关于「继承与派生」的定义与典型例子理解，排除明显不符合题意的选项。",
+   "extension": "用箭头图画出基类与派生类关系，并标注 public/protected/private 继承后的访问属性。"
+  },
+  {
+   "id": "c51",
+   "part": "choice",
+   "type": "choice",
+   "number": 51,
+   "stem": "下列关于继承方式的描述中，错误的是。",
+   "options": [
+    "如果不显式地指定继承方式，缺省的继承方式为私有private",
+    "采用公有继承时，基类中的公有成员在派生类中仍然是公有成员",
+    "采用保护继承时，基类中的保护成员在派生类中仍然是保护成员",
+    "采用私有继承时，基类中的私有成员在派生类中仍然是私有成员"
+   ],
+   "answer": "D",
+   "difficulty": 2,
+   "knowledge": "继承与派生",
+   "explanation": "正确答案为 D。本题考查「继承与派生」。正确选项是“采用私有继承时，基类中的私有成员在派生类中仍然是私有成员”。建议结合课程中关于「继承与派生」的定义与典型例子理解，排除明显不符合题意的选项。",
+   "extension": "用箭头图画出基类与派生类关系，并标注 public/protected/private 继承后的访问属性。"
+  },
+  {
+   "id": "c52",
+   "part": "choice",
+   "type": "choice",
+   "number": 52,
+   "stem": "派生类的某个对象可以直接访问基类成员中的 。",
+   "options": [
+    "公有继承的公有成员",
+    "公有继承的私有成员",
+    "公有继承的保护成员",
+    "私有继承的公有成员"
+   ],
+   "answer": "A",
+   "difficulty": 1,
+   "knowledge": "继承与派生",
+   "explanation": "正确答案为 A。本题考查「继承与派生」。正确选项是“公有继承的公有成员”。建议结合课程中关于「继承与派生」的定义与典型例子理解，排除明显不符合题意的选项。",
+   "extension": "用箭头图画出基类与派生类关系，并标注 public/protected/private 继承后的访问属性。"
+  },
+  {
+   "id": "c53",
+   "part": "choice",
+   "type": "choice",
+   "number": 53,
+   "stem": "在类的访问属性和继承方式缺省的情况下，系统默认为。",
+   "options": [
+    "public",
+    "private",
+    "protected",
+    "static"
+   ],
+   "answer": "B",
+   "difficulty": 2,
+   "knowledge": "继承与派生",
+   "explanation": "正确答案为 B。本题考查「继承与派生」。正确选项是“private”。建议结合课程中关于「继承与派生」的定义与典型例子理解，排除明显不符合题意的选项。",
+   "extension": "用箭头图画出基类与派生类关系，并标注 public/protected/private 继承后的访问属性。"
+  },
+  {
+   "id": "c54",
+   "part": "choice",
+   "type": "choice",
+   "number": 54,
+   "stem": "下列关于基类和派生类关系的叙述中正确的是。",
+   "options": [
+    "每个类最多只能有一个直接基类。",
+    "派生类中的成员可以访问基类中的所有成员。",
+    "派生类将部分接收来自基类中的非静态数据成员；",
+    "派生类除了继承基类的成员还可以再定义新的成员；"
+   ],
+   "answer": "D",
+   "difficulty": 2,
+   "knowledge": "继承与派生",
+   "explanation": "正确答案为 D。本题考查「继承与派生」。正确选项是“派生类除了继承基类的成员还可以再定义新的成员；”。建议结合课程中关于「继承与派生」的定义与典型例子理解，排除明显不符合题意的选项。",
+   "extension": "用箭头图画出基类与派生类关系，并标注 public/protected/private 继承后的访问属性。"
+  },
+  {
+   "id": "c55",
+   "part": "choice",
+   "type": "choice",
+   "number": 55,
+   "stem": "下列对基类和派生类的关系描述中，错误的是。",
+   "options": [
+    "派生类是基类定义的延续",
+    "派生类是基类的具体化。",
+    "派生类是基类的组合",
+    "派生类是基类的子集"
+   ],
+   "answer": "C",
+   "difficulty": 1,
+   "knowledge": "继承与派生",
+   "explanation": "正确答案为 C。本题考查「继承与派生」。正确选项是“派生类是基类的组合”。建议结合课程中关于「继承与派生」的定义与典型例子理解，排除明显不符合题意的选项。",
+   "extension": "用箭头图画出基类与派生类关系，并标注 public/protected/private 继承后的访问属性。"
+  },
+  {
+   "id": "c56",
+   "part": "choice",
+   "type": "choice",
+   "number": 56,
+   "stem": "在公有派生的情况下，派生类中定义的成员函数只能访问原基类的。",
+   "options": [
+    "公有成员和私有成员",
+    "私有成员和保护成员",
+    "公有成员和保护成员",
+    "公有、私有和保护成员"
+   ],
+   "answer": "C",
+   "difficulty": 2,
+   "knowledge": "继承与派生",
+   "explanation": "正确答案为 C。本题考查「继承与派生」。正确选项是“公有成员和保护成员”。建议结合课程中关于「继承与派生」的定义与典型例子理解，排除明显不符合题意的选项。",
+   "extension": "用箭头图画出基类与派生类关系，并标注 public/protected/private 继承后的访问属性。"
+  },
+  {
+   "id": "c57",
+   "part": "choice",
+   "type": "choice",
+   "number": 57,
+   "stem": "有如下类定义，其中横线处应该填写的内容是。 [代码]",
+   "options": [
+    ": a(n)",
+    ": AA(n)",
+    ":a(n)",
+    ":a = n"
+   ],
+   "answer": "B",
+   "difficulty": 3,
+   "knowledge": "类与对象",
+   "explanation": "正确答案为 B。本题考查「类与对象」。正确选项是“: AA(n)”。建议结合课程中关于「类与对象」的定义与典型例子理解，排除明显不符合题意的选项。",
+   "extension": ""
+  },
+  {
+   "id": "c58",
+   "part": "choice",
+   "type": "choice",
+   "number": 58,
+   "stem": "如有如下类的定义， [代码] 已知obj是类Derived的对象，下列语句中不违反成员访问控制权限的是 。",
+   "options": [
+    "obj.fun1();",
+    "obj.var1;",
+    "obj.fun2();",
+    "obj.fun3();"
+   ],
+   "answer": "C",
+   "difficulty": 3,
+   "knowledge": "类与对象",
+   "explanation": "正确答案为 C。本题考查「类与对象」。正确选项是“obj.fun2();”。建议结合课程中关于「类与对象」的定义与典型例子理解，排除明显不符合题意的选项。",
+   "extension": ""
+  },
+  {
+   "id": "c59",
+   "part": "choice",
+   "type": "choice",
+   "number": 59,
+   "stem": "基类内的哪一种数据成员可以被其派生类所继承，且允许在派生类内访问该成员，但不允许在派生类的外部访问该成员。。",
+   "options": [
+    "公有数据成员",
+    "保护数据成员",
+    "私有数据成员",
+    "以上皆是"
+   ],
+   "answer": "B",
+   "difficulty": 2,
+   "knowledge": "继承与派生",
+   "explanation": "正确答案为 B。本题考查「继承与派生」。正确选项是“保护数据成员”。建议结合课程中关于「继承与派生」的定义与典型例子理解，排除明显不符合题意的选项。",
+   "extension": "用箭头图画出基类与派生类关系，并标注 public/protected/private 继承后的访问属性。"
+  },
+  {
+   "id": "c60",
+   "part": "choice",
+   "type": "choice",
+   "number": 60,
+   "stem": "在C++中，设置虚基类的目的是。",
+   "options": [
+    "避免二义性和 数据冗余",
+    "简化程序代码",
+    "减少目标代码",
+    "提高程序运行效率"
+   ],
+   "answer": "A",
+   "difficulty": 1,
+   "knowledge": "类与对象",
+   "explanation": "正确答案为 A。本题考查「类与对象」。正确选项是“避免二义性和 数据冗余”。建议结合课程中关于「类与对象」的定义与典型例子理解，排除明显不符合题意的选项。",
+   "extension": ""
+  },
+  {
+   "id": "c61",
+   "part": "choice",
+   "type": "choice",
+   "number": 61,
+   "stem": "下列关于派生类构造函数和析构函数的说法中错误的是。",
+   "options": [
+    "派生类的构造函数会隐含调用基类的构造函数",
+    "如果基类中没有缺省的构造函数，那么派生类必须显式调用基类构造函数",
+    "在建立派生类对象时，先调用基类的构造函数，再调用派生类的构造函数",
+    "在销毁派生类对象时，先调用基类的析构函数，再调用派生类的析构函数"
+   ],
+   "answer": "D",
+   "difficulty": 2,
+   "knowledge": "继承与派生",
+   "explanation": "正确答案为 D。本题考查「继承与派生」。正确选项是“在销毁派生类对象时，先调用基类的析构函数，再调用派生类的析构函数”。建议结合课程中关于「继承与派生」的定义与典型例子理解，排除明显不符合题意的选项。",
+   "extension": "用箭头图画出基类与派生类关系，并标注 public/protected/private 继承后的访问属性。"
+  },
+  {
+   "id": "c62",
+   "part": "choice",
+   "type": "choice",
+   "number": 62,
+   "stem": "派生类构造函数的成员初始化列表中不能包括的初始化项是。",
+   "options": [
+    "基类的构造函数",
+    "派生类对象成员所属类的构造函数",
+    "基类的对象成员所属类的构造函数",
+    "派生类自身定义的数据成员"
+   ],
+   "answer": "C",
+   "difficulty": 2,
+   "knowledge": "继承与派生",
+   "explanation": "正确答案为 C。本题考查「继承与派生」。正确选项是“基类的对象成员所属类的构造函数”。建议结合课程中关于「继承与派生」的定义与典型例子理解，排除明显不符合题意的选项。",
+   "extension": "用箭头图画出基类与派生类关系，并标注 public/protected/private 继承后的访问属性。"
+  },
+  {
+   "id": "c63",
+   "part": "choice",
+   "type": "choice",
+   "number": 63,
+   "stem": "当派生类中有和基类具有相同名字的成员时，下列说法正确的是。",
+   "options": [
+    "派生类的同名成员将覆盖基类的成员",
+    "基类的同名成员将覆盖派生类的成员",
+    "将产生二义性",
+    "是不能允许的"
+   ],
+   "answer": "A",
+   "difficulty": 2,
+   "knowledge": "继承与派生",
+   "explanation": "正确答案为 A。本题考查「继承与派生」。正确选项是“派生类的同名成员将覆盖基类的成员”。建议结合课程中关于「继承与派生」的定义与典型例子理解，排除明显不符合题意的选项。",
+   "extension": "用箭头图画出基类与派生类关系，并标注 public/protected/private 继承后的访问属性。"
+  },
+  {
+   "id": "c64",
+   "part": "choice",
+   "type": "choice",
+   "number": 64,
+   "stem": "有如下类定义，其中横线处应该填写的内容是。 [代码]",
+   "options": [
+    ": a(n),m(n)",
+    ": AA(n),m(n)",
+    "a(n);m(n)",
+    "a = n;m(n)"
+   ],
+   "answer": "B",
+   "difficulty": 3,
+   "knowledge": "类与对象",
+   "explanation": "正确答案为 B。本题考查「类与对象」。正确选项是“: AA(n),m(n)”。建议结合课程中关于「类与对象」的定义与典型例子理解，排除明显不符合题意的选项。",
+   "extension": ""
+  },
+  {
+   "id": "c65",
+   "part": "choice",
+   "type": "choice",
+   "number": 65,
+   "stem": "阅读如下程序，程序的输出结果为：。 [代码]",
+   "options": [
+    "0",
+    "1",
+    "01",
+    "001"
+   ],
+   "answer": "D",
+   "difficulty": 3,
+   "knowledge": "C++ 语言基础",
+   "explanation": "正确答案为 D。本题考查「C++ 语言基础」。正确选项是“001”。建议结合课程中关于「C++ 语言基础」的定义与典型例子理解，排除明显不符合题意的选项。",
+   "extension": "把题目与课程中的语法点对应起来，先判断考查的是概念、语法还是程序行为。"
+  },
+  {
+   "id": "c66",
+   "part": "choice",
+   "type": "choice",
+   "number": 66,
+   "stem": "如下程序中，有语法错误的语句是。 [代码]",
+   "options": [
+    "1 2 3 5 7",
+    "2 3 4 5 6",
+    "3 4 5 6",
+    "1 6 7"
+   ],
+   "answer": "C",
+   "difficulty": 3,
+   "knowledge": "C++ 语言基础",
+   "explanation": "正确答案为 C。本题考查「C++ 语言基础」。正确选项是“3 4 5 6”。建议结合课程中关于「C++ 语言基础」的定义与典型例子理解，排除明显不符合题意的选项。",
+   "extension": "把题目与课程中的语法点对应起来，先判断考查的是概念、语法还是程序行为。"
+  },
+  {
+   "id": "c67",
+   "part": "choice",
+   "type": "choice",
+   "number": 67,
+   "stem": "下列关于某派生类声明的开始部分，其中正确的是。",
+   "options": [
+    "class virtual B: public A",
+    "virtual class B: public A",
+    "class B: public A virtual",
+    "class B: virtual public A"
+   ],
+   "answer": "D",
+   "difficulty": 2,
+   "knowledge": "继承与派生",
+   "explanation": "正确答案为 D。本题考查「继承与派生」。正确选项是“class B: virtual public A”。建议结合课程中关于「继承与派生」的定义与典型例子理解，排除明显不符合题意的选项。",
+   "extension": "用箭头图画出基类与派生类关系，并标注 public/protected/private 继承后的访问属性。"
+  },
+  {
+   "id": "c68",
+   "part": "choice",
+   "type": "choice",
+   "number": 68,
+   "stem": "下列关于虚基类的描述，错误的是。",
+   "options": [
+    "使用虚基类可以消除由多继承产生的二义性",
+    "建立派生类对象时，首先调用虚基类的构造函数",
+    "构造派生类对象时，虚基类的构造函数只被调用一次",
+    "对于声明 \"class B : virtual public A\" ,说明类B为虚基类"
+   ],
+   "answer": "D",
+   "difficulty": 2,
+   "knowledge": "继承与派生",
+   "explanation": "正确答案为 D。本题考查「继承与派生」。正确选项是“对于声明 \"class B : virtual public A\" ,说明类B为虚基类”。建议结合课程中关于「继承与派生」的定义与典型例子理解，排除明显不符合题意的选项。",
+   "extension": "用箭头图画出基类与派生类关系，并标注 public/protected/private 继承后的访问属性。"
+  },
+  {
+   "id": "c69",
+   "part": "choice",
+   "type": "choice",
+   "number": 69,
+   "stem": "如下程序代码，程序执行结果为。 [代码]",
+   "options": [
+    "BCAD D A C B",
+    "ABCCD D C C B A",
+    "ABCD D C B A",
+    "BCACD D C A C B"
+   ],
+   "answer": "B",
+   "difficulty": 3,
+   "knowledge": "C++ 语言基础",
+   "explanation": "正确答案为 B。本题考查「C++ 语言基础」。正确选项是“ABCCD D C C B A”。建议结合课程中关于「C++ 语言基础」的定义与典型例子理解，排除明显不符合题意的选项。",
+   "extension": "把题目与课程中的语法点对应起来，先判断考查的是概念、语法还是程序行为。"
+  },
+  {
+   "id": "c70",
+   "part": "choice",
+   "type": "choice",
+   "number": 70,
+   "stem": "下列关于虚基类初始化的说法中正确的是。",
+   "options": [
+    "虚基类的初始化可由它的各层派生类构造函数引起，故不止一次初始化。",
+    "虚基类直接派生类的构造函数的初始化列表中必须包含虚基类的构造函数。",
+    "无论是否定义最后派生类的对象。虚基类的构造函数一定至少调用一次。",
+    "在最后派生类构造函数的调用中，优先调用虚基类的构造函数，再调用其他基类的构造函数时，不再重复调用虚基类的构造函数。"
+   ],
+   "answer": "D",
+   "difficulty": 2,
+   "knowledge": "继承与派生",
+   "explanation": "正确答案为 D。本题考查「继承与派生」。正确选项是“在最后派生类构造函数的调用中，优先调用虚基类的构造函数，再调用其他基类的构造函数时，不再重复调用虚基类的构造函数。”。建议结合课程中关于「继承与派生」的定义与典型例子理解，排除明显不符合题意的选项。",
+   "extension": "用箭头图画出基类与派生类关系，并标注 public/protected/private 继承后的访问属性。"
+  },
+  {
+   "id": "c71",
+   "part": "choice",
+   "type": "choice",
+   "number": 71,
+   "stem": "假设类B是类A的公有派生类，并且已定义如下语句,则根据赋值兼容规则，下列正确赋值的语句是。 [代码]",
+   "options": [
+    "a = b;",
+    "*pb = *pa",
+    "b = a;",
+    "pb = pa;"
+   ],
+   "answer": "A",
+   "difficulty": 3,
+   "knowledge": "继承与派生",
+   "explanation": "正确答案为 A。本题考查「继承与派生」。正确选项是“a = b;”。建议结合课程中关于「继承与派生」的定义与典型例子理解，排除明显不符合题意的选项。",
+   "extension": "用箭头图画出基类与派生类关系，并标注 public/protected/private 继承后的访问属性。"
+  },
+  {
+   "id": "c72",
+   "part": "choice",
+   "type": "choice",
+   "number": 72,
+   "stem": "编译时的多态性可以通过使用哪种方式获得。",
+   "options": [
+    "函数重载和运算符重载。",
+    "虚函数和基类指针。",
+    "虚函数和基类引用。",
+    "虚函数和对象。"
+   ],
+   "answer": "A",
+   "difficulty": 1,
+   "knowledge": "虚函数与动态多态",
+   "explanation": "正确答案为 A。本题考查「虚函数与动态多态」。正确选项是“函数重载和运算符重载。”。建议结合课程中关于「虚函数与动态多态」的定义与典型例子理解，排除明显不符合题意的选项。",
+   "extension": "只有通过基类指针或引用调用虚函数才会发生动态绑定；直接调用对象不会。"
+  },
+  {
+   "id": "c73",
+   "part": "choice",
+   "type": "choice",
+   "number": 73,
+   "stem": "函数重载的目的是。",
+   "options": [
+    "提高可读性",
+    "提高速度",
+    "减少空间",
+    "实现共享"
+   ],
+   "answer": "A",
+   "difficulty": 1,
+   "knowledge": "函数重载",
+   "explanation": "正确答案为 A。本题考查「函数重载」。正确选项是“提高可读性”。建议结合课程中关于「函数重载」的定义与典型例子理解，排除明显不符合题意的选项。",
+   "extension": "重载只看参数个数、类型和顺序，返回值类型不能作为重载依据。"
+  },
+  {
+   "id": "c74",
+   "part": "choice",
+   "type": "choice",
+   "number": 74,
+   "stem": "c++编译器区分重载函数时，无任何意义的信息是。",
+   "options": [
+    "函数形参的个数",
+    "函数形参的类型",
+    "函数形参的顺序",
+    "函数返回值类型"
+   ],
+   "answer": "D",
+   "difficulty": 1,
+   "knowledge": "函数重载",
+   "explanation": "正确答案为 D。本题考查「函数重载」。正确选项是“函数返回值类型”。建议结合课程中关于「函数重载」的定义与典型例子理解，排除明显不符合题意的选项。",
+   "extension": "重载只看参数个数、类型和顺序，返回值类型不能作为重载依据。"
+  },
+  {
+   "id": "c75",
+   "part": "choice",
+   "type": "choice",
+   "number": 75,
+   "stem": "运算符重载不需要保持的性质是。",
+   "options": [
+    "运算符操作数个数",
+    "运算符操作数类型",
+    "运算符的优先级",
+    "运算符的结合性"
+   ],
+   "answer": "B",
+   "difficulty": 1,
+   "knowledge": "运算符重载",
+   "explanation": "正确答案为 B。本题考查「运算符重载」。正确选项是“运算符操作数类型”。建议结合课程中关于「运算符重载」的定义与典型例子理解，排除明显不符合题意的选项。",
+   "extension": "优先用成员函数重载赋值、下标等运算符，用友元函数重载需要对称处理的运算符。"
+  },
+  {
+   "id": "c76",
+   "part": "choice",
+   "type": "choice",
+   "number": 76,
+   "stem": "下列运算符中,不能够被重载的是。",
+   "options": [
+    "&&",
+    "++",
+    "::",
+    "!="
+   ],
+   "answer": "C",
+   "difficulty": 1,
+   "knowledge": "函数重载",
+   "explanation": "正确答案为 C。本题考查「函数重载」。正确选项是“::”。建议结合课程中关于「函数重载」的定义与典型例子理解，排除明显不符合题意的选项。",
+   "extension": "重载只看参数个数、类型和顺序，返回值类型不能作为重载依据。"
+  },
+  {
+   "id": "c77",
+   "part": "choice",
+   "type": "choice",
+   "number": 77,
+   "stem": "下列关于运算符函数的描述中，错误的是。",
+   "options": [
+    "运算符函数的参数可以是类的对象",
+    "运算符函数只能定义为类的成员函数",
+    "运算符函数的名称总是以operator为前缀",
+    "在表达式中使用重载的运算符相当于调用运算符重载函数"
+   ],
+   "answer": "B",
+   "difficulty": 2,
+   "knowledge": "运算符重载",
+   "explanation": "正确答案为 B。本题考查「运算符重载」。正确选项是“运算符函数只能定义为类的成员函数”。建议结合课程中关于「运算符重载」的定义与典型例子理解，排除明显不符合题意的选项。",
+   "extension": "优先用成员函数重载赋值、下标等运算符，用友元函数重载需要对称处理的运算符。"
+  },
+  {
+   "id": "c78",
+   "part": "choice",
+   "type": "choice",
+   "number": 78,
+   "stem": "下列关于运算符重载的叙述中，错误的是。",
+   "options": [
+    "有些运算符可以作为非成员函数重载",
+    "所有运算符都可以通过重载而被赋予新的含义",
+    "不得为重载的运算符函数的参数设置默认数值",
+    "有些运算符只能作为类的成员函数形式进行重载"
+   ],
+   "answer": "B",
+   "difficulty": 2,
+   "knowledge": "运算符重载",
+   "explanation": "正确答案为 B。本题考查「运算符重载」。正确选项是“所有运算符都可以通过重载而被赋予新的含义”。建议结合课程中关于「运算符重载」的定义与典型例子理解，排除明显不符合题意的选项。",
+   "extension": "优先用成员函数重载赋值、下标等运算符，用友元函数重载需要对称处理的运算符。"
+  },
+  {
+   "id": "c79",
+   "part": "choice",
+   "type": "choice",
+   "number": 79,
+   "stem": "假定要对类A定义加号运算符重载成员函数，实现两个A类对象的加法操作,并返回相加结果。则该成员函数的声明语句为。",
+   "options": [
+    "A operator+(A &a, A &b);",
+    "A operator+(A &a);",
+    "operator+(A a);",
+    "A operator+( );"
+   ],
+   "answer": "B",
+   "difficulty": 2,
+   "knowledge": "运算符重载",
+   "explanation": "正确答案为 B。本题考查「运算符重载」。正确选项是“A operator+(A &a);”。建议结合课程中关于「运算符重载」的定义与典型例子理解，排除明显不符合题意的选项。",
+   "extension": "优先用成员函数重载赋值、下标等运算符，用友元函数重载需要对称处理的运算符。"
+  },
+  {
+   "id": "c80",
+   "part": "choice",
+   "type": "choice",
+   "number": 80,
+   "stem": "假定要对类A定义加号运算符重载为友元函数，实现两个A类对象的加法操作,并返回相加结果。则该成员函数的声明语句为。",
+   "options": [
+    "friend A operator+(A &a, A &b);",
+    "friend A operator+(A &a);",
+    "friend operator+(A a);",
+    "friend A operator+( );"
+   ],
+   "answer": "A",
+   "difficulty": 2,
+   "knowledge": "运算符重载",
+   "explanation": "正确答案为 A。本题考查「运算符重载」。正确选项是“friend A operator+(A &a, A &b);”。建议结合课程中关于「运算符重载」的定义与典型例子理解，排除明显不符合题意的选项。",
+   "extension": "优先用成员函数重载赋值、下标等运算符，用友元函数重载需要对称处理的运算符。"
+  },
+  {
+   "id": "c81",
+   "part": "choice",
+   "type": "choice",
+   "number": 81,
+   "stem": "通过运算符重载，可以改变运算符原有的是。",
+   "options": [
+    "优先级",
+    "结合性",
+    "操作数类型",
+    "操作数个数"
+   ],
+   "answer": "C",
+   "difficulty": 1,
+   "knowledge": "运算符重载",
+   "explanation": "正确答案为 C。本题考查「运算符重载」。正确选项是“操作数类型”。建议结合课程中关于「运算符重载」的定义与典型例子理解，排除明显不符合题意的选项。",
+   "extension": "优先用成员函数重载赋值、下标等运算符，用友元函数重载需要对称处理的运算符。"
+  },
+  {
+   "id": "c82",
+   "part": "choice",
+   "type": "choice",
+   "number": 82,
+   "stem": "将运算符\"+\"重载为非成员函数，下列函数原型声明中，错误的是。",
+   "options": [
+    "Myclass operator+(Myclass, Myclass);",
+    "Myclass operator+(Myclass, double);",
+    "Myclass operator+(double, Myclass);",
+    "Myclass operator+(double, double);"
+   ],
+   "answer": "D",
+   "difficulty": 2,
+   "knowledge": "函数重载",
+   "explanation": "正确答案为 D。本题考查「函数重载」。正确选项是“Myclass operator+(double, double);”。建议结合课程中关于「函数重载」的定义与典型例子理解，排除明显不符合题意的选项。",
+   "extension": "重载只看参数个数、类型和顺序，返回值类型不能作为重载依据。"
+  },
+  {
+   "id": "c83",
+   "part": "choice",
+   "type": "choice",
+   "number": 83,
+   "stem": "若将前缀运算符++重载为复数类Complex的友元函数，下列函数原型声明中，能正确用于在类中说明的是。",
+   "options": [
+    "Complex& operator++(int);",
+    "Complex& operator++(Complex &, int);",
+    "friend Complex& operator++(Complex &);",
+    "friend Complex& operator++(Complex &, Complex &);"
+   ],
+   "answer": "C",
+   "difficulty": 2,
+   "knowledge": "函数重载",
+   "explanation": "正确答案为 C。本题考查「函数重载」。正确选项是“friend Complex& operator++(Complex &);”。建议结合课程中关于「函数重载」的定义与典型例子理解，排除明显不符合题意的选项。",
+   "extension": "重载只看参数个数、类型和顺序，返回值类型不能作为重载依据。"
+  },
+  {
+   "id": "c84",
+   "part": "choice",
+   "type": "choice",
+   "number": 84,
+   "stem": "下列运算符重载的函数原型中，错误的是。",
+   "options": [
+    "friend int operator+(Myclass &, int);",
+    "int operator+(Myclass &);",
+    "friend Myclass operator=(Myclass &, int);",
+    "friend int operator>>(istream &, Myclass&);"
+   ],
+   "answer": "C",
+   "difficulty": 2,
+   "knowledge": "运算符重载",
+   "explanation": "正确答案为 C。本题考查「运算符重载」。正确选项是“friend Myclass operator=(Myclass &, int);”。建议结合课程中关于「运算符重载」的定义与典型例子理解，排除明显不符合题意的选项。",
+   "extension": "优先用成员函数重载赋值、下标等运算符，用友元函数重载需要对称处理的运算符。"
+  },
+  {
+   "id": "c85",
+   "part": "choice",
+   "type": "choice",
+   "number": 85,
+   "stem": "给定表达式\"operator++(), operator- -(c,0)\",其中c表示某类的对象。则以下叙述正确的是。",
+   "options": [
+    "运算符\"++\",是非成员函数重载",
+    "运算符\"- -\",是成员函数重载",
+    "运算符\"++\",是后缀运算符",
+    "运算符\"- -\",是后缀运算符"
+   ],
+   "answer": "D",
+   "difficulty": 2,
+   "knowledge": "函数重载",
+   "explanation": "正确答案为 D。本题考查「函数重载」。正确选项是“运算符\"- -\",是后缀运算符”。建议结合课程中关于「函数重载」的定义与典型例子理解，排除明显不符合题意的选项。",
+   "extension": "重载只看参数个数、类型和顺序，返回值类型不能作为重载依据。"
+  },
+  {
+   "id": "c86",
+   "part": "choice",
+   "type": "choice",
+   "number": 86,
+   "stem": "将运算符重载为类的成员函数时，其参数表中没有参数，说明该运算符为。",
+   "options": [
+    "不合法的运算符",
+    "无操作数的运算符",
+    "单目运算符",
+    "双目运算符"
+   ],
+   "answer": "C",
+   "difficulty": 2,
+   "knowledge": "运算符重载",
+   "explanation": "正确答案为 C。本题考查「运算符重载」。正确选项是“单目运算符”。建议结合课程中关于「运算符重载」的定义与典型例子理解，排除明显不符合题意的选项。",
+   "extension": "优先用成员函数重载赋值、下标等运算符，用友元函数重载需要对称处理的运算符。"
+  },
+  {
+   "id": "c87",
+   "part": "choice",
+   "type": "choice",
+   "number": 87,
+   "stem": "运行时的多态性可以通过使用哪种方式获得。",
+   "options": [
+    "函数重载",
+    "运算符重载",
+    "虚函数与基类指针（或基类引用）",
+    "同名覆盖"
+   ],
+   "answer": "C",
+   "difficulty": 1,
+   "knowledge": "虚函数与动态多态",
+   "explanation": "正确答案为 C。本题考查「虚函数与动态多态」。正确选项是“虚函数与基类指针（或基类引用）”。建议结合课程中关于「虚函数与动态多态」的定义与典型例子理解，排除明显不符合题意的选项。",
+   "extension": "只有通过基类指针或引用调用虚函数才会发生动态绑定；直接调用对象不会。"
+  },
+  {
+   "id": "c88",
+   "part": "choice",
+   "type": "choice",
+   "number": 88,
+   "stem": "C++动态多态性实现的前提条件不包括。",
+   "options": [
+    "派生类必须公有继承自基类",
+    "派生类与基类必须具有原型相同的函数",
+    "基类内必须有virtual函数存在",
+    "派生类至少要包含1个纯虚函数"
+   ],
+   "answer": "D",
+   "difficulty": 1,
+   "knowledge": "虚函数与动态多态",
+   "explanation": "正确答案为 D。本题考查「虚函数与动态多态」。正确选项是“派生类至少要包含1个纯虚函数”。建议结合课程中关于「虚函数与动态多态」的定义与典型例子理解，排除明显不符合题意的选项。",
+   "extension": "只有通过基类指针或引用调用虚函数才会发生动态绑定；直接调用对象不会。"
+  },
+  {
+   "id": "c89",
+   "part": "choice",
+   "type": "choice",
+   "number": 89,
+   "stem": "在一个类体的下列声明中，正确的纯虚函数声明是。",
+   "options": [
+    "friend virtual void func()=0;",
+    "friend virtual void func();",
+    "virtual int func(int)=0;",
+    "virtual int func(int);"
+   ],
+   "answer": "C",
+   "difficulty": 2,
+   "knowledge": "虚函数与动态多态",
+   "explanation": "正确答案为 C。本题考查「虚函数与动态多态」。正确选项是“virtual int func(int)=0;”。建议结合课程中关于「虚函数与动态多态」的定义与典型例子理解，排除明显不符合题意的选项。",
+   "extension": "只有通过基类指针或引用调用虚函数才会发生动态绑定；直接调用对象不会。"
+  },
+  {
+   "id": "c90",
+   "part": "choice",
+   "type": "choice",
+   "number": 90,
+   "stem": "虚函数必须是类的。",
+   "options": [
+    "成员函数",
+    "友元函数",
+    "私有函数",
+    "公有函数"
+   ],
+   "answer": "A",
+   "difficulty": 1,
+   "knowledge": "虚函数与动态多态",
+   "explanation": "正确答案为 A。本题考查「虚函数与动态多态」。正确选项是“成员函数”。建议结合课程中关于「虚函数与动态多态」的定义与典型例子理解，排除明显不符合题意的选项。",
+   "extension": "只有通过基类指针或引用调用虚函数才会发生动态绑定；直接调用对象不会。"
+  },
+  {
+   "id": "c91",
+   "part": "choice",
+   "type": "choice",
+   "number": 91,
+   "stem": "下列关于虚函数和虚基类的说明中，正确的是。",
+   "options": [
+    "从虚基类继承的函数都是虚函数",
+    "虚基类中的函数都是虚函数",
+    "定义了虚函数的类必须作为虚基类使用",
+    "以上说法都不对"
+   ],
+   "answer": "D",
+   "difficulty": 1,
+   "knowledge": "虚函数与动态多态",
+   "explanation": "正确答案为 D。本题考查「虚函数与动态多态」。正确选项是“以上说法都不对”。建议结合课程中关于「虚函数与动态多态」的定义与典型例子理解，排除明显不符合题意的选项。",
+   "extension": "只有通过基类指针或引用调用虚函数才会发生动态绑定；直接调用对象不会。"
+  },
+  {
+   "id": "c92",
+   "part": "choice",
+   "type": "choice",
+   "number": 92,
+   "stem": "在一个抽象类中，一定包含有。",
+   "options": [
+    "虚函数",
+    "纯虚函数",
+    "模板函数",
+    "重载函数"
+   ],
+   "answer": "B",
+   "difficulty": 1,
+   "knowledge": "虚函数与动态多态",
+   "explanation": "正确答案为 B。本题考查「虚函数与动态多态」。正确选项是“纯虚函数”。建议结合课程中关于「虚函数与动态多态」的定义与典型例子理解，排除明显不符合题意的选项。",
+   "extension": "只有通过基类指针或引用调用虚函数才会发生动态绑定；直接调用对象不会。"
+  },
+  {
+   "id": "c93",
+   "part": "choice",
+   "type": "choice",
+   "number": 93,
+   "stem": "下面关于虚函数的描述中，错误的是。",
+   "options": [
+    "虚函数是构成动态多态性的必要条件之一",
+    "纯虚函数一定是虚函数，但虚函数不一定是纯虚函数",
+    "派生类的虚函数名称前面必须要用virtual关键字进行修饰",
+    "基类析构函数为虚函数时，其派生类析构函数自动成为虚函数"
+   ],
+   "answer": "C",
+   "difficulty": 2,
+   "knowledge": "虚函数与动态多态",
+   "explanation": "正确答案为 C。本题考查「虚函数与动态多态」。正确选项是“派生类的虚函数名称前面必须要用virtual关键字进行修饰”。建议结合课程中关于「虚函数与动态多态」的定义与典型例子理解，排除明显不符合题意的选项。",
+   "extension": "只有通过基类指针或引用调用虚函数才会发生动态绑定；直接调用对象不会。"
+  },
+  {
+   "id": "c94",
+   "part": "choice",
+   "type": "choice",
+   "number": 94,
+   "stem": "一个在基类中说明了虚函数，但是在该基类中没有定义，需要其派生类都必须定义自己的版本，此类函数被称为。",
+   "options": [
+    "静态成员函数",
+    "纯虚函数",
+    "虚构造函数",
+    "虚析构函数"
+   ],
+   "answer": "B",
+   "difficulty": 2,
+   "knowledge": "虚函数与动态多态",
+   "explanation": "正确答案为 B。本题考查「虚函数与动态多态」。正确选项是“纯虚函数”。建议结合课程中关于「虚函数与动态多态」的定义与典型例子理解，排除明显不符合题意的选项。",
+   "extension": "只有通过基类指针或引用调用虚函数才会发生动态绑定；直接调用对象不会。"
+  },
+  {
+   "id": "c95",
+   "part": "choice",
+   "type": "choice",
+   "number": 95,
+   "stem": "类Shape的定义如下： [代码] 关于Shape类的描述中，正确的是。",
+   "options": [
+    "类Shape是抽象类",
+    "类Shape是虚基类",
+    "类Shape中的Draw函数声明有误",
+    "语句\"Shape s;\" 能建立Shape的一个对象s"
+   ],
+   "answer": "A",
+   "difficulty": 3,
+   "knowledge": "抽象类与纯虚函数",
+   "explanation": "正确答案为 A。本题考查「抽象类与纯虚函数」。正确选项是“类Shape是抽象类”。建议结合课程中关于「抽象类与纯虚函数」的定义与典型例子理解，排除明显不符合题意的选项。",
+   "extension": "抽象类不能实例化，但它可以定义统一接口，让派生类实现具体行为。"
+  },
+  {
+   "id": "c96",
+   "part": "choice",
+   "type": "choice",
+   "number": 96,
+   "stem": "下面关于纯虚函数与抽象类的描述中，错误的是。",
+   "options": [
+    "纯虚函数是一种特殊的虚函数，它没有具体的实现",
+    "抽象类是指带有纯虚函数的类",
+    "一个基类中如果具有纯虚函数，该基类的派生类不能再是抽象类",
+    "抽象类只能作为基类来用，其纯虚函数的实现需要由派生类给出"
+   ],
+   "answer": "C",
+   "difficulty": 2,
+   "knowledge": "虚函数与动态多态",
+   "explanation": "正确答案为 C。本题考查「虚函数与动态多态」。正确选项是“一个基类中如果具有纯虚函数，该基类的派生类不能再是抽象类”。建议结合课程中关于「虚函数与动态多态」的定义与典型例子理解，排除明显不符合题意的选项。",
+   "extension": "只有通过基类指针或引用调用虚函数才会发生动态绑定；直接调用对象不会。"
+  },
+  {
+   "id": "c97",
+   "part": "choice",
+   "type": "choice",
+   "number": 97,
+   "stem": "有如下程序，执行该程序输出的结果是。",
+   "options": [
+    "A1A2;",
+    "B1A2;",
+    "B1B2;",
+    "A1B2;"
+   ],
+   "answer": "B",
+   "difficulty": 1,
+   "knowledge": "C++ 语言基础",
+   "explanation": "正确答案为 B。本题考查「C++ 语言基础」。正确选项是“B1A2;”。建议结合课程中关于「C++ 语言基础」的定义与典型例子理解，排除明显不符合题意的选项。",
+   "extension": "把题目与课程中的语法点对应起来，先判断考查的是概念、语法还是程序行为。"
+  },
+  {
+   "id": "c98",
+   "part": "choice",
+   "type": "choice",
+   "number": 98,
+   "stem": "面向对象中设置“纯虚函数和抽象类”的目的是。",
+   "options": [
+    "提高运行效率",
+    "消除二义性",
+    "统一接口",
+    "简化程序"
+   ],
+   "answer": "C",
+   "difficulty": 1,
+   "knowledge": "虚函数与动态多态",
+   "explanation": "正确答案为 C。本题考查「虚函数与动态多态」。正确选项是“统一接口”。建议结合课程中关于「虚函数与动态多态」的定义与典型例子理解，排除明显不符合题意的选项。",
+   "extension": "只有通过基类指针或引用调用虚函数才会发生动态绑定；直接调用对象不会。"
+  },
+  {
+   "id": "c99",
+   "part": "choice",
+   "type": "choice",
+   "number": 99,
+   "stem": "下列类中的哪些函数可以成为虚函数。",
+   "options": [
+    "内联函数",
+    "友元函数",
+    "静态成员函数",
+    "某个被公有继承的函数"
+   ],
+   "answer": "D",
+   "difficulty": 1,
+   "knowledge": "虚函数与动态多态",
+   "explanation": "正确答案为 D。本题考查「虚函数与动态多态」。正确选项是“某个被公有继承的函数”。建议结合课程中关于「虚函数与动态多态」的定义与典型例子理解，排除明显不符合题意的选项。",
+   "extension": "只有通过基类指针或引用调用虚函数才会发生动态绑定；直接调用对象不会。"
+  },
+  {
+   "id": "c100",
+   "part": "choice",
+   "type": "choice",
+   "number": 100,
+   "stem": "下面程序执行结果是。 [代码]",
+   "options": [
+    "BCBC",
+    "BBCC",
+    "CCBB",
+    "CBCB"
+   ],
+   "answer": "A",
+   "difficulty": 3,
+   "knowledge": "C++ 语言基础",
+   "explanation": "正确答案为 A。本题考查「C++ 语言基础」。正确选项是“BCBC”。建议结合课程中关于「C++ 语言基础」的定义与典型例子理解，排除明显不符合题意的选项。",
+   "extension": "把题目与课程中的语法点对应起来，先判断考查的是概念、语法还是程序行为。"
+  },
+  {
+   "id": "f1",
+   "part": "fill",
+   "type": "fill",
+   "number": 1,
+   "stem": "在语句\"cin >> a ;\"中， cin在本质上是一个{{blank}}，其中的符号 >> 在本质上是一个{{blank}}，a用于接收键盘输入的数据，因此a必须是一个{{blank}}。",
+   "answers": [
+    "对象",
+    "运算符重载函数",
+    "变量"
+   ],
+   "difficulty": 3,
+   "knowledge": "运算符重载",
+   "explanation": "本题共 3 空。参考答案：对象；运算符重载函数；变量。考查「运算符重载」。填写时注意术语的准确性，例如关键字、运算符名称要与教材保持一致。",
+   "extension": "优先用成员函数重载赋值、下标等运算符，用友元函数重载需要对称处理的运算符。"
+  },
+  {
+   "id": "f2",
+   "part": "fill",
+   "type": "fill",
+   "number": 2,
+   "stem": "C++中提供了{{blank}}来防止命名冲突．C++语言提供的名字空间{{blank}}涵盖标准C++的所有定义和声明,包含C++所有的标准.",
+   "answers": [
+    "namespace",
+    "std"
+   ],
+   "difficulty": 2,
+   "knowledge": "C++ 语言基础",
+   "explanation": "本题共 2 空。参考答案：namespace；std。考查「C++ 语言基础」。填写时注意术语的准确性，例如关键字、运算符名称要与教材保持一致。",
+   "extension": "把题目与课程中的语法点对应起来，先判断考查的是概念、语法还是程序行为。"
+  },
+  {
+   "id": "f3",
+   "part": "fill",
+   "type": "fill",
+   "number": 3,
+   "stem": "面向对象程序设计的三大典型特征为:{{blank}},{{blank}},{{blank}}",
+   "answers": [
+    "封装",
+    "继承",
+    "多态"
+   ],
+   "difficulty": 3,
+   "knowledge": "多态性",
+   "explanation": "本题共 3 空。参考答案：封装；继承；多态。考查「多态性」。填写时注意术语的准确性，例如关键字、运算符名称要与教材保持一致。",
+   "extension": "用基类指针或引用调用虚函数，观察运行时到底执行哪一个版本的函数。"
+  },
+  {
+   "id": "f4",
+   "part": "fill",
+   "type": "fill",
+   "number": 4,
+   "stem": "在C++语言中，{{blank}}用于抛出异常。{{blank}}语句块用于检测异常。{{blank}}语句块儿用于捕捉和处理异常。",
+   "answers": [
+    "throw",
+    "try",
+    "catch"
+   ],
+   "difficulty": 3,
+   "knowledge": "异常处理",
+   "explanation": "本题共 3 空。参考答案：throw；try；catch。考查「异常处理」。填写时注意术语的准确性，例如关键字、运算符名称要与教材保持一致。",
+   "extension": "try 中抛出异常，catch 按类型捕获；确保异常发生时资源能够正确释放。"
+  },
+  {
+   "id": "f5",
+   "part": "fill",
+   "type": "fill",
+   "number": 5,
+   "stem": "在动态内存空间管理方面。C++语言用{{blank}}运算符取代了c语言中的malloc进行动态内存空间的申请，用运算符{{blank}}取代了c语言中的free释放动态内存空间。",
+   "answers": [
+    "new",
+    "delete"
+   ],
+   "difficulty": 2,
+   "knowledge": "指针与动态内存",
+   "explanation": "本题共 2 空。参考答案：new；delete。考查「指针与动态内存」。填写时注意术语的准确性，例如关键字、运算符名称要与教材保持一致。",
+   "extension": "new 与 delete 必须成对出现，数组要用 delete[]，防止内存泄漏。"
+  },
+  {
+   "id": "f6",
+   "part": "fill",
+   "type": "fill",
+   "number": 6,
+   "stem": "若要定义一个int类型的指针ptr。请按以下要求分别指出ptr能正确的定义形式：ptr所指向的地址不可更改，但是*ptr可以更改的是{{blank}}，ptr所指向的地址可以更改，但是*ptr不可更改的是{{blank}}。",
+   "answers": [
+    "常指针",
+    "指向常量的指针"
+   ],
+   "difficulty": 2,
+   "knowledge": "指针与动态内存",
+   "explanation": "本题共 2 空。参考答案：常指针；指向常量的指针。考查「指针与动态内存」。填写时注意术语的准确性，例如关键字、运算符名称要与教材保持一致。",
+   "extension": "new 与 delete 必须成对出现，数组要用 delete[]，防止内存泄漏。"
+  },
+  {
+   "id": "f7",
+   "part": "fill",
+   "type": "fill",
+   "number": 7,
+   "stem": "关键字{{blank}}说明对象或变量初始化后不会被修改 。",
+   "answers": [
+    "const"
+   ],
+   "difficulty": 2,
+   "knowledge": "常成员与 const",
+   "explanation": "本题共 1 空。参考答案：const。考查「常成员与 const」。填写时注意术语的准确性，例如关键字、运算符名称要与教材保持一致。",
+   "extension": "const 成员函数不能修改数据成员，常对象只能调用常成员函数。"
+  },
+  {
+   "id": "f8",
+   "part": "fill",
+   "type": "fill",
+   "number": 8,
+   "stem": "在c++语言中，对于功能完全相同或类似，只是在形式参数的{{blank}}、{{blank}}或{{blank}}方面有区别的不同函数以相同的函数名来命名，称为函数重载。",
+   "answers": [
+    "个数",
+    "类型",
+    "顺序"
+   ],
+   "difficulty": 3,
+   "knowledge": "函数重载",
+   "explanation": "本题共 3 空。参考答案：个数；类型；顺序。考查「函数重载」。填写时注意术语的准确性，例如关键字、运算符名称要与教材保持一致。",
+   "extension": "重载只看参数个数、类型和顺序，返回值类型不能作为重载依据。"
+  },
+  {
+   "id": "f9",
+   "part": "fill",
+   "type": "fill",
+   "number": 9,
+   "stem": "在定义类的对象时,C++程序将自动调用该对象的{{blank}}函数初始化对象自身.在撤销类的对象时,C++程序将自动调用该对象的{{blank}}函数",
+   "answers": [
+    "构造",
+    "析构"
+   ],
+   "difficulty": 2,
+   "knowledge": "构造与析构",
+   "explanation": "本题共 2 空。参考答案：构造；析构。考查「构造与析构」。填写时注意术语的准确性，例如关键字、运算符名称要与教材保持一致。",
+   "extension": "画出对象从创建到销毁的完整过程，标注每个阶段调用的构造函数与析构函数。"
+  },
+  {
+   "id": "f10",
+   "part": "fill",
+   "type": "fill",
+   "number": 10,
+   "stem": "对于任意一个类，其类的构造函数通常可以有{{blank}}个， 但析构函数最多只能有{{blank}}个，因此构造函数可以被重载，而析构函数不可以被重载。",
+   "answers": [
+    "多",
+    "1"
+   ],
+   "difficulty": 2,
+   "knowledge": "函数重载",
+   "explanation": "本题共 2 空。参考答案：多；1。考查「函数重载」。填写时注意术语的准确性，例如关键字、运算符名称要与教材保持一致。",
+   "extension": "重载只看参数个数、类型和顺序，返回值类型不能作为重载依据。"
+  },
+  {
+   "id": "f11",
+   "part": "fill",
+   "type": "fill",
+   "number": 11,
+   "stem": "当用一个已知对象来初始化一个新对象时，编译系统会自动调用{{blank}}构造函数完成对新对象的初始化工作。",
+   "answers": [
+    "拷贝"
+   ],
+   "difficulty": 2,
+   "knowledge": "构造与析构",
+   "explanation": "本题共 1 空。参考答案：拷贝。考查「构造与析构」。填写时注意术语的准确性，例如关键字、运算符名称要与教材保持一致。",
+   "extension": "画出对象从创建到销毁的完整过程，标注每个阶段调用的构造函数与析构函数。"
+  },
+  {
+   "id": "f12",
+   "part": "fill",
+   "type": "fill",
+   "number": 12,
+   "stem": "在类定义中，如果没有定义，则由系统自动生成的成员函数有:构造函数、析构函数、重载赋值运算和{{blank}}",
+   "answers": [
+    "拷贝构造函数"
+   ],
+   "difficulty": 2,
+   "knowledge": "函数重载",
+   "explanation": "本题共 1 空。参考答案：拷贝构造函数。考查「函数重载」。填写时注意术语的准确性，例如关键字、运算符名称要与教材保持一致。",
+   "extension": "重载只看参数个数、类型和顺序，返回值类型不能作为重载依据。"
+  },
+  {
+   "id": "f13",
+   "part": "fill",
+   "type": "fill",
+   "number": 13,
+   "stem": "给定全局函数void func(Date &r), 若将其作为类Date的友元函数，则其在类Date内的完整声明方式为：{{blank}}。",
+   "answers": [
+    "friend void func(Date &r);"
+   ],
+   "difficulty": 2,
+   "knowledge": "友元",
+   "explanation": "本题共 1 空。参考答案：friend void func(Date &r);。考查「友元」。填写时注意术语的准确性，例如关键字、运算符名称要与教材保持一致。",
+   "extension": "友元打破了封装，但能在必要时提高访问效率，使用时要克制。"
+  },
+  {
+   "id": "f14",
+   "part": "fill",
+   "type": "fill",
+   "number": 14,
+   "stem": "已知print函数是某个类的常成员函数，没有任何返回值， 则该函数在类内的声明方式为：{{blank}}。",
+   "answers": [
+    "void print() const;"
+   ],
+   "difficulty": 2,
+   "knowledge": "常成员与 const",
+   "explanation": "本题共 1 空。参考答案：void print() const;。考查「常成员与 const」。填写时注意术语的准确性，例如关键字、运算符名称要与教材保持一致。",
+   "extension": "const 成员函数不能修改数据成员，常对象只能调用常成员函数。"
+  },
+  {
+   "id": "f15",
+   "part": "fill",
+   "type": "fill",
+   "number": 15,
+   "stem": "对于类内公有的static静态成员变量可以通过{{blank}}来访问；对于类内私有的静态成员变量则可以通过类内的{{blank}}进行间接访问。",
+   "answers": [
+    "类名::静态成员变量",
+    "静态成员函数"
+   ],
+   "difficulty": 2,
+   "knowledge": "静态成员",
+   "explanation": "本题共 2 空。参考答案：类名::静态成员变量；静态成员函数。考查「静态成员」。填写时注意术语的准确性，例如关键字、运算符名称要与教材保持一致。",
+   "extension": "静态成员属于类而不属于对象，所有对象共享同一份数据。"
+  },
+  {
+   "id": "f16",
+   "part": "fill",
+   "type": "fill",
+   "number": 16,
+   "stem": "当类的一个成员函数被某对象调用时，该成员函数的{{blank}}指针将指向调用它的对象。该指针是隐藏在类自身每个成员函数形参内的第一个形式参数。",
+   "answers": [
+    "this"
+   ],
+   "difficulty": 2,
+   "knowledge": "指针与动态内存",
+   "explanation": "本题共 1 空。参考答案：this。考查「指针与动态内存」。填写时注意术语的准确性，例如关键字、运算符名称要与教材保持一致。",
+   "extension": "new 与 delete 必须成对出现，数组要用 delete[]，防止内存泄漏。"
+  },
+  {
+   "id": "f17",
+   "part": "fill",
+   "type": "fill",
+   "number": 17,
+   "stem": "类与类之间的三种关系包括{{blank}}、{{blank}}、{{blank}}。",
+   "answers": [
+    "组合",
+    "依赖",
+    "继承"
+   ],
+   "difficulty": 3,
+   "knowledge": "继承与派生",
+   "explanation": "本题共 3 空。参考答案：组合；依赖；继承。考查「继承与派生」。填写时注意术语的准确性，例如关键字、运算符名称要与教材保持一致。",
+   "extension": "用箭头图画出基类与派生类关系，并标注 public/protected/private 继承后的访问属性。"
+  },
+  {
+   "id": "f18",
+   "part": "fill",
+   "type": "fill",
+   "number": 18,
+   "stem": "类通过继承可以提高代码的{{blank}}，通常类与类的继承方式共有三种：{{blank}}、{{blank}}、{{blank}}。",
+   "answers": [
+    "可重用性",
+    "public继承",
+    "protected继承",
+    "private继承"
+   ],
+   "difficulty": 3,
+   "knowledge": "继承与派生",
+   "explanation": "本题共 4 空。参考答案：可重用性；public继承；protected继承；private继承。考查「继承与派生」。填写时注意术语的准确性，例如关键字、运算符名称要与教材保持一致。",
+   "extension": "用箭头图画出基类与派生类关系，并标注 public/protected/private 继承后的访问属性。"
+  },
+  {
+   "id": "f19",
+   "part": "fill",
+   "type": "fill",
+   "number": 19,
+   "stem": "类的{{blank}}继承方式没有改变基类中数据成员的访问属性，是使用频度最高的继承方式；类的{{blank}}继承方式既能确保数据成员被传递下去，又能保证类封装性的特点；类的{{blank}}继承方式使得基类中的数据成员无法被其派生类的子类中继承到，因而不具有良好的延续性。",
+   "answers": [
+    "public",
+    "protected",
+    "private"
+   ],
+   "difficulty": 3,
+   "knowledge": "继承与派生",
+   "explanation": "本题共 3 空。参考答案：public；protected；private。考查「继承与派生」。填写时注意术语的准确性，例如关键字、运算符名称要与教材保持一致。",
+   "extension": "用箭头图画出基类与派生类关系，并标注 public/protected/private 继承后的访问属性。"
+  },
+  {
+   "id": "f20",
+   "part": "fill",
+   "type": "fill",
+   "number": 20,
+   "stem": "C++根据派生类的直接基类的个数，可以划分为{{blank}}和{{blank}}。",
+   "answers": [
+    "单继承",
+    "多继承"
+   ],
+   "difficulty": 2,
+   "knowledge": "继承与派生",
+   "explanation": "本题共 2 空。参考答案：单继承；多继承。考查「继承与派生」。填写时注意术语的准确性，例如关键字、运算符名称要与教材保持一致。",
+   "extension": "用箭头图画出基类与派生类关系，并标注 public/protected/private 继承后的访问属性。"
+  },
+  {
+   "id": "f21",
+   "part": "fill",
+   "type": "fill",
+   "number": 21,
+   "stem": "派生类对象在创建时，其构造函数被调用的先后次序为：首先调用{{blank}}构造函数，然后调用本类内{{blank}}成员的构造函数，最后调用{{blank}}构造函数。程序运行结束时，编译系统将调用{{blank}}函数自动释放对象时，对象释放次序与之被创建的顺序相反。",
+   "answers": [
+    "基类",
+    "对象",
+    "派生类",
+    "析构"
+   ],
+   "difficulty": 3,
+   "knowledge": "继承与派生",
+   "explanation": "本题共 4 空。参考答案：基类；对象；派生类；析构。考查「继承与派生」。填写时注意术语的准确性，例如关键字、运算符名称要与教材保持一致。",
+   "extension": "用箭头图画出基类与派生类关系，并标注 public/protected/private 继承后的访问属性。"
+  },
+  {
+   "id": "f22",
+   "part": "fill",
+   "type": "fill",
+   "number": 22,
+   "stem": "派生类对象在创建时，需要负责对其直接基类构造函数的调用，该调用通过在派生类构造函数的{{blank}}位置来完成。",
+   "answers": [
+    "初始化列表"
+   ],
+   "difficulty": 2,
+   "knowledge": "继承与派生",
+   "explanation": "本题共 1 空。参考答案：初始化列表。考查「继承与派生」。填写时注意术语的准确性，例如关键字、运算符名称要与教材保持一致。",
+   "extension": "用箭头图画出基类与派生类关系，并标注 public/protected/private 继承后的访问属性。"
+  },
+  {
+   "id": "f23",
+   "part": "fill",
+   "type": "fill",
+   "number": 23,
+   "stem": "在赋值兼容性规则中，要求派生类必须以{{blank}}继承自基类，当程序需要使用基类时，则完全可以使用派生类来代替，反之则不成立。",
+   "answers": [
+    "public方式"
+   ],
+   "difficulty": 2,
+   "knowledge": "继承与派生",
+   "explanation": "本题共 1 空。参考答案：public方式。考查「继承与派生」。填写时注意术语的准确性，例如关键字、运算符名称要与教材保持一致。",
+   "extension": "用箭头图画出基类与派生类关系，并标注 public/protected/private 继承后的访问属性。"
+  },
+  {
+   "id": "f24",
+   "part": "fill",
+   "type": "fill",
+   "number": 24,
+   "stem": "C++采用{{blank}}函数的目的在于提高程序的运行效率；采用{{blank}}函数的目的在于提高程序设计的简化程度，增强程序的可读性；采用 {{blank}}函数打破了类的封装性，其目的是提高访问类内私有数据成员的效率；采用{{blank}}函数的目的是为了方便管理静态成员变量，并确保其访问的安全性。",
+   "answers": [
+    "内 联",
+    "重 载",
+    "友 元",
+    "静态成员"
+   ],
+   "difficulty": 3,
+   "knowledge": "静态成员",
+   "explanation": "本题共 4 空。参考答案：内 联；重 载；友 元；静态成员。考查「静态成员」。填写时注意术语的准确性，例如关键字、运算符名称要与教材保持一致。",
+   "extension": "静态成员属于类而不属于对象，所有对象共享同一份数据。"
+  },
+  {
+   "id": "f25",
+   "part": "fill",
+   "type": "fill",
+   "number": 25,
+   "stem": "设置虚基类的目的是避免在多重继承（尤其是菱形继承）中产生{{blank}}的问题；设置虚函数的目的是实现{{blank}}，两者均通过在类内部额外增加某个隐藏的指针变量来实现，本质上都是“牺牲存储空间换取程序执行时间”。",
+   "answers": [
+    "二义性",
+    "动态多态"
+   ],
+   "difficulty": 2,
+   "knowledge": "虚函数与动态多态",
+   "explanation": "本题共 2 空。参考答案：二义性；动态多态。考查「虚函数与动态多态」。填写时注意术语的准确性，例如关键字、运算符名称要与教材保持一致。",
+   "extension": "只有通过基类指针或引用调用虚函数才会发生动态绑定；直接调用对象不会。"
+  },
+  {
+   "id": "f26",
+   "part": "fill",
+   "type": "fill",
+   "number": 26,
+   "stem": "若类A和类B以virtual的方式继承自基类Base，然后类C以多继承的方式继承自类A和类B,即class C：public A，public B ⋯那么在生成类C的对象时，其构造函数调用的次序,按照所属类排列，则次序为：{{blank}}。",
+   "answers": [
+    "Base, A, B, C"
+   ],
+   "difficulty": 2,
+   "knowledge": "继承与派生",
+   "explanation": "本题共 1 空。参考答案：Base, A, B, C。考查「继承与派生」。填写时注意术语的准确性，例如关键字、运算符名称要与教材保持一致。",
+   "extension": "用箭头图画出基类与派生类关系，并标注 public/protected/private 继承后的访问属性。"
+  },
+  {
+   "id": "f27",
+   "part": "fill",
+   "type": "fill",
+   "number": 27,
+   "stem": "静态多态的实现方式有两种，分别为：{{blank}} 和 {{blank}}。",
+   "answers": [
+    "函数重载",
+    "运算符重载"
+   ],
+   "difficulty": 2,
+   "knowledge": "多态性",
+   "explanation": "本题共 2 空。参考答案：函数重载；运算符重载。考查「多态性」。填写时注意术语的准确性，例如关键字、运算符名称要与教材保持一致。",
+   "extension": "用基类指针或引用调用虚函数，观察运行时到底执行哪一个版本的函数。"
+  },
+  {
+   "id": "f28",
+   "part": "fill",
+   "type": "fill",
+   "number": 28,
+   "stem": "C++中并非所有的运算符都能被重载，其中有5个运算符在类内和类外都无法被重载，这5个运算符依次为：{{blank}} 、{{blank}} 、 {{blank}}、{{blank}}、{{blank}}。",
+   "answers": [
+    "sizeof",
+    ".",
+    ".*",
+    "?:",
+    "::"
+   ],
+   "difficulty": 3,
+   "knowledge": "函数重载",
+   "explanation": "本题共 5 空。参考答案：sizeof；.；.*；?:；::。考查「函数重载」。填写时注意术语的准确性，例如关键字、运算符名称要与教材保持一致。",
+   "extension": "重载只看参数个数、类型和顺序，返回值类型不能作为重载依据。"
+  },
+  {
+   "id": "f29",
+   "part": "fill",
+   "type": "fill",
+   "number": 29,
+   "stem": "动态多态需借助{{blank}}函数和基类{{blank}}来实现，在具体实现时需要满足两个前提条件：首先，派生类必须{{blank}}方式继承自基类，其次，基类和派生类内具有{{blank}}相同的同名函数。通过多态可以实现指向哪个对象，就访问哪个对象自身同名函数的作用。",
+   "answers": [
+    "虚",
+    "指针或引用",
+    "公有",
+    "原型"
+   ],
+   "difficulty": 3,
+   "knowledge": "多态性",
+   "explanation": "本题共 4 空。参考答案：虚；指针或引用；公有；原型。考查「多态性」。填写时注意术语的准确性，例如关键字、运算符名称要与教材保持一致。",
+   "extension": "用基类指针或引用调用虚函数，观察运行时到底执行哪一个版本的函数。"
+  },
+  {
+   "id": "f30",
+   "part": "fill",
+   "type": "fill",
+   "number": 30,
+   "stem": "在C++中，含有纯虚函数的类被称为{{blank}}类， 该类不能定义对象，但是可以定义该类的指针或引用。该类设置的目的是对其派生类提供一个{{blank}}规范。",
+   "answers": [
+    "抽 象",
+    "统一接口"
+   ],
+   "difficulty": 2,
+   "knowledge": "虚函数与动态多态",
+   "explanation": "本题共 2 空。参考答案：抽 象；统一接口。考查「虚函数与动态多态」。填写时注意术语的准确性，例如关键字、运算符名称要与教材保持一致。",
+   "extension": "只有通过基类指针或引用调用虚函数才会发生动态绑定；直接调用对象不会。"
+  },
+  {
+   "id": "t1",
+   "part": "tf",
+   "type": "tf",
+   "number": 1,
+   "stem": "C++语言和C语言都是面向对象的程序设计语言。",
+   "answer": false,
+   "difficulty": 1,
+   "knowledge": "C++ 语言基础",
+   "explanation": "该说法错误。本题考查「C++ 语言基础」。判断时抓住关键限定词，如“一定”“只能”“所有”等，它们往往是命题的陷阱。",
+   "extension": "把题目与课程中的语法点对应起来，先判断考查的是概念、语法还是程序行为。"
+  },
+  {
+   "id": "t2",
+   "part": "tf",
+   "type": "tf",
+   "number": 2,
+   "stem": "C语言是C++语言的一个子集,C++语言继承,改进和扩展了C语言。",
+   "answer": true,
+   "difficulty": 1,
+   "knowledge": "继承与派生",
+   "explanation": "该说法正确。本题考查「继承与派生」。判断时抓住关键限定词，如“一定”“只能”“所有”等，它们往往是命题的陷阱。",
+   "extension": "用箭头图画出基类与派生类关系，并标注 public/protected/private 继承后的访问属性。"
+  },
+  {
+   "id": "t3",
+   "part": "tf",
+   "type": "tf",
+   "number": 3,
+   "stem": "C++语言支持封装性和多态性,不支持继承性。",
+   "answer": false,
+   "difficulty": 1,
+   "knowledge": "多态性",
+   "explanation": "该说法错误。本题考查「多态性」。判断时抓住关键限定词，如“一定”“只能”“所有”等，它们往往是命题的陷阱。",
+   "extension": "用基类指针或引用调用虚函数，观察运行时到底执行哪一个版本的函数。"
+  },
+  {
+   "id": "t4",
+   "part": "tf",
+   "type": "tf",
+   "number": 4,
+   "stem": "面向过程的程序设计以功能为中心,而面向对象的程序设计以数据为中心。",
+   "answer": true,
+   "difficulty": 1,
+   "knowledge": "面向过程与面向对象",
+   "explanation": "该说法正确。本题考查「面向过程与面向对象」。判断时抓住关键限定词，如“一定”“只能”“所有”等，它们往往是命题的陷阱。",
+   "extension": "用表格对比两种范式的核心思想、程序结构、数据与函数关系、复用方式和适用场景。"
+  },
+  {
+   "id": "t5",
+   "part": "tf",
+   "type": "tf",
+   "number": 5,
+   "stem": "同一个问题的求解,用面向对象的方法一定优于面向过程的方法。",
+   "answer": false,
+   "difficulty": 1,
+   "knowledge": "面向过程与面向对象",
+   "explanation": "该说法错误。本题考查「面向过程与面向对象」。判断时抓住关键限定词，如“一定”“只能”“所有”等，它们往往是命题的陷阱。",
+   "extension": "用表格对比两种范式的核心思想、程序结构、数据与函数关系、复用方式和适用场景。"
+  },
+  {
+   "id": "t6",
+   "part": "tf",
+   "type": "tf",
+   "number": 6,
+   "stem": "Smalltalk-80被认为是面向对象程序设计语言的鼻祖。",
+   "answer": false,
+   "difficulty": 1,
+   "knowledge": "C++ 语言基础",
+   "explanation": "该说法错误。本题考查「C++ 语言基础」。判断时抓住关键限定词，如“一定”“只能”“所有”等，它们往往是命题的陷阱。",
+   "extension": "把题目与课程中的语法点对应起来，先判断考查的是概念、语法还是程序行为。"
+  },
+  {
+   "id": "t7",
+   "part": "tf",
+   "type": "tf",
+   "number": 7,
+   "stem": "C++语言和C语言一样,都表现为由一系列函数组成。",
+   "answer": false,
+   "difficulty": 1,
+   "knowledge": "数组与字符串",
+   "explanation": "该说法错误。本题考查「数组与字符串」。判断时抓住关键限定词，如“一定”“只能”“所有”等，它们往往是命题的陷阱。",
+   "extension": "数组名会退化为指针，传参时通常还要额外传入长度。"
+  },
+  {
+   "id": "t8",
+   "part": "tf",
+   "type": "tf",
+   "number": 8,
+   "stem": "编译C++源程序时出现了警告(Warning),也可以生成可执行文件。",
+   "answer": true,
+   "difficulty": 1,
+   "knowledge": "C++ 语言基础",
+   "explanation": "该说法正确。本题考查「C++ 语言基础」。判断时抓住关键限定词，如“一定”“只能”“所有”等，它们往往是命题的陷阱。",
+   "extension": "把题目与课程中的语法点对应起来，先判断考查的是概念、语法还是程序行为。"
+  },
+  {
+   "id": "t9",
+   "part": "tf",
+   "type": "tf",
+   "number": 9,
+   "stem": "开发C++程序也需要经过编辑,编译,链接和运行这四个步骤。",
+   "answer": true,
+   "difficulty": 1,
+   "knowledge": "C++ 语言基础",
+   "explanation": "该说法正确。本题考查「C++ 语言基础」。判断时抓住关键限定词，如“一定”“只能”“所有”等，它们往往是命题的陷阱。",
+   "extension": "把题目与课程中的语法点对应起来，先判断考查的是概念、语法还是程序行为。"
+  },
+  {
+   "id": "t10",
+   "part": "tf",
+   "type": "tf",
+   "number": 10,
+   "stem": "C++语言是由C语言发展而来,因此与C语言一样是一种面向过程的语言。",
+   "answer": false,
+   "difficulty": 1,
+   "knowledge": "面向过程与面向对象",
+   "explanation": "该说法错误。本题考查「面向过程与面向对象」。判断时抓住关键限定词，如“一定”“只能”“所有”等，它们往往是命题的陷阱。",
+   "extension": "用表格对比两种范式的核心思想、程序结构、数据与函数关系、复用方式和适用场景。"
+  },
+  {
+   "id": "t11",
+   "part": "tf",
+   "type": "tf",
+   "number": 11,
+   "stem": "若用new申请了动态空间，则用delete释放空间。否则会产生内存垃圾。",
+   "answer": true,
+   "difficulty": 1,
+   "knowledge": "指针与动态内存",
+   "explanation": "该说法正确。本题考查「指针与动态内存」。判断时抓住关键限定词，如“一定”“只能”“所有”等，它们往往是命题的陷阱。",
+   "extension": "new 与 delete 必须成对出现，数组要用 delete[]，防止内存泄漏。"
+  },
+  {
+   "id": "t12",
+   "part": "tf",
+   "type": "tf",
+   "number": 12,
+   "stem": "C++函数的形式参数可以带有默认值，因此调用时不需要再提供实际参数。",
+   "answer": false,
+   "difficulty": 1,
+   "knowledge": "C++ 语言基础",
+   "explanation": "该说法错误。本题考查「C++ 语言基础」。判断时抓住关键限定词，如“一定”“只能”“所有”等，它们往往是命题的陷阱。",
+   "extension": "把题目与课程中的语法点对应起来，先判断考查的是概念、语法还是程序行为。"
+  },
+  {
+   "id": "t13",
+   "part": "tf",
+   "type": "tf",
+   "number": 13,
+   "stem": "引用参数与值形式参数一样，对应的实际参数可以是常量、变量、表达式。",
+   "answer": false,
+   "difficulty": 1,
+   "knowledge": "引用类型",
+   "explanation": "该说法错误。本题考查「引用类型」。判断时抓住关键限定词，如“一定”“只能”“所有”等，它们往往是命题的陷阱。",
+   "extension": "引用必须初始化且不能更换绑定对象，适合做输出参数，避免拷贝。"
+  },
+  {
+   "id": "t14",
+   "part": "tf",
+   "type": "tf",
+   "number": 14,
+   "stem": "引用与指针用作参数时都可以改变对应实参的值，因此在作形式参数时他们都需要临时分配内存空间，用以接收实参的信息。",
+   "answer": false,
+   "difficulty": 1,
+   "knowledge": "引用类型",
+   "explanation": "该说法错误。本题考查「引用类型」。判断时抓住关键限定词，如“一定”“只能”“所有”等，它们往往是命题的陷阱。",
+   "extension": "引用必须初始化且不能更换绑定对象，适合做输出参数，避免拷贝。"
+  },
+  {
+   "id": "t15",
+   "part": "tf",
+   "type": "tf",
+   "number": 15,
+   "stem": "调用内联函数实际上是用内联函数体的代码替换掉内联函数调用语句。",
+   "answer": true,
+   "difficulty": 1,
+   "knowledge": "内联函数",
+   "explanation": "该说法正确。本题考查「内联函数」。判断时抓住关键限定词，如“一定”“只能”“所有”等，它们往往是命题的陷阱。",
+   "extension": "内联函数适合短小、频繁调用的函数，可减少函数调用开销。"
+  },
+  {
+   "id": "t16",
+   "part": "tf",
+   "type": "tf",
+   "number": 16,
+   "stem": "在c++语言中，通过在同名全局变量前加上域解析符::对被隐藏的同名全局变量进行访问。这种方式扩大了同名全局变量的作用域，使全局变量真正具有了全局作用范围。",
+   "answer": true,
+   "difficulty": 1,
+   "knowledge": "命名空间与作用域",
+   "explanation": "该说法正确。本题考查「命名空间与作用域」。判断时抓住关键限定词，如“一定”“只能”“所有”等，它们往往是命题的陷阱。",
+   "extension": "用 namespace 与 :: 解决命名冲突，局部变量会隐藏同名全局变量。"
+  },
+  {
+   "id": "t17",
+   "part": "tf",
+   "type": "tf",
+   "number": 17,
+   "stem": "类在本质上是一种数据类型，而对象则是类的变量。",
+   "answer": true,
+   "difficulty": 1,
+   "knowledge": "类与对象",
+   "explanation": "该说法正确。本题考查「类与对象」。判断时抓住关键限定词，如“一定”“只能”“所有”等，它们往往是命题的陷阱。",
+   "extension": ""
+  },
+  {
+   "id": "t18",
+   "part": "tf",
+   "type": "tf",
+   "number": 18,
+   "stem": "如果用户自定义了类的构造函数，那么系统提供的默认构造函数将不会再被调用。",
+   "answer": true,
+   "difficulty": 1,
+   "knowledge": "构造与析构",
+   "explanation": "该说法正确。本题考查「构造与析构」。判断时抓住关键限定词，如“一定”“只能”“所有”等，它们往往是命题的陷阱。",
+   "extension": "画出对象从创建到销毁的完整过程，标注每个阶段调用的构造函数与析构函数。"
+  },
+  {
+   "id": "t19",
+   "part": "tf",
+   "type": "tf",
+   "number": 19,
+   "stem": "类的拷贝构造函数的形式参数是类的对象类型。",
+   "answer": false,
+   "difficulty": 1,
+   "knowledge": "拷贝构造与深拷贝",
+   "explanation": "该说法错误。本题考查「拷贝构造与深拷贝」。判断时抓住关键限定词，如“一定”“只能”“所有”等，它们往往是命题的陷阱。",
+   "extension": "当类中含有指针成员时，务必实现深拷贝，避免两个对象共享同一块堆内存。"
+  },
+  {
+   "id": "t20",
+   "part": "tf",
+   "type": "tf",
+   "number": 20,
+   "stem": "类的构造函数和析构函数都可以被定义多个, 都可以实现函数重载。",
+   "answer": false,
+   "difficulty": 1,
+   "knowledge": "函数重载",
+   "explanation": "该说法错误。本题考查「函数重载」。判断时抓住关键限定词，如“一定”“只能”“所有”等，它们往往是命题的陷阱。",
+   "extension": "重载只看参数个数、类型和顺序，返回值类型不能作为重载依据。"
+  },
+  {
+   "id": "t21",
+   "part": "tf",
+   "type": "tf",
+   "number": 21,
+   "stem": "类的友元函数在本质上并不是类的成员函数，不受类内访问属性的限制，可以在类内或类外定义函数体。",
+   "answer": true,
+   "difficulty": 1,
+   "knowledge": "友元",
+   "explanation": "该说法正确。本题考查「友元」。判断时抓住关键限定词，如“一定”“只能”“所有”等，它们往往是命题的陷阱。",
+   "extension": "友元打破了封装，但能在必要时提高访问效率，使用时要克制。"
+  },
+  {
+   "id": "t22",
+   "part": "tf",
+   "type": "tf",
+   "number": 22,
+   "stem": "已知类A是类B的友元，类B是类C的友元，那么类A也是类C的友元。",
+   "answer": false,
+   "difficulty": 1,
+   "knowledge": "友元",
+   "explanation": "该说法错误。本题考查「友元」。判断时抓住关键限定词，如“一定”“只能”“所有”等，它们往往是命题的陷阱。",
+   "extension": "友元打破了封装，但能在必要时提高访问效率，使用时要克制。"
+  },
+  {
+   "id": "t23",
+   "part": "tf",
+   "type": "tf",
+   "number": 23,
+   "stem": "友元打破了类的封装性，但提高了对类内数据成员的访问效率。",
+   "answer": true,
+   "difficulty": 1,
+   "knowledge": "友元",
+   "explanation": "该说法正确。本题考查「友元」。判断时抓住关键限定词，如“一定”“只能”“所有”等，它们往往是命题的陷阱。",
+   "extension": "友元打破了封装，但能在必要时提高访问效率，使用时要克制。"
+  },
+  {
+   "id": "t24",
+   "part": "tf",
+   "type": "tf",
+   "number": 24,
+   "stem": "引用本身不再另外占用内存空间，在声明引用时必须立即初始化。",
+   "answer": true,
+   "difficulty": 1,
+   "knowledge": "引用类型",
+   "explanation": "该说法正确。本题考查「引用类型」。判断时抓住关键限定词，如“一定”“只能”“所有”等，它们往往是命题的陷阱。",
+   "extension": "引用必须初始化且不能更换绑定对象，适合做输出参数，避免拷贝。"
+  },
+  {
+   "id": "t25",
+   "part": "tf",
+   "type": "tf",
+   "number": 25,
+   "stem": "在建立类的对象数组时，构造函数被调用的次数与数组大小完全相同。",
+   "answer": true,
+   "difficulty": 1,
+   "knowledge": "构造与析构",
+   "explanation": "该说法正确。本题考查「构造与析构」。判断时抓住关键限定词，如“一定”“只能”“所有”等，它们往往是命题的陷阱。",
+   "extension": "画出对象从创建到销毁的完整过程，标注每个阶段调用的构造函数与析构函数。"
+  },
+  {
+   "id": "t26",
+   "part": "tf",
+   "type": "tf",
+   "number": 26,
+   "stem": "在建立类对象的时候系统会自动调用与之匹配的构造函数，而定义类对象的指针变量时不会调用构造函数。",
+   "answer": true,
+   "difficulty": 1,
+   "knowledge": "构造与析构",
+   "explanation": "该说法正确。本题考查「构造与析构」。判断时抓住关键限定词，如“一定”“只能”“所有”等，它们往往是命题的陷阱。",
+   "extension": "画出对象从创建到销毁的完整过程，标注每个阶段调用的构造函数与析构函数。"
+  },
+  {
+   "id": "t27",
+   "part": "tf",
+   "type": "tf",
+   "number": 27,
+   "stem": "通过类的构造函数间接实现对类对象的初始化而非直接通过赋值形式进行初始化是封装性的典型体现。",
+   "answer": true,
+   "difficulty": 1,
+   "knowledge": "构造与析构",
+   "explanation": "该说法正确。本题考查「构造与析构」。判断时抓住关键限定词，如“一定”“只能”“所有”等，它们往往是命题的陷阱。",
+   "extension": "画出对象从创建到销毁的完整过程，标注每个阶段调用的构造函数与析构函数。"
+  },
+  {
+   "id": "t28",
+   "part": "tf",
+   "type": "tf",
+   "number": 28,
+   "stem": "静态数据成员的初始化既可以在类内进行，也可以在类外进行。",
+   "answer": false,
+   "difficulty": 1,
+   "knowledge": "类与对象",
+   "explanation": "该说法错误。本题考查「类与对象」。判断时抓住关键限定词，如“一定”“只能”“所有”等，它们往往是命题的陷阱。",
+   "extension": ""
+  },
+  {
+   "id": "t29",
+   "part": "tf",
+   "type": "tf",
+   "number": 29,
+   "stem": "静态数据成员都可以通过“类名::静态成员变量”方式进行访问。",
+   "answer": false,
+   "difficulty": 1,
+   "knowledge": "静态成员",
+   "explanation": "该说法错误。本题考查「静态成员」。判断时抓住关键限定词，如“一定”“只能”“所有”等，它们往往是命题的陷阱。",
+   "extension": "静态成员属于类而不属于对象，所有对象共享同一份数据。"
+  },
+  {
+   "id": "t30",
+   "part": "tf",
+   "type": "tf",
+   "number": 30,
+   "stem": "静态成员函数可以访问类的普通非静态成员函数。",
+   "answer": false,
+   "difficulty": 1,
+   "knowledge": "静态成员",
+   "explanation": "该说法错误。本题考查「静态成员」。判断时抓住关键限定词，如“一定”“只能”“所有”等，它们往往是命题的陷阱。",
+   "extension": "静态成员属于类而不属于对象，所有对象共享同一份数据。"
+  },
+  {
+   "id": "t31",
+   "part": "tf",
+   "type": "tf",
+   "number": 31,
+   "stem": "普通非静态成员函数可以访问类的静态成员函数。",
+   "answer": true,
+   "difficulty": 1,
+   "knowledge": "静态成员",
+   "explanation": "该说法正确。本题考查「静态成员」。判断时抓住关键限定词，如“一定”“只能”“所有”等，它们往往是命题的陷阱。",
+   "extension": "静态成员属于类而不属于对象，所有对象共享同一份数据。"
+  },
+  {
+   "id": "t32",
+   "part": "tf",
+   "type": "tf",
+   "number": 32,
+   "stem": "静态成员变量被其在的类所有，并可以被类的所有对象共享访问。",
+   "answer": true,
+   "difficulty": 1,
+   "knowledge": "静态成员",
+   "explanation": "该说法正确。本题考查「静态成员」。判断时抓住关键限定词，如“一定”“只能”“所有”等，它们往往是命题的陷阱。",
+   "extension": "静态成员属于类而不属于对象，所有对象共享同一份数据。"
+  },
+  {
+   "id": "t33",
+   "part": "tf",
+   "type": "tf",
+   "number": 33,
+   "stem": "静态成员变量在该类的任何对象被创建之前就已经存在，因此其初始化工作不能通过类的构造函数完成，必须在类定义结束之后单独进行。",
+   "answer": true,
+   "difficulty": 1,
+   "knowledge": "构造与析构",
+   "explanation": "该说法正确。本题考查「构造与析构」。判断时抓住关键限定词，如“一定”“只能”“所有”等，它们往往是命题的陷阱。",
+   "extension": "画出对象从创建到销毁的完整过程，标注每个阶段调用的构造函数与析构函数。"
+  },
+  {
+   "id": "t34",
+   "part": "tf",
+   "type": "tf",
+   "number": 34,
+   "stem": "常数据成员的初始化只能在构造函数的初始化列表中进行，不能在构造函数的函数体中用赋值等语句实现。",
+   "answer": true,
+   "difficulty": 1,
+   "knowledge": "构造与析构",
+   "explanation": "该说法正确。本题考查「构造与析构」。判断时抓住关键限定词，如“一定”“只能”“所有”等，它们往往是命题的陷阱。",
+   "extension": "画出对象从创建到销毁的完整过程，标注每个阶段调用的构造函数与析构函数。"
+  },
+  {
+   "id": "t35",
+   "part": "tf",
+   "type": "tf",
+   "number": 35,
+   "stem": "静态数据成员的初始化不能在构造函数的初始化列表中进行，不能在构造函数的函数体中进行，只能在类外进行初始化。",
+   "answer": true,
+   "difficulty": 1,
+   "knowledge": "构造与析构",
+   "explanation": "该说法正确。本题考查「构造与析构」。判断时抓住关键限定词，如“一定”“只能”“所有”等，它们往往是命题的陷阱。",
+   "extension": "画出对象从创建到销毁的完整过程，标注每个阶段调用的构造函数与析构函数。"
+  },
+  {
+   "id": "t36",
+   "part": "tf",
+   "type": "tf",
+   "number": 36,
+   "stem": "常对象只能调用常成员函数，不可以调用普通的成员函数，因为普通函数是可以修改数据成员值的。",
+   "answer": true,
+   "difficulty": 1,
+   "knowledge": "常成员与 const",
+   "explanation": "该说法正确。本题考查「常成员与 const」。判断时抓住关键限定词，如“一定”“只能”“所有”等，它们往往是命题的陷阱。",
+   "extension": "const 成员函数不能修改数据成员，常对象只能调用常成员函数。"
+  },
+  {
+   "id": "t37",
+   "part": "tf",
+   "type": "tf",
+   "number": 37,
+   "stem": "常对象的数据成员均为常数据成员。",
+   "answer": false,
+   "difficulty": 1,
+   "knowledge": "C++ 语言基础",
+   "explanation": "该说法错误。本题考查「C++ 语言基础」。判断时抓住关键限定词，如“一定”“只能”“所有”等，它们往往是命题的陷阱。",
+   "extension": "把题目与课程中的语法点对应起来，先判断考查的是概念、语法还是程序行为。"
+  },
+  {
+   "id": "t38",
+   "part": "tf",
+   "type": "tf",
+   "number": 38,
+   "stem": "关键字const不可以作为与其他同名成员函数进行函数重载的标志。",
+   "answer": false,
+   "difficulty": 1,
+   "knowledge": "函数重载",
+   "explanation": "该说法错误。本题考查「函数重载」。判断时抓住关键限定词，如“一定”“只能”“所有”等，它们往往是命题的陷阱。",
+   "extension": "重载只看参数个数、类型和顺序，返回值类型不能作为重载依据。"
+  },
+  {
+   "id": "t39",
+   "part": "tf",
+   "type": "tf",
+   "number": 39,
+   "stem": "类的普通对象将优先调用类内的非常成员函数，如果函数不存在，则调用同名的常成员函数。",
+   "answer": true,
+   "difficulty": 1,
+   "knowledge": "常成员与 const",
+   "explanation": "该说法正确。本题考查「常成员与 const」。判断时抓住关键限定词，如“一定”“只能”“所有”等，它们往往是命题的陷阱。",
+   "extension": "const 成员函数不能修改数据成员，常对象只能调用常成员函数。"
+  },
+  {
+   "id": "t40",
+   "part": "tf",
+   "type": "tf",
+   "number": 40,
+   "stem": "派生类可以作为基类派生出其他的派生类。",
+   "answer": true,
+   "difficulty": 1,
+   "knowledge": "继承与派生",
+   "explanation": "该说法正确。本题考查「继承与派生」。判断时抓住关键限定词，如“一定”“只能”“所有”等，它们往往是命题的陷阱。",
+   "extension": "用箭头图画出基类与派生类关系，并标注 public/protected/private 继承后的访问属性。"
+  },
+  {
+   "id": "t41",
+   "part": "tf",
+   "type": "tf",
+   "number": 41,
+   "stem": "如果基类的构造函数不带参数，则定义一个派生类的对象时不一定会调用基类的构造函数。",
+   "answer": false,
+   "difficulty": 1,
+   "knowledge": "继承与派生",
+   "explanation": "该说法错误。本题考查「继承与派生」。判断时抓住关键限定词，如“一定”“只能”“所有”等，它们往往是命题的陷阱。",
+   "extension": "用箭头图画出基类与派生类关系，并标注 public/protected/private 继承后的访问属性。"
+  },
+  {
+   "id": "t42",
+   "part": "tf",
+   "type": "tf",
+   "number": 42,
+   "stem": "当生成一个派生类的对象时，无论其直接基类内有没有数据成员，派生类都会去调用该基类的构造函数。",
+   "answer": true,
+   "difficulty": 1,
+   "knowledge": "继承与派生",
+   "explanation": "该说法正确。本题考查「继承与派生」。判断时抓住关键限定词，如“一定”“只能”“所有”等，它们往往是命题的陷阱。",
+   "extension": "用箭头图画出基类与派生类关系，并标注 public/protected/private 继承后的访问属性。"
+  },
+  {
+   "id": "t43",
+   "part": "tf",
+   "type": "tf",
+   "number": 43,
+   "stem": "派生类中只包含直接基类中的成员，不包含间接基类中的成员。",
+   "answer": false,
+   "difficulty": 1,
+   "knowledge": "继承与派生",
+   "explanation": "该说法错误。本题考查「继承与派生」。判断时抓住关键限定词，如“一定”“只能”“所有”等，它们往往是命题的陷阱。",
+   "extension": "用箭头图画出基类与派生类关系，并标注 public/protected/private 继承后的访问属性。"
+  },
+  {
+   "id": "t44",
+   "part": "tf",
+   "type": "tf",
+   "number": 44,
+   "stem": "在多重继承派生类的构造函数中，调用各个基类的构造函数的顺序取决于各个基类的构造函数在派生类初始化列表中出现的先后次序。",
+   "answer": false,
+   "difficulty": 1,
+   "knowledge": "继承与派生",
+   "explanation": "该说法错误。本题考查「继承与派生」。判断时抓住关键限定词，如“一定”“只能”“所有”等，它们往往是命题的陷阱。",
+   "extension": "用箭头图画出基类与派生类关系，并标注 public/protected/private 继承后的访问属性。"
+  },
+  {
+   "id": "t45",
+   "part": "tf",
+   "type": "tf",
+   "number": 45,
+   "stem": "多重继承的多个平行基类中，如果有同名成员，则在派生类中访问该成员时，可以通过采用基类名限定的方法避免二义性或同名冲突。",
+   "answer": true,
+   "difficulty": 1,
+   "knowledge": "继承与派生",
+   "explanation": "该说法正确。本题考查「继承与派生」。判断时抓住关键限定词，如“一定”“只能”“所有”等，它们往往是命题的陷阱。",
+   "extension": "用箭头图画出基类与派生类关系，并标注 public/protected/private 继承后的访问属性。"
+  },
+  {
+   "id": "t46",
+   "part": "tf",
+   "type": "tf",
+   "number": 46,
+   "stem": "根据赋值兼容规则，公有派生类的对象可以赋值给基类的引用，因此可以通过该引用调用在派生类中新增加的公有成员函数。",
+   "answer": false,
+   "difficulty": 1,
+   "knowledge": "继承与派生",
+   "explanation": "该说法错误。本题考查「继承与派生」。判断时抓住关键限定词，如“一定”“只能”“所有”等，它们往往是命题的陷阱。",
+   "extension": "用箭头图画出基类与派生类关系，并标注 public/protected/private 继承后的访问属性。"
+  },
+  {
+   "id": "t47",
+   "part": "tf",
+   "type": "tf",
+   "number": 47,
+   "stem": "C++语言中所有的运算符都可以被重载。",
+   "answer": false,
+   "difficulty": 1,
+   "knowledge": "函数重载",
+   "explanation": "该说法错误。本题考查「函数重载」。判断时抓住关键限定词，如“一定”“只能”“所有”等，它们往往是命题的陷阱。",
+   "extension": "重载只看参数个数、类型和顺序，返回值类型不能作为重载依据。"
+  },
+  {
+   "id": "t48",
+   "part": "tf",
+   "type": "tf",
+   "number": 48,
+   "stem": "运算符重载不可以改变其优先级和结合性，也不能改变运算符操作数的个数。",
+   "answer": true,
+   "difficulty": 1,
+   "knowledge": "运算符重载",
+   "explanation": "该说法正确。本题考查「运算符重载」。判断时抓住关键限定词，如“一定”“只能”“所有”等，它们往往是命题的陷阱。",
+   "extension": "优先用成员函数重载赋值、下标等运算符，用友元函数重载需要对称处理的运算符。"
+  },
+  {
+   "id": "t49",
+   "part": "tf",
+   "type": "tf",
+   "number": 49,
+   "stem": "运算符重载在本质上是函数重载，重载某运算符时，运算符名称前需要带上operator关键字。",
+   "answer": true,
+   "difficulty": 1,
+   "knowledge": "运算符重载",
+   "explanation": "该说法正确。本题考查「运算符重载」。判断时抓住关键限定词，如“一定”“只能”“所有”等，它们往往是命题的陷阱。",
+   "extension": "优先用成员函数重载赋值、下标等运算符，用友元函数重载需要对称处理的运算符。"
+  },
+  {
+   "id": "t50",
+   "part": "tf",
+   "type": "tf",
+   "number": 50,
+   "stem": "与前缀++运算符相比较，后缀运算符就是在函数原型中额外增加一个int形式参数加以区别。",
+   "answer": true,
+   "difficulty": 1,
+   "knowledge": "C++ 语言基础",
+   "explanation": "该说法正确。本题考查「C++ 语言基础」。判断时抓住关键限定词，如“一定”“只能”“所有”等，它们往往是命题的陷阱。",
+   "extension": "把题目与课程中的语法点对应起来，先判断考查的是概念、语法还是程序行为。"
+  },
+  {
+   "id": "t51",
+   "part": "tf",
+   "type": "tf",
+   "number": 51,
+   "stem": "以成员函数形式或友元函数形式重载运算符“+”时的主要区别在于函数内形参个数的不同。",
+   "answer": true,
+   "difficulty": 1,
+   "knowledge": "函数重载",
+   "explanation": "该说法正确。本题考查「函数重载」。判断时抓住关键限定词，如“一定”“只能”“所有”等，它们往往是命题的陷阱。",
+   "extension": "重载只看参数个数、类型和顺序，返回值类型不能作为重载依据。"
+  },
+  {
+   "id": "t52",
+   "part": "tf",
+   "type": "tf",
+   "number": 52,
+   "stem": "静态多态也称为编译时的多态。动态多态也称为运行时多态。",
+   "answer": true,
+   "difficulty": 1,
+   "knowledge": "多态性",
+   "explanation": "该说法正确。本题考查「多态性」。判断时抓住关键限定词，如“一定”“只能”“所有”等，它们往往是命题的陷阱。",
+   "extension": "用基类指针或引用调用虚函数，观察运行时到底执行哪一个版本的函数。"
+  },
+  {
+   "id": "t53",
+   "part": "tf",
+   "type": "tf",
+   "number": 53,
+   "stem": "动态多态性必须通过虚函数以及基类的指针或者基类的引用共同来实现，不可以通过派生类的指针或其引用来实现。",
+   "answer": true,
+   "difficulty": 1,
+   "knowledge": "虚函数与动态多态",
+   "explanation": "该说法正确。本题考查「虚函数与动态多态」。判断时抓住关键限定词，如“一定”“只能”“所有”等，它们往往是命题的陷阱。",
+   "extension": "只有通过基类指针或引用调用虚函数才会发生动态绑定；直接调用对象不会。"
+  },
+  {
+   "id": "t54",
+   "part": "tf",
+   "type": "tf",
+   "number": 54,
+   "stem": "内联函数、友元函数和静态成员函数都无法实现动态多态。",
+   "answer": true,
+   "difficulty": 1,
+   "knowledge": "多态性",
+   "explanation": "该说法正确。本题考查「多态性」。判断时抓住关键限定词，如“一定”“只能”“所有”等，它们往往是命题的陷阱。",
+   "extension": "用基类指针或引用调用虚函数，观察运行时到底执行哪一个版本的函数。"
+  },
+  {
+   "id": "t55",
+   "part": "tf",
+   "type": "tf",
+   "number": 55,
+   "stem": "析构函数无法实现动态多态。",
+   "answer": false,
+   "difficulty": 1,
+   "knowledge": "多态性",
+   "explanation": "该说法错误。本题考查「多态性」。判断时抓住关键限定词，如“一定”“只能”“所有”等，它们往往是命题的陷阱。",
+   "extension": "用基类指针或引用调用虚函数，观察运行时到底执行哪一个版本的函数。"
+  },
+  {
+   "id": "t56",
+   "part": "tf",
+   "type": "tf",
+   "number": 56,
+   "stem": "纯虚函数是只有声明没有函数体的函数，该函数只能在抽象类的派生类中进行具体实现。",
+   "answer": true,
+   "difficulty": 1,
+   "knowledge": "虚函数与动态多态",
+   "explanation": "该说法正确。本题考查「虚函数与动态多态」。判断时抓住关键限定词，如“一定”“只能”“所有”等，它们往往是命题的陷阱。",
+   "extension": "只有通过基类指针或引用调用虚函数才会发生动态绑定；直接调用对象不会。"
+  },
+  {
+   "id": "t57",
+   "part": "tf",
+   "type": "tf",
+   "number": 57,
+   "stem": "含有1个或多个纯虚函数的类一定是抽象类，抽象类的基类仍然为抽象类；此外抽象类无法生成对象，但抽象类可以派生出具体的类。",
+   "answer": true,
+   "difficulty": 1,
+   "knowledge": "虚函数与动态多态",
+   "explanation": "该说法正确。本题考查「虚函数与动态多态」。判断时抓住关键限定词，如“一定”“只能”“所有”等，它们往往是命题的陷阱。",
+   "extension": "只有通过基类指针或引用调用虚函数才会发生动态绑定；直接调用对象不会。"
+  },
+  {
+   "id": "t58",
+   "part": "tf",
+   "type": "tf",
+   "number": 58,
+   "stem": "某个派生类倘若没有实现抽象基类的所有纯虚函数，那么该派生类依然是抽象类。",
+   "answer": true,
+   "difficulty": 1,
+   "knowledge": "虚函数与动态多态",
+   "explanation": "该说法正确。本题考查「虚函数与动态多态」。判断时抓住关键限定词，如“一定”“只能”“所有”等，它们往往是命题的陷阱。",
+   "extension": "只有通过基类指针或引用调用虚函数才会发生动态绑定；直接调用对象不会。"
+  },
+  {
+   "id": "t59",
+   "part": "tf",
+   "type": "tf",
+   "number": 59,
+   "stem": "通过基类指针或引用调用虚函数与通过对象直接访问虚函数没有区别。",
+   "answer": false,
+   "difficulty": 1,
+   "knowledge": "虚函数与动态多态",
+   "explanation": "该说法错误。本题考查「虚函数与动态多态」。判断时抓住关键限定词，如“一定”“只能”“所有”等，它们往往是命题的陷阱。",
+   "extension": "只有通过基类指针或引用调用虚函数才会发生动态绑定；直接调用对象不会。"
+  },
+  {
+   "id": "t60",
+   "part": "tf",
+   "type": "tf",
+   "number": 60,
+   "stem": "如果派生类的成员函数的原型与基类中被定义为虚函数的成员函数原型相同，那么派生类内的这个函数自动继承基类中虚函数的特性。",
+   "answer": true,
+   "difficulty": 1,
+   "knowledge": "虚函数与动态多态",
+   "explanation": "该说法正确。本题考查「虚函数与动态多态」。判断时抓住关键限定词，如“一定”“只能”“所有”等，它们往往是命题的陷阱。",
+   "extension": "只有通过基类指针或引用调用虚函数才会发生动态绑定；直接调用对象不会。"
+  },
+  {
+   "id": "p1",
+   "part": "program",
+   "type": "program",
+   "number": 1,
+   "stem": "简述：面向过程程序(POP)设计和面向对象程序设计(OOP)各自特点及差异性。",
+   "hint": "面向过程编程（Procedural Programming）与面向对象编程（Object-Oriented Programming, OOP）在设计理念与实现方式上存在显著差异，具体表现如下： 1.面向过程编程将“函数”…",
+   "code": [],
+   "given": [],
+   "difficulty": 2,
+   "knowledge": "多态性",
+   "explanation": "面向过程编程（Procedural Programming）与面向对象编程（Object-Oriented Programming, OOP）在设计理念与实现方式上存在显著差异，具体表现如下： 1.面向过程编程将“函数”作为程序的核心，程序主要通过执行一系列\"函数\"或“过程”实现给定的任务。程序中的数据和函数通常是分开的，即数函分离。这种编程范式适用于结构简单、功能明确的小型程序。2. 面向对象编程以“对象”和“类”为基本单位，通过封装数据和操作数据的函数（或称为方法）来模拟现实世界的对象。程序更加强调代码的复用性、可扩展性与可维护性。面向对象编程通过封装、继承、多态等机制，使得系统数据更加安全，程序复用更加容易，代码扩展更加灵活。因此比较适合复杂和大型系统的开发。 3.在实际应用中，面向过程编程通常用于功能单一、对性能要求高的场景，而面向对象编程则更适用于需要长期维护和扩展的复杂应用。尽管两者在程序结构和复用方式上有所不同，但都采用了模块化设计来提高程序开发效率和代码质量，具体选择何种编程范式应依据具体项目的复杂性与用户需求来最终确定。",
+   "extension": "用基类指针或引用调用虚函数，观察运行时到底执行哪一个版本的函数。"
+  },
+  {
+   "id": "p2",
+   "part": "program",
+   "type": "program",
+   "number": 2,
+   "stem": "请编写C++风格的源代码程序，计算输出圆周率 π 的数值，要求输出精度为小数点后16位。 π/4 = 1- 1/3 + 1/5 - 1/7 + ⋯ + (-1)^n · 1/2n+1 n≥ 0",
+   "hint": "lstlisting /*--------------------------------------------------- ** 功能 : 计算圆周率PI,输出精度控制在16位 ** 作者 : tsingke /*…",
+   "code": [
+    {
+     "name": "参考代码 1.cpp",
+     "lang": "cpp",
+     "content": "/*---------------------------------------------------\n** 功能 : 计算圆周率PI,输出精度控制在16位\t\n** 作者 : tsingke\n/*---------------------------------------------------*/\n#include <iostream>\n#include <iomanip>\n#include <cstdlib>\nusing namespace std;\n\nconst int N = 100000000;\n\n/*----------------------------------*\n\t\t\t\t主函数\n*-----------------------------------*/\nint main()\n{\n    int t = 1;\n    double pi = 0.0;\n\n    for (int i = 0; i < N; i++)\n    {\n        pi += t * 1.0 / (2 * i + 1.0); //i=0作为第一项序号,非i=1\n        t = -t;\n        if (i % 10000 == 0)\n        {\n            cout << \"i = \" << i << \", pi = \" << setprecision(16) << 4 * pi << endl;\n        }\n    }\n    return 0;\n}"
+    }
+   ],
+   "given": [],
+   "difficulty": 2,
+   "knowledge": "C++ 语言基础",
+   "explanation": "本题综合考查「C++ 语言基础」。先分析输入输出要求与数据规模，再确定算法与数据结构，最后在 main 中验证边界情况。",
+   "extension": "把题目与课程中的语法点对应起来，先判断考查的是概念、语法还是程序行为。"
+  },
+  {
+   "id": "p3",
+   "part": "program",
+   "type": "program",
+   "number": 3,
+   "stem": "编写C++ 程序，输入若干名学生的信息（每名学生包含姓名、三门课程成绩），计算每名学生的平均成绩，并输出每位学生的成绩信息表。 要求：1. 输入第一行是学生人数 n； 2. 每位学生输入格式为：姓名 语文 数学 英语（例如：`LiMing 90 85.5 78`）； 3. 输出时：显示姓名与三门成绩及平均分；均成绩保留两位小数；平均分大于等于 90 的学生后面标注 `\"Excellent\"`；输出格式需整齐对齐。",
+   "hint": "lstlisting #include <iostream> #include <iomanip> #include <string> using namespace std; struct Student string…",
+   "code": [
+    {
+     "name": "参考代码 1.cpp",
+     "lang": "cpp",
+     "content": "#include <iostream>\n#include <iomanip>\n#include <string>\nusing namespace std;\nstruct Student\n{\n    string name;\n    double chinese;\n    double math;\n    double english;\n    double average;\n};\nint main()\n{\n    int n;\n    cin >> n;\n    Student students[100]; // 假设学生人数不超过100\n    // 输入每位学生信息并计算平均分\n    for (int i = 0; i < n; ++i)\n    {\n        cin >> students[i].name >> students[i].chinese >> students[i].math >> students[i].english;\n        students[i].average = (students[i].chinese + students[i].math + students[i].english) / 3.0;\n    }\n    // 设置浮点输出格式\n    cout << fixed << setprecision(2);\n    // 输出每位学生成绩信息\n    for (int i = 0; i < n; ++i)\n    {\n        cout << students[i].name << \" \"\n             << students[i].chinese << \" \"\n             << students[i].math << \" \"\n             << students[i].english << \" \"\n             << students[i].average;\n        if (students[i].average >= 90.0)\n            cout << \" Excellent\";\n        cout << endl;\n    }\n    return 0;\n}\n\t"
+    }
+   ],
+   "given": [],
+   "difficulty": 2,
+   "knowledge": "C++ 语言基础",
+   "explanation": "本题综合考查「C++ 语言基础」。先分析输入输出要求与数据规模，再确定算法与数据结构，最后在 main 中验证边界情况。",
+   "extension": "把题目与课程中的语法点对应起来，先判断考查的是概念、语法还是程序行为。"
+  },
+  {
+   "id": "p4",
+   "part": "program",
+   "type": "program",
+   "number": 4,
+   "stem": "编写C++程序，要求输入三角形三条边边长(确保构成三角形)，输出三角形的面积。其中 S_面积 = √(p·(p-a)·(p-b)·(p-c))。p表示三角形的半周长。",
+   "hint": "lstlisting /*--------------------------------------------------- ** 功能 : 输出三角形面积 ** 作者 : tsingke -------------…",
+   "code": [
+    {
+     "name": "参考代码 1.cpp",
+     "lang": "cpp",
+     "content": "/*---------------------------------------------------\n** 功能 : 输出三角形面积  \n** 作者 : tsingke\n----------------------------------------------------*/\n#include <iostream>\n#include <cmath>\n#include <windows.h>\nusing namespace std;\n//计算三角形面积\ndouble area(double &r1, double &r2, double &r3)\n{\n    double p = 0.5 * (r1 + r2 + r3);\n    return sqrt(p * (p - r1) * (p - r2) * (p - r3));\n}\n/*----------------------------------*\n\t\t\t\t主函数\n*-----------------------------------*/\nint main()\n{\n    double a, b, c;\n    do\n    {\n        cout << \"请输入三角形边长：\";\n        cin >> a >> b >> c;\n    } while ((a + b <= c) || (a + c <= b) || (b + c <= a));\n\n    cout << \"-------------------------------------\" << endl;\n\n    cout << \" * 三角形的边长为：\" << \"a=\" << a << \", b=\" << b << \" c=\" << c << endl;\n    cout << \" * 三角形的面积为：\" << area(a, b, c) << endl\n         << endl;\n\n    system(\"pause\");\n    return 0;\n}"
+    }
+   ],
+   "given": [],
+   "difficulty": 2,
+   "knowledge": "C++ 语言基础",
+   "explanation": "本题综合考查「C++ 语言基础」。先分析输入输出要求与数据规模，再确定算法与数据结构，最后在 main 中验证边界情况。",
+   "extension": "把题目与课程中的语法点对应起来，先判断考查的是概念、语法还是程序行为。"
+  },
+  {
+   "id": "p5",
+   "part": "program",
+   "type": "program",
+   "number": 5,
+   "stem": "编写一个 C++ 函数 int countVowels(const char* p) ，用于统计字符串中元音字母（a, e, i, o, u）的个数。",
+   "hint": "lstlisting #include <iostream> using namespace std; int countVowels(const char *p) int count = 0; while (*p !=…",
+   "code": [
+    {
+     "name": "参考代码 1.cpp",
+     "lang": "cpp",
+     "content": "#include <iostream>\nusing namespace std;\nint countVowels(const char *p)\n{\n    int count = 0;\n    while (*p != '\\0')\n    {\n        char c = tolower(*p);\n        if (c == 'a' || c == 'e' || c == 'i' || c == 'o' || c == 'u')\n            count++;\n        p++;\n    }\n    return count;\n}\nint main()\n{\n    char str[100];\n    cin.getline(str, 100);\n    cout << \"Number of  vowels: \" << countVowels(str) << endl;\n    return 0;\n}\n\t"
+    }
+   ],
+   "given": [],
+   "difficulty": 2,
+   "knowledge": "常成员与 const",
+   "explanation": "本题综合考查「常成员与 const」。先分析输入输出要求与数据规模，再确定算法与数据结构，最后在 main 中验证边界情况。",
+   "extension": "const 成员函数不能修改数据成员，常对象只能调用常成员函数。"
+  },
+  {
+   "id": "p6",
+   "part": "program",
+   "type": "program",
+   "number": 6,
+   "stem": "编写C++程序，定义素数判别函数isPrimeNumber(), 在主函数中输入一个整数m, 通过布尔类型方式输出该整数是否为素数的信息。",
+   "hint": "lstlisting #include <iostream> using namespace std; //判断是否为素数 bool isPrimeNumber(int num) bool flag = true; //…",
+   "code": [
+    {
+     "name": "参考代码 1.cpp",
+     "lang": "cpp",
+     "content": "#include <iostream>\nusing namespace std;\n\n//判断是否为素数\nbool isPrimeNumber(int num)\n{\n    bool flag = true;\n\n    //判断是否为素数\n    for (int i = 2; i <= num - 1; i++)\n    {\n        if (num % i != 0)\n            continue;\n        else\n        {\n            flag = false;\n            break;\n        }\n    }\n    return flag;\n}\n\nint main()\n{\n    int m;\n    cout << \"请输入一个整数: \";\n    cin >> m;\n    if (isPrimeNumber(m))\n        cout << m << \" 是素数\" << endl;\n    else\n        cout << m << \" 不是素数\" << endl;\n    return 0;\n}"
+    }
+   ],
+   "given": [],
+   "difficulty": 2,
+   "knowledge": "类与对象",
+   "explanation": "本题综合考查「类与对象」。先设计类的数据成员与对外接口，再实现构造、析构与核心成员函数，最后在 main 中构造对象并验证。",
+   "extension": ""
+  },
+  {
+   "id": "p7",
+   "part": "program",
+   "type": "program",
+   "number": 7,
+   "stem": "编写C++程序验证哥德巴赫猜想: 对于任意一个不小于6的偶数,均可以将其表示为两个素数之和,例如: 6=3+3, 8=3+5, 12=5+7,⋯ 等等.请在主函数中输入一个不小于6的整数N, 然后调用偶数解码函数void DecodeEvenToPrime(int num),输出小于整数N的所有偶数的素数分解形式.",
+   "hint": "lstlisting /*--------------------------------------------------- ** 功能 : 素数判断 ** 作者 : tsingke /*--------------…",
+   "code": [
+    {
+     "name": "参考代码 1.cpp",
+     "lang": "cpp",
+     "content": "/*---------------------------------------------------\n** 功能 : 素数判断\n** 作者 : tsingke\n/*---------------------------------------------------*/\n\n#include <iostream>\nusing namespace std;\n\n/*----------------------------------*\n           \t函数定义\n*-----------------------------------*/\n\n//判断是否为素数\nbool isPrimeNumber(int num)\n{\n    bool flag = true;\n\n    //判断是否为素数\n    for (int i = 2; i <= num - 1; i++)\n    {\n        if (num % i != 0)\n            continue;\n        else\n        {\n            flag = false;\n            break;\n        }\n    }\n    return flag;\n}\n\n//计算小于num的所有偶数的素数分解形式\nint DecodeEvenToPrime(int num)\n{\n    //先判断是否为偶数，然后执行素数分解程序\n    while (num >= 6)\n    {\n        //偶数的情况\n        if (num % 2 == 0)\n        {\n            for (int i = 2; i <= num / 2; i++)\n            {\n                if (isPrimeNumber(i) && isPrimeNumber(num - i))\n                {\n                    cout << \"偶数\" << num << \"的素数分解结果: \" << num << \" = \" << i << \" + \" << num - i << endl;\n                    //break;//如果是素数就停止后面的判断,直接判断下一个偶数\n                }\n            }\n        }\n        num = num - 1;\n    }\n\n    return 0;\n}\n\n/*----------------------------------*\n               主函数\n*-----------------------------------*/\n\nint main()\n{\n    int N;\n    cout << \"-------------------------------\" << endl;\n    cout << \"请输入一个整数N (N>6): \";\n    cin >> N;\n    cout << \"-------------------------------\" << endl;\n\n    //输出所有小于N的偶数的素数分解结果\n    DecodeEvenToPrime(N);\n\n    cout << \"-------------------------------\" << endl;\n    cout << \"输出完毕!\" << endl\n         << endl;\n\n    return 0;\n}\n\t\t"
+    }
+   ],
+   "given": [],
+   "difficulty": 2,
+   "knowledge": "C++ 语言基础",
+   "explanation": "本题综合考查「C++ 语言基础」。先分析输入输出要求与数据规模，再确定算法与数据结构，最后在 main 中验证边界情况。",
+   "extension": "把题目与课程中的语法点对应起来，先判断考查的是概念、语法还是程序行为。"
+  },
+  {
+   "id": "p8",
+   "part": "program",
+   "type": "program",
+   "number": 8,
+   "stem": "编写C++程序，设计并实现两个逻辑完全一致的简单算术函数（不含循环或递归），分别采用普通调用与 inline 关键字修饰。在 main 函数中通过高精度计时器记录两类函数在高频次（如 10,000 次及以上）重复调用下的总执行耗时。通过对比实验数据，分析内联扩展对减少函数调用开销（如压栈、跳转）的实际作用，并总结内联函数的适用场景与局限性。",
+   "hint": "lstlisting #include <iostream> #include <ctime> using namespace std; /* 普通函数：计算两个整数之和 */ int normalAdd(int a,…",
+   "code": [
+    {
+     "name": "参考代码 1.cpp",
+     "lang": "cpp",
+     "content": "#include <iostream>\n#include <ctime>\nusing namespace std;\n/* 普通函数：计算两个整数之和 */\nint normalAdd(int a, int b)\n{\n    return a + b;\n}\n/* 内联函数：功能与普通函数完全一致 */\ninline int inlineAdd(int a, int b)\n{\n    return a + b;\n}\nint main()\n{\n    const int N = 10000;\n    int result = 0;\n    clock_t start, end;\n\n    // 测试普通函数\n    start = clock();\n    for (int i = 0; i < N; i++)\n    {\n        result += normalAdd(i, i + 1);\n    }\n    end = clock();\n    double normalTime = (double)(end - start) / CLOCKS_PER_SEC;\n\n    // 测试内联函数\n    start = clock();\n    for (int i = 0; i < N; i++)\n    {\n        result += inlineAdd(i, i + 1);\n    }\n    end = clock();\n    double inlineTime = (double)(end - start) / CLOCKS_PER_SEC;\n\n    cout << \"普通函数执行时间：\" << normalTime << \" 秒\" << endl;\n    cout << \"内联函数执行时间：\" << inlineTime << \" 秒\" << endl;\n\n    return 0;\n}\n\t"
+    }
+   ],
+   "given": [
+    {
+     "name": "题目代码 1.cpp",
+     "lang": "cpp",
+     "content": "#include <iostream>\n#include <ctime>\nusing namespace std;\n/* 普通函数：计算两个整数之和 */\nint normalAdd(int a, int b)\n{\n    return a + b;\n}\n/* 内联函数：功能与普通函数完全一致 */\ninline int inlineAdd(int a, int b)\n{\n    return a + b;\n}\nint main()\n{\n    const int N = 10000;\n    int result = 0;\n    clock_t start, end;\n\n    // 测试普通函数\n    start = clock();\n    for (int i = 0; i < N; i++)\n    {\n        result += normalAdd(i, i + 1);\n    }\n    end = clock();\n    double normalTime = (double)(end - start) / CLOCKS_PER_SEC;\n\n    // 测试内联函数\n    start = clock();\n    for (int i = 0; i < N; i++)\n    {\n        result += inlineAdd(i, i + 1);\n    }\n    end = clock();\n    double inlineTime = (double)(end - start) / CLOCKS_PER_SEC;\n\n    cout << \"普通函数执行时间：\" << normalTime << \" 秒\" << endl;\n    cout << \"内联函数执行时间：\" << inlineTime << \" 秒\" << endl;\n\n    return 0;\n}\n\t"
+    }
+   ],
+   "difficulty": 2,
+   "knowledge": "内联函数",
+   "explanation": "本题综合考查「内联函数」。先设计类的数据成员与对外接口，再实现构造、析构与核心成员函数，最后在 main 中构造对象并验证。",
+   "extension": "内联函数适合短小、频繁调用的函数，可减少函数调用开销。"
+  },
+  {
+   "id": "p9",
+   "part": "program",
+   "type": "program",
+   "number": 9,
+   "stem": "请采用c++语言设计程序实现如下功能: 用户输入年、月、日，格式：2035-10-09, 程序输出当前日期是该年的第几天（编号 1,2,...,365）和第几周(1,2,...52)。要求程序具有良好的可读性、健壮性、稳定性。",
+   "hint": "lstlisting /*--------------------------------------------------- ** 功能 : 判断日期是一年的第几天第几周 ** 作者 : tsingke ------…",
+   "code": [
+    {
+     "name": "参考代码 1.cpp",
+     "lang": "cpp",
+     "content": "/*---------------------------------------------------\n** 功能 : 判断日期是一年的第几天第几周\n** 作者 : tsingke\n----------------------------------------------------*/\n#include <iostream>\nusing namespace std;\n//----------------日期类Date--------------------\nclass Date\n{\nprivate:\n    int year, month, day;\n\npublic:\n    //-----------1. 构造函数、析构函数------------\n    Date()\n    {\n        cout << \"请依次输入年 月 日：\";\n        cin >> year >> month >> day;\n    }\n    ~Date()\n    {\n    }\n    //------------2. 普通函数-------------------\n    int isLeapYear() //是否是闰年\n    {\n        if (year % 400 == 0 || (year % 4 == 0 && year % 100 != 0))\n            return 1; //闰年\n        else\n            return 0; //平年\n    }\n    // 输出是本年的哪一天\n    int isWhichDay()\n    {\n        int sum = 0;\n        int days[13] = {0, 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31}; //2月份默认设置为28天\n        //1.累计当前月份之前的所有天数\n        for (int i = 1; i < month; i++)\n        {\n            sum += days[i];\n        }\n        //2.补加本月份的天数\n        if (isLeapYear())\n        {\n            //分两种情况：2月之前或2月之后\n            if (this->month <= 2) //2019-1-31\n                return sum + this->day;\n            else\n                return sum + this->day + 1;\n        }\n        else\n        {\n            return sum + this->day;\n        }\n    }\n    // 输出是本年的哪一周，7天为一周\n    int isWhichWeek()\n    {\n        int w = isWhichDay() / 7;\n        int d = isWhichDay() % 7;\n        if (d == 0) //整数周,如2020-01-07\n            return w;\n        else //非整数周,如2020-01-08\n            return w + 1;\n    }\n    void show()\n    {\n        if (isLeapYear())\n        {\n            cout << year << \"年-\" << month << \"月-\" << day << \"日（闰年）\" << endl;\n        }\n        else\n        {\n            cout << year << \"年-\" << month << \"月-\" << day << \"日（平年）\" << endl;\n        }\n        cout << \"今年的第 \" << isWhichDay() << \" 天\" << endl;\n        cout << \"今年的第  \" << isWhichWeek() << \" 周\" << endl;\n    }\n}; //Date类定义结束\n//-------------主函数-----------------\nint main()\n{\n    Date today;\n    today.show();\n\n    return 0;\n}"
+    }
+   ],
+   "given": [],
+   "difficulty": 2,
+   "knowledge": "C++ 语言基础",
+   "explanation": "本题综合考查「C++ 语言基础」。先分析输入输出要求与数据规模，再确定算法与数据结构，最后在 main 中验证边界情况。",
+   "extension": "把题目与课程中的语法点对应起来，先判断考查的是概念、语法还是程序行为。"
+  },
+  {
+   "id": "p10",
+   "part": "program",
+   "type": "program",
+   "number": 10,
+   "stem": "设计形参带有指向常量的指针的函数double triangleArea(const double *parray)， 通过该函数计算输出三角形的面积。 要求主函数通过数组方式传递三角形边长，基于实验结果分析const在该函数中的作用。",
+   "hint": "lstlisting /************************************************* ** 功能 : const与指针 ** 作者 : tsignke //*************…",
+   "code": [
+    {
+     "name": "参考代码 1.cpp",
+     "lang": "cpp",
+     "content": "\t\n/*************************************************\n** 功能 : const与指针\n** 作者 : tsignke\n//**************************************************/\n#include <iostream>\n#include <cmath>\nusing namespace std;\n\n//计算三角形的面积\ndouble triangleArea(const double *parray)\n{\n    //1. 判断能否构成三角形\n    double a = parray[0];\n    double b = parray[1];\n    double c = parray[2];\n\n    //2. 计算三角形的面积\n    if (a + b > c && a + c > b && b + c > a)\n    {\n        double p = 0.5 * (a + b + c);\n        return sqrt(p * (p - a) * (p - b) * (p - c));\n    }\n    else\n    {\n        cout << \"无法构成三角形,程序退出执行!\" << endl;\n        exit(1);\n    }\n}\n/*----------------------------------*\n         \t主函数\n*-----------------------------------*/\n\nint main()\n{\n    double edge[3];\n\n    cout << \"------------------------\" << endl;\n\n    cout << \"请依次输入三条边长: \";\n    for (int i = 0; i < 3; i++)\n    {\n        cin >> edge[i];\n    }\n    cout << endl;\n    cout << \"------------------------\" << endl;\n\n    double area = triangleArea(edge);\n\n    cout << \"边长为\" << edge[0] << \" \" << edge[1] << \" \" << edge[2] << \"的面积为:\" << area << endl;\n\n    return 0;\n}"
+    }
+   ],
+   "given": [],
+   "difficulty": 2,
+   "knowledge": "常成员与 const",
+   "explanation": "本题综合考查「常成员与 const」。先分析输入输出要求与数据规模，再确定算法与数据结构，最后在 main 中验证边界情况。",
+   "extension": "const 成员函数不能修改数据成员，常对象只能调用常成员函数。"
+  },
+  {
+   "id": "p11",
+   "part": "program",
+   "type": "program",
+   "number": 11,
+   "stem": "设计重载函数 find，用于在字符串中查找指定内容。两个重载版本均只含两个形参： enumerate[nosep,leftmargin=*] int find(const char *text, char ch); —— 返回字符 ch 首次出现的下标； int find(const char *text, const char *sub); —— 返回子串 sub 首次出现的起始下标。 enumerate 若未找到，均返回 -1。 要求： enumerate[nosep,leftmargin=*] 给出两个重载函数的完整定义，要求自行遍历比较，不得调用 strstr； 在 main 中分别以字符和 C 字符串为实参调用，输出查找结果； 说明编译器选择重载版本的依据； 分析 const char * 参数中 const 的作用，以及指针传参时需要注意的问题。 enumerate",
+   "hint": "lstlisting #include <iostream> using namespace std; // 1. 查找字符 int find(const char *text, char ch) for (int i…",
+   "code": [
+    {
+     "name": "参考代码 1.cpp",
+     "lang": "cpp",
+     "content": "#include <iostream>\nusing namespace std;\n\n// 1. 查找字符\nint find(const char *text, char ch)\n{\n    for (int i = 0; text[i] != '\\0'; i++)\n    {\n        if (text[i] == ch)\n            return i;\n    }\n    return -1;\n}\n\n// 2. 查找 C 字符串子串\nint find(const char *text, const char *sub)\n{\n    if (*sub == '\\0')\n        return 0;\n\n    for (int i = 0; text[i] != '\\0'; i++)\n    {\n        int j = 0;\n        while (sub[j] != '\\0' && text[i + j] == sub[j])\n            j++;\n        if (sub[j] == '\\0')\n            return i;\n    }\n    return -1;\n}\n\nint main()\n{\n    const char *s = \"hello world\";\n\n    cout << \"字符 o 的位置: \" << find(s, 'o') << endl;\n    cout << \"子串 world 的位置: \" << find(s, \"world\") << endl;\n\n    return 0;\n}"
+    }
+   ],
+   "given": [],
+   "difficulty": 2,
+   "knowledge": "函数重载",
+   "explanation": "本题综合考查「函数重载」。先分析输入输出要求与数据规模，再确定算法与数据结构，最后在 main 中验证边界情况。",
+   "extension": "重载只看参数个数、类型和顺序，返回值类型不能作为重载依据。"
+  },
+  {
+   "id": "p12",
+   "part": "program",
+   "type": "program",
+   "number": 12,
+   "stem": "编写C++程序, 设计多功能排序函数double sortArray(double *parray, int flag), 其中parray为指向浮点型数组的指针变量，flag为标志位。要求该函数默认实现对数组元素从小到大排序（flag默认为0），如果flag数值为1，则实现对数组元素从大到小排序方式。",
+   "hint": "lstlisting /************************************************* ** 功能 : 带默认形参的函数 ** 作者 : tsingke /**************…",
+   "code": [
+    {
+     "name": "参考代码 1.cpp",
+     "lang": "cpp",
+     "content": "/*************************************************\n** 功能 : 带默认形参的函数  \n** 作者 : tsingke\n/**************************************************/\n#include <iostream>\n#include <cstdlib>\nusing namespace std;\n\nint N;\n\nint small2Big(const void *a, const void *b)\n{\n    return *(double *)a > *(double *)b ? 1 : -1;\n}\nint big2Small(const void *a, const void *b)\n{\n    return *(double *)a < *(double *)b ? 1 : -1;\n}\nvoid sortArray(double *parray, int flag = 0)\n{\n    if (flag == 0)\n    {\n        qsort(parray, N, sizeof(parray[0]), small2Big);\n    }\n    else\n    {\n        qsort(parray, N, sizeof(parray[0]), big2Small);\n    }\n}\n/*----------------------------------*\n\t\t\t主函数\n*-----------------------------------*/\n\nint main()\n{\n    srand(0);\n    cout << \"--------------------------------\" << endl;\n    cout << \"系统将随机生成N个数, 请输入N = \";\n    cin >> N;\n    double *p = new double[N];\n    for (int i = 0; i < N; i++)\n    {\n        p[i] = rand() % RAND_MAX;\n        cout << p[i] << \" \";\n    }\n    cout << endl;\n    cout << \"--------------------------------\" << endl;\n\n    cout << \"*该数组从小到大排序结果:\" << endl;\n    sortArray(p);\n    for (int i = 0; i < N; i++)\n    {\n        cout << p[i] << \" \";\n    }\n    /*-----------------------------------*/\n    cout << endl;\n    cout << \"*该数组从大到小排序结果:\" << endl;\n    sortArray(p, 1);\n    for (int i = 0; i < N; i++)\n    {\n        cout << p[i] << \" \";\n    }\n    cout << endl;\n\n    delete[] p; //不要落掉\n\n    return 0;\n}"
+    }
+   ],
+   "given": [],
+   "difficulty": 2,
+   "knowledge": "指针与动态内存",
+   "explanation": "本题综合考查「指针与动态内存」。先分析输入输出要求与数据规模，再确定算法与数据结构，最后在 main 中验证边界情况。",
+   "extension": "new 与 delete 必须成对出现，数组要用 delete[]，防止内存泄漏。"
+  },
+  {
+   "id": "p13",
+   "part": "program",
+   "type": "program",
+   "number": 13,
+   "stem": "编写C++程序，统计区间[100,999]内水仙花数的个数N，然后将这N个数以数组形式存储在动态内存空间，然后按照从小到大的顺序输出所有的水仙花数。提示：水仙花数是指一个 3 位数，它的每个位上的数字的3次幂之和等于它本身。例如：1^3 + 5^3+ 3^3 = 153。",
+   "hint": "lstlisting /*----------------------------------------* ** 功能 : 动态内存申请(水仙花数) ** 作者 : tsingke ------------------…",
+   "code": [
+    {
+     "name": "参考代码 1.cpp",
+     "lang": "cpp",
+     "content": "/*----------------------------------------*\n** 功能 : 动态内存申请(水仙花数) \n** 作者 : tsingke\n  ----------------------------------------*/\n#include <iostream>\nusing namespace std;\n\n//统计[100,999]之间的水仙花数\nint SearchWaterFlower(int *pArray)\n{\n    int pos = 0;   //存放水仙花序号\n    int count = 0; //统计水仙花个数\n\n    for (int i = 100; i <= 999; i++)\n    {\n\n        //1.拆解数字(/砍,%留)\n        int high = i / 100;\n        int middle = i / 10 % 10;\n        int low = i % 10;\n\n        //2. 判断水仙花数条件\n        if (pow(high, 3) + pow(middle, 3) + pow(low, 3) == i)\n        {\n            pArray[pos] = i;\n            count++;\n        }\n\n        pos++;\n    }\n    return count;\n}\n/*----------------------------------*\n          \t\t主函数\n*-----------------------------------*/\n\nint main()\n{\n    //1. 申请动态内存\n    int *p = new int[900]{0}; //100-999个数初始化为0\n\n    //2. 统计水仙花\n    int n = SearchWaterFlower(p);\n\n    //3. 输出所有水仙花数\n    cout << \"-------输出[100,999]间的水仙花数(共\" << n << \"个)-----------\" << endl;\n    for (int i = 0; i < 900; i++)\n    {\n        if (p[i] != 0)\n        {\n            cout << p[i] << endl;\n        }\n    }\n    cout << \"--------------------输出完毕----------------------\" << endl;\n\n    //4. 释放动态内存\n    delete[] p;\n    return 0;\n}\n\t"
+    }
+   ],
+   "given": [],
+   "difficulty": 2,
+   "knowledge": "数组与字符串",
+   "explanation": "本题综合考查「数组与字符串」。先分析输入输出要求与数据规模，再确定算法与数据结构，最后在 main 中验证边界情况。",
+   "extension": "数组名会退化为指针，传参时通常还要额外传入长度。"
+  },
+  {
+   "id": "p14",
+   "part": "program",
+   "type": "program",
+   "number": 14,
+   "stem": "设计一个三角形类，其中三角形信息包括：各边边长；三角形类对外能提供的接口功能包括：判断能否构成三角形、输出三角形周长、输出三角形面积、输出三角形类型（判断三角形是直角，锐角，还是钝角三角形）。",
+   "hint": "lstlisting /*--------------------------------------------------- ** 功能 : 设计三角形类 ** 作者 : tsingke --------------…",
+   "code": [
+    {
+     "name": "参考代码 1.cpp",
+     "lang": "cpp",
+     "content": "/*---------------------------------------------------\n** 功能 : 设计三角形类  \n** 作者 : tsingke\n----------------------------------------------------*/\n#include <iostream>\n#include <cmath>\nusing namespace std;\n//-----------------定义三角形类triangle------------\nclass triangle\n{\nprivate:\n    double a, b, c;\n\npublic:\n    //-------------1. 构造函数、析构函数---------\n    triangle()\n    {\n        cout << \"请输入三角形三条边长：\";\n        cin >> a >> b >> c;\n\n        //验证是否构成三角形\n        while ((a + b <= c) || (a + c <= b) || (b + c <= a))\n        {\n            cout << \"请重新输入三角形边长：\";\n            cin >> a >> b >> c;\n        }\n    }\n    triangle(int a, int b, int c)\n    {\n        this->a = a;\n        this->b = b;\n        this->c = c;\n\n        //验证是否构成三角形\n        while ((a + b <= c) || (a + c <= b) || (b + c <= a))\n        {\n            cout << \"请重新输入三角形边长：\";\n            cin >> a >> b >> c;\n        }\n    }\n    ~triangle()\n    {\n    }\n    //--------------2.普通函数----------------\n    double perimeter()\n    {\n        return a + b + c;\n    }\n    double area()\n    {\n        double p = 0.5 * perimeter();\n        double s = sqrt(p * (p - a) * (p - b) * (p - c));\n        return s;\n    }\n\n    void shapeType()\n    {\n        if (a * a + b * b > c * c)\n            cout << \"钝角三角形\" << endl;\n        else if (a * a + b * b < c * c)\n            cout << \"锐角三角形\" << endl;\n        else\n            cout << \"直角三角形\" << endl;\n    }\n    void show()\n    {\n        cout << \"------\" << \"三角形( a=\" << a << \" b=\" << b << \" c=\" << c << \" )------\" << endl;\n        cout << \"* 三角形周长为：\" << this->perimeter() << endl;\n        cout << \"* 三角形面积为：\" << this->area() << endl;\n        cout << \"* 三角形类型为：\";\n        this->shapeType();\n    }\n};\n//---------------主函数---------------------\nint main()\n{\n    triangle A;          //调用无参构造函数\n    triangle B(3, 4, 5); //调用有参构造函数\n    A.show();\n    B.show();\n\n    return 0;\n}"
+    }
+   ],
+   "given": [],
+   "difficulty": 2,
+   "knowledge": "类与对象",
+   "explanation": "本题综合考查「类与对象」。先设计类的数据成员与对外接口，再实现构造、析构与核心成员函数，最后在 main 中构造对象并验证。",
+   "extension": ""
+  },
+  {
+   "id": "p15",
+   "part": "program",
+   "type": "program",
+   "number": 15,
+   "stem": "设计一个大学生类, 该类基本信息包括：姓名（string）、学号（int）、性别（bool）、出生日期、身高、体重、成绩、住址（string）。要求系统对外提供以下三个接口功能：初始化学生数据信息、输出学生数据信息、修改学生基本信息。",
+   "hint": "lstlisting /*--------------------------------------------------- ** 功能 : 设计大学生类 ** 作者 : tsingke --------------…",
+   "code": [
+    {
+     "name": "参考代码 1.cpp",
+     "lang": "cpp",
+     "content": "\t\n/*---------------------------------------------------\n** 功能 : 设计大学生类\n** 作者 : tsingke\n----------------------------------------------------*/\n#include <iostream>\n#include <string>\nusing namespace std;\n//--------------------设计学生类--------------------\nclass Student\n{\nprivate:\n    string name;\n    int id;\n    bool ismale;\n    int year, month, day;\n    double height;\n    double score;\n    string address;\n\npublic:\n    //-------------1. 构造函数，析构函数--------------\n    Student()\n    {\n        cout << \"请依次输入学生信息\" << endl;\n        cout << \"name =\";\n        getline(cin, name);\n        cout << \"id = \";\n        cin >> id;\n        cout << \"ismale(0 或 1) = \";\n        cin >> ismale;\n        cout << \"birthday: \";\n        cin >> year >> month >> day;\n        cout << \"height =\";\n        cin >> height;\n        cout << \"score = \";\n        cin >> score;\n        cout << \"address = \";\n        cin >> address;\n        cout << endl;\n        cout << \"====信息输入完毕====\" << endl;\n    }\n    ~Student()\n    {\n    }\n    //-------------2. 普通函数--------------\n    void modify()\n    {\n        int n;\n        cout << \"--------1: 修改姓名--------\" << endl;\n        cout << \"--------2: 修改学号--------\" << endl;\n        cout << \"--------3: 修改性别--------\" << endl;\n        cout << \"--------4: 修改生日--------\" << endl;\n        cout << \"--------5: 修改身高--------\" << endl;\n        cout << \"--------6: 修改成绩--------\" << endl;\n        cout << \"--------7: 修改地址--------\" << endl;\n        cout << \"请选择您要修改的信息标号: \" << endl;\n        cin >> n;\n        switch (n)\n        {\n            case 1:\n                cout << \"姓名: \" << name << \" 更正为：\";\n                getline(cin, name);\n                break;\n            case 2:\n                cout << \"学号: \" << id << \" 更正为：\";\n                cin >> id;\n                break;\n            case 3:\n                cout << \"性别: \" << ismale << \" 更正为：\";\n                cin >> ismale;\n                break;\n            case 4:\n                cout << \"生日: \" << year << \"-\" << month << \"-\" << day << \"更正为：\";\n                cin >> year >> month >> day;\n                break;\n            case 5:\n                cout << \"身高: \" << height << \" 更正为：\";\n                cin >> height;\n                break;\n            case 6:\n                cout << \"成绩: \" << score << \" 更正为：\";\n                cin >> score;\n                break;\n            case 7:\n                cout << \"住址: \" << address << \" 更正为：\";\n                cin >> address;\n                break;\n            default:\n                break;\n        }\n    }\n    void show()\n    {\n        cout << \"name = \" << name << endl;\n        cout << \"id = \" << id << endl;\n        cout << \"ismale = \" << ismale << endl;\n        cout << \"birthday: \" << year << \"-\" << month << \"-\" << day << endl;\n        cout << \"height =\" << height << endl;\n        cout << \"score = \" << score << endl;\n        cout << \"address = \" << address << endl;\n    }\n};\nint main() //主函数\n{\n    Student zhang;\n    zhang.modify();\n    zhang.show();\n    return 0;\n}"
+    }
+   ],
+   "given": [],
+   "difficulty": 3,
+   "knowledge": "布尔类型",
+   "explanation": "本题综合考查「布尔类型」。先设计类的数据成员与对外接口，再实现构造、析构与核心成员函数，最后在 main 中构造对象并验证。",
+   "extension": "bool 只有 true/false 两个值，可读性优于用 0/1 表示逻辑。"
+  },
+  {
+   "id": "p16",
+   "part": "program",
+   "type": "program",
+   "number": 16,
+   "stem": "请采用C++语言模拟数据结构中的线性存储结构-栈，设计栈类Stack, 通过该类实现与栈相关的各种操作。常见栈类功能包括： 栈内数据初始化、数据进栈、数据出栈、判断栈是空的还是满的、计算当前栈的大小、对象空间释放。提示: 栈内数据存储可以借助动态内存数组实现.",
+   "hint": "lstlisting #include <iostream> #include <cstdlib> using namespace std; const int MAXSIZE = 5; //设置栈的存储大小 class…",
+   "code": [
+    {
+     "name": "参考代码 1.cpp",
+     "lang": "cpp",
+     "content": "#include <iostream>\n#include <cstdlib>\nusing namespace std;\nconst int MAXSIZE = 5; //设置栈的存储大小\nclass Stack\n{\nprivate:\n    int top;              //栈顶访问指示器\n    double data[MAXSIZE]; //存储栈数据\npublic:\n    //构造函数\n    Stack()\n    {\n        top = 0;                       //初始化栈项\n        memset(data, 0, sizeof(data)); //初始化栈内各元素为0\n        cout << \"+构造函数被调用\" << endl;\n    }\n    //拷贝构造函数\n    Stack(const Stack &r)\n    {\n        this->top = r.top;\n        for (int i = 0; i < MAXSIZE; i++)\n        {\n            this->data[i] = r.data[i];\n        }\n        cout << \"+拷贝构函被调用\" << endl;\n    }\n\n    //析构函数\n    ~Stack()\n    {\n        cout << \"析构函数被调用\" << endl;\n    }\n\n    //判断栈是否为满\n    bool isFull()\n    {\n        return top == MAXSIZE;\n    }\n\n    //判断栈是杏为空\n    bool isEmpty()\n    {\n        return top == 0;\n    }\n    //元素入栈\n    void push(double val)\n    {\n        data[top] = val;\n        top = top + 1;\n    }\n\n    //元素出栈\n    double pop()\n    {\n        top = top - 1;\n        return data[top];\n    }\n};\n\nint main()\n{\n    Stack a;\n    if (!a.isFull())\n        a.push(10);\n    if (!a.isFull())\n        a.push(20);\n    if (!a.isFull())\n        a.push(30);\n    if (!a.isEmpty())\n        a.pop();\n    if (!a.isEmpty())\n        a.pop();\n    if (!a.isEmpty())\n        a.pop();\n    return 0;\n}\n\t"
+    }
+   ],
+   "given": [],
+   "difficulty": 2,
+   "knowledge": "类与对象",
+   "explanation": "本题综合考查「类与对象」。先设计类的数据成员与对外接口，再实现构造、析构与核心成员函数，最后在 main 中构造对象并验证。",
+   "extension": ""
+  },
+  {
+   "id": "p17",
+   "part": "program",
+   "type": "program",
+   "number": 17,
+   "stem": "请采用C++语言模拟数据结构中的线性存储结构-队列，设计队列类Quene，对列类的数据成员包括：队头索引（int front）、队尾索引（int rear），元素存储空间（float *p)、队列的最大存储容量（int maxSize）， 当前队列的大小（int currentSize）。通过该类实现与对列相关的操作：构造函数-初始化队列；拷贝构造函数-深度拷贝其他队列对象；检查队列是否为空；检查队列是否为满；元素入队操作：在对尾插入一个元素；元素出队操作：在队头删除一个元素；重载赋值运算符“=”，实现队列类对象间的赋值操作；析构函数：释放队列对象占用的存储空间。",
+   "hint": "lstlisting #include <iostream> using namespace std; //定义普通队列类 class Queue //定义普通队列的数据成员 private: int *p; int f…",
+   "code": [
+    {
+     "name": "参考代码 1.cpp",
+     "lang": "cpp",
+     "content": "#include <iostream>\nusing namespace std;\n//定义普通队列类\nclass Queue\n{\n    //定义普通队列的数据成员\nprivate:\n    int *p;\n    int front;\n    int rear;\n    int maxSize;\n    int currentSize;\n    //定义普通队列的成员函数\npublic:\n    Queue(int size)\n    {\n        this->maxSize = size;\n        this->p = new int[size];\n        this->front = 0;\n        this->rear = 0;\n        this->currentSize = 0;\n    }\n    //拷贝构造函数\n    Queue(const Queue &q)\n    {\n        this->maxSize = q.maxSize;\n        this->p = new int[q.maxSize];\n        this->front = q.front;\n        this->rear = q.rear;\n        this->currentSize = q.currentSize;\n        for (int i = 0; i < q.maxSize; i++)\n        {\n            this->p[i] = q.p[i];\n        }\n    };\n    //判断是否为空\n    bool isEmpty()\n    {\n        return currentSize == 0;\n    }\n\n    //判断是否已满\n    bool isFull()\n    {\n        return currentSize == maxSize;\n    }\n    //入队\n    void enQueue(int x)\n    {\n        if (!isFull())\n        {\n            cout << \"入队：\" << x << endl;\n            p[rear] = x;\n            rear = rear + 1; //队尾指针后移\n            currentSize = currentSize + 1;\n        }\n        else\n        {\n            cout << \"入队：\" << x << \" 队列已满，无法入队\" << endl;\n        }\n    }\n    //出队\n    int deQueue()\n    {\n        if (!isEmpty())\n        {\n            int temp = p[front];\n            cout << \"出队：\" << temp << endl;\n            front = front + 1; //头指针后移\n            currentSize = currentSize - 1;\n            return temp;\n        }\n        else\n        {\n            cout << \"队列为空, 无法出队\" << endl;\n            return -1;\n        }\n    }\n    //析构函数\n    ~Queue()\n    {\n        delete[] p;\n    }\n    //重载赋值运算符\n    Queue &operator=(const Queue &q)\n    {\n        if (this == &q)\n        {\n            return *this;\n        }\n        delete[] p;\n        this->maxSize = q.maxSize;\n        this->p = new int[q.maxSize];\n        this->front = q.front;\n        this->rear = q.rear;\n        this->currentSize = q.currentSize;\n        for (int i = 0; i < q.maxSize; i++)\n        {\n            this->p[i] = q.p[i];\n        }\n        return *this;\n    }\n    //输出队列\n    void printQueue()\n    {\n        cout << \"队列元素为：\";\n        for (int i = front; i < rear; i++)\n        {\n            cout << p[i] << \" \";\n        }\n        cout << endl;\n    }\n};\n//--------------------------------------\nint main()\n{\n    Queue q(4);\n    q.enQueue(1);\n    q.enQueue(2);\n    q.enQueue(3);\n    q.deQueue();\n    q.deQueue();\n    q.enQueue(4);\n    q.printQueue();\n    return 0;\n}\n\t"
+    }
+   ],
+   "given": [],
+   "difficulty": 3,
+   "knowledge": "函数重载",
+   "explanation": "本题综合考查「函数重载」。先设计类的数据成员与对外接口，再实现构造、析构与核心成员函数，最后在 main 中构造对象并验证。",
+   "extension": "重载只看参数个数、类型和顺序，返回值类型不能作为重载依据。"
+  },
+  {
+   "id": "p18",
+   "part": "program",
+   "type": "program",
+   "number": 18,
+   "stem": "请设计一个字符串类 MyString,该类成员属性包含：字符串指针变量（char *p）、字符串长度变量(int length)。该类相关的函数访问接口包括：1.构造函数：在堆内存上完成字符串对象的动态存储空间分配与成员属性初始化（基本构造函数，深拷贝构造函数）；2.输出字符串对象信息；3.通过类的封装特性统计字符串对象创建的总数目；4.以友元函数方式比较两个字符串对象的大小；5. 析构函数：释放字符串对象占用的动态内存空间。",
+   "hint": "lstlisting #include <iostream> #include <cstring> using namespace std; class MyString private: char *p; // 字符串…",
+   "code": [
+    {
+     "name": "参考代码 1.cpp",
+     "lang": "cpp",
+     "content": "#include <iostream>\n#include <cstring>\nusing namespace std;\nclass MyString\n{\nprivate:\n    char *p;          // 字符串指针\n    int length;       // 字符串长度\n    static int count; // 统计创建的字符串对象总数\npublic:\n    // 默认构造函数\n    MyString()\n    {\n        p = nullptr;\n        length = 0;\n        count++;\n    }\n    // 基本构造函数：动态分配内存并初始化字符串\n    MyString(const char *str)\n    {\n        length = strlen(str);\n        p = new char[length + 1]; // 分配内存空间，+1是为了存放'\\0'\n        strcpy(p, str);           // 复制字符串\n        count++;\n    }\n    // 深拷贝构造函数\n    MyString(const MyString &other)\n    {\n        length = other.length;\n        p = new char[length + 1]; // 分配内存空间\n        strcpy(p, other.p);       // 复制字符串\n        count++;\n    }\n    // 析构函数：释放动态内存\n    ~MyString()\n    {\n        delete[] p; // 释放动态分配的内存\n        count--;\n    }\n    // 输出字符串信息\n    void display() const\n    {\n        if (p != nullptr)\n        {\n            cout << \"字符串内容: \" << p << \", 长度: \" << length << endl;\n        }\n        else\n        {\n            cout << \"空字符串，长度为 0\" << endl;\n        }\n    }\n    // 获取字符串长度\n    int getLength() const\n    {\n        return length;\n    }\n    // 获取字符串内容\n    const char *getStr() const\n    {\n        return p;\n    }\n    // 获取当前对象总数\n    static int getCount()\n    {\n        return count;\n    }\n    // 友元函数：比较两个字符串对象的大小\n    friend bool compare(const MyString &str1, const MyString &str2);\n};\n\n// 初始化静态成员(容易出错，认真理解！)\nint MyString::count = 0;\n\n// 友元函数：比较两个字符串对象的大小\nbool compare(const MyString &str1, const MyString &str2)\n{\n    if (strcmp(str1.p, str2.p) > 0)\n        return 1;\n    else if (strcmp(str1.p, str2.p) < 0)\n        return -1;\n    else\n        return 0;\n}\nint main()\n{\n    // 创建字符串对象\n    MyString str1(\"OOP\");\n    MyString str2(\"POP\");\n\n    // 输出字符串信息\n    str1.display();\n    str2.display();\n    if (compare(str1, str2) > 0)\n        cout << \"str1 > str2\" << endl;\n    else if (compare(str1, str2) < 0)\n        cout << \"str1 < str2\" << endl;\n    else\n        cout << \"str1 = str2\" << endl;\n    // 输出创建的字符串对象总数\n    cout << \"当前创建的字符串对象总数: \" << MyString::getCount() << endl;\n\n    // 使用深拷贝构造函数\n    MyString str3 = str1;\n    str3.display();\n\n    // 输出总数\n    cout << \"当前创建的字符串对象总数: \" << MyString::getCount() << endl;\n    return 0;\n}\n\t"
+    }
+   ],
+   "given": [],
+   "difficulty": 3,
+   "knowledge": "拷贝构造与深拷贝",
+   "explanation": "本题综合考查「拷贝构造与深拷贝」。先设计类的数据成员与对外接口，再实现构造、析构与核心成员函数，最后在 main 中构造对象并验证。",
+   "extension": "当类中含有指针成员时，务必实现深拷贝，避免两个对象共享同一块堆内存。"
+  },
+  {
+   "id": "p19",
+   "part": "program",
+   "type": "program",
+   "number": 19,
+   "stem": "阅读下面的程序代码, 根据标注的错误信息, 加强对类的理解和设计。",
+   "hint": "先明确类的数据成员与对外接口，再实现构造、析构与核心成员函数，最后在 main 中构造对象并验证。",
+   "code": [],
+   "given": [
+    {
+     "name": "题目代码 1.cpp",
+     "lang": "cpp",
+     "content": "/*---------------------------------------------------\n** 功能 : 时间类的设计与实现\n/*---------------------------------------------------*/\n//代码错误标注如下:\n#include <iostream>\nusing namespace std;\n/*----------------------------------*\n定义时间类\n*-----------------------------------*/\nClass Time\n{\n    //成员变量\n    int hour, minute, second;\n\n    //构造函数\n    Time()\n    {\n        cout << \"无参构造函数被自动调用\" << endl;\n    }\n    Time(int h, int m, int s)\n    {\n        this->hour = h;\n        this->minute = m;\n        this->second = s;\n        cout << \"有参构造函数被自动调用\" << endl;\n    }\n    Time(int h = 12, int m = 0, int s) //带默认值的参数位置放置错误\n    {\n        this->hour = h;\n        this->minute = m;\n        this->second = s;\n        cout << \"默参构造函数被自动调用\" << endl;\n    }\n    Time(Time & r)\n    {\n        hour = r.hour;\n        minute = r.minute;\n        second = r.second;\n        cout << \"拷贝构造函数被自动调用\" << endl;\n    }\n    //析构函数\n    ~Time(int h, int m, int s) //错误: 析构函数无参数\n    {\n        cout << \"~析构函数被自动调用(继续按回车)\" << endl;\n        getchar();\n    }\n\n    //普通功能函数\n    void setHour(int h);            //设置小时\n    void setMinute(int m);          //设置分钟\n    void setSecond(int s);          //设置秒数\n    void show(int h, int m, int s); ////错误: 函数无须传入参数\n} //错误: 类定义结束时落掉分号;\n\nTime t0;\n\n/*----------------------------------*\n            主函数\n*-----------------------------------*/\n\nint main()\n{\n    //1. 生成时间类的对象\n    Time t1;\n    Time t2(); //错误:无须带有(),直接调用无参构造函数完成初始化\n    Time t3(24, 00, 00);\n    Time t4 = t1;\n    Time t5;\n    t5 = t1;\n\n    //2. 输出各时间对象信息\n    t0.show();\n    t1.show();\n    t2.show();\n    t3.show();\n    t4.show();\n    t5.show();\n}\nvoid setHour(int h)\n{\n    this->hour = h;\n}\n\nvoid setMinute(int m)\n{\n    this->minute = m;\n}\n\n//错误: 未完成定义类内的成员函数setSecond(),需要补充\n\nvoid Time::show(int h, int m, int s) //错误:无须传参\n{\n    cout << \"Time is \" << h << \":\" << m << \":\" << s << endl; //错误:输出类内的成员变量hour,minute,和second\n}\n\t"
+    }
+   ],
+   "difficulty": 2,
+   "knowledge": "类与对象",
+   "explanation": "本题综合考查「类与对象」。先设计类的数据成员与对外接口，再实现构造、析构与核心成员函数，最后在 main 中构造对象并验证。",
+   "extension": ""
+  },
+  {
+   "id": "p20",
+   "part": "program",
+   "type": "program",
+   "number": 20,
+   "stem": "设计一个矩形类Rectangle, 该类包含2个私有数据成员变量: double a, b; 对外提供的接口包括: 初始化类对象,释放对象(三构一析), 输出矩形的边长, 修改矩形的边长,判断矩形是否为正方形, 输出矩形的周长和面积. 然后, 基于该矩形类探索分析其对象作为函数void func(Rectangle v, Rectangle* p, Rectangle& r)参数时的用法. 具体包括: 1.论证分析不同传参方式(传对象, 传指针, 传引用)的特点; 2. 论证分析不同传参方式对实参对象的影响.",
+   "hint": "无论参数是普通基本类型还是类的对象类型,在调用函数时, 函数传递的一般规律均为: \"形实一一对应,传值不改初衷,传址远程操控,引用多快好省\"。其中普通传值方式无法完成对实参数据的修改, 只有指针和引用可以实现对原始实参数…",
+   "code": [],
+   "given": [
+    {
+     "name": "题目代码 1.cpp",
+     "lang": "cpp",
+     "content": "#include <iostream>\nusing namespace std;\n\nclass Rectangle\n{\nprivate:\n    double a, b;\n\npublic:\n    Rectangle(double x = 1, double y = 1) : a(x), b(y)\n    {\n    }\n    void set(double x, double y)\n    {\n        a = x;\n        b = y;\n    }\n    void show() const\n    {\n        cout << \"a = \" << a << \", b = \" << b << endl;\n    }\n};\n\nvoid func(Rectangle v, Rectangle *p, Rectangle &r)\n{\n    //\t修改矩形对象v中的边长a,b的数值为10,20;\n    //\t修改p指向的对象中的边长a,b的数值为10, 20;\n    //\t修改r引用的对象中的边长a,b的数值为10,20;\n    v.set(10, 20);\n    p->set(10, 20);\n    r.set(10, 20);\n}\n\nint main()\n{\n    Rectangle obj(3, 4);\n    Rectangle copy(3, 4);\n    cout << \"调用前: \";\n    obj.show();\n    func(copy, &obj, obj);\n    cout << \"调用后: \";\n    obj.show();\n    return 0;\n}"
+    }
+   ],
+   "difficulty": 2,
+   "knowledge": "引用类型",
+   "explanation": "本题综合考查「引用类型」。先设计类的数据成员与对外接口，再实现构造、析构与核心成员函数，最后在 main 中构造对象并验证。",
+   "extension": "引用必须初始化且不能更换绑定对象，适合做输出参数，避免拷贝。"
+  },
+  {
+   "id": "p21",
+   "part": "program",
+   "type": "program",
+   "number": 21,
+   "stem": "设计一个三角形类Triangle，其中三角形信息包括：各边边长；三角形类对外能提供的接口功能包括：判断能否构成三角形、输出三角形周长、输出三角形面积、输出三角形类型（判断三角形是直角，锐角，还是钝角三角形）。然后，基于该三角形类进行下列分析： 1. 某个对象存储内容大小分析：证明类的对象实例存储的是成员变量；2. 不同对象存储位置规律分析：分析类的不同对象在内存中的分布规律；3. 同一对象内部成员数据存储位置规律分析：分析对象内不同成员变量在内存中的分布规律；",
+   "hint": "lstlisting /*--------------------------------------------------- ** 功能 : 设计三角形类 ------------------------------…",
+   "code": [
+    {
+     "name": "参考代码 1.cpp",
+     "lang": "cpp",
+     "content": "\t\n/*---------------------------------------------------\n** 功能 : 设计三角形类  \n----------------------------------------------------*/\n#include <iostream>\n#include <cmath>\nusing namespace std;\n//----------------------定义三角形类triangle------------------\nclass triangle\n{\nprivate:\n    double a, b, c;\n\npublic:\n    //-----------------1. 构造函数，析构函数--------------------------\n    triangle(int a = 1, int b = 1, int c = 1)\n    {\n        this->a = a;\n        this->b = b;\n        this->c = c;\n        //验证是否构成三角形\n        while ((a + b <= c) || (a + c <= b) || (b + c <= a))\n        {\n            cout << \"请重新输入三角形边长：\";\n            cin >> a >> b >> c;\n        }\n    }\n    ~triangle()\n    {\n    }\n    //-----------------2. 普通函数--------------------------\n    double perimeter()\n    {\n        return a + b + c;\n    }\n    double area()\n    {\n        double p = 0.5 * perimeter();\n        double s = sqrt(p * (p - a) * (p - b) * (p - c));\n        return s;\n    }\n    void shapeType()\n    {\n        if (a * a + b * b > c * c)\n            cout << \"钝角三角形\" << endl;\n        else if (a * a + b * b < c * c)\n            cout << \"锐角三角形\" << endl;\n        else\n            cout << \"直角三角形\" << endl;\n    }\n    void show()\n    {\n        cout << \"------\" << \"三角形( a=\" << a << \" b=\" << b << \" c=\" << c << \" )------\" << endl;\n        cout << \"* 三角形周长为：\" << this->perimeter() << endl;\n        cout << \"* 三角形面积为：\" << this->area() << endl;\n        cout << \"* 三角形类型为：\";\n        this->shapeType();\n    }\n    void getAddress()\n    {\n        cout << \"成员变量a的地址 &a = \" << &a << endl;\n        cout << \"成员变量b的地址 &b = \" << &b << endl;\n        cout << \"成员变量c的地址 &c = \" << &c << endl;\n    }\n};\n/*---------------主函数----------------------*/\nint main()\n{\n    triangle A(3, 4, 5); //栈对象\n    triangle B(6, 6, 6); //栈对象\n\n    triangle *p1 = new triangle(2, 2, 2); //堆对象,变量p1内存储了堆对象的地址\n    triangle *p2 = new triangle(5, 5, 5); //堆对象,变量p2内存储了堆对象的地址\n\n    cout << \"--------------1.对象占用内存大小分析-----------------------\" << endl;\n    cout << \"sizeof(triangle) = \" << sizeof(triangle) << endl;\n    cout << \"sizeof(A)        = \" << sizeof(A) << endl;\n    cout << \"sizeof(B)        = \" << sizeof(A) << endl;\n    cout << \"-------------2.不同对象内存存储位置规律分析-----------------\" << endl;\n    cout << \"栈对象A的内存位置为: \" << &A << endl;\n    cout << \"栈对象B的内存位置为: \" << &B << endl;\n    cout << \"栈对象位置规律: 先高地址后低地址(空中倒立的水杯)\" << endl;\n    cout << \"-----------\" << endl;\n    cout << \"堆对象p1的内存位置为: \" << p1 << endl;\n    cout << \"堆对象p2的内存位置为: \" << p2 << endl;\n    cout << \"堆对象位置规律: 先低地址后高地址(地面躺着的大湖)\" << endl\n         << endl;\n    cout << \"-------------3.同一对象内部数据的位置存储规律分析-----------\" << endl;\n    cout << \"对象内各个元素的存位置如下:\" << endl;\n    A.getAddress();\n    cout << \"内部数据存储: 按照从低到高依次排列\" << endl\n         << endl;\n    return 0;\n}\n\t"
+    }
+   ],
+   "given": [],
+   "difficulty": 3,
+   "knowledge": "类与对象",
+   "explanation": "本题综合考查「类与对象」。先设计类的数据成员与对外接口，再实现构造、析构与核心成员函数，最后在 main 中构造对象并验证。",
+   "extension": ""
+  },
+  {
+   "id": "p22",
+   "part": "program",
+   "type": "program",
+   "number": 22,
+   "stem": "设计并实现一个学生类Student，其中学生的信息包括：姓名（char *name），学号（int id），年龄（int age）, 住址（string）。该类对外提供的接口功能包括，构造函数：初始化学生类对象（无参构造，有参构造，拷贝构造）；普通函数：获取学生信息，修改学生信息，输出学生信息；析构函数：释放学生类对象内存空间。要求：1）在主函数中定义多个学生类的对象，并采用不同形式实现对类对象的初始化。2）阐述普通构造函数（传值初始化新对象），拷贝构造函数（对象初始化对象）在初始化对象过程中的联系与区别。",
+   "hint": "lstlisting /*--------------------------------------------------- ** 功能 : 设计学生类-构造函数的考察 -----------------------…",
+   "code": [
+    {
+     "name": "参考代码 1.cpp",
+     "lang": "cpp",
+     "content": "\t\n/*---------------------------------------------------\n** 功能 : 设计学生类-构造函数的考察  \n----------------------------------------------------*/\n#include <iostream>\n#include <string>\nusing namespace std;\n//---------------定义学生类Student----------------------------------\nclass Student\n{\nprivate:\n    char *name;\n    int id;\n    int age;\n    string address;\n\npublic:\n    //-----------------1. 构造函数、析构函数---------------------\n    Student()\n    {\n        cout << \"请输入学生信息\" << endl;\n        name = new char[20];\n        cout << \"name = \";\n        cin.getline(name, 20);\n        cout << \"id   = \";\n        cin >> id;\n        cout << \"age  = \";\n        cin >> age;\n        cout << \"address= \";\n        cin >> address;\n        cout << \"无参构造函数被调用\" << endl;\n    }\n    Student(const char *na, int id, int age, string addr)\n    {\n        if (na != NULL)\n        {\n            int len = strlen(na) + 1;\n            this->name = new char[len];\n            strcpy(this->name, na);\n        }\n        this->id = id;\n        this->age = age;\n        this->address = addr;\n        cout << \"有参构造函数被调用\" << endl;\n    }\n    Student(const Student &other) //务必掌握\n    {\n        if (other.name != NULL)\n        {\n            int len = strlen(other.name) + 1;\n            this->name = new char[len];\n            strcpy(this->name, other.name);\n        }\n\n        this->id = other.id;\n        this->age = other.age;\n        this->address = other.address;\n        cout << \"拷贝构造函数被调用\" << endl;\n    }\n    ~Student()\n    {\n        if (name != NULL)\n        {\n            delete[] name;\n        }\n        cout << \"~析构构造函数被调用\" << endl;\n        getchar();\n    }\n    //-----------------2. 普通函数---------------------------\n    //获取学生信息\n    char *getName()\n    {\n        return name;\n    }\n\n    int getID()\n    {\n        return id;\n    }\n    int getAge()\n    {\n        return age;\n    }\n    string getAddress()\n    {\n        return address;\n    }\n    //修改学生信息\n    void setName(char *na)\n    {\n        if (na != NULL)\n        {\n            int len = strlen(na) + 1;\n            this->name = new char[len];\n            strcpy(this->name, na);\n        }\n    }\n    void setID(int id)\n    {\n        this->id = id;\n    }\n    void setAge(int age)\n    {\n        this->age = age;\n    }\n    void setAdress(string &addr)\n    {\n        this->address = addr;\n    }\n    //输出学生对象信息\n    void show()\n    {\n        cout << \"****该学生对象信息如下****\" << endl;\n        cout << \" name = \" << name << endl;\n        cout << \" id   = \" << id << endl;\n        cout << \" age  = \" << age << endl;\n        cout << \" address = \" << address << endl;\n        cout << \"---------------------------\" << endl;\n    }\n};\n\n/*---------------------主函数------------------------*/\nint main()\n{\n    //Student A; //调用无参构造函数\n    Student B(\"Bill\", 2019, 21, \"Google\"); //调用有参构造函数\n    Student C = B;                         //调用拷贝构造函数(老对象初始化新对象)\n\n    //A.show();\n    B.show();\n    C.show();\n    return 0;\n}\n\t"
+    }
+   ],
+   "given": [],
+   "difficulty": 3,
+   "knowledge": "拷贝构造与深拷贝",
+   "explanation": "本题综合考查「拷贝构造与深拷贝」。先设计类的数据成员与对外接口，再实现构造、析构与核心成员函数，最后在 main 中构造对象并验证。",
+   "extension": "当类中含有指针成员时，务必实现深拷贝，避免两个对象共享同一块堆内存。"
+  },
+  {
+   "id": "p23",
+   "part": "program",
+   "type": "program",
+   "number": 23,
+   "stem": "设计一个二维空间下的坐标点类Point，该类包含2个私有数据成员：横坐标x和纵坐标y，与该类有关的函数如下所示： itemize 三构造函数 : Point(); Point(double a, double b);Point(const Point& r); 一析构函数 : Point(); 提取横纵坐标 : double GetX();double GetY(); 修改横纵坐标 : void SetX(double ax);void SetY(double bx) 友元函数 : friend double GetLength(Point& A, Point& B));//计算两点距离 类外全局函数: void SwapAxis(double *xa，double *xb); //指针法交换坐标点对象的横纵坐标值 类外全局函数: void SwapAxis(double& ra，double& xb);//引用法交换坐标点对象的横纵坐标值 itemize 要求：在main()函数中首先定义两个普通对象，然后调用不同坐标交换函数实现对象横纵坐标值的交换。接着，分别定义两个相同大小的对象数组，一个数组array_stack存储栈对象, 另外一个数组array_heap存放堆对象，然后输出这两个对象数组中相同位置对象元素之间的距离。",
+   "hint": "lstlisting /*--------------------------------------------------- ** 功能 : 坐标点类的设计 ** 作者 : tsingke -------------…",
+   "code": [
+    {
+     "name": "参考代码 1.cpp",
+     "lang": "cpp",
+     "content": "\t\n/*---------------------------------------------------\n** 功能 : 坐标点类的设计  \n** 作者 : tsingke\n----------------------------------------------------*/\n\n#include <iostream>\n#include <cmath>\nusing namespace std;\n//-------------------定义Point类-----------------------\nclass Point\n{\nprivate:\n    double x, y;\n\npublic:\n    //---------------1. 构造函数,析构函数--------------\n    Point()\n    {\n        x = 10.0 * rand() / RAND_MAX; //随机数\n        y = 10.0 * rand() / RAND_MAX; //随机数\n    }\n    Point(double _x, double _y)\n    {\n        this->x = _x;\n        this->y = _y;\n    }\n    Point(const Point &r) //拷贝构造函数\n    {\n        this->x = r.x;\n        this->y = r.y;\n    }\n    ~Point()\n    {\n    }\n    //--------------2. 普通函数----------------------\n    //读取数据\n    double &getX()\n    {\n        return x;\n    }\n    double &getY()\n    {\n        return y;\n    }\n\n    //修改数据\n    void setX(double &x)\n    {\n        this->x = x;\n    }\n    void setY(double &y)\n    {\n        this->y = y;\n    }\n    //友元函数:计算两点距离\n    friend double distance(Point &A, Point &B);\n};\n//----------------全局函数-------------------\n//类外定义友元函数(无须添加friend修饰)\ndouble distance(Point &A, Point &B)\n{\n    double dx = A.x - B.x;\n    double dy = A.y - B.y;\n    return sqrt(dx * dx + dy * dy); //距离计算公式\n}\n\n//指针法: 交换某点的2个坐标值\nvoid swapAxis(double *px, double *py)\n{\n    double temp;\n    temp = *px;\n    *px = *py;\n    *py = temp;\n}\n\n//引用法: 交换某点的2个坐标值\nvoid swapAxis(double &rx, double &ry)\n{\n    double temp;\n    temp = rx;\n    rx = ry;\n    ry = temp;\n}\n//主函数\nint main()\n{\n    //--------------1.坐标交换-----------------------\n    Point A(2, 0);\n    Point B(1, 9);\n\n    swapAxis(&(A.getX()), &(A.getY())); //调用指针交换函数\n    swapAxis(B.getX(), B.getY());       //调用引用交换函数\n    //--------------2.距离计算-----------------------\n    Point Array_stack[10];             //栈对象数组\n    Point *Array_heap = new Point[10]; //堆对象数组\n    //输出两个数组对应位置点之间的距离\n    for (int i = 0; i < 10; i++)\n    {\n        cout << \" 第\" << i + 1 << \" 组: \";\n        cout << \"点(\" << Array_stack[i].getX() << \",\" << Array_stack[i].getY() << \")与\";\n        cout << \"点(\" << Array_heap[i].getX() << \",\" << Array_heap[i].getY() << \")\";\n        cout << \"之间的距离为: \" << distance(Array_stack[i], Array_heap[i]) << endl;\n    }\n    delete[] Array_heap;\n    return 0;\n}\n\t"
+    }
+   ],
+   "given": [],
+   "difficulty": 3,
+   "knowledge": "构造与析构",
+   "explanation": "本题综合考查「构造与析构」。先设计类的数据成员与对外接口，再实现构造、析构与核心成员函数，最后在 main 中构造对象并验证。",
+   "extension": "画出对象从创建到销毁的完整过程，标注每个阶段调用的构造函数与析构函数。"
+  },
+  {
+   "id": "p24",
+   "part": "program",
+   "type": "program",
+   "number": 24,
+   "stem": "设计一个研究生类Graduate, 该类包含研究生姓名(char *name)、性别(bool gender)、学号(int id)、入学成绩（double score）、研究领域(string research)和指导教师(string tutor)，与该研究生类有关的函数如下：初始化研究生对象数据（三构一析）；采用普通成员函数形式输出研究生基本数据信息；采用常成员函数形式输出研究生的基本数据信息；输出多个研究生对象的平均成绩(要求在类内封装实现)；以友元函数形式计算每个研究生对象的成绩等级（90分以上输出A,80-89分输出B，70-79分输出C,60-69分输出D，60分以下输出E)； 要求：在类内定义研究生对象数组，输出研究生的平均成绩与成绩等级，另外再定义普通研究生对象与常对象，输出各对象的详细信息。",
+   "hint": "lstlisting /*--------------------------------------------------- ** 功能 : 类的静态成员、友元及常函数的考察 ** 作者 : tsingke ----…",
+   "code": [
+    {
+     "name": "参考代码 1.cpp",
+     "lang": "cpp",
+     "content": "\t\n/*---------------------------------------------------\n** 功能 : 类的静态成员、友元及常函数的考察  \n** 作者 : tsingke\n----------------------------------------------------*/\n#include <iostream>\n#include <string>\nusing namespace std;\n//---------------------定义Graduate类--------------------\nclass Graduate\n{\nprivate:\n    char *name;\n    bool gender;\n    int id;\n    double score;\n    string research;\n    string tutor;\n\npublic:\n    static int totalCount;\n    static double totalScore;\n    //----------------1. 构造函数,析构函数-----------------\n    Graduate()\n    {\n        cout << \"请输入学生的信息\" << endl;\n        name = new char[20];\n        cout << \"name = \";\n        cin.getline(name, 20);\n        cout << \"gender = \";\n        cin >> gender;\n        cout << \"id = \";\n        cin >> id;\n        cout << \"score = \";\n        cin >> score;\n        cout << \"research = \";\n        cin >> research;\n        cout << \"tutor = \";\n        cin >> tutor;\n\n        totalCount++;        //累计对象生成个数\n        totalScore += score; //累计对象的成绩\n    }\n    Graduate(const char *na, bool genderx, int idx, double scorex, string researchx, string tutorx)\n    {\n        if (na != NULL)\n        {\n            int len = strlen(na);\n            name = new char[len + 1];\n            strcpy(name, na);\n        }\n        this->gender = genderx;\n        this->id = idx;\n        this->score = scorex;\n        this->research = researchx;\n        this->tutor = tutorx;\n        totalCount++;         //累计对象生成个数\n        totalScore += scorex; //累计对象的成绩\n    }\n    Graduate(const Graduate &r) //拷贝构造函数\n    {\n        if (r.name != NULL)\n        {\n            int len = strlen(r.name);\n            name = new char[len + 1];\n            strcpy(name, r.name);\n        }\n        this->gender = r.gender;\n        this->id = r.id;\n        this->score = r.score;\n        this->research = r.research;\n        this->tutor = r.tutor;\n        totalCount++;          //累计对象生成个数\n        totalScore += r.score; //累计对象的成绩\n    }\n    ~Graduate() //析构函数\n    {\n        if (name != NULL)\n        {\n            delete[] name;\n        }\n    }\n    //----------------2. 普通函数-----------------------\n    void print()\n    {\n        cout << \"----------print()---------------\" << endl;\n        cout << \"     name  = \" << name << endl;\n        cout << \"   gender  = \" << gender << endl;\n        cout << \"      id   = \" << id << endl;\n        cout << \"   score   = \" << score << endl;\n        cout << \"research   = \" << research << endl;\n        cout << \"   tutor   = \" << tutor << endl;\n    }\n    void print() const //常函数\n    {\n        cout << \"---------print()const------------\" << endl;\n        cout << \"     name  = \" << name << endl;\n        cout << \"   gender  = \" << gender << endl;\n        cout << \"      id   = \" << id << endl;\n        cout << \"   score   = \" << score << endl;\n        cout << \"research   = \" << research << endl;\n        cout << \"   tutor   = \" << tutor << endl;\n    }\n    //静态成员函数输出学生成绩均值(重点掌握)\n    static double AverageScore()\n    {\n        return double(1.0 * totalScore / totalCount);\n    }\n    //友元函数: 输出学生的成绩等级(重点掌握)\n    friend void scoreLevel(const Graduate &r);\n};\n//类外为静态成员变量分配空间,并对其初始化(重点掌握)\nint Graduate::totalCount = 0;\ndouble Graduate::totalScore = 0.0;\n\n//友元函数: 类内声明,类外定义,输出学生的成绩等级\nvoid scoreLevel(const Graduate &r)\n{\n    if (r.score >= 90)\n        cout << \"A \";\n    else if (r.score >= 80)\n        cout << \"B \";\n    else if (r.score >= 70)\n        cout << \"C \";\n    else if (r.score >= 60)\n        cout << \"D \";\n    else\n        cout << \"E \";\n}\n/*-------------------主函数------------------------*/\nint main()\n{\n    //1. 初始化研究生对象\n    Graduate array[3] = {{\"Bjarne\", 1, 2019001, 99, \"C++\", \"Bjarne Stroustrup\"},\n                         {\"Dennis\", 1, 2019002, 89, \"C\", \"Dennis Ritchie\"},\n                         {\"James\", 1, 2019003, 79, \"Java\", \"James Gosling\"}};\n\n    //2.通过静态成员输出学生的平均成绩(类内完成计算)\n    //cout << \"---------平均成绩------------\" << endl;\n    cout << \"研究生平均成绩: \" << Graduate::AverageScore() << endl;\n\n    //3. 通过友元函数输出学生成绩等级(类外完成计算)\n    //cout << \"---------成绩等级------------\" << endl;\n    cout << \"研究生成绩等级: \";\n    for (int i = 0; i < Graduate::totalCount; i++)\n        scoreLevel(array[i]);\n    cout << endl;\n\n    //4. 单独测试: 普通对象、常对象函数调用比较\n    Graduate A(\"Tom\", 1, 2019001, 99, \"OOP\", \"Turing\");\n    const Graduate B(\"Jack\", 1, 2019002, 89, \"Algorithm\", \"Neumann\");\n    A.print(); //调用普通函数print()\n    B.print(); //调用常函数print()const\n\n    return 0;\n}\n\t"
+    }
+   ],
+   "given": [],
+   "difficulty": 3,
+   "knowledge": "常成员与 const",
+   "explanation": "本题综合考查「常成员与 const」。先设计类的数据成员与对外接口，再实现构造、析构与核心成员函数，最后在 main 中构造对象并验证。",
+   "extension": "const 成员函数不能修改数据成员，常对象只能调用常成员函数。"
+  },
+  {
+   "id": "p25",
+   "part": "program",
+   "type": "program",
+   "number": 25,
+   "stem": "设计一个学生类Student ，要求：类内至少含学生姓名(string name)、性别(bool gender)、学号(string id)、绩点（double GPA，要求产生在0-4之间的随机小数，精确到小数点后2位）、所在学校（学校school类的对象，类成员自拟）、出生日期（日期date类的对象，类成员自拟）。类的相关函数为：初始化新建的学生类对象（构造函数+析构函数）；自动统计并输出当前已构建的学生类对象的个数（静态数据成员实现）；输出学生对象的出生日期（设计为const函数）；输出学生对象所在学校的相关信息。",
+   "hint": "lstlisting /*--------------------------------------------------- ** 功能 : 组合类及其对象构造函数调用顺序的考察 ** 作者 : tsingke --…",
+   "code": [
+    {
+     "name": "参考代码 1.cpp",
+     "lang": "cpp",
+     "content": "\t\n/*---------------------------------------------------\n** 功能 : 组合类及其对象构造函数调用顺序的考察\n** 作者 : tsingke\n----------------------------------------------------*/\n#include <iostream>\n#include <string>\nusing namespace std;\n//---------------------定义日期类Date------------------\nclass Date\n{\nprivate:\n    int year, month, day;\n\npublic:\n    Date(int y = 2000, int m = 01, int d = 01) : year(y), month(m), day(d)\n    {\n        cout << \"Date() is called\" << endl;\n    }\n    ~Date()\n    {\n        cout << \"~Date() is called\" << endl;\n    }\n    void show() const\n    {\n        cout << year << \"年\" << month << \"月\" << day << \"日\" << endl;\n    }\n};\n//---------------------定义学校类School------------------\nclass School\n{\nprivate:\n    string name;\n\npublic:\n    School(string _name = \"tsinghua\") : name(_name)\n    {\n        cout << \"School() is called\" << endl;\n    }\n    ~School()\n    {\n        cout << \"~School() is called\" << endl;\n    }\n    void show() const\n    {\n        cout << name << endl; //需包含头文件<string>\n    }\n};\n//---------------------定义学生类Student------------------\nclass Student\n{\nprivate:\n    string name;\n    bool gender;\n    string id;\n    double GPA;\n    Date birthday;\n    School school;\n\npublic:\n    static int count;\n    //-------------1.构造函数(两种)、析构函数---------------\n    Student(string na, bool genderx, string idx, double gpa)\n    {\n        count++;\n        this->name = na;\n        this->gender = genderx;\n        this->id = idx;\n        this->GPA = rand() % 401 / 100.0; //随机产生[0,4]之间的随机小数（2位小数）\n        cout << \"student() is called\" << endl;\n        //其余成员对象均采用各类提供的默认值\n    }\n    Student(string na, bool genderx, string idx, double gpa, int y, int m, int d, string schoolname) : birthday(y, m, d), school(schoolname)\n    {\n        count++;\n        this->name = na;\n        this->gender = genderx;\n        this->id = idx;\n        this->GPA = gpa;\n        cout << \"student(...) is called\" << endl;\n    }\n    ~Student()\n    {\n        cout << \"~student() is called\" << endl;\n    }\n    //----------------2.普通函数-------------------------\n    void show()\n    {\n        cout << \"-------------------------\" << endl;\n        cout << \"出生日期: \";\n        birthday.show();\n        cout << \"毕业学校: \";\n        school.show();\n        cout << \"-------------------------\" << endl;\n    }\n};\nint Student::count = 0;\n/*---------------------主函数------------------------*/\nint main()\n{\n    Student A(\"zhang\", 1, \"2019001\", 4);\n    A.show();\n    Student B(\"zhang\", 1, \"2019002\", 4, 2001, 10, 9, \"SDNU\");\n    B.show();\n\n    return 0;\n}\n\t"
+    }
+   ],
+   "given": [],
+   "difficulty": 3,
+   "knowledge": "构造与析构",
+   "explanation": "本题综合考查「构造与析构」。先设计类的数据成员与对外接口，再实现构造、析构与核心成员函数，最后在 main 中构造对象并验证。",
+   "extension": "画出对象从创建到销毁的完整过程，标注每个阶段调用的构造函数与析构函数。"
+  },
+  {
+   "id": "p26",
+   "part": "program",
+   "type": "program",
+   "number": 26,
+   "stem": "采用C++设计一个基类Base，其内含有数据成员（public：int a， protected： int b，private： int c，public：static int count）,请采用三种不同的继承方式由基Base类分别派生出三个子类：Derived1，Derived2，Derived3，各子类分别定义一个func函数，请根据上述定义好的基类和派生类探究下面的三个问题：1. 派生类全盘接受基类的所有本类成员，其中包括基类的普通公有成员，保护成员和私有成员。2.根据继承类数据成员能否在类内或类外被访问的问题，探索分析三种不同继承方式各自的特点（参考课程ppt）。3.派生类对象被建立时派生类是如何调用构造函数的，给出构造函数调用的次序，析构函数析构次序，并分析其中规律。",
+   "hint": "figure[!htbp] result-p26 实验运行结果 fig:hw-12 figure…",
+   "code": [],
+   "given": [
+    {
+     "name": "题目代码 1.cpp",
+     "lang": "cpp",
+     "content": "\t\n/*---------------------------------------------------\n** 功能 : 类的三种继承方式探索  \n** 作者 : tsingke\n----------------------------------------------------*/\n#include <iostream>\nusing namespace std;\n//----------------------基类定义----------------------\nclass Base\n{\npublic:\n    int a;\n\nprotected:\n    int b;\n\nprivate:\n    int c;\n\npublic:\n    static int count;\n\n    Base(int _a = 0, int _b = 0, int _c = 0) : a(_a), b(_b), c(_c)\n    {\n        cout << \"Base() is called\" << endl;\n    }\n    ~Base()\n    {\n        cout << \"~Base() is called\" << endl;\n    }\n};\n\nint Base::count = 0;\n//----------------公有派生类Derived-----------------\nclass Derived1 : public Base\n{\npublic:\n    void fun1()\n    {\n        a = 1;\n        b = 2;\n        //c = 3;//永不可见\n    }\n    Derived1()\n    {\n        cout << \"Derived1() is called\" << endl;\n    }\n    ~Derived1()\n    {\n        cout << \"~Derived1() is called\" << endl;\n    }\n};\n\n//----------------保护派生类 Derived2-----------------\nclass Derived2 : protected Base\n{\npublic:\n    void fun2()\n    {\n        a = 1;\n        b = 2;\n        //c = 3;//永不可见\n    }\n    Derived2()\n    {\n        cout << \"Derived2() is called\" << endl;\n    }\n    ~Derived2()\n    {\n        cout << \"~Derived2() is called\" << endl;\n    }\n};\n\n//----------------私有派生类 Derived3-----------------\nclass Derived3 : private Base\n{\npublic:\n    void fun3()\n    {\n        a = 1;\n        b = 2;\n        //c = 3;//永不可见\n    }\n    Derived3()\n    {\n        cout << \"Derived3() is called\" << endl;\n    }\n    ~Derived3()\n    {\n        cout << \"~Derived3() is called\" << endl;\n    }\n};\n/*---------------------主函数------------------------*/\nint main()\n{\n    //1. 派生类全盘接收基类的自身成员(不含静态成员)\n    cout << \"sizeof(Base)     = \" << sizeof(Base) << endl;\n    cout << \"sizeof(Derived1) = \" << sizeof(Derived1) << endl;\n    cout << \"sizeof(Derived2) = \" << sizeof(Derived2) << endl;\n    cout << \"sizeof(Derived3) = \" << sizeof(Derived3) << endl;\n    cout << \"--------------------------\" << endl;\n    //2. 探索三种继承方式下,继承的数据在类外被访问的情况\n    Derived1 obj1;\n    cout << \"--------------------------\" << endl;\n    Derived2 obj2;\n    cout << \"--------------------------\" << endl;\n    Derived3 obj3;\n    cout << \"--------------------------\" << endl;\n\n    //------public继承时,从类外访问从基类继承的数据---------\n    obj1.a = 1; //正确: 类内可访问,类外可访问    (public属性)\n    obj1.b = 1; //错误: 类内可访问,类外不可访问  (protected属性)\n    obj1.c = 1; //错误: 永不可见\n\n    //------protected继承时,从类外访问从基类继承的数据------\n    obj2.a = 1; //错误: 类内可访问,类外不可访问(protected属性)\n    obj2.b = 1; //错误: 类内可访问,类外不可访问(protected属性)\n    obj2.c = 1; //错误: 永不可见\n\n    //-----private继承时,类外访问从基类继承的数据----------\n    obj3.a = 1; //错误: 类内可访问,类外不可访问(private属性)\n    obj3.b = 1; //错误: 类内可访问,类外不可访问(private属性)\n    obj3.c = 1; //错误: 永不可见\n\n    return 0;\n}"
+    }
+   ],
+   "difficulty": 2,
+   "knowledge": "继承与派生",
+   "explanation": "本题综合考查「继承与派生」。先设计类的数据成员与对外接口，再实现构造、析构与核心成员函数，最后在 main 中构造对象并验证。",
+   "extension": "用箭头图画出基类与派生类关系，并标注 public/protected/private 继承后的访问属性。"
+  },
+  {
+   "id": "p27",
+   "part": "program",
+   "type": "program",
+   "number": 27,
+   "stem": "C++定义一个类Location，采用数据成员x，y表示该类对象在二维坐标系中的坐标位置，用函数成员move移动对象的坐标位置，然后，以Location为基类,派生出点类Point,在利用点类派生出圆圈类Circle,定义点类和圆圈类相应的move函数和draw函数(自由定义)。主函数定义各类对象并测试各成员函数的功能。",
+   "hint": "lstlisting /*--------------------------------------------------- ** 功能 : 同名冲突与赋值兼容性的考察 ** 作者 : tsingke -------…",
+   "code": [
+    {
+     "name": "参考代码 1.cpp",
+     "lang": "cpp",
+     "content": "\t\n/*---------------------------------------------------\n** 功能 : 同名冲突与赋值兼容性的考察 \n** 作者 : tsingke\n----------------------------------------------------*/\n#include <iostream>\nusing namespace std;\n//----------------定义基类Location-----------------\nclass Location\n{\nprotected:\n    double x, y;\n\npublic:\n    Location(int _x = 0, int _y = 0) : x(_x), y(_y)\n    {\n        cout << \"Location() \" << endl;\n    }\n    ~Location()\n    {\n        cout << \"~Location() \" << endl;\n    }\n    void move()\n    {\n        cout << \"Location-move()\" << endl;\n    }\n};\n//---------------公有派生类Point-----------------\nclass Point : public Location\n{\npublic:\n    Point(int _x = 1, int _y = 1) : Location(_x, _y)\n    {\n        cout << \"Point() \" << endl;\n    }\n    ~Point()\n    {\n        cout << \"~Point() \" << endl;\n    }\n    void move()\n    {\n        cout << \"Point-move()\" << endl;\n    }\n};\n\n//----------------公有派生类Circle------------------\nclass Cirecle : public Point\n{\nprivate:\n    double r;\n\npublic:\n    Cirecle(int _r = 1, int _x = 2, int _y = 2) : Point(_x, _y)\n    {\n        r = _r;\n        cout << \"Cirecle() \" << endl;\n    }\n    ~Cirecle()\n    {\n        cout << \"~Cirecle() \" << endl;\n    }\n    void move()\n    {\n        cout << \"circle-move()\" << endl;\n    }\n    void draw(int x, int y)\n    {\n        cout << \"draw circle: (x-\" << x << \")^2 + (y-\" << y << \")^2 = \" << r * r << endl;\n    }\n};\n\n/*-------------------主函数--------------------*/\nint main()\n{\n    //---------- 1. 对象调用自己的函数--------------\n    Location A; //构函调用: Location\n    A.move();\n    cout << \"--------------------\" << endl;\n    Point B; //构函调用次序: Location--Point，析构反之\n    B.move();\n    cout << \"--------------------\" << endl;\n    Cirecle C; //构函调用次序: Location--Point---Circle，析构反之\n    C.move();  //同名覆盖(子类覆盖父类)\n    cout << \"--------------------\" << endl;\n    //---------- 2. 访问继承到的同名函数--------------\n    C.Point::move();    //域解析访问被覆盖函数\n    C.Location::move(); //域解析访问被覆盖函数\n    cout << \"--------------------\" << endl;\n    //---------- 3. 赋值兼容性（左基 = 右派）---------\n    A = B;            //赋值兼容1： 基对象 = 派对象\n    Location *p = &B; //赋值兼容2： 基指针-->派对象\n    Location &r = C;  //赋值兼容3： 基引用---派对象\n\n    p->move(); // 访问的都是基类中的move函数\n    r.move();  // 访问的都是基类中的move函数\n\n    return 0;\n}\n\t"
+    }
+   ],
+   "given": [],
+   "difficulty": 3,
+   "knowledge": "继承与派生",
+   "explanation": "本题综合考查「继承与派生」。先设计类的数据成员与对外接口，再实现构造、析构与核心成员函数，最后在 main 中构造对象并验证。",
+   "extension": "用箭头图画出基类与派生类关系，并标注 public/protected/private 继承后的访问属性。"
+  },
+  {
+   "id": "p28",
+   "part": "program",
+   "type": "program",
+   "number": 28,
+   "stem": "请设计一个三角形类Triangle, 该类内包含三角形三条边长,且为本类的私有的数据成员(double a, b,c;), 类内对外提供如下的函数接口: 有参(含默认值)构造函数, 拷贝构造函数, 面积计算函数area(), 周长计算函数circulate() , 此外也包含3个运算符重载函数, 其中一个重载运算符函数\"operator+()\",实现求两个三角形类对象的面积之和; 另一个是赋值运算符函数\"operator=()\", 实现三角形类对象之间的赋值,第三个是输出运算符函数\"operator<<\",实现输出三角形对象基本信息的功能。 请根据上述要求设计并实现这个三角形类, 然后通过该类探索回答下面三个问题: itemize 分析运算符重载的两种类型的区别与联系. 分析拷贝构造函数和赋值重载函数之间的联系与区别. 分析运算符重载的本质和意义 itemize",
+   "hint": "lstlisting /*--------------------------------------------------- ** 功能 : 三角形类综合设计-运算符重载考察 ** 作者 : tsingke ----…",
+   "code": [
+    {
+     "name": "参考代码 1.cpp",
+     "lang": "cpp",
+     "content": "\t\n/*---------------------------------------------------\n** 功能 : 三角形类综合设计-运算符重载考察  \n** 作者 : tsingke\n----------------------------------------------------*/\n#include <iostream>\nusing namespace std;\n//--------------定义三角形类Triangle----------------\nclass Triangle\n{\nprivate:\n    double a, b, c;\n\npublic:\n    //----------- 1. 三构一析-----------------\n    //无参构造函数\n    Triangle()\n    {\n    }\n    //有参构造函数: 自力更生,需要什么传什么\n    Triangle(int a, int b, int c)\n    {\n        this->a = a;\n        this->b = b;\n        this->c = c;\n        //★★★验证是否构成三角形★★★\n        while ((a + b <= c) || (a + c <= b) || (b + c <= a))\n        {\n            cout << \"请重新输入三角形边长：\";\n            cin >> a >> b >> c;\n        }\n    }\n    //拷贝构造函数:拿来主义,老对象初始化新对象\n    Triangle(const Triangle &other)\n    {\n        this->a = other.a;\n        this->b = other.b;\n        this->c = other.c;\n    }\n    ~Triangle()\n    {\n    }\n    //------------★ 2. 普通函数★----------------\n    //周长\n    double perimeter()\n    {\n        return a + b + c;\n    }\n    //面积\n    double area()\n    {\n        double p = 0.5 * perimeter();\n        double s = sqrt(p * (p - a) * (p - b) * (p - c));\n        return s;\n    }\n    //------★★ 3. 运算符重载函数(针对对象)★★----------\n    //a.★成员函数重载加法运算符,  第一参数调用这个函数+的对象,即this指向的对象\n    double operator+(Triangle &r) //重载对象加法,返回对象面积\n    {\n        double sum = 0.0;\n        //计算对象的面积之和\n        sum = this->area() + r.area();\n        return sum;\n    }\n    //b.成员函数重载赋值运算符,  第一参数调用这个函数=的对象,即this指向的对象\n    Triangle &operator=(Triangle &r)\n    {\n        //批量赋值操作\n        this->a = r.a;\n        this->b = r.b;\n        this->c = r.c;\n        return *this;\n    }\n    /**c.友元函数形式重载输出运算符<<, 函数<<的第一操作符是流对象,非三角形类对象,所以无法在类内重载,只能在类外以友元函数重载深入理解:我们要通过cout输出三角形对象A, <<的操作数分别为cout和A,cout不是本类对象,因此,无法类内重载<<运算符,只能以友元函数重载, 第一操作数让位给ostream输出流对象cout,进而函数的返回类型也为ostream**/\n    friend ostream &operator<<(ostream &out, Triangle &t);\n};\n//------------类外定义友元函数-----------------\nostream &operator<<(ostream &out, Triangle &t)\n{\n    //批量输出(这里不能用cout,因为cout已经在导入的std空间里包含了,只能起其他名字,如out,outs等)\n    out << \"边长为: \" << t.a << \" \" << t.b << \" \" << t.c << endl;\n    out << \"周长为:\" << t.perimeter() << endl;\n    out << \"面积为:\" << t.area() << endl;\n\n    return out;\n}\n/*----------------------主函数---------------------------*/\nint main()\n{\n    //1. 生成三角形类的三个对象,自动调用相匹配的构造函数\n    Triangle A(3, 4, 5); //调用有参构造函数:初始化对象A的三条边长\n    Triangle B = A;      //调用拷贝构造函数: 完成\"老对象\"对\"新对象\"赋值操作\n    Triangle C;          //调用无参构造函数\n    C = B;               //调用重载的赋值运算符=: 完成\"老对象\"和\"老对象\"间的批量赋值操作\n\n    //2. 调用重载的+法运算符,返回两个对象的面积之和★.\n    double sum = A + B; // 等价于: A.operator+(B);对象A自动充当第一操作数.\n    cout << \"对象面积之和: A + B = \" << sum << endl;\n\n    //3. 调用输出重载运算符<<, 批量输出三角形对象内的信息\n    cout << \"------------\" << endl;\n    cout << A;\n    cout << \"------------\" << endl;\n    cout << B;\n    cout << \"------------\" << endl;\n    cout << C;\n\n    return 0;\n}\n\t"
+    }
+   ],
+   "given": [],
+   "difficulty": 3,
+   "knowledge": "运算符重载",
+   "explanation": "本题综合考查「运算符重载」。先设计类的数据成员与对外接口，再实现构造、析构与核心成员函数，最后在 main 中构造对象并验证。",
+   "extension": "优先用成员函数重载赋值、下标等运算符，用友元函数重载需要对称处理的运算符。"
+  },
+  {
+   "id": "p29",
+   "part": "program",
+   "type": "program",
+   "number": 29,
+   "stem": "请基于 C++ 自定义一个模拟整型数组的类 MyArray，通过该类实现对一段连续动态存储空间的创建、管理与运算等操作。类内的私有数据成员包括：数组指针 int *p; 数组元素个数 int N; 该 MyArray 类对外提供公共访问接口功能（成员函数）包括：默认构造函数（创建空数组或指定默认容量）MyArray()；带有默认参数值的构造函数 MyArray(⋯))，如指定数组长度，动态分配数组空间拷贝构造函数 MyArray(const MyArray& ),从已有数组对象完成新对象的初始化，要求进行深拷贝，避免指针悬空或重复释放；析构函数 MyArray()释放动态分配的数组空间，确保无内存泄漏；成员函数重载赋值运算符=，实现两个数组对象之间的赋值；友元函数方式重载运算符++（前++和后++），实现数组对象元素的自加功能；友元函数方式重载输入运算符>>、和输出运算符<<，实现对数组对象的输入和输出功能。",
+   "hint": "lstlisting #include <iostream> using namespace std; class MyArray private: int *p; int N; public: // 默认构造函数：创建…",
+   "code": [
+    {
+     "name": "参考代码 1.cpp",
+     "lang": "cpp",
+     "content": "#include <iostream>\nusing namespace std;\nclass MyArray\n{\nprivate:\n    int *p;\n    int N;\n\npublic:\n    // 默认构造函数：创建空数组对象\n    MyArray()\n    {\n        N = 0;\n        p = nullptr;\n    }\n    // 带参数构造函数：根据给定长度动态分配数组空间并初始化\n    MyArray(int n)\n    {\n        N = n;\n        if (N > 0)\n        {\n            p = new int[N];\n            for (int i = 0; i < N; i++)\n                p[i] = 0;\n        }\n        else\n        {\n            p = nullptr;\n        }\n    }\n    // 拷贝构造函数：实现深拷贝，用已有对象初始化新对象\n    MyArray(const MyArray &other)\n    {\n        N = other.N;\n        if (N > 0)\n        {\n            p = new int[N];\n            for (int i = 0; i < N; i++)\n                p[i] = other.p[i];\n        }\n        else\n        {\n            p = nullptr;\n        }\n    }\n    // 析构函数：释放动态分配的数组空间\n    ~MyArray()\n    {\n        delete[] p;\n        p = nullptr;\n        N = 0;\n    }\n    // 赋值运算符重载：实现两个数组对象之间的赋值操作\n    MyArray &operator=(const MyArray &other)\n    {\n        if (this != &other)\n        {\n            delete[] p;\n            N = other.N;\n            if (N > 0)\n            {\n                p = new int[N];\n                for (int i = 0; i < N; i++)\n                    p[i] = other.p[i];\n            }\n            else\n            {\n                p = nullptr;\n            }\n        }\n        return *this;\n    }\n    // 前置++运算符重载：对数组中所有元素进行自加\n    friend MyArray &operator++(MyArray &arr)\n    {\n        for (int i = 0; i < arr.N; i++)\n            arr.p[i]++;\n        return arr;\n    }\n    // 后置++运算符重载：先返回原值，再对数组元素自加\n    friend MyArray operator++(MyArray &arr, int)\n    {\n        MyArray temp(arr);\n        for (int i = 0; i < arr.N; i++)\n            arr.p[i]++;\n        return temp;\n    }\n    // 输入运算符重载：从输入流中依次读入数组元素\n    friend istream &operator>>(istream &is, MyArray &arr)\n    {\n        for (int i = 0; i < arr.N; i++)\n            is >> arr.p[i];\n        return is;\n    }\n    // 输出运算符重载：以统一格式输出数组对象内容\n    friend ostream &operator<<(ostream &os, const MyArray &arr)\n    {\n        os << \"[\";\n        for (int i = 0; i < arr.N; i++)\n        {\n            os << arr.p[i];\n            if (i != arr.N - 1)\n                os << \" \";\n        }\n        os << \"]\";\n        return os;\n    }\n    // 获取数组中元素的个数\n    int size() const\n    {\n        return N;\n    }\n    // 下标运算符重载：支持通过下标方式访问数组元素\n    int &operator[](int index)\n    {\n        return p[index];\n    }\n};\nint main()\n{\n    // 创建指定长度的数组对象并初始化\n    MyArray a(5);\n    for (int i = 0; i < a.size(); i++)\n        a[i] = i + 1;\n    cout << \"a=\" << a << endl;\n    // 使用拷贝构造函数创建新对象\n    MyArray b = a;\n    cout << \"b=\" << b << endl;\n    // 测试前置++运算符\n    ++a;\n    cout << \"++a=\" << a << endl;\n    // 测试后置++运算符\n    b++;\n    cout << \"b++=\" << b << endl;\n    // 测试赋值运算符\n    MyArray c;\n    c = a;\n    cout << \"c=\" << c << endl;\n    return 0;\n}\n\t\t"
+    }
+   ],
+   "given": [
+    {
+     "name": "题目代码 1.cpp",
+     "lang": "cpp",
+     "content": "#include <iostream>\nusing namespace std;\nclass MyArray\n{\nprivate:\n    int *p;\n    int N;\n\npublic:\n    // 默认构造函数：创建空数组对象\n    MyArray()\n    {\n        N = 0;\n        p = nullptr;\n    }\n    // 带参数构造函数：根据给定长度动态分配数组空间并初始化\n    MyArray(int n)\n    {\n        N = n;\n        if (N > 0)\n        {\n            p = new int[N];\n            for (int i = 0; i < N; i++)\n                p[i] = 0;\n        }\n        else\n        {\n            p = nullptr;\n        }\n    }\n    // 拷贝构造函数：实现深拷贝，用已有对象初始化新对象\n    MyArray(const MyArray &other)\n    {\n        N = other.N;\n        if (N > 0)\n        {\n            p = new int[N];\n            for (int i = 0; i < N; i++)\n                p[i] = other.p[i];\n        }\n        else\n        {\n            p = nullptr;\n        }\n    }\n    // 析构函数：释放动态分配的数组空间\n    ~MyArray()\n    {\n        delete[] p;\n        p = nullptr;\n        N = 0;\n    }\n    // 赋值运算符重载：实现两个数组对象之间的赋值操作\n    MyArray &operator=(const MyArray &other)\n    {\n        if (this != &other)\n        {\n            delete[] p;\n            N = other.N;\n            if (N > 0)\n            {\n                p = new int[N];\n                for (int i = 0; i < N; i++)\n                    p[i] = other.p[i];\n            }\n            else\n            {\n                p = nullptr;\n            }\n        }\n        return *this;\n    }\n    // 前置++运算符重载：对数组中所有元素进行自加\n    friend MyArray &operator++(MyArray &arr)\n    {\n        for (int i = 0; i < arr.N; i++)\n            arr.p[i]++;\n        return arr;\n    }\n    // 后置++运算符重载：先返回原值，再对数组元素自加\n    friend MyArray operator++(MyArray &arr, int)\n    {\n        MyArray temp(arr);\n        for (int i = 0; i < arr.N; i++)\n            arr.p[i]++;\n        return temp;\n    }\n    // 输入运算符重载：从输入流中依次读入数组元素\n    friend istream &operator>>(istream &is, MyArray &arr)\n    {\n        for (int i = 0; i < arr.N; i++)\n            is >> arr.p[i];\n        return is;\n    }\n    // 输出运算符重载：以统一格式输出数组对象内容\n    friend ostream &operator<<(ostream &os, const MyArray &arr)\n    {\n        os << \"[\";\n        for (int i = 0; i < arr.N; i++)\n        {\n            os << arr.p[i];\n            if (i != arr.N - 1)\n                os << \" \";\n        }\n        os << \"]\";\n        return os;\n    }\n    // 获取数组中元素的个数\n    int size() const\n    {\n        return N;\n    }\n    // 下标运算符重载：支持通过下标方式访问数组元素\n    int &operator[](int index)\n    {\n        return p[index];\n    }\n};\nint main()\n{\n    // 创建指定长度的数组对象并初始化\n    MyArray a(5);\n    for (int i = 0; i < a.size(); i++)\n        a[i] = i + 1;\n    cout << \"a=\" << a << endl;\n    // 使用拷贝构造函数创建新对象\n    MyArray b = a;\n    cout << \"b=\" << b << endl;\n    // 测试前置++运算符\n    ++a;\n    cout << \"++a=\" << a << endl;\n    // 测试后置++运算符\n    b++;\n    cout << \"b++=\" << b << endl;\n    // 测试赋值运算符\n    MyArray c;\n    c = a;\n    cout << \"c=\" << c << endl;\n    return 0;\n}\n\t\t"
+    }
+   ],
+   "difficulty": 3,
+   "knowledge": "函数重载",
+   "explanation": "本题综合考查「函数重载」。先设计类的数据成员与对外接口，再实现构造、析构与核心成员函数，最后在 main 中构造对象并验证。",
+   "extension": "重载只看参数个数、类型和顺序，返回值类型不能作为重载依据。"
+  },
+  {
+   "id": "p30",
+   "part": "program",
+   "type": "program",
+   "number": 30,
+   "stem": "请设计一个抽象基类Shape（图形类），该抽象类包含计算图形面积的成员函数virtual double area()=0和虚析构函数。请结合类的继承特性，分别生成基类Shape的两个直接派生类：Circle类（圆形类）和Triangle类（三角形类）。要求：1. 完整定义各派生类的构造函数，实现派生类对象的初始化; 2. 在各派生类内重新实现面积计算函数area(); 3. 在Circle类和Triangle类内分别重载加法运算符函数“+”，通过该运算符函数实现计算两个同类对象的面积之和的功能。4. 在程序主函数main()内建立各派生类对象，并通过类的动态多态特性输出各图形对象的面积。",
+   "hint": "lstlisting #include <iostream> #include <cmath> using namespace std; // 抽象类 Shape，定义一个纯虚函数 area() 用于计算面积 class…",
+   "code": [
+    {
+     "name": "参考代码 1.cpp",
+     "lang": "cpp",
+     "content": "#include <iostream>\n#include <cmath>\nusing namespace std;\n// 抽象类 Shape，定义一个纯虚函数 area() 用于计算面积\nclass Shape\n{\npublic:\n    virtual double area() const = 0; // 纯虚函数，计算图形面积\n    virtual ~Shape()\n    {\n    } // 虚析构函数，确保正确销毁派生类对象\n    //（涉及到动态多态，就带上虚析构函数）\n};\n//-------------------------------------\n// Circle 类，公有派生自 Shape 类，表示圆形\nclass Circle : public Shape\n{\nprivate:\n    double radius; // 圆的半径\npublic:\n    // 构造函数：初始化半径\n    Circle(double r) : radius(r)\n    {\n    }\n\n    // 重写实现 area() 函数，计算圆的面积\n    double area() const\n    {\n        return 3.14 * radius * radius;\n    }\n\n    // 重载加法运算符，用于计算两个圆的面积之和\n    double operator+(const Circle &other)\n    {\n        return this->area() + other.area();\n    }\n};\n//-------------------------------------\n// Triangle 类，公有派生自 Shape 类，表示三角形\nclass Triangle : public Shape\n{\nprivate:\n    double a, b, c;\n\npublic:\n    // 构造函数：初始化三条边\n    Triangle(double oa, double ob, double oc)\n    {\n        a = oa;\n        b = ob;\n        c = oc;\n    }\n\n    // 重写实现 area() 函数，计算三角形的面积\n    double area() const\n    {\n        double p = 0.5 * (a + b + c);\n        return sqrt(p * (p - a) * (p - b) * (p - c));\n    }\n\n    // 重载加法运算符，用于计算两个三角形的面积之和\n    double operator+(const Triangle &other) const\n    {\n        return this->area() + other.area();\n    }\n};\n\n// 主函数\nint main()\n{\n    // 创建 Circle 对象\n    Circle circle1(5.0);\n    Circle circle2(3.0);\n\n    // 创建 Triangle 对象\n    Triangle triangle1(3.0, 4.0, 5.0);\n    Triangle triangle2(6.0, 7.0, 8.0);\n\n    // 动态多态，使用基类指针指向派生类对象（指哪打哪！）\n    Shape *shapes[4]; // 定义基类指针数组，数组里存放了4个指针（务必掌握使用！）\n    shapes[0] = &circle1;\n    shapes[1] = &circle2;\n\n    shapes[2] = &triangle1;\n    shapes[3] = &triangle2;\n\n    // 输出各个图形的面积\n    for (int i = 0; i < 4; ++i)\n    {\n        cout << \"图形 \" << i + 1 << \" 面积为: \" << shapes[i]->area() << endl; //多态语句\n    }\n\n    // 使用重载的加法运算符计算两个圆的面积之和\n    cout << \"circle1+circle2 =  \" << circle1 + circle2 << endl;\n\n    // 使用重载的加法运算符计算两个三角形的面积之和\n    cout << \"triangle1 + triangle2 =  \" << triangle1 + triangle2 << endl;\n    return 0;\n}\n\t"
+    }
+   ],
+   "given": [],
+   "difficulty": 2,
+   "knowledge": "抽象类与纯虚函数",
+   "explanation": "本题综合考查「抽象类与纯虚函数」。先设计类的数据成员与对外接口，再实现构造、析构与核心成员函数，最后在 main 中构造对象并验证。",
+   "extension": "抽象类不能实例化，但它可以定义统一接口，让派生类实现具体行为。"
+  },
+  {
+   "id": "p31",
+   "part": "program",
+   "type": "program",
+   "number": 31,
+   "stem": "（动态多态故事模拟）： 某个生产队里有个老农叫老王，老王是种菜高手，啥菜都会种植，曾负责生产队里蔬菜的种植。有一天村书记要让老王带领大家发家致富，想让老王给村里示范蔬菜种植技巧。但是老王年事已高，不能再担任蔬菜种植的任务。不过老王有三个能干的儿子，大儿子会种土豆，二儿子会种白菜，三儿子会种萝卜。老王于是指着三个儿子说：“老大，你来负责示范种植土豆；老二，你来负责示范种植白菜；老三，你来负责示范种植萝卜”。三个儿子责无旁贷，每人分别承担起父亲安排的蔬菜种植示范任务。不久村里成了十里八乡的蔬菜种植基地，百姓家家致富，生活红红火火。请采用C++类的动态多态特性设计该场景，实现老王任务分配的过程。",
+   "hint": "lstlisting /* * 动态多态原理演示: 1. 公有继承(子类继承方式) 2. 原型相同(父子类有相同的虚函数) 3. 指哪打哪 (基类指针指向什么对象,就调用什么对象自己的虚函数) */ #include <…",
+   "code": [
+    {
+     "name": "参考代码 1.cpp",
+     "lang": "cpp",
+     "content": "\t\n/*\n* 动态多态原理演示: \n1. 公有继承(子类继承方式)\n2. 原型相同(父子类有相同的虚函数)\n3. 指哪打哪 (基类指针指向什么对象,就调用什么对象自己的虚函数)\n*/\n#include <iostream>\nusing namespace std;\n//---------------定义基类：Father-------------------\nclass Father\n{\nprivate:\npublic:\n    Father() {};                      //构造函数\n    ~Father() {};                     //析构函数\n    virtual void growVegetable() = 0; //纯虚函数（统一接口）\n};\n//-----------定义公有派生类：大儿子Son1--------------\nclass Son1 : public Father\n{\nprivate:\npublic:\n    Son1()\n    {\n    } //构造函数\n    ~Son1()\n    {\n    } //析构函数\n    virtual void growVegetable() //原型相同\n    {\n        cout << \"老大开始种土豆...\" << endl;\n    }\n};\n//-----------定义公有派生类：二儿子Son2--------------\nclass Son2 : public Father\n{\nprivate:\npublic:\n    Son2()\n    {\n    } //构造函数\n    ~Son2()\n    {\n    } //析构函数\n    virtual void growVegetable() //原型相同\n    {\n        cout << \"老二开始种白菜...\" << endl;\n    }\n};\n\n//-----------定义公有派生类：三儿子Son3--------------\nclass Son3 : public Father\n{\nprivate:\npublic:\n    Son3()\n    {\n    } //构造函数\n    ~Son3()\n    {\n    } //析构函数\n    virtual void growVegetable() //原型相同\n    {\n        cout << \"老三开始种萝卜...\" << endl;\n    }\n};\n//全局函数（动态多态函数）\nvoid growVetetableFunc(Father *p)\n{\n    p->growVegetable(); //多态语句，实现指哪打哪\n}\n\n//-----------------主函数----------------------\nint main()\n{\n\n    //1. 定义3个基类指针\n    Father *p1, *p2, *p3;\n    Son1 s1;\n    Son2 s2;\n    Son3 s3;\n\n    //指哪儿\n    p1 = &s1; //基类指针指向大儿子s1\n    p2 = &s2; //基类指针指向二儿子s2\n    p3 = &s3; //基类指针指向三儿子s3\n\n    //打哪儿\n    p1->growVegetable(); //调用大儿子s1家的虚函数，或者 growVetetableFunc(&s1)\n    p2->growVegetable(); //调用二儿子s2家的虚函数，或者 growVetetableFunc(&s2)\n    p3->growVegetable(); //调用三儿子s3家的虚函数，或者 growVetetableFunc(&s3)\n\n    return 0;\n}\n\t"
+    }
+   ],
+   "given": [],
+   "difficulty": 2,
+   "knowledge": "多态性",
+   "explanation": "本题综合考查「多态性」。先设计类的数据成员与对外接口，再实现构造、析构与核心成员函数，最后在 main 中构造对象并验证。",
+   "extension": "用基类指针或引用调用虚函数，观察运行时到底执行哪一个版本的函数。"
+  },
+  {
+   "id": "p32",
+   "part": "program",
+   "type": "program",
+   "number": 32,
+   "stem": "（游戏模拟）请采用C++面向对象中的动态多态特性，设计并模拟一个简单的\"动物争霸赛\"小游戏。程序以抽象基类 Animal 作为统一建模基础，类中应至少定义用于描述动物行为的纯虚函数，如 attack(Animal& opponent)、counter(int damage) 以及用于获取动物基本信息的接口函数 getHP()、isAlive() 和 getName() 等，所有具体动物类型(如狮子、狼、鹿等)均需从该基类派生，并重写上述虚函数。程序通过基类指针数组统一管理不同类型的动物对象，每种动物具有独立的生命值属性，同类动物初始生命值相同，不同类动物初始生命值不同，且动物数量设置体现生态层级特征（如顶层猛兽数量较少，普通动物数量较多）。战斗过程中随机选取两个不同动物对象进行交互，一方通过 attack() 对对手造成伤害，对手通过 counter() 进行反击，生命值根据设定规则动态增减；当动物生命值降为 0 时，应通过 isAlive() 判断并立即将其从对象群体中移除，同时释放其动态分配的内存资源。战斗持续若干轮后，利用 getHP() 统计当前存活动物的生命值情况，输出生命值最高的动物名称及其生命值，作为本次“动物争霸赛”的最终胜者。程序要求正确使用抽象类、虚函数、基类指针和 new / delete 等动态内存管理机制，不得使用 STL 容器，程序结构清晰，逻辑合理。",
+   "hint": "lstlisting #include <iostream> #include <cstdlib> #include <ctime> using namespace std; /* ===================…",
+   "code": [
+    {
+     "name": "参考代码 1.cpp",
+     "lang": "cpp",
+     "content": "#include <iostream>\n#include <cstdlib>\n#include <ctime>\nusing namespace std;\n\n/* ===================== 抽象基类 Animal ===================== */\nclass Animal\n{\nprotected:\n    int hp;\n\npublic:\n    // 构造函数：初始化生命值\n    Animal(int h) : hp(h)\n    {\n    }\n    // 虚析构函数，确保多态删除安全\n    virtual ~Animal()\n    {\n    }\n    // 攻击行为（纯虚函数）\n    virtual void attack(Animal &other) = 0;\n    // 反击行为（纯虚函数）\n    virtual void counter(int damage) = 0;\n    // 获取生命值\n    int getHP() const\n    {\n        return hp;\n    }\n    // 判断是否存活\n    bool isAlive() const\n    {\n        return hp > 0;\n    }\n    // 返回动物名称\n    virtual const char *name() const = 0;\n};\n\n/* ===================== 派生类 Lion ===================== */\nclass Lion : public Animal\n{\npublic:\n    // 狮子初始生命值高\n    Lion() : Animal(120)\n    {\n    }\n    // 攻击：高伤害并吸血\n    void attack(Animal &other)\n    {\n        int damage = 20;\n        other.counter(damage);\n        hp += 5;\n    }\n    // 反击：减半伤害\n    void counter(int damage)\n    {\n        hp -= damage / 2;\n        if (hp < 0)\n            hp = 0;\n    }\n    const char *name() const\n    {\n        return \"Lion\";\n    }\n};\n\n/* ===================== 派生类 Wolf ===================== */\nclass Wolf : public Animal\n{\npublic:\n    // 狼初始生命值中等\n    Wolf() : Animal(80)\n    {\n    }\n    // 攻击：普通伤害，少量回血\n    void attack(Animal &other)\n    {\n        int damage = 15;\n        other.counter(damage);\n        hp += 3;\n    }\n    // 反击：承受完整伤害\n    void counter(int damage)\n    {\n        hp -= damage;\n        if (hp < 0)\n            hp = 0;\n    }\n    const char *name() const\n    {\n        return \"Wolf\";\n    }\n};\n\n/* ===================== 派生类 Deer ===================== */\nclass Deer : public Animal\n{\npublic:\n    // 鹿初始生命值较低\n    Deer() : Animal(60)\n    {\n    }\n    // 攻击：弱攻击\n    void attack(Animal &other)\n    {\n        int damage = 8;\n        other.counter(damage);\n    }\n    // 反击：全额承受\n    void counter(int damage)\n    {\n        hp -= damage;\n        if (hp < 0)\n            hp = 0;\n    }\n    const char *name() const\n    {\n        return \"Deer\";\n    }\n};\n\n/* ===================== 主函数 ===================== */\nint main()\n{\n    srand((unsigned)time(nullptr));\n\n    const int MAX = 20;\n    Animal *animals[MAX];\n    int count = 0;\n\n    // 初始化动物群体\n    for (int i = 0; i < 2; i++)\n        animals[count++] = new Lion();\n    for (int i = 0; i < 4; i++)\n        animals[count++] = new Wolf();\n    for (int i = 0; i < 6; i++)\n        animals[count++] = new Deer();\n\n    // 模拟战斗过程\n    for (int round = 1; round <= 50 && count > 1; round++)\n    {\n        int a = rand() % count;\n        int b = rand() % count;\n        if (a == b)\n            continue;\n\n        animals[a]->attack(*animals[b]);\n        cout << \"第\" << round << \"轮: \" << animals[a]->name()\n             << \" 攻击 \" << animals[b]->name()\n             << \", 剩余生命值: \" << animals[b]->getHP() << endl;\n\n        // 淘汰生命值为 0 的动物\n        for (int i = 0; i < count;)\n        {\n            if (!animals[i]->isAlive())\n            {\n                delete animals[i];\n                for (int j = i; j < count - 1; j++)\n                {\n                    animals[j] = animals[j + 1];\n                }\n                count--;\n            }\n            else\n            {\n                i++;\n            }\n        }\n    }\n\n    // 寻找最终王者\n    Animal *king = animals[0];\n    for (int i = 1; i < count; i++)\n    {\n        if (animals[i]->getHP() > king->getHP())\n        {\n            king = animals[i];\n        }\n    }\n\n    cout << \"本次动物争霸赛王者是：\" << king->name()\n         << \"，生命值：\" << king->getHP() << endl;\n\n    // 释放剩余内存\n    for (int i = 0; i < count; i++)\n    {\n        delete animals[i];\n    }\n    return 0;\n}\n\t"
+    }
+   ],
+   "given": [
+    {
+     "name": "题目代码 1.cpp",
+     "lang": "cpp",
+     "content": "#include <iostream>\n#include <cstdlib>\n#include <ctime>\nusing namespace std;\n\n/* ===================== 抽象基类 Animal ===================== */\nclass Animal\n{\nprotected:\n    int hp;\n\npublic:\n    // 构造函数：初始化生命值\n    Animal(int h) : hp(h)\n    {\n    }\n    // 虚析构函数，确保多态删除安全\n    virtual ~Animal()\n    {\n    }\n    // 攻击行为（纯虚函数）\n    virtual void attack(Animal &other) = 0;\n    // 反击行为（纯虚函数）\n    virtual void counter(int damage) = 0;\n    // 获取生命值\n    int getHP() const\n    {\n        return hp;\n    }\n    // 判断是否存活\n    bool isAlive() const\n    {\n        return hp > 0;\n    }\n    // 返回动物名称\n    virtual const char *name() const = 0;\n};\n\n/* ===================== 派生类 Lion ===================== */\nclass Lion : public Animal\n{\npublic:\n    // 狮子初始生命值高\n    Lion() : Animal(120)\n    {\n    }\n    // 攻击：高伤害并吸血\n    void attack(Animal &other)\n    {\n        int damage = 20;\n        other.counter(damage);\n        hp += 5;\n    }\n    // 反击：减半伤害\n    void counter(int damage)\n    {\n        hp -= damage / 2;\n        if (hp < 0)\n            hp = 0;\n    }\n    const char *name() const\n    {\n        return \"Lion\";\n    }\n};\n\n/* ===================== 派生类 Wolf ===================== */\nclass Wolf : public Animal\n{\npublic:\n    // 狼初始生命值中等\n    Wolf() : Animal(80)\n    {\n    }\n    // 攻击：普通伤害，少量回血\n    void attack(Animal &other)\n    {\n        int damage = 15;\n        other.counter(damage);\n        hp += 3;\n    }\n    // 反击：承受完整伤害\n    void counter(int damage)\n    {\n        hp -= damage;\n        if (hp < 0)\n            hp = 0;\n    }\n    const char *name() const\n    {\n        return \"Wolf\";\n    }\n};\n\n/* ===================== 派生类 Deer ===================== */\nclass Deer : public Animal\n{\npublic:\n    // 鹿初始生命值较低\n    Deer() : Animal(60)\n    {\n    }\n    // 攻击：弱攻击\n    void attack(Animal &other)\n    {\n        int damage = 8;\n        other.counter(damage);\n    }\n    // 反击：全额承受\n    void counter(int damage)\n    {\n        hp -= damage;\n        if (hp < 0)\n            hp = 0;\n    }\n    const char *name() const\n    {\n        return \"Deer\";\n    }\n};\n\n/* ===================== 主函数 ===================== */\nint main()\n{\n    srand((unsigned)time(nullptr));\n\n    const int MAX = 20;\n    Animal *animals[MAX];\n    int count = 0;\n\n    // 初始化动物群体\n    for (int i = 0; i < 2; i++)\n        animals[count++] = new Lion();\n    for (int i = 0; i < 4; i++)\n        animals[count++] = new Wolf();\n    for (int i = 0; i < 6; i++)\n        animals[count++] = new Deer();\n\n    // 模拟战斗过程\n    for (int round = 1; round <= 50 && count > 1; round++)\n    {\n        int a = rand() % count;\n        int b = rand() % count;\n        if (a == b)\n            continue;\n\n        animals[a]->attack(*animals[b]);\n        cout << \"第\" << round << \"轮: \" << animals[a]->name()\n             << \" 攻击 \" << animals[b]->name()\n             << \", 剩余生命值: \" << animals[b]->getHP() << endl;\n\n        // 淘汰生命值为 0 的动物\n        for (int i = 0; i < count;)\n        {\n            if (!animals[i]->isAlive())\n            {\n                delete animals[i];\n                for (int j = i; j < count - 1; j++)\n                {\n                    animals[j] = animals[j + 1];\n                }\n                count--;\n            }\n            else\n            {\n                i++;\n            }\n        }\n    }\n\n    // 寻找最终王者\n    Animal *king = animals[0];\n    for (int i = 1; i < count; i++)\n    {\n        if (animals[i]->getHP() > king->getHP())\n        {\n            king = animals[i];\n        }\n    }\n\n    cout << \"本次动物争霸赛王者是：\" << king->name()\n         << \"，生命值：\" << king->getHP() << endl;\n\n    // 释放剩余内存\n    for (int i = 0; i < count; i++)\n    {\n        delete animals[i];\n    }\n    return 0;\n}\n\t"
+    }
+   ],
+   "difficulty": 3,
+   "knowledge": "虚函数与动态多态",
+   "explanation": "本题综合考查「虚函数与动态多态」。先设计类的数据成员与对外接口，再实现构造、析构与核心成员函数，最后在 main 中构造对象并验证。",
+   "extension": "只有通过基类指针或引用调用虚函数才会发生动态绑定；直接调用对象不会。"
+  },
+  {
+   "id": "p33",
+   "part": "program",
+   "type": "program",
+   "number": 33,
+   "stem": "（科研拓展）课程创新综合实践：C++智能优化算法设计与实现 工程优化问题通常可以转换为函数优化问题，即在函数的可行域内（搜索的范围）搜索到某个可行解，使得函数能够取得最小值（或最大值）。这个函数的可行解就是对应工程优化问题中的最佳参数配置。求解函数最小值的传统方法包括数学求导法，但是该类方法不适于求解那些在可行域内非连续且不可导的函数的最小值。为此，学术界提出了智能随机类优化算法，这些算法通常随机初始化一群个体，然后让所有个体在可行域空间内随机搜索，他们通过彼此合作，信息共享等方式进行迭代搜索，直到找到满足用户需求的解。通过多次循环迭代选出群体中最好的解，该解可以视为问题的最优解。现代随机算法通常可以在较短的迭代步骤内即可求得问题的最佳近似解，甚至完全逼近最优解，大大提高了复杂问题的优化难度，解决了传统数学求导法无法实现的任务。 近年来基于随机优化的算法不断被提出，这些算法有些通过模拟鸟类的群体觅食设计了粒子群优化算法（简称PSO优化算法），有的通过模仿蚂蚁的觅食提出了蚁群优化算法（ACO优化算法），有的通过模拟蜜蜂的觅食行为设计了人工蜂群算法（ABC优化算法），有的则通过模拟物种基因进化过程设计了遗传算法（GA算法），也有的通过模拟蝙蝠，布谷鸟，萤火虫等行为设计了其他仿生类智能优化算法。这些算法很好的解决了函数优化及工程优化问题。请查阅中国知网相关文献资料，运用c++面向对象程序设计方法设计并实现任意一种智能优化算法。 智能优化算法范例：粒子群优化算法（Particle Swarm Optimization） 算法 algorithm[!htbp] PSO粒子群优化算法流程伪代码 psoalgorithm % Input输入 Output输出 迭代次数 T; 种群规模 NP ; 问题维度 D 全局最佳位置向量 x^*(t) t arrow 1 (initialization) 初始化粒子的位置向量 x_i^j=x_min+rand()*(x_max-x_min) 初始化粒子的速度向量 v_i^j=v_min+rand()*(v_max-v_min) ((|f(x(t)^*| ≥ ) or (t≤ T )) i=1 to NP f(x_i(t)) arrow 计算粒子的适应度数值 (x_i(t)) 更新粒子i的局部最优位置 pbest_i(t) 更新种群全局最优位置 gbest(t) i=1 to NP j=1 to D 更新粒子的速度向量V_i(t)和位置向量X_i(t)： v_i^j(t) arrow v_i^j(t) + c_1r_1*(P_i^j(t) - x_i^j(t))+c_2r_2*(G^j(t)- x_i^j(t) ) x_i^j(t) arrow x_i^j(t) + v_i^j(t) t arrow t+1 x^*(t) algorithm",
+   "hint": "定义PSO类： PSO.h 文件 lstlisting #ifndef _PSO_H_ #define _PSO_H_ const int DIMENSION = 30; //函数优化的维度(自变量个数),可以是10维,…",
+   "code": [
+    {
+     "name": "参考代码 1.cpp",
+     "lang": "cpp",
+     "content": "\t\n#ifndef _PSO_H_\n#define _PSO_H_\n\nconst int DIMENSION = 30; //函数优化的维度(自变量个数),可以是10维,20维,30维度,...100维\n\n/*---------定义PSO类（类的对象就是一个粒子个体）-----------*/\nclass PSO\n{\n    //------------------PSO类数据成员---------------\nprivate:\n    //1.粒子个体信息\n    double x[DIMENSION]; //粒子位置向量\n    double v[DIMENSION]; //粒子速度向量\n    double fitness;      //粒子适应度数值\n    //2.粒子局部最优信息\n    double pbestx[DIMENSION]; //粒子局部最优位置\n    double pbestfitness;      //粒子局部最优适应度数值\n    //3.粒子群全局最优信息(共享信息)\n    static double gbestx[DIMENSION]; //全局最优位置\n    static double gbestFintness;     //全局最优适应度值\n\n    //------------------PSO类函数成员---------------\npublic:     //粒子个体的行为信息`\n    PSO();  //构造函数\n    ~PSO(); //析构函数\n\n    //普通函数(获取粒子个体的相关信息)\n    double *getX();            //获得粒子的位置向量\n    double *getV();            //获得粒子的速度向量\n    double &getFitness();      //获得粒子的适应度\n    double *getPbestX();       //获得粒子的局部最优位置向量\n    double &getPbestFitness(); //获得粒子的局部最优适应度数值\n    //普通函数:初始化位置和速度向量\n    void initi(double xmin, double xmax, double vmin, double vmax); //在搜索范围内初始化当前粒子的个体位置和速度向量\n    //普通函数:计算粒子的适应度(待优化的函数的值)\n    double computeFitness(double x[], int dim);\n    //普通函数:更新子局部最优和全局最优信息\n    void updatePbestX(); //更新粒子个体局部最优位置\n    void updateGbestX(); //更新粒子群体的全局最优位置\n\n    //普通函数:更新粒子的速度和位置向量-生成新的位置\n    void updateV(int iter);\n    void updateX(int iter);\n\n    //-----------------------------------------------------\n    //静态函数:获取全局最佳粒子信息\n    static double *getGbestX();       //获得全局最佳位置向量\n    static double &getGbestFitness(); //获得全局最佳适应度数值\n\n    //静态函数:输出全局最佳粒子信息\n    static void printGbestX();\n    static void printGbestFitness();\n};\n#endif\n\t"
+    },
+    {
+     "name": "参考代码 2.cpp",
+     "lang": "cpp",
+     "content": "\t\n\n#include <iostream>\n#include <cmath>\n#include <cstdlib>\n#include \"PSO.h\"\n#include \"function.h\"\nusing namespace std;\n\n//初始化类中的静态数据成员\ndouble PSO::gbestx[DIMENSION] = {0.0};    //全局最优位置初始化\ndouble PSO::gbestFintness = pow(2, 1024); //全局最优适应度值初始化,一个较大的值\n\n//外部全局变量导入本文件,以供使用\nextern int MAX_ITER;\nextern double xmax;\nextern double xmin;\nextern double vmax;\nextern double vmin;\n//--------------------PSO类内成员函数定义-----------------------------\nPSO::PSO()\n{\n    //cout << \"调用构造函数完成初始化\" << endl;\n}\nPSO::~PSO()\n{\n    //cout << \"调用析构函数完成对象释放\" << endl;\n}\ndouble *PSO::getX()\n{\n    return x; //返回位置首地址\n}\ndouble *PSO::getV()\n{\n    return v;\n}\ndouble &PSO::getFitness()\n{\n    return fitness;\n}\ndouble *PSO::getPbestX()\n{\n    return pbestx;\n}\ndouble &PSO::getPbestFitness()\n{\n    return pbestfitness;\n}\nvoid PSO::initi(double xmin, double xmax, double vmin, double vmax)\n{\n    //初始化粒子个体的位置和速度\n    for (int i = 0; i < DIMENSION; i++)\n    {\n        x[i] = xmin + (rand() / (32767 + 1.0)) * (xmax - xmin);\n        v[i] = vmin + (rand() / (32767 + 1.0)) * (vmax - vmin);\n    }\n    //计算当前粒子最初的适应度\n    fitness = computeFitness(x, DIMENSION);\n\n    //初始化粒子最初的局部最优位置和适应度\n    for (int i = 0; i < DIMENSION; i++)\n    {\n        pbestx[i] = x[i];\n    }\n    pbestfitness = fitness;\n}\n//适应度:某个函数f的数值(计算结果越小说明对应的解越好)\ndouble PSO::computeFitness(double x[], int dim)\n{\n    fitness = sphere(x, dim); //函数Sphere作为测试函数,其他函数自行测试\n    //fitness = Rosenbrock(x, DIMENSION);//函数Rosenbrock作为测试函数\n    //fitness = Ackley(x, DIMENSION);\n    //fitness = Griewanks(x, DIMENSION);\n    return fitness;\n}\n//更新局部最优位置\nvoid PSO::updatePbestX()\n{\n    if (fitness < pbestfitness)\n    {\n        pbestfitness = fitness;\n        for (int i = 0; i < DIMENSION; i++)\n        {\n            pbestx[i] = x[i];\n        }\n    }\n}\n//更新全局最优位置\nvoid PSO::updateGbestX()\n{\n    if (pbestfitness <= gbestFintness)\n    {\n        gbestFintness = pbestfitness;\n\n        for (int i = 0; i < DIMENSION; i++)\n        {\n            gbestx[i] = pbestx[i];\n        }\n    }\n    else\n        ;\n}\nvoid PSO::updateV(int iter)\n{\n    //更新公式参数\n    double w = 0.9 - 0.5 * iter / MAX_ITER;\n    double c1 = 2.0;\n    double c2 = 2.0;\n\n    //注意r1,r2是随机生成的小数,需要将其放在for内,每次都产生新的随机数,随机性越高,求解精度越高\n    for (int i = 0; i < DIMENSION; i++)\n    {\n        v[i] = w * v[i] + c1 * rand() / (32767 + 1.0) * (pbestx[i] - x[i]) + c2 * rand() / (32767 + 1.0) * (gbestx[i] - x[i]);\n\n        //速度越界判断\n        if (v[i] <= vmin || v[i] >= vmax)\n        {\n            v[i] = (vmax - vmin) * rand() / (32767 + 1.0);\n        }\n        else\n            continue;\n    }\n}\nvoid PSO::updateX(int iter)\n{\n    for (int i = 0; i < DIMENSION; i++)\n    {\n        x[i] = x[i] + v[i];\n        //位置越界判断\n        if (x[i] <= xmin || x[i] >= xmax)\n        {\n            x[i] = xmin + (xmax - xmin) * double(rand() / RAND_MAX);\n        }\n        else\n            continue;\n    }\n}\n//-----------------静态函数的定义-------------------\ndouble *PSO::getGbestX()\n{\n    return gbestx;\n}\ndouble &PSO::getGbestFitness()\n{\n    return gbestFintness;\n}\nvoid PSO::printGbestX()\n{\n    cout << endl\n         << \"输出当前最好的解:\" << endl\n         << endl;\n\n    for (int dim = 0; dim < DIMENSION; dim++)\n    {\n        cout << \"gbestX[\" << dim << \"] = \" << gbestx[dim] << endl;\n    }\n    cout << endl;\n}\nvoid PSO::printGbestFitness()\n{\n    cout << \"全局最优解的精度: \" << gbestFintness << endl;\n    cout << endl;\n}"
+    },
+    {
+     "name": "参考代码 3.cpp",
+     "lang": "cpp",
+     "content": "\t\n/*---------------------------------------------------\n** 功能 : 粒子群优化算法演示\n** 作者 : tsingke\n----------------------------------------------------*/\n#include <iostream>\n#include <cstdlib>\n#include <cmath>\n#include <ctime>\n#include \"PSO.h\"\n#include \"function.h\"\nusing namespace std;\n\n//算法迭代参数设置\nint POPSIZE = 40;         //种群个体数目\nint MAX_ITER = 7500;      //迭代次数\ndouble accuracy = 1e-100; //搜索精度,误差精度\n\n//搜索范围设置(位置范围,速度范围)\ndouble xmax = 10;\ndouble xmin = -10;\ndouble vmax = 10;\ndouble vmin = -10;\nbool success = 0;\n/*-------------主函数--------------*/\nint main()\n{\n    srand((unsigned)time(NULL)); //产生伪随机数种子\n    //1. 在堆上生成PSO类的对象数组,即粒子种群,共POPSIZE个个体\n    PSO *swarm = new PSO[POPSIZE];\n    //2. 初始化粒子群内所有粒子个体的信息(位置,速度,..等)\n    for (int i = 0; i < POPSIZE; i++)\n    {\n        swarm[i].initi(xmin, xmax, vmin, vmax);\n    }\n    //3. 循环迭代-搜索目标函数的全局最优解\n    cout << \"---------------算法开始迭代-------------------\" << endl;\n    for (int iter = 0; iter < MAX_ITER; iter++)\n    {\n        for (int id = 0; id < POPSIZE; id++)\n        {\n            swarm[id].updatePbestX();                              //更新个体局部最优位置\n            swarm[id].updateGbestX();                              //更新群体全局最优位置\n            swarm[id].updateV(iter);                               //更新个体速度\n            swarm[id].updateX(iter);                               //更新个体位置\n            swarm[id].computeFitness(swarm[id].getX(), DIMENSION); //计算个体适应度\n        }\n        //判断是否达到要求\n        if (PSO::getGbestFitness() <= accuracy) //达到设定的精度,中途输出结果,并停止后续迭代\n        {\n            cout << \"搜索到符合精度的解(如下),算法停止搜索\" << endl;\n            PSO::printGbestX();       //输出全局最优解向量\n            PSO::printGbestFitness(); //输出全局最优解的精度\n            success = 1;\n            break; //跳出循环,停止迭代\n        }\n        cout << \"迭代到第\" << iter << \"代, 本代最佳适应度数值= \" << PSO::getGbestFitness() << endl;\n    }\n    //4. 输出实验结果(未达到设定精度,依然输出结果)\n    if (success == 0)\n    {\n        PSO::printGbestX();       //输出全局最优解向量\n        PSO::printGbestFitness(); //输出搜索精度\n    }\n    //5. 释放申请的堆上的动态存储空间\n    delete[] swarm;\n    return 0;\n}"
+    },
+    {
+     "name": "参考代码 4.cpp",
+     "lang": "cpp",
+     "content": "\t\n/*---------------------------------------------------\n** 头文件   : function.h\n** 功能说明 : 测试函数\n/*---------------------------------------------------*/\n#ifndef _FUNCTION_H_\n#define _FUNCTION_H_\n//------------单峰函数(函数只有一个极值点)----------------\ndouble sphere(double x[], int dim);\ndouble SchwefelP12(double x[], int dim);\ndouble SchwefelP22(double x[], int dim);\ndouble Rosenbrock(double x[], int dim);\n//------------多峰函数(函数有多个极值点)----------------\ndouble Schwefel2_26(double x[], int dim);\ndouble Ackley(double x[], int dim);\ndouble Griewanks(double x[], int dim);\ndouble Rastrigin(double x[], int dim);\ndouble Rastrigin_nc(double x[], int dim);\ndouble Weierstrass(double x[], int dim);\ndouble Schwefel(double x[], int dim);\ndouble Penalized(double x[], int dim);\n#endif"
+    },
+    {
+     "name": "参考代码 5.cpp",
+     "lang": "cpp",
+     "content": "\t\n/*---------------------------------------------------\n** 源文件   : function.cpp\n** 功能说明 : Function Definitions\n/*---------------------------------------------------*/\n#include \"function.h\"\n#include <cmath>\n#include <cstdlib>\nconst double PI = 3.1415926;\n//--------------------------一.单峰函数优化--------------------\n//该函数的最优解[0,0,...,0],最佳适应度值为0.0\ndouble sphere(double x[], int dim)\n{\n    int i;\n    double value = 0.0;\n    for (i = 0; i < dim; i++)\n    {\n        value += pow(x[i] - 1, 2);\n    }\n    return value;\n}\n//该函数的最优解[0,0,...,0],最佳适应度值为0.0,搜索范围:[-100, 100]\ndouble SchwefelP12(double x[], int dim)\n{\n    int i, j;\n    double value = 0.0;\n    for (i = 0; i < dim; i++)\n    {\n        for (j = 0; j < dim; j++)\n            value += x[j] * x[j];\n    }\n    return value;\n}\n\n//该函数的最优解[0,0,...,0],最佳适应度值为0.0,搜索范围:[-10, 10]\ndouble SchwefelP22(double x[], int dim)\n{\n    double value1 = 0.0, value2 = 1.0;\n    double value = 0.0;\n    for (int i = 0; i < dim; i++)\n    {\n        value1 += fabs(x[i]);\n        value2 *= fabs(x[i]);\n    }\n    value = value1 + value2;\n    return value;\n}\n\n//该函数的最优解[0,0,...,0],最佳适应度值为0.0,搜索范围:[-10, 10]\ndouble Rosenbrock(double x[], int dim)\n{\n    double value = 0.0;\n    for (int i = 0; i < dim - 1; i++)\n    {\n        value += 100 * pow((x[i + 1] - (x[i] * x[i])), 2) + pow((x[i] - 1), 2);\n    }\n    return value;\n}\n\n//------------------多峰函数优化----------------------------\n//该函数的最优解[0,0,...,0],最佳适应度值为0.0,搜索范围:[-100, 100]\ndouble Schwefel2_26(double x[], int dim)\n{\n    double value = 0.0;\n    for (int i = 0; i < dim; i++)\n    {\n        value += -1.0 * x[i] * sin(sqrt(fabs(x[i])));\n    }\n    return value;\n}\n//该函数的最优解[0,0,...,0],最佳适应度值为0.0,,搜索范围:[-32, 32]\ndouble Ackley(double x[], int dim)\n{\n    int i;\n    double A = 0.0, B = 0.0;\n    double value = 0.0;\n    for (i = 0; i < dim; i++)\n    {\n        A += (x[i] * x[i]) / dim;\n        B += cos(2 * PI * x[i]) / dim;\n    }\n    value += -20.0 * exp(-0.2 * sqrt(A)) - exp(B) + 20 + exp(1);\n    return value;\n}\n//该函数的最优解[0,0,...,0],最佳适应度值为0.0,搜索范围:[-600, 600]\ndouble Griewanks(double x[], int dim)\n{\n    int i;\n    double A = 0.0, B = 1.0; //注意初始化B的值\n    double value = 0.0;\n    for (i = 0; i < dim; i++)\n    {\n        A += pow(x[i], 2) / 4000.0;\n        B *= cos(x[i] / sqrt(i + 1));\n    }\n    value = A - B + 1.0;\n    return value;\n}\n//该函数的最优解[0,0,...,0],最佳适应度值为0.0,搜索范围:[-5.12, 5.12]\ndouble Rastrigin(double x[], int dim)\n{\n    int i;\n    double value = 0.0;\n    for (i = 0; i < dim; i++)\n    {\n        value += x[i] * x[i] - 10 * cos(2 * PI * x[i]) + 10;\n    }\n    return value;\n}"
+    }
+   ],
+   "given": [],
+   "difficulty": 3,
+   "knowledge": "类与对象",
+   "explanation": "本题综合考查「类与对象」。先设计类的数据成员与对外接口，再实现构造、析构与核心成员函数，最后在 main 中构造对象并验证。",
+   "extension": ""
+  }
+ ]
+}

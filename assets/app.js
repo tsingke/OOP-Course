@@ -1,0 +1,762 @@
+/* OOP 习题集 · 在线练习 —— 零依赖前端应用 */
+(() => {
+  'use strict';
+
+  const STORE = 'oop-quiz-v1';
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const esc = (s = '') => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+  let DATA = null, Q = [], BY_ID = {};
+  let view = 'home';
+  let list = [], index = 0;
+  let filters = { diff: new Set(), status: new Set(), search: '' };
+  let explainOpen = new Set();
+  let state = { answers: {}, bookmarks: [], theme: 'light' };
+  const API = '';
+  let auth = { token: localStorage.getItem('oop-token') || '', user: null };
+  try { auth.user = JSON.parse(localStorage.getItem('oop-user') || 'null'); } catch (e) { auth.user = null; }
+  let classesData = [];
+  let backendOnline = false;
+
+  async function api(path, opts = {}) {
+    const headers = Object.assign({ 'Content-Type': 'application/json' }, opts.headers || {});
+    if (auth.token) headers.Authorization = 'Bearer ' + auth.token;
+    const res = await fetch(API + path, Object.assign({}, opts, { headers }));
+    let data = {};
+    try { data = await res.json(); } catch (e) {}
+    if (!res.ok) throw Object.assign(new Error(data.error || '请求失败'), { status: res.status });
+    return data;
+  }
+  function persistAuth() {
+    if (auth.token) localStorage.setItem('oop-token', auth.token); else localStorage.removeItem('oop-token');
+    if (auth.user) localStorage.setItem('oop-user', JSON.stringify(auth.user)); else localStorage.removeItem('oop-user');
+  }
+  function renderUserBox() {
+    const box = $('#userBox'); if (!box) return;
+    if (!backendOnline && !auth.user) {
+      box.innerHTML = '<span class="mode-badge" title="当前为纯静态模式，作答记录保存在本机浏览器">本地练习</span>';
+      return;
+    }
+    if (auth.user) {
+      const initial = (auth.user.name || '学').slice(0, 1);
+      box.innerHTML = `<div class="user-chip" title="${esc(auth.user.name)} · ${esc(auth.user.class)}">
+        <span class="user-avatar">${esc(initial)}</span>
+        <span><b>${esc(auth.user.name)}</b><small>${esc(auth.user.class)}</small></span>
+      </div>
+      <button class="icon-btn" id="logoutBtn" title="退出登录" aria-label="退出登录">
+        <svg viewBox="0 0 24 24"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l-5-5 5-5M5 12h11"/></svg>
+      </button>`;
+      $('#logoutBtn').onclick = async () => {
+        try { await api('/api/logout', { method: 'POST' }); } catch (e) {}
+        auth = { token: '', user: null }; persistAuth(); renderUserBox();
+        toast('已退出登录'); if (view === 'stats') renderStats();
+      };
+    } else {
+      box.innerHTML = `<button class="btn ghost" id="loginBtn">登录 / 注册</button>`;
+      $('#loginBtn').onclick = () => openAuth('login');
+    }
+  }
+  function openAuth(tab = 'login') {
+    $('#authModal').hidden = false; $('#authError').textContent = '';
+    $$('.auth-tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
+    $('#loginForm').hidden = tab !== 'login';
+    $('#registerForm').hidden = tab !== 'register';
+  }
+  async function checkBackend() {
+    try { const r = await fetch('/api/health'); backendOnline = r.ok; } catch (e) { backendOnline = false; }
+    if (backendOnline) initAuth(); else { renderUserBox(); }
+  }
+  async function initAuth() {
+    renderUserBox();
+    if (!auth.token) return;
+    try {
+      const { user } = await api('/api/me');
+      auth.user = user; persistAuth(); renderUserBox();
+      await syncAnswers();
+    } catch (e) {
+      auth = { token: '', user: null }; persistAuth(); renderUserBox();
+    }
+  }
+  async function syncAnswers() {
+    if (!auth.token) return;
+    try {
+      const { answers } = await api('/api/answers');
+      const remote = Object.fromEntries(answers.map(a => [a.question_id, a]));
+      const push = [];
+      Object.entries(remote).forEach(([id, a]) => {
+        const local = state.answers[id];
+        if (!local || a.ts > local.ts) state.answers[id] = { value: a.value, correct: a.correct, ts: a.ts };
+      });
+      Object.entries(state.answers).forEach(([id, a]) => {
+        const r = remote[id];
+        if (!r || a.ts > r.ts) push.push({ question_id: id, value: a.value, correct: a.correct });
+      });
+      for (const item of push) await api('/api/answers', { method: 'POST', body: JSON.stringify(item) });
+      save(); updateGlobalStats(); refreshPartBars();
+      if (view === 'practice') renderPractice();
+    } catch (e) { /* ignore */ }
+  }
+
+  /* ---------------- store ---------------- */
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORE);
+      if (raw) state = Object.assign(state, JSON.parse(raw));
+    } catch (e) { /* ignore */ }
+    document.documentElement.dataset.theme = state.theme || 'light';
+  }
+  function save() {
+    try { localStorage.setItem(STORE, JSON.stringify(state)); } catch (e) { /* ignore */ }
+  }
+  const answered = id => state.answers[id];
+  const isBookmarked = id => state.bookmarks.includes(id);
+
+  /* ---------------- data ---------------- */
+  async function boot() {
+    loadState();
+    try {
+      const res = await fetch('data/questions.json', { cache: 'no-store' });
+      DATA = await res.json();
+    } catch (e) {
+      $('#cardHost').innerHTML = `<div class="empty"><strong>题库加载失败</strong>请通过本地服务器或 GitHub Pages 访问本站（直接双击打开 index.html 时浏览器会阻止读取题库）。<br>例如在目录中运行 <code>python3 -m http.server 8080</code>。</div>`;
+      return;
+    }
+    Q = DATA.questions; BY_ID = Object.fromEntries(Q.map(q => [q.id, q]));
+    renderHome();
+    bind();
+    updateGlobalStats();
+    checkBackend();
+    loadClasses();
+    if (state.lastId && BY_ID[state.lastId]) {
+      /* 记住上次位置但不强制跳转 */
+    }
+  }
+
+  /* ---------------- stats ---------------- */
+  function stats() {
+    const ids = Object.keys(state.answers);
+    const graded = ids.filter(id => BY_ID[id] && BY_ID[id].type !== 'program');
+    const correct = graded.filter(id => state.answers[id].correct).length;
+    const wrong = ids.filter(id => BY_ID[id] && state.answers[id].correct === false).length;
+    const done = ids.length;
+    const total = Q.length;
+    const pct = total ? Math.round(done / total * 100) : 0;
+    const acc = graded.length ? Math.round(correct / graded.length * 100) : null;
+    const days = new Set(ids.map(id => new Date(state.answers[id].ts).toDateString()));
+    let streak = 0;
+    const d = new Date();
+    while (days.has(d.toDateString())) { streak++; d.setDate(d.getDate() - 1); }
+    const byPart = {};
+    DATA.parts.forEach(p => {
+      const qs = Q.filter(q => q.part === p.id);
+      const dn = qs.filter(q => state.answers[q.id]).length;
+      byPart[p.id] = { done: dn, total: qs.length, pct: qs.length ? Math.round(dn / qs.length * 100) : 0 };
+    });
+    return { done, total, pct, acc, correct, graded: graded.length, wrong, streak, byPart };
+  }
+
+  function updateGlobalStats() {
+    if (!DATA) return;
+    const s = stats();
+    $('#sideRing').style.setProperty('--p', s.pct);
+    $('#sideRing span').textContent = s.pct + '%';
+    $('#doneCount').textContent = s.done;
+    $('#wrongCount').textContent = s.wrong;
+    $('#bookmarkCount').textContent = state.bookmarks.length;
+    if ($('#statDone')) {
+      $('#statDone').textContent = `${s.done} / ${s.total}`;
+      $('#statAcc').textContent = s.acc === null ? '—' : s.acc + '%';
+      $('#statStreak').textContent = s.streak;
+      $('#statWrong').textContent = s.wrong;
+      renderRing('#heroRing', s.pct);
+      renderRing('#statsRing', s.pct);
+    }
+  }
+  function renderRing(sel, pct) {
+    const el = $(sel); if (!el) return;
+    el.style.setProperty('--p', pct);
+    const sp = el.querySelector('span'); if (sp) sp.textContent = pct + '%';
+  }
+
+  /* ---------------- home ---------------- */
+  function renderHome() {
+    const grid = $('#partGrid'); if (!grid) return;
+    grid.innerHTML = DATA.parts.map((p, i) => `
+      <button class="part-card" data-part="${p.id}">
+        <div class="pnum">PART ${String(i + 1).padStart(2, '0')}</div>
+        <h3>${p.name}</h3>
+        <p>${p.desc}</p>
+        <div class="pbar"><i data-bar="${p.id}"></i></div>
+        <div class="pmeta"><span>${p.count} 题</span><span data-pmeta="${p.id}">0%</span></div>
+      </button>`).join('');
+    $$('.part-card').forEach(c => c.addEventListener('click', () => startPart(c.dataset.part)));
+    refreshPartBars();
+  }
+
+  function refreshPartBars() {
+    const s = stats();
+    DATA.parts.forEach(p => {
+      const pct = s.byPart[p.id].pct;
+      const bar = $(`[data-bar="${p.id}"]`); if (bar) bar.style.width = pct + '%';
+      const meta = $(`[data-pmeta="${p.id}"]`); if (meta) meta.textContent = pct + '%';
+    });
+  }
+
+  /* ---------------- navigation ---------------- */
+  function setView(v) {
+    view = v;
+    $$('.view').forEach(el => el.hidden = el.id !== 'view-' + v);
+    $$('.navlink').forEach(b => b.classList.toggle('is-active', b.dataset.view === v));
+    $$('#sideNav .side-link').forEach(b => b.classList.toggle('is-active', b.dataset.view === v));
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (v === 'stats') renderStats();
+    if (v === 'home') { renderHome(); updateGlobalStats(); }
+  }
+
+  function startPart(part) {
+    $$('#sideNav .side-link').forEach(b => b.classList.toggle('is-active', b.dataset.part === part));
+    filters = { diff: new Set(), status: new Set(), search: '' };
+    $('#searchInput').value = '';
+    list = Q.filter(q => q.part === part);
+    index = Math.max(0, list.findIndex(q => !answered(q.id)));
+    if (index < 0) index = 0;
+    setView('practice');
+    renderPractice();
+  }
+
+  function startMode(mode) {
+    $$('#sideNav .side-link').forEach(b => b.classList.toggle('is-active', b.dataset.mode === mode));
+    filters = { diff: new Set(), status: new Set(), search: '' };
+    $('#searchInput').value = '';
+    if (mode === 'random') {
+      list = [...Q].sort(() => Math.random() - .5).slice(0, 20);
+      toast('已生成 20 道随机题目');
+    } else if (mode === 'wrong') {
+      list = Q.filter(q => answered(q.id) && state.answers[q.id].correct === false);
+      if (!list.length) { toast('错题本还是空的，先去练习吧'); return; }
+    } else if (mode === 'bookmark') {
+      list = Q.filter(q => isBookmarked(q.id));
+      if (!list.length) { toast('还没有收藏题目'); return; }
+    }
+    index = 0; setView('practice'); renderPractice();
+  }
+
+  /* ---------------- practice list ---------------- */
+  function buildList(keepPart = true) {
+    const part = list.length ? list[0].part : null;
+    let base = keepPart && part ? Q.filter(q => q.part === part) : Q;
+    if (filters.search) {
+      const s = filters.search.toLowerCase();
+      base = base.filter(q => (q.stem + ' ' + (q.options || []).join(' ') + ' ' + q.knowledge).toLowerCase().includes(s));
+    }
+    if (filters.diff.size) base = base.filter(q => filters.diff.has(String(q.difficulty)));
+    if (filters.status.size) {
+      base = base.filter(q => {
+        const a = answered(q.id);
+        return [...filters.status].some(st =>
+          st === 'todo' ? !a : st === 'wrong' ? !!a && a.correct === false : st === 'done' ? !!a : st === 'bookmark' ? isBookmarked(q.id) : true
+        );
+      });
+    }
+    return base;
+  }
+
+  function applyFilters() {
+    const currentId = list[index] && list[index].id;
+    const part = list.length ? list[0].part : null;
+    let base = part ? Q.filter(q => q.part === part) : Q;
+    if (filters.search) {
+      const s = filters.search.toLowerCase();
+      base = base.filter(q => (q.stem + ' ' + (q.options || []).join(' ') + ' ' + q.knowledge).toLowerCase().includes(s));
+    }
+    if (filters.diff.size) base = base.filter(q => filters.diff.has(String(q.difficulty)));
+    if (filters.status.size) {
+      base = base.filter(q => {
+        const a = answered(q.id);
+        return [...filters.status].some(st =>
+          st === 'todo' ? !a : st === 'wrong' ? !!a && a.correct === false : st === 'done' ? !!a : st === 'bookmark' ? isBookmarked(q.id) : true
+        );
+      });
+    }
+    list = base.length ? base : [];
+    const pos = currentId ? list.findIndex(q => q.id === currentId) : 0;
+    index = pos >= 0 ? pos : 0;
+    renderPractice();
+  }
+
+  function renderPractice() {
+    if (!list.length) {
+      $('#cardHost').innerHTML = `<div class="empty"><strong>没有符合条件的题目</strong>试试减少筛选条件，或切换一个题型。</div>`;
+      $('#pagerInfo').textContent = '0 / 0';
+      $('#crumbs').innerHTML = '练习';
+      $('#listProgress').style.width = '0%';
+      return;
+    }
+    const q = list[index];
+    const part = DATA.parts.find(p => p.id === q.part);
+    $('#crumbs').innerHTML = `<b>${part.name}</b> · 第 ${q.number} 题 · <span>${q.knowledge}</span>`;
+    $('#pagerInfo').textContent = `${index + 1} / ${list.length}`;
+    $('#listProgress').style.width = ((index + 1) / list.length * 100) + '%';
+    state.lastId = q.id; save();
+    renderCard(q);
+    renderQGrid(q);
+  }
+
+  function renderQGrid(cur) {
+    const grid = $('#qgrid'); if (!grid) return;
+    const part = cur.part;
+    const qs = Q.filter(q => q.part === part);
+    const done = qs.filter(q => answered(q.id)).length;
+    $('#qgridMeta').textContent = `${done}/${qs.length}`;
+    grid.innerHTML = qs.map(q => {
+      const a = answered(q.id);
+      const cls = ['qbtn'];
+      if (a) cls.push(a.correct ? 'ok' : 'bad');
+      if (q.id === cur.id) cls.push('cur');
+      return `<button class="${cls.join(' ')}" data-qid="${q.id}" title="第 ${q.number} 题">${q.number}</button>`;
+    }).join('');
+    $$('#qgrid .qbtn').forEach(btn => btn.onclick = () => {
+      const qs2 = Q.filter(q => q.part === part);
+      const idx = qs2.findIndex(q => q.id === btn.dataset.qid);
+      if (idx < 0) return;
+      filters = { diff: new Set(), status: new Set(), search: '' };
+      $('#searchInput').value = '';
+      $$('#filters .chip').forEach(c => c.classList.remove('is-on'));
+      list = qs2; index = idx; renderPractice();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
+  /* ---------------- question card ---------------- */
+  function diffDots(n) {
+    return `<span class="diff" title="难度 ${n}/3">${[1, 2, 3].map(i => `<i class="${i <= n ? 'on' : ''}"></i>`).join('')}</span>`;
+  }
+
+  function stemHTML(q) {
+    let s = esc(q.stem);
+    s = s.replace(/\{\{blank\}\}/g, '<span class="blank">?</span>');
+    s = s.replace(/\n/g, '<br>');
+    return s;
+  }
+
+  function renderCard(q) {
+    const a = answered(q.id);
+    const part = DATA.parts.find(p => p.id === q.part).name;
+    const typeLabel = { choice: '单选题', fill: '填空题', tf: '判断题', program: '程序设计题' }[q.type];
+    const badgeCls = q.type === 'tf' ? 'tf' : q.type === 'program' ? 'program' : '';
+    let body = '';
+
+    if (q.type === 'choice') {
+      body = `<div class="options">${q.options.map((o, i) => {
+        const L = 'ABCD'[i];
+        let cls = 'opt';
+        if (a) {
+          if (q.answer === L) cls += ' is-correct';
+          else if (a.value === L) cls += ' is-wrong';
+        }
+        return `<button class="${cls}" data-opt="${L}" ${a ? 'disabled' : ''}>
+          <span class="letter">${L}</span><span>${esc(o)}</span></button>`;
+      }).join('')}</div>`;
+    } else if (q.type === 'fill') {
+      const pieces = q.stem.split('{{blank}}');
+      const vals = a && Array.isArray(a.value) ? a.value : [];
+      body = `<div class="fill-row" id="fillRow">${pieces.map((p, i) => `${esc(p)}${i < pieces.length - 1 ? `<input class="fill-input" data-idx="${i}" placeholder="第 ${i + 1} 空" value="${esc(vals[i] || '')}" ${a ? 'disabled' : ''}>` : ''}`).join('')}</div>
+        ${a ? '' : '<div style="margin-top:16px"><button class="btn primary" id="submitFill">提交答案</button></div>'}`;
+    } else if (q.type === 'tf') {
+      body = `<div class="tf-row">
+        <button class="tf-btn ${a ? (q.answer === true ? 'is-correct' : (a.value === true ? 'is-wrong' : '')) : ''}" data-tf="true" ${a ? 'disabled' : ''}>正确<small>TRUE</small></button>
+        <button class="tf-btn ${a ? (q.answer === false ? 'is-correct' : (a.value === false ? 'is-wrong' : '')) : ''}" data-tf="false" ${a ? 'disabled' : ''}>错误<small>FALSE</small></button>
+      </div>`;
+    } else {
+      const given = (q.given || []).map(c => codeBlockHTML(c, '题目代码')).join('');
+      body = `${given ? `<div class="given-wrap">${given}</div>` : ''}<div class="program-hint">
+        <div class="hint-head" id="hintHead">✦ 思路提示 <span style="margin-left:auto;font-size:11px;color:var(--faint)">点击展开</span></div>
+        <div class="hint-body" id="hintBody" hidden>${esc(q.hint)}</div>
+      </div>
+      <div id="solutionHost">${a ? solutionHTML(q) : `<button class="btn ghost" id="revealSolution">查看参考实现与解析</button>`}</div>`;
+    }
+
+    const fb = a ? (q.type === 'program'
+      ? `<span class="feedback ${a.correct ? 'ok' : 'bad'}">${a.correct ? '已标记为掌握' : '已加入待复习'}</span>`
+      : `<span class="feedback ${a.correct ? 'ok' : 'bad'}">${a.correct ? '回答正确' : '回答错误'}${q.type === 'choice' ? ' · 正确答案 ' + q.answer : ''}</span>`) : '';
+
+    const explain = a || explainOpen.has(q.id) ? explainHTML(q) : '';
+
+    $('#cardHost').innerHTML = `
+      <article class="qcard" data-id="${q.id}">
+        <div class="qhead">
+          <span class="badge ${badgeCls}">${typeLabel}</span>
+          <span class="qno">No. ${String(q.number).padStart(2, '0')}</span>
+          <span class="knowledge">${esc(q.knowledge)}</span>
+          ${diffDots(q.difficulty)}
+          <button class="bookmark-btn ${isBookmarked(q.id) ? 'on' : ''}" id="bookmarkBtn" title="收藏">
+            <svg viewBox="0 0 24 24"><path d="M6 4h12v17l-6-4-6 4V4Z"/></svg>
+          </button>
+        </div>
+        ${q.type === 'fill' ? '' : `<p class="stem">${stemHTML(q)}</p>`}
+        ${body}
+        <div class="actions-row">
+          ${fb}
+          ${a || explainOpen.has(q.id) ? '' : `<button class="btn ghost sm" id="toggleExplain">查看解析</button>`}
+          <span class="spacer"></span>
+          ${a ? `<button class="btn ghost sm" id="redoBtn">重做本题</button>` : ''}
+        </div>
+        <div id="explainHost">${explain}</div>
+      </article>`;
+
+    bindCard(q, a);
+  }
+
+  function bindCard(q, a) {
+    $('#bookmarkBtn').onclick = () => {
+      if (isBookmarked(q.id)) state.bookmarks = state.bookmarks.filter(x => x !== q.id);
+      else state.bookmarks.push(q.id);
+      save(); updateGlobalStats();
+      $('#bookmarkBtn').classList.toggle('on', isBookmarked(q.id));
+      toast(isBookmarked(q.id) ? '已加入收藏' : '已取消收藏');
+    };
+    const redo = $('#redoBtn');
+    if (redo) redo.onclick = () => { delete state.answers[q.id]; save(); updateGlobalStats(); renderCard(q); };
+    const tgl = $('#toggleExplain');
+    if (tgl) tgl.onclick = () => { explainOpen.add(q.id); $('#explainHost').innerHTML = explainHTML(q); bindExplain(q); };
+    bindExplain(q);
+
+    if (q.type === 'choice' && !a) {
+      $$('.opt', $('#cardHost')).forEach(btn => btn.onclick = () => {
+        const pick = btn.dataset.opt;
+        record(q, pick, pick === q.answer);
+        renderCard(q);
+        if (pick === q.answer) confetti();
+      });
+    }
+    if (q.type === 'tf' && !a) {
+      $$('.tf-btn', $('#cardHost')).forEach(btn => btn.onclick = () => {
+        const val = btn.dataset.tf === 'true';
+        record(q, val, val === q.answer);
+        renderCard(q);
+        if (val === q.answer) confetti();
+      });
+    }
+    if (q.type === 'fill' && !a) {
+      const submit = $('#submitFill');
+      if (submit) submit.onclick = () => {
+        const vals = $$('.fill-input').map(i => i.value);
+        const norm = x => (x || '').replace(/\s+/g, '').replace(/[，。；：、]/g, '').toLowerCase();
+        const ok = vals.every((v, i) => norm(v) === norm(q.answers[i] || ''));
+        record(q, vals, ok);
+        renderCard(q);
+        if (ok) confetti();
+      };
+    }
+    if (q.type === 'program') {
+      const head = $('#hintHead'), bodyEl = $('#hintBody');
+      if (head) head.onclick = () => { bodyEl.hidden = !bodyEl.hidden; };
+      const rev = $('#revealSolution');
+      if (rev) rev.onclick = () => {
+        $('#solutionHost').innerHTML = solutionHTML(q);
+        const tgl = $('#toggleExplain'); if (tgl) tgl.remove();
+        bindSolution(q);
+      };
+      bindSolution(q);
+    }
+  }
+
+  function bindSolution(q) {
+    $$('.code-block', $('#cardHost')).forEach(block => {
+      const copy = block.querySelector('[data-copy]');
+      const dl = block.querySelector('[data-download]');
+      const code = block.querySelector('pre').textContent;
+      if (copy) copy.onclick = () => { navigator.clipboard.writeText(code).then(() => toast('代码已复制')); };
+      if (dl) dl.onclick = () => download(block.dataset.name || 'code.cpp', code, 'text/plain');
+    });
+    $$('[data-mark]', $('#cardHost')).forEach(btn => btn.onclick = () => {
+      const ok = btn.dataset.mark === 'mastered';
+      state.answers[q.id] = { value: ok ? 'mastered' : 'review', correct: ok, ts: Date.now(), self: true };
+      save(); updateGlobalStats(); renderCard(q);
+      if (ok) confetti();
+    });
+  }
+
+  function record(q, value, correct) {
+    state.answers[q.id] = { value, correct: !!correct, ts: Date.now() };
+    save(); updateGlobalStats();
+    refreshPartBars();
+    if (auth.token) {
+      api('/api/answers', { method: 'POST', body: JSON.stringify({ question_id: q.id, value, correct: !!correct }) })
+        .catch(() => toast('同步失败，已保存在本机'));
+    }
+  }
+
+  function explainHTML(q) {
+    const a = answered(q.id);
+    let ans = '';
+    if (q.type === 'choice') ans = `正确答案：<span class="ans">${q.answer}</span>`;
+    else if (q.type === 'fill') ans = `参考答案：<span class="ans">${q.answers.map(esc).join(' ｜ ')}</span>`;
+    else if (q.type === 'tf') ans = `答案：<span class="ans">${q.answer ? '正确' : '错误'}</span>`;
+    else ans = a ? '' : '';
+    return `<div class="explain">
+      <div class="explain-head">解析与拓展 <span>EXPLANATION</span></div>
+      <div class="explain-body">
+        ${ans ? `<p>${ans}</p>` : ''}
+        <div class="explain-block"><b>考察知识点</b><p>${esc(q.knowledge)}</p></div>
+        <div class="explain-block"><b>答案分析</b><p>${esc(q.explanation)}</p></div>
+        ${q.extension ? `<div class="explain-block"><b>范例拓展</b><p>${esc(q.extension)}</p></div>` : ''}
+      </div></div>`;
+  }
+  function bindExplain(q) { /* 静态内容，无需绑定 */ }
+
+  function codeBlockHTML(c, label) {
+    return `<div class="code-block" data-name="${esc(c.name)}">
+      <div class="code-head"><span>${esc(label || c.name)} · ${esc(c.name)}</span>
+        <span class="code-actions"><button data-copy>复制</button><button data-download>下载</button></span>
+      </div>
+      <pre>${highlight(c.content)}</pre>
+    </div>`;
+  }
+
+  function solutionHTML(q) {
+    const codes = (q.code || []).map((c, i) => codeBlockHTML(c, '参考实现')).join('');
+    return `<div class="explain">
+      <div class="explain-head">参考实现 <span>SOLUTION</span></div>
+      <div class="explain-body">
+        ${codes || '<p>本题为概念分析题，无参考代码。</p>'}
+        <div class="explain-block"><b>考察知识点</b><p>${esc(q.knowledge)}</p></div>
+        <div class="explain-block"><b>解析</b><p>${esc(q.explanation)}</p></div>
+        ${q.extension ? `<div class="explain-block"><b>范例拓展</b><p>${esc(q.extension)}</p></div>` : ''}
+        <div class="actions-row" style="border-top:0;margin-top:10px;padding-top:0">
+          <button class="btn primary sm" data-mark="mastered">已掌握</button>
+          <button class="btn ghost sm" data-mark="review">加入待复习</button>
+        </div>
+      </div></div>`;
+  }
+
+  function highlight(code) {
+    return esc(code)
+      .replace(/(\/\/[^\n]*)/g, '<span class="tok-c">$1</span>')
+      .replace(/("(?:[^"\\]|\\.)*")/g, '<span class="tok-s">$1</span>')
+      .replace(/\b(int|double|float|char|bool|void|class|struct|public|private|protected|const|static|virtual|return|if|else|for|while|switch|case|break|continue|new|delete|using|namespace|template|typename|operator|friend|inline|try|catch|throw|true|false|nullptr)\b/g, '<span class="tok-k">$1</span>')
+      .replace(/\b(\d+(?:\.\d+)?)\b/g, '<span class="tok-n">$1</span>');
+  }
+
+  /* ---------------- stats view ---------------- */
+  function renderStats() {
+    const s = stats();
+    $('#statsDone').textContent = `${s.done} / ${s.total}`;
+    $('#statsAcc').textContent = s.acc === null ? '—' : s.acc + '%';
+    $('#statsBookmark').textContent = state.bookmarks.length;
+    $('#statsWrong').textContent = s.wrong;
+    renderRing('#statsRing', s.pct);
+    $('#partBars').innerHTML = DATA.parts.map(p => {
+      const b = s.byPart[p.id];
+      return `<div class="bar-row"><span>${p.name}</span><div class="bar-track"><i style="width:${b.pct}%"></i></div><span>${b.done}/${b.total}</span></div>`;
+    }).join('');
+    const diffs = [1, 2, 3];
+    $('#diffBars').innerHTML = diffs.map(d => {
+      const qs = Q.filter(q => q.difficulty === d);
+      const dn = qs.filter(q => answered(q.id)).length;
+      const pct = qs.length ? Math.round(dn / qs.length * 100) : 0;
+      return `<div class="bar-row"><span>${'★'.repeat(d)}</span><div class="bar-track"><i style="width:${pct}%"></i></div><span>${dn}/${qs.length}</span></div>`;
+    }).join('');
+    const recent = Object.entries(state.answers).sort((a, b) => b[1].ts - a[1].ts).slice(0, 8);
+    $('#recentList').innerHTML = recent.length ? recent.map(([id, a]) => {
+      const q = BY_ID[id]; if (!q) return '';
+      return `<div class="recent-item"><span class="st ${a.correct ? 'ok' : 'bad'}"></span><span>${esc(q.stem.slice(0, 42))}${q.stem.length > 42 ? '…' : ''}</span><time>${new Date(a.ts).toLocaleString('zh-CN', { month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' })}</time></div>`;
+    }).join('') : '<div class="recent-item">还没有作答记录</div>';
+    if (auth.user) loadClassStats(); else $('#classPanel').hidden = true;
+  }
+
+  async function loadClasses() {
+    try {
+      const res = await fetch('data/classes.json');
+      const data = await res.json();
+      classesData = data.classes || [];
+      const sel = $('#registerClass');
+      if (sel) sel.innerHTML = '<option value="">请选择班级</option>' + classesData.map(c => `<option value="${esc(c.name)}">${esc(c.name)}（${c.count} 人）</option>`).join('');
+      if (auth.user) { const rs = $('#registerClass'); if (rs) rs.value = auth.user.class; }
+    } catch (e) { /* ignore */ }
+  }
+
+  async function loadClassStats() {
+    const panel = $('#classPanel'); if (!panel) return;
+    panel.hidden = false;
+    try {
+      const { classes } = await api('/api/stats/classes');
+      const sel = $('#classSelect');
+      const cur = sel.value || (auth.user && auth.user.class) || (classes[0] && classes[0].class) || '';
+      sel.innerHTML = classes.map(c => `<option value="${esc(c.class)}">${esc(c.class)}（${c.students} 人）</option>`).join('');
+      sel.value = cur && classes.some(c => c.class === cur) ? cur : (classes[0] && classes[0].class) || '';
+      sel.onchange = () => loadClassDetail(sel.value);
+      if (sel.value) await loadClassDetail(sel.value);
+    } catch (e) {
+      panel.hidden = true;
+    }
+  }
+
+  async function loadClassDetail(cls) {
+    const st = await api('/api/stats/class?class=' + encodeURIComponent(cls));
+    $('#classSummary').innerHTML = `
+      <div class="cs"><p>班级人数</p><b>${st.students}</b></div>
+      <div class="cs"><p>参与人数</p><b>${st.active}</b></div>
+      <div class="cs"><p>作答次数</p><b>${st.answers}</b></div>
+      <div class="cs"><p>正确率</p><b>${st.accuracy === null ? '—' : st.accuracy + '%'}</b></div>`;
+    const rows = (st.questions || []).sort((a, b) => a.qid.localeCompare(b.qid));
+    $('#classTable').innerHTML = rows.length ? `<table><thead><tr><th>题目</th><th>作答</th><th>正确</th><th>正确率</th></tr></thead><tbody>${
+      rows.map(r => `<tr data-qid="${esc(r.qid)}"><td>${esc(r.qid)}</td><td>${r.attempts}</td><td>${r.correct}</td>
+        <td><span class="acc"><span class="acc-bar"><i style="width:${r.accuracy}%"></i></span>${r.accuracy}%</span></td></tr>`).join('')}</tbody></table>`
+      : '<div class="recent-item">本班暂无作答数据</div>';
+    $$('#classTable tbody tr').forEach(tr => tr.onclick = () => loadQuestionCompare(tr.dataset.qid));
+    $('#qCompare').innerHTML = '';
+  }
+
+  async function loadQuestionCompare(qid) {
+    try {
+      const data = await api('/api/stats/question?qid=' + encodeURIComponent(qid));
+      $('#qCompare').innerHTML = `<b>${esc(qid)}</b> 跨班级对比：<table><thead><tr><th>班级</th><th>作答</th><th>正确</th><th>正确率</th></tr></thead><tbody>${
+        data.classes.map(c => `<tr><td>${esc(c.class)}</td><td>${c.attempts}</td><td>${c.correct}</td><td>${c.accuracy}%</td></tr>`).join('')}</tbody></table>`;
+    } catch (e) { $('#qCompare').textContent = '对比数据加载失败'; }
+  }
+
+  /* ---------------- export ---------------- */
+  function exportData(fmt) {
+    const s = stats();
+    const stamp = new Date().toISOString().slice(0, 10);
+    if (fmt === 'json') {
+      download(`oop-answers-${stamp}.json`, JSON.stringify({ exportedAt: new Date().toISOString(), stats: s, answers: state.answers, bookmarks: state.bookmarks }, null, 2), 'application/json');
+    } else if (fmt === 'csv') {
+      const rows = [['题目ID', '题型', '题号', '知识点', '作答', '是否正确', '时间']];
+      Object.entries(state.answers).forEach(([id, a]) => {
+        const q = BY_ID[id]; if (!q) return;
+        rows.push([id, q.type, q.number, q.knowledge, JSON.stringify(a.value), a.correct ? '是' : '否', new Date(a.ts).toLocaleString('zh-CN')]);
+      });
+      const csv = '﻿' + rows.map(r => r.map(x => `"${String(x).replace(/"/g, '""')}"`).join(',')).join('\n');
+      download(`oop-answers-${stamp}.csv`, csv, 'text/csv');
+    } else {
+      const lines = [`# 面向对象程序设计 · 学习记录`, '', `导出时间：${new Date().toLocaleString('zh-CN')}`, '', `- 完成：${s.done} / ${s.total}（${s.pct}%）`, `- 正确率：${s.acc === null ? '—' : s.acc + '%'}`, `- 错题：${s.wrong}`, ''];
+      DATA.parts.forEach(p => {
+        const b = s.byPart[p.id];
+        lines.push(`## ${p.name}`, `完成 ${b.done}/${b.total}，进度 ${b.pct}%`, '');
+        Q.filter(q => q.part === p.id && answered(q.id)).forEach(q => {
+          const a = state.answers[q.id];
+          lines.push(`- [${a.correct ? 'x' : ' '}] ${q.type === 'program' ? '题' : '第'} ${q.number} 题：${q.stem.slice(0, 60)}`);
+        });
+        lines.push('');
+      });
+      download(`oop-report-${stamp}.md`, lines.join('\n'), 'text/markdown');
+    }
+    toast('已导出学习记录');
+  }
+  function download(name, content, type) {
+    const blob = new Blob([content], { type: type + ';charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = name; a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  }
+
+  /* ---------------- toast & confetti ---------------- */
+  let toastTimer;
+  function toast(msg) {
+    const t = $('#toast'); t.textContent = msg; t.classList.add('show');
+    clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 1800);
+  }
+  function confetti() {
+    const cv = $('#confetti'), ctx = cv.getContext('2d');
+    cv.width = innerWidth; cv.height = innerHeight;
+    const colors = ['#155eef', '#0ea5e9', '#f59e0b', '#10b981', '#8b5cf6'];
+    const ps = Array.from({ length: 90 }, () => ({
+      x: innerWidth / 2 + (Math.random() - .5) * 260,
+      y: innerHeight * .38 + (Math.random() - .5) * 80,
+      vx: (Math.random() - .5) * 9, vy: Math.random() * -9 - 3,
+      r: Math.random() * 5 + 2, c: colors[Math.floor(Math.random() * colors.length)], a: 1
+    }));
+    let t0 = performance.now();
+    (function frame(t) {
+      ctx.clearRect(0, 0, cv.width, cv.height);
+      ps.forEach(p => {
+        p.x += p.vx; p.y += p.vy; p.vy += .28; p.vx *= .99; p.a -= .012;
+        ctx.globalAlpha = Math.max(p.a, 0); ctx.fillStyle = p.c;
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 7); ctx.fill();
+      });
+      ctx.globalAlpha = 1;
+      if (t - t0 < 1400) requestAnimationFrame(frame);
+      else ctx.clearRect(0, 0, cv.width, cv.height);
+    })(t0);
+  }
+
+  /* ---------------- bindings ---------------- */
+  function bind() {
+    $$('.navlink').forEach(b => b.onclick = () => setView(b.dataset.view));
+    $$('#sideNav .side-link').forEach(b => b.onclick = () => {
+      if (b.dataset.view) setView(b.dataset.view);
+      else if (b.dataset.part) startPart(b.dataset.part);
+      else if (b.dataset.mode) startMode(b.dataset.mode);
+    });
+    $$('[data-mode]').forEach(b => b.addEventListener('click', () => startMode(b.dataset.mode)));
+    $('#brand').onclick = e => { e.preventDefault(); setView('home'); };
+    $('#startBtn').onclick = () => startPart('choice');
+    $('#prevBtn').onclick = () => { if (index > 0) { index--; renderPractice(); } };
+    $('#nextBtn').onclick = () => { if (index < list.length - 1) { index++; renderPractice(); } else toast('已经是最后一题'); };
+    $('#filterBtn').onclick = () => { $('#filters').hidden = !$('#filters').hidden; };
+    $$('#filters .chip').forEach(ch => ch.onclick = () => {
+      const key = ch.dataset.diff ? 'diff' : 'status';
+      const val = ch.dataset.diff || ch.dataset.status;
+      if (filters[key].has(val)) filters[key].delete(val); else filters[key].add(val);
+      ch.classList.toggle('is-on');
+      applyFilters();
+    });
+    let sTimer;
+    $('#searchInput').oninput = e => {
+      clearTimeout(sTimer);
+      sTimer = setTimeout(() => { filters.search = e.target.value.trim(); applyFilters(); }, 200);
+    };
+    $('#themeBtn').onclick = () => {
+      state.theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      document.documentElement.dataset.theme = state.theme; save();
+    };
+    $$('.auth-tabs button').forEach(b => b.onclick = () => openAuth(b.dataset.tab));
+    $('#loginForm').onsubmit = async e => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      try {
+        const data = await api('/api/login', { method: 'POST', body: JSON.stringify({
+          student_id: fd.get('student_id'), password: fd.get('password') }) });
+        auth.token = data.token; auth.user = data.user; persistAuth(); renderUserBox();
+        $('#authModal').hidden = true; toast('登录成功'); await syncAnswers();
+        if (view === 'stats') renderStats();
+      } catch (err) { $('#authError').textContent = err.message; }
+    };
+    $('#registerForm').onsubmit = async e => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      try {
+        const data = await api('/api/register', { method: 'POST', body: JSON.stringify({
+          name: fd.get('name'), student_id: fd.get('student_id'), phone: fd.get('phone'),
+          class: fd.get('class'), password: fd.get('password') }) });
+        auth.token = data.token; auth.user = data.user; persistAuth(); renderUserBox();
+        $('#authModal').hidden = true; toast('注册成功，已自动登录'); await syncAnswers();
+      } catch (err) { $('#authError').textContent = err.message; }
+    };
+    $('#authModal').addEventListener('click', e => { if (e.target.id === 'authModal') e.currentTarget.hidden = true; });
+    $('#exportBtn').onclick = () => { $('#exportModal').hidden = false; };
+    $('#closeExport').onclick = () => { $('#exportModal').hidden = true; };
+    $$('.export-opt').forEach(b => b.onclick = () => { exportData(b.dataset.format); $('#exportModal').hidden = true; });
+    $('#exportModal').addEventListener('click', e => { if (e.target.id === 'exportModal') e.currentTarget.hidden = true; });
+    document.addEventListener('keydown', e => {
+      if (view !== 'practice' || !list.length) return;
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+      const q = list[index];
+      if (q.type === 'choice' && !answered(q.id)) {
+        const i = 'ABCD'.indexOf(e.key.toUpperCase());
+        if (i >= 0 && q.options[i]) { record(q, 'ABCD'[i], 'ABCD'[i] === q.answer); renderCard(q); }
+      }
+      if (['ArrowRight','ArrowDown','ArrowLeft','ArrowUp','Enter'].includes(e.key)) e.preventDefault();
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === 'Enter') {
+        if (index < list.length - 1) { index++; renderPractice(); }
+      }
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { if (index > 0) { index--; renderPractice(); } }
+      if (e.key.toLowerCase() === 'f') $('#bookmarkBtn') && $('#bookmarkBtn').click();
+    });
+  }
+
+  boot();
+})();

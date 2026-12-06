@@ -208,6 +208,16 @@
     $$('.view').forEach(el => el.hidden = el.id !== 'view-' + v);
     $$('.navlink').forEach(b => b.classList.toggle('is-active', b.dataset.view === v));
     $$('#sideNav .side-link').forEach(b => b.classList.toggle('is-active', b.dataset.view === v));
+    /* 同步全站主导航高亮：答题模块 / 学习统计 */
+    const navItems = $$('.mainnav .nav-item');
+    navItems.forEach(el => el.classList.remove('is-active'));
+    if (v === 'stats') {
+      const statLink = $('.mainnav a[href="practice.html#stats"]');
+      if (statLink) statLink.classList.add('is-active');
+    } else {
+      const practiceLink = $('.mainnav .has-menu > .nav-link[href="practice.html"]');
+      if (practiceLink) practiceLink.parentElement.classList.add('is-active');
+    }
     window.scrollTo({ top: 0, behavior: 'smooth' });
     if (v === 'stats') renderStats();
     if (v === 'home') { renderHome(); updateGlobalStats(); }
@@ -409,6 +419,7 @@
       </article>`;
 
     bindCard(q, a);
+    if (window.Prism) window.Prism.highlightAllUnder($('#cardHost'));
   }
 
   function bindCard(q, a) {
@@ -467,9 +478,18 @@
     $$('.code-block', $('#cardHost')).forEach(block => {
       const copy = block.querySelector('[data-copy]');
       const dl = block.querySelector('[data-download]');
-      const code = block.querySelector('pre').textContent;
+      const codeEl = block.querySelector('code');
+      const code = codeEl ? codeEl.textContent : '';
       if (copy) copy.onclick = () => { navigator.clipboard.writeText(code).then(() => toast('代码已复制')); };
       if (dl) dl.onclick = () => download(block.dataset.name || 'code.cpp', code, 'text/plain');
+    });
+    $$('[data-zoom]', $('#cardHost')).forEach(img => img.onclick = () => {
+      const box = $('#imgLightbox');
+      if (!box) return;
+      box.hidden = false;
+      $('#imgLightboxImg').src = img.dataset.zoom || img.src;
+      $('#imgLightboxImg').alt = img.alt;
+      document.body.style.overflow = 'hidden';
     });
     $$('[data-mark]', $('#cardHost')).forEach(btn => btn.onclick = () => {
       const ok = btn.dataset.mark === 'mastered';
@@ -506,54 +526,68 @@
   function cancelAutoNext() { clearTimeout(nextTimer); }
 
   function explainHTML(q) {
-    const a = answered(q.id);
     let ans = '';
-    if (q.type === 'choice') ans = `正确答案：<span class="ans">${q.answer}</span>`;
-    else if (q.type === 'fill') ans = `参考答案：<span class="ans">${q.answers.map(esc).join(' ｜ ')}</span>`;
-    else if (q.type === 'tf') ans = `答案：<span class="ans">${q.answer ? '正确' : '错误'}</span>`;
-    else ans = a ? '' : '';
+    if (q.type === 'choice') ans = `<span class="ans-badge">${q.answer}</span>`;
+    else if (q.type === 'fill') ans = `<span class="ans-badge">${q.answers.map(esc).join(' / ')}</span>`;
+    else if (q.type === 'tf') ans = `<span class="ans-badge">${q.answer ? '正确' : '错误'}</span>`;
     return `<div class="explain">
-      <div class="explain-head">解析与拓展 <span>EXPLANATION</span></div>
+      <div class="explain-head">
+        <div class="explain-label"><i class="explain-dot"></i>答案解析</div>
+        <em>EXPLANATION</em>
+      </div>
       <div class="explain-body">
-        ${ans ? `<p>${ans}</p>` : ''}
-        <div class="explain-block"><b>考察知识点</b><p>${esc(q.knowledge)}</p></div>
-        <div class="explain-block"><b>答案分析</b><p>${esc(q.explanation)}</p></div>
-        ${q.extension ? `<div class="explain-block"><b>范例拓展</b><p>${esc(q.extension)}</p></div>` : ''}
-      </div></div>`;
+        ${ans ? `<div class="answer-row"><span class="answer-caption">正确答案</span>${ans}</div>` : ''}
+        <div class="explain-item"><h4>考察知识点</h4><p>${esc(q.knowledge)}</p></div>
+        <div class="explain-item"><h4>答案解析</h4><p>${esc(q.explanation)}</p></div>
+        ${q.extension ? `<div class="explain-item"><h4>范例拓展</h4><p>${esc(q.extension)}</p></div>` : ''}
+      </div>
+    </div>`;
   }
   function bindExplain(q) { /* 静态内容，无需绑定 */ }
 
   function codeBlockHTML(c, label) {
     return `<div class="code-block" data-name="${esc(c.name)}">
-      <div class="code-head"><span>${esc(label || c.name)} · ${esc(c.name)}</span>
-        <span class="code-actions"><button data-copy>复制</button><button data-download>下载</button></span>
+      <div class="code-head">
+        <span class="code-title"><i class="code-dot"></i>${esc(label || '参考代码')}<em>${esc(c.name)}</em></span>
+        <span class="code-actions">
+          <span class="theme-pick">
+            <button class="theme-btn" title="切换代码配色">配色</button>
+            <span class="theme-list" hidden>
+              <button data-code-theme-set="ocean"><i class="theme-swatch ocean"></i>深海</button>
+              <button data-code-theme-set="midnight"><i class="theme-swatch midnight"></i>暗夜</button>
+              <button data-code-theme-set="light"><i class="theme-swatch light"></i>浅色</button>
+            </span>
+          </span>
+          <button data-copy>复制</button><button data-download>下载</button>
+        </span>
       </div>
-      <pre>${highlight(c.content)}</pre>
+      <pre class="line-numbers"><code class="language-cpp">${esc(c.content)}</code></pre>
     </div>`;
   }
 
   function solutionHTML(q) {
-    const codes = (q.code || []).map((c, i) => codeBlockHTML(c, '参考实现')).join('');
-    return `<div class="explain">
-      <div class="explain-head">参考实现 <span>SOLUTION</span></div>
+    const codes = (q.code || []).map(c => codeBlockHTML(c, '参考实现')).join('');
+    const result = q.result ? `<figure class="result-figure">
+        <figcaption><span>运行结果</span><em>PROGRAM OUTPUT</em><b>点击放大</b></figcaption>
+        <img src="${q.result}" alt="程序运行结果截图" loading="lazy" data-zoom="${q.result}">
+      </figure>` : '';
+    return `<div class="explain solution">
+      <div class="explain-head">
+        <div class="explain-label"><i class="explain-dot amber"></i>参考实现与解析</div>
+        <em>SOLUTION</em>
+      </div>
       <div class="explain-body">
-        ${codes || '<p>本题为概念分析题，无参考代码。</p>'}
-        <div class="explain-block"><b>考察知识点</b><p>${esc(q.knowledge)}</p></div>
-        <div class="explain-block"><b>解析</b><p>${esc(q.explanation)}</p></div>
-        ${q.extension ? `<div class="explain-block"><b>范例拓展</b><p>${esc(q.extension)}</p></div>` : ''}
-        <div class="actions-row" style="border-top:0;margin-top:10px;padding-top:0">
+        ${codes || '<p class="muted-line">本题为概念分析题，无参考代码。</p>'}
+        ${result}
+        <div class="explain-item"><h4>考察知识点</h4><p>${esc(q.knowledge)}</p></div>
+        <div class="explain-item"><h4>答案解析</h4><p>${esc(q.explanation)}</p></div>
+        ${q.extension ? `<div class="explain-item"><h4>范例拓展</h4><p>${esc(q.extension)}</p></div>` : ''}
+        <div class="solution-mark">
+          <span>完成自评，记录本题学习状态</span>
           <button class="btn primary sm" data-mark="mastered">已掌握</button>
           <button class="btn ghost sm" data-mark="review">加入待复习</button>
         </div>
       </div></div>`;
-  }
-
-  function highlight(code) {
-    return esc(code)
-      .replace(/(\/\/[^\n]*)/g, '<span class="tok-c">$1</span>')
-      .replace(/("(?:[^"\\]|\\.)*")/g, '<span class="tok-s">$1</span>')
-      .replace(/\b(int|double|float|char|bool|void|class|struct|public|private|protected|const|static|virtual|return|if|else|for|while|switch|case|break|continue|new|delete|using|namespace|template|typename|operator|friend|inline|try|catch|throw|true|false|nullptr)\b/g, '<span class="tok-k">$1</span>')
-      .replace(/\b(\d+(?:\.\d+)?)\b/g, '<span class="tok-n">$1</span>');
   }
 
   /* ---------------- stats view ---------------- */
@@ -778,6 +812,25 @@
       if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { cancelAutoNext(); if (index > 0) { index--; renderPractice(); } }
       if (e.key.toLowerCase() === 'f') $('#bookmarkBtn') && $('#bookmarkBtn').click();
     });
+
+    const lb = $('#imgLightbox');
+    if (lb) {
+      const closeLb = () => { lb.hidden = true; document.body.style.overflow = ''; };
+      $('#imgLightboxClose').onclick = closeLb;
+      lb.onclick = e => { if (e.target === lb) closeLb(); };
+      document.addEventListener('keydown', e => { if (e.key === 'Escape' && !lb.hidden) closeLb(); });
+    }
+
+    /* 导航与页内路由：供全站导航直接切换题型 / 统计 */
+    window.__startPart = part => { if (['choice', 'fill', 'tf', 'program'].includes(part)) startPart(part); };
+    window.__showStats = () => setView('stats');
+    const params = new URLSearchParams(location.search);
+    const partParam = params.get('part');
+    if (['choice', 'fill', 'tf', 'program'].includes(partParam)) {
+      startPart(partParam);
+    } else if (location.hash === '#stats') {
+      setView('stats');
+    }
   }
 
   boot();

@@ -7,23 +7,50 @@
 <meta name="description" content="面向对象程序设计综合辅导与练习：100 道单选、30 道填空、60 道判断、33 道程序设计题，支持在线作答、进度统计与解析。">
 <link rel="icon" href="assets/logo.png" type="image/png">
 <link rel="stylesheet" href="assets/styles.css">
+<link rel="stylesheet" href="assets/code.css">
+<link rel="stylesheet" href="assets/nav.css">
 </head>
 <body>
 <div class="bg-orbs" aria-hidden="true"><span></span><span></span><span></span></div>
 
 <header class="topbar">
-  <a class="brand" href="#home" id="brand">
+  <a class="brand" href="index.html" id="brand">
     <img class="brand-logo" src="assets/logo.png" alt="面向对象程序设计徽标">
     <span class="brand-text">
       <strong>面向对象程序设计</strong>
-      <em>综合辅导与练习</em>
+      <em>课程学习平台</em>
     </span>
   </a>
-  <nav class="topnav">
-    <button class="navlink is-active" data-view="home">概览</button>
-    <button class="navlink" data-view="practice">练习</button>
-    <button class="navlink" data-view="stats">统计</button>
-    <a class="navlink" href="library.html">知识库</a>
+  <button class="menu-toggle" id="menuToggle" aria-label="打开菜单" aria-expanded="false">
+    <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+  <nav class="mainnav" id="mainnav" aria-label="主导航">
+    <a class="nav-item" href="index.html"><span class="nav-link">首页</span></a>
+    <div class="nav-item has-menu">
+      <a class="nav-link" href="library.html">课程资料
+        <svg class="chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+      </a>
+      <div class="submenu">
+        <a href="library.html#slides"><i></i><span>课件讲义<em>6 章 · 499 页</em></span></a>
+        <a href="library.html#mindmap"><i></i><span>思维导图<em>知识结构总览</em></span></a>
+        <a href="library.html#review"><i></i><span>复习总结<em>期末考点与易错点</em></span></a>
+        <a href="library.html#code"><i></i><span>范例代码<em>第 2 / 3 版教材源码</em></span></a>
+        <a href="library.html#reading"><i></i><span>推荐阅读<em>教材与参考资料</em></span></a>
+      </div>
+    </div>
+    <div class="nav-item has-menu is-active">
+      <a class="nav-link" href="practice.html">答题练习
+        <svg class="chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+      </a>
+      <div class="submenu">
+        <a href="practice.html?part=choice"><i></i><span>选择题<em>100 题</em></span></a>
+        <a href="practice.html?part=fill"><i></i><span>填空题<em>30 题</em></span></a>
+        <a href="practice.html?part=tf"><i></i><span>判断题<em>60 题</em></span></a>
+        <a href="practice.html?part=program"><i></i><span>程序设计题<em>33 题</em></span></a>
+      </div>
+    </div>
+    <a class="nav-item" href="practice.html#stats"><span class="nav-link">学习统计</span></a>
+    <a class="nav-item" href="contact.html"><span class="nav-link">联系我们</span></a>
   </nav>
   <div class="top-actions">
     <div class="user-box" id="userBox"></div>
@@ -248,12 +275,17 @@
 </div>
 
 <footer class="footer">
-  <span>面向对象程序设计综合辅导与练习</span>
-  <span>制作：张庆科（tsingke@sdnu.edu.cn）</span>
-  <span>山东师范大学</span>
+  <span>面向对象程序设计 · 课程学习平台</span>
+  <span>课程建设：张庆科（tsingke@sdnu.edu.cn）· 山东师范大学</span>
+  <span>© 2026 张庆科 · 王红 · 康春萌 版权所有</span>
 </footer>
 
 <div class="toast" id="toast" role="status"></div>
+<div class="img-lightbox" id="imgLightbox" hidden role="dialog" aria-modal="true">
+  <button class="img-lb-close" id="imgLightboxClose" aria-label="关闭">×</button>
+  <img id="imgLightboxImg" alt="程序运行结果">
+  <p class="img-lb-tip">点击空白处或按 Esc 关闭</p>
+</div>
 <canvas id="confetti" aria-hidden="true"></canvas>
 
 <div class="modal" id="exportModal" hidden>
@@ -269,6 +301,13 @@
   </div>
 </div>
 
+<script src="assets/prism/prism.min.js"></script>
+<script src="assets/prism/prism-clike.min.js"></script>
+<script src="assets/prism/prism-c.min.js"></script>
+<script src="assets/prism/prism-cpp.min.js"></script>
+<script src="assets/prism/prism-line-numbers.min.js"></script>
+<script src="assets/code-theme.js"></script>
 <script src="assets/app.js"></script>
+<script src="assets/nav.js"></script>
 </body>
 </html>

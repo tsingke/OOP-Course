@@ -1,0 +1,60 @@
+/* 全站主导航：五模块 + 二级菜单 */
+.mainnav{display:flex;align-items:center;gap:2px;margin-left:8px}
+.mainnav .nav-item{position:relative;display:block}
+.mainnav .nav-link{
+  display:flex;align-items:center;gap:7px;padding:7px 14px;border-radius:9px;
+  font-size:13.5px;color:var(--muted);transition:color .2s,background .2s;white-space:nowrap
+}
+.mainnav .nav-link:hover{color:var(--ink);background:var(--surface-2)}
+.mainnav .nav-item.is-active>.nav-link{color:var(--primary);font-weight:600;background:color-mix(in srgb,var(--primary) 9%,var(--surface))}
+.mainnav .chev{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s;opacity:.7}
+.mainnav .nav-item:hover .chev,.mainnav .nav-item:focus-within .chev{transform:rotate(180deg)}
+
+.submenu{
+  position:absolute;left:0;top:calc(100% + 9px);min-width:196px;padding:7px;
+  border-radius:14px;background:var(--surface);border:1px solid var(--line);
+  box-shadow:var(--shadow-lg);opacity:0;visibility:hidden;transform:translateY(7px);
+  transition:opacity .2s ease,transform .2s ease,visibility .2s;z-index:50
+}
+.mainnav .nav-item:hover>.submenu,
+.mainnav .nav-item:focus-within>.submenu{opacity:1;visibility:visible;transform:translateY(0)}
+.submenu::before{content:"";position:absolute;left:0;right:0;top:-10px;height:10px}
+.submenu a{
+  display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:9px;
+  font-size:13px;color:var(--ink-2);transition:.18s
+}
+.submenu a:hover{background:color-mix(in srgb,var(--primary) 8%,var(--surface));color:var(--primary);transform:translateX(2px)}
+.submenu a i{
+  width:6px;height:6px;border-radius:50%;background:var(--primary);opacity:.55;flex:none
+}
+.submenu a span em{display:block;font-style:normal;font-size:11px;color:var(--faint);letter-spacing:.2px;margin-top:1px}
+.submenu a:hover span em{color:var(--primary);opacity:.8}
+
+.menu-toggle{
+  display:none;width:38px;height:38px;border-radius:9px;border:1px solid var(--line);
+  background:var(--surface);color:var(--ink-2);place-items:center;cursor:pointer
+}
+.menu-toggle svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+
+@media (max-width:980px){
+  .mainnav{
+    position:absolute;left:0;right:0;top:100%;margin:0;padding:10px 16px 16px;
+    flex-direction:column;align-items:stretch;gap:2px;
+    background:var(--surface);border-bottom:1px solid var(--line);
+    box-shadow:var(--shadow);opacity:0;visibility:hidden;transform:translateY(-6px);
+    transition:.22s;max-height:calc(100vh - 60px);overflow:auto;z-index:45
+  }
+  .mainnav.is-open{opacity:1;visibility:visible;transform:none}
+  .mainnav .nav-link{padding:11px 12px;font-size:14px;border-radius:9px}
+  .mainnav .submenu{
+    position:static;opacity:1;visibility:visible;transform:none;box-shadow:none;
+    border:0;padding:2px 0 8px 14px;min-width:0;display:none
+  }
+  .mainnav .nav-item.is-expanded>.submenu{display:block}
+  .mainnav .nav-item:hover>.submenu{display:none}
+  .mainnav .nav-item.is-expanded:hover>.submenu{display:block}
+  .mainnav .chev{display:none}
+  .menu-toggle{display:grid}
+  .topbar{gap:10px}
+  .top-actions{margin-left:auto}
+}

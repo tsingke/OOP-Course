@@ -373,13 +373,13 @@
       } catch (e) {
         text = new TextDecoder('gbk').decode(buf);
       }
-      var lines = text.replace(/\r\n/g, '\n').split('\n');
-      var html = lines.map(function (line, i) {
-        return '<span class="ln">' + (i + 1) + '</span>' + esc(line);
-      }).join('\n');
-      codeContent.innerHTML = html;
+      var lines = text.replace(/\r\n/g, '\n');
+      codeContent.textContent = lines;
+      codeContent.className = 'language-cpp';
+      codeContent.removeAttribute('data-highlighted');
+      if (window.Prism) window.Prism.highlightElement(codeContent);
       codeCopy.hidden = false;
-      codeCopy.dataset.code = text;
+      codeCopy.dataset.code = lines;
       codeDownloadOne.hidden = false;
       codeDownloadOne.href = file.path;
       codeDownloadOne.setAttribute('download', file.name);
@@ -443,7 +443,16 @@
       stats[2].textContent = data.items.length;
       stats[3].textContent = '2';
     }
+    var hash = (location.hash || '').replace('#', '');
+    if (['slides', 'mindmap', 'review', 'reading', 'code'].indexOf(hash) >= 0) {
+      activeCat = hash;
+      $$('.lib-tab').forEach(function (t) { t.classList.toggle('is-on', t.dataset.cat === hash); });
+    }
     render();
+    if (hash) {
+      var body = document.querySelector('.lib-body');
+      if (body) body.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
   }).catch(function () {
     libSections.innerHTML = '<div class="lib-empty"><h3>资料清单加载失败</h3><p>请检查网络后刷新页面重试。</p></div>';
     libEmpty.hidden = true;

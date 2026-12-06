@@ -315,3 +315,107 @@ b,strong{font-weight:700}
   .float-card strong{font-size:26px}
   .section-head h2,.start-copy h2{font-size:23px}
 }
+
+/* ---------- 课程学习平台：章节与资料 ---------- */
+.course-panel{
+  width:100%;max-width:468px;border-radius:18px;overflow:hidden;background:var(--surface);
+  border:1px solid var(--line);box-shadow:var(--shadow-lg);transform:rotate(-1.2deg)
+}
+.cp-head{
+  display:flex;align-items:center;justify-content:space-between;padding:16px 20px;
+  background:linear-gradient(135deg,var(--primary),var(--primary-2));color:#fff
+}
+.cp-head span{font-weight:700;font-size:14px;letter-spacing:.4px}
+.cp-head b{font-size:11.5px;font-weight:500;opacity:.88}
+.cp-list{list-style:none;margin:0;padding:8px 10px}
+.cp-list li{display:flex;align-items:center;gap:12px;padding:9px 10px;border-radius:10px;font-size:12.5px;transition:.18s}
+.cp-list li:hover{background:var(--surface-2)}
+.cp-list i{
+  font-style:normal;font-family:var(--mono);font-size:10.5px;font-weight:700;color:var(--primary);
+  background:color-mix(in srgb,var(--primary) 9%,transparent);width:30px;height:24px;
+  display:grid;place-items:center;border-radius:6px;flex:none
+}
+.cp-list span{flex:1;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cp-list em{font-style:normal;font-size:11px;color:var(--faint);flex:none}
+.cp-foot{padding:11px 20px;border-top:1px solid var(--line);font-size:11px;color:var(--faint);letter-spacing:.6px}
+
+.chapter-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.chapter-card{
+  display:flex;align-items:flex-start;gap:14px;padding:20px;border-radius:16px;
+  background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow-sm);
+  transition:transform .25s,box-shadow .25s,border-color .25s
+}
+.chapter-card:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:color-mix(in srgb,var(--primary) 25%,var(--line))}
+.ch-no{font-family:var(--display);font-size:22px;font-weight:800;color:var(--primary);opacity:.3;line-height:1.2;flex:none}
+.chapter-card div{flex:1;min-width:0}
+.chapter-card h3{margin:0 0 4px;font-size:14.5px;line-height:1.4}
+.chapter-card p{margin:0;font-size:12.5px;color:var(--muted);line-height:1.62}
+.chapter-card em{font-style:normal;font-size:11px;color:var(--faint);white-space:nowrap;flex:none}
+
+.resource-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.resource-card{
+  display:flex;flex-direction:column;gap:9px;padding:22px;border-radius:16px;
+  background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow-sm);
+  transition:transform .25s,box-shadow .25s,border-color .25s
+}
+.resource-card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:color-mix(in srgb,var(--primary) 25%,var(--line))}
+.rc-icon{width:42px;height:42px;border-radius:12px;display:grid;place-items:center}
+.rc-icon svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.rc-icon.blue{background:color-mix(in srgb,var(--primary) 11%,transparent);color:var(--primary)}
+.rc-icon.violet{background:color-mix(in srgb,var(--violet) 12%,transparent);color:var(--violet)}
+.rc-icon.amber{background:color-mix(in srgb,var(--accent) 14%,transparent);color:#b45309}
+.rc-icon.green{background:color-mix(in srgb,var(--success) 12%,transparent);color:var(--success)}
+.rc-icon.sky{background:color-mix(in srgb,var(--primary-2) 12%,transparent);color:var(--primary-2)}
+.resource-card h3{margin:2px 0 0;font-size:15.5px}
+.resource-card p{margin:0;font-size:13px;color:var(--muted);line-height:1.65;flex:1}
+.rc-more{font-size:12.5px;color:var(--primary);font-weight:600}
+
+.team-row{display:grid;grid-template-columns:repeat(3,1fr) 1.25fr;gap:16px}
+.team-card{
+  display:flex;align-items:center;gap:12px;padding:18px;border-radius:16px;
+  background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow-sm)
+}
+.avatar{
+  width:42px;height:42px;border-radius:50%;display:grid;place-items:center;flex:none;
+  background:linear-gradient(135deg,var(--primary),var(--primary-2));color:#fff;font-weight:700;font-size:15px
+}
+.team-card div{display:flex;flex-direction:column;min-width:0}
+.team-card b{font-size:14.5px}
+.team-card em{font-style:normal;font-size:11.5px;color:var(--muted)}
+.team-contact{
+  display:flex;flex-direction:column;justify-content:center;gap:4px;padding:18px 22px;border-radius:16px;
+  background:linear-gradient(135deg,color-mix(in srgb,var(--primary) 8%,var(--surface)),var(--surface));
+  border:1px dashed color-mix(in srgb,var(--primary) 28%,var(--line));transition:.2s
+}
+.team-contact:hover{border-color:var(--primary);transform:translateY(-2px)}
+.team-contact span{font-size:12.5px;color:var(--muted)}
+.team-contact b{font-size:14.5px;color:var(--primary)}
+
+@media (max-width:1000px){
+  .chapter-grid,.resource-grid{grid-template-columns:repeat(2,1fr)}
+  .team-row{grid-template-columns:1fr 1fr}
+}
+@media (max-width:680px){
+  .chapter-grid,.resource-grid,.team-row{grid-template-columns:1fr}
+  .course-panel{transform:none}
+}
+.rc-icon.red{background:color-mix(in srgb,var(--danger) 11%,transparent);color:var(--danger)}
+
+/* 课程建设与版权 */
+.build-row{grid-template-columns:1fr 1.6fr 1fr}
+.build-card{
+  display:flex;align-items:center;gap:14px;padding:22px;border-radius:16px;
+  background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow-sm)
+}
+.build-card div{display:flex;flex-direction:column;min-width:0;gap:2px}
+.build-card b{font-size:16px}
+.build-card em{font-style:normal;font-size:12px;color:var(--muted)}
+.build-card a{font-size:12px;color:var(--primary);font-weight:600;word-break:break-all}
+.build-card a:hover{text-decoration:underline}
+.copyright-card{
+  padding:20px 22px;border-radius:16px;background:var(--surface-2);
+  border:1px solid var(--line);display:flex;flex-direction:column;justify-content:center
+}
+.copyright-card h3{margin:0 0 6px;font-size:13.5px;letter-spacing:.4px}
+.copyright-card p{margin:0;font-size:12px;color:var(--muted);line-height:1.75}
+@media (max-width:1000px){.build-row{grid-template-columns:1fr}}

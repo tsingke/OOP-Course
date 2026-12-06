@@ -1,0 +1,104 @@
+/* 代码展示与配色主题（练习页 + 知识库共用） */
+:root,
+html[data-code-theme="ocean"]{
+  --code-bg:#0b1526; --code-head:#101c30; --code-fg:#d7e5fb; --code-border:#23344e;
+  --code-comment:#6f8caf; --code-keyword:#7dd3fc; --code-string:#a5e9a5;
+  --code-number:#f0b37e; --code-type:#fbbf24; --code-fn:#c4b5fd;
+  --code-punct:#93a9c4; --code-line:#22334d; --code-linenum:#5b7291;
+  --code-sel:rgba(125,211,252,.16);
+}
+html[data-code-theme="midnight"]{
+  --code-bg:#13111c; --code-head:#1a1726; --code-fg:#f8f8f2; --code-border:#302b44;
+  --code-comment:#6d6a8a; --code-keyword:#ff79c6; --code-string:#f1fa8c;
+  --code-number:#bd93f9; --code-type:#8be9fd; --code-fn:#50fa7b;
+  --code-punct:#9aa5c4; --code-line:#2d2942; --code-linenum:#6d6a8a;
+  --code-sel:rgba(189,147,249,.2);
+}
+html[data-code-theme="light"]{
+  --code-bg:#f6f8fa; --code-head:#eaeef2; --code-fg:#24292f; --code-border:#d0d7de;
+  --code-comment:#6e7781; --code-keyword:#cf222e; --code-string:#0a3069;
+  --code-number:#0550ae; --code-type:#953800; --code-fn:#8250df;
+  --code-punct:#57606a; --code-line:#d8dee4; --code-linenum:#8c959f;
+  --code-sel:rgba(84,174,255,.25);
+}
+
+/* ---------- 代码块 ---------- */
+.code-block{
+  border:1px solid var(--code-border);border-radius:12px;overflow:hidden;margin:12px 0;
+  background:var(--code-bg);transition:background .3s,border-color .3s
+}
+.code-head{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:9px 14px;background:var(--code-head);color:var(--code-linenum);
+  font-size:11.5px;letter-spacing:.4px;border-bottom:1px solid var(--code-border);transition:background .3s
+}
+.code-title{display:flex;align-items:center;gap:8px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.code-title em{font-style:normal;color:var(--code-fg);font-family:var(--mono);font-size:11.5px;opacity:.85}
+.code-dot{width:7px;height:7px;border-radius:50%;background:var(--code-keyword);flex:none;box-shadow:0 0 8px var(--code-keyword)}
+.code-actions{display:flex;gap:6px;align-items:center;flex:none}
+.code-actions>button,.theme-btn{
+  color:var(--code-linenum);font-size:11.5px;padding:3px 9px;border-radius:6px;
+  border:1px solid var(--code-border);background:transparent;transition:.18s;cursor:pointer
+}
+.code-actions>button:hover,.theme-btn:hover{color:var(--code-fg);border-color:var(--code-punct)}
+
+/* 配色选择器 */
+.theme-pick{position:relative}
+.theme-list{
+  position:absolute;right:0;top:calc(100% + 6px);z-index:20;display:flex;flex-direction:column;gap:2px;
+  min-width:112px;padding:6px;border-radius:10px;background:var(--surface);
+  border:1px solid var(--line);box-shadow:var(--shadow-lg);animation:themeIn .18s ease
+}
+@keyframes themeIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.theme-list button{
+  display:flex;align-items:center;gap:8px;padding:7px 9px;border-radius:7px;
+  font-size:12px;color:var(--ink-2);text-align:left;white-space:nowrap
+}
+.theme-list button:hover{background:var(--surface-2);color:var(--ink)}
+.theme-list button.is-on{background:color-mix(in srgb,var(--primary) 9%,var(--surface));color:var(--primary);font-weight:600}
+.theme-swatch{width:14px;height:14px;border-radius:4px;border:1px solid rgba(0,0,0,.15);flex:none}
+.theme-swatch.ocean{background:linear-gradient(135deg,#0b1526 50%,#7dd3fc 50%)}
+.theme-swatch.midnight{background:linear-gradient(135deg,#13111c 50%,#ff79c6 50%)}
+.theme-swatch.light{background:linear-gradient(135deg,#f6f8fa 50%,#cf222e 50%)}
+
+.code-block pre{
+  margin:0;padding:16px 18px;overflow:auto;font-family:var(--mono);font-size:12.5px;
+  line-height:1.75;color:var(--code-fg);max-height:480px;tab-size:4;
+  background:var(--code-bg);transition:background .3s,color .3s
+}
+.code-block pre::-webkit-scrollbar{height:9px;width:9px}
+.code-block pre::-webkit-scrollbar-thumb{background:var(--code-line);border-radius:6px}
+.code-block code{font-family:inherit;background:none;padding:0;white-space:pre}
+.code-block ::selection{background:var(--code-sel)}
+
+/* Prism 行号 */
+pre.line-numbers{position:relative;padding-left:3.8em;counter-reset:linenumber}
+pre.line-numbers>code{position:relative;display:block;white-space:pre}
+.line-numbers .line-numbers-rows{
+  position:absolute;pointer-events:none;top:0;bottom:0;left:-3.8em;width:3.2em;
+  border-right:1px solid var(--code-line);background:var(--code-head);
+  padding-top:16px;
+  -webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none
+}
+.line-numbers-rows>span{display:block;counter-increment:linenumber;line-height:1.75;font-size:12.5px}
+.line-numbers-rows>span:before{
+  content:counter(linenumber);display:block;padding-right:.9em;text-align:right;
+  color:var(--code-linenum);opacity:.75
+}
+pre[class*="language-"],code[class*="language-"]{text-shadow:none}
+
+/* ---------- Prism Token 配色 ---------- */
+.token.comment,.token.prolog,.token.doctype,.token.cdata{color:var(--code-comment);font-style:italic}
+.token.punctuation{color:var(--code-punct)}
+.token.namespace{opacity:.8}
+.token.property,.token.tag,.token.constant,.token.symbol,.token.deleted{color:var(--code-number)}
+.token.boolean,.token.number{color:var(--code-number)}
+.token.selector,.token.attr-name,.token.string,.token.char,.token.builtin,.token.inserted{color:var(--code-string)}
+.token.operator,.token.entity,.token.url,.token.variable{color:var(--code-punct)}
+.token.atrule,.token.attr-value,.token.keyword{color:var(--code-keyword);font-weight:600}
+.token.function{color:var(--code-fn)}
+.token.class-name,.token.type-interfaces,.token.type-expression{color:var(--code-type)}
+.token.regex,.token.important{color:var(--code-string)}
+.token.important,.token.bold{font-weight:700}
+.token.italic{font-style:italic}
+.token.entity{cursor:help}

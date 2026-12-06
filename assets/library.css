@@ -477,3 +477,6 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
 .reading-card .rbody{display:flex;flex-direction:column}
 .reading-card .rbody .card-btns{margin-top:auto}
 .code-card .cc-open{margin-top:auto}
+
+/* 范例代码卡填满网格列宽（覆盖旧版 440px 限制） */
+.code-card{max-width:none;width:auto}

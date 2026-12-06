@@ -52,8 +52,8 @@ svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 
 /* ---------- topbar ---------- */
 .topbar{
-  position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:22px;
-  padding:14px 30px;background:color-mix(in srgb,var(--surface) 82%,transparent);
+  position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:20px;
+  padding:8px 26px;background:color-mix(in srgb,var(--surface) 82%,transparent);
   backdrop-filter:blur(18px) saturate(1.4);border-bottom:1px solid var(--line);
 }
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
@@ -64,22 +64,22 @@ svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
   box-shadow:0 8px 20px -8px rgba(21,94,239,.7)
 }
 .brand-logo{
-  width:46px;height:46px;border-radius:50%;object-fit:cover;flex:none;
+  width:38px;height:38px;border-radius:50%;object-fit:cover;flex:none;
   box-shadow:0 6px 16px -8px rgba(21,94,239,.55);background:#fff
 }
 .brand-text{display:flex;flex-direction:column;line-height:1.2}
-.brand-text strong{font-size:15.5px;letter-spacing:.2px}
-.brand-text em{font-style:normal;font-size:11.5px;color:var(--muted);letter-spacing:1.5px}
-.topnav{display:flex;gap:6px;margin-left:8px}
+.brand-text strong{font-size:14.5px;letter-spacing:.2px}
+.brand-text em{font-style:normal;font-size:11px;color:var(--muted);letter-spacing:1.4px}
+.topnav{display:flex;gap:4px;margin-left:6px}
 .navlink{
-  padding:8px 16px;border-radius:999px;font-size:14px;color:var(--muted);
+  padding:6px 14px;border-radius:999px;font-size:13.5px;color:var(--muted);
   transition:.25s
 }
 .navlink:hover{color:var(--ink);background:var(--surface-2)}
 .navlink.is-active{color:#fff;background:linear-gradient(135deg,var(--primary),var(--primary-2));box-shadow:0 8px 18px -10px rgba(21,94,239,.8)}
 .top-actions{margin-left:auto;display:flex;align-items:center;gap:10px}
 .icon-btn{
-  width:38px;height:38px;border-radius:9px;display:grid;place-items:center;
+  width:34px;height:34px;border-radius:9px;display:grid;place-items:center;
   border:1px solid var(--line);background:var(--surface);color:var(--ink-2);transition:.25s
 }
 .icon-btn:hover{transform:translateY(-1px);box-shadow:var(--shadow-sm);color:var(--primary)}

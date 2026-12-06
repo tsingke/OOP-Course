@@ -427,7 +427,7 @@
         const pick = btn.dataset.opt;
         record(q, pick, pick === q.answer);
         renderCard(q);
-        if (pick === q.answer) confetti();
+        if (pick === q.answer) { confetti(); autoNext(); }
       });
     }
     if (q.type === 'tf' && !a) {
@@ -435,7 +435,7 @@
         const val = btn.dataset.tf === 'true';
         record(q, val, val === q.answer);
         renderCard(q);
-        if (val === q.answer) confetti();
+        if (val === q.answer) { confetti(); autoNext(); }
       });
     }
     if (q.type === 'fill' && !a) {
@@ -446,7 +446,7 @@
         const ok = vals.every((v, i) => norm(v) === norm(q.answers[i] || ''));
         record(q, vals, ok);
         renderCard(q);
-        if (ok) confetti();
+        if (ok) { confetti(); autoNext(1400); }
       };
     }
     if (q.type === 'program') {
@@ -487,6 +487,22 @@
         .catch(() => toast('同步失败，已保存在本机'));
     }
   }
+
+  /* 答对后自动进入下一题；答错停留在本页 */
+  let nextTimer = null;
+  function autoNext(delay = 1100) {
+    clearTimeout(nextTimer);
+    nextTimer = setTimeout(() => {
+      if (index < list.length - 1) {
+        index++;
+        renderPractice();
+        $('#main').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } else {
+        toast('本节题目已全部完成');
+      }
+    }, delay);
+  }
+  function cancelAutoNext() { clearTimeout(nextTimer); }
 
   function explainHTML(q) {
     const a = answered(q.id);
@@ -694,8 +710,8 @@
     $$('[data-mode]').forEach(b => b.addEventListener('click', () => startMode(b.dataset.mode)));
     $('#brand').onclick = e => { e.preventDefault(); location.href = 'index.html'; };
     $('#startBtn').onclick = () => startPart('choice');
-    $('#prevBtn').onclick = () => { if (index > 0) { index--; renderPractice(); } };
-    $('#nextBtn').onclick = () => { if (index < list.length - 1) { index++; renderPractice(); } else toast('已经是最后一题'); };
+    $('#prevBtn').onclick = () => { cancelAutoNext(); if (index > 0) { index--; renderPractice(); } };
+    $('#nextBtn').onclick = () => { cancelAutoNext(); if (index < list.length - 1) { index++; renderPractice(); } else toast('已经是最后一题'); };
     $('#filterBtn').onclick = () => { $('#filters').hidden = !$('#filters').hidden; };
     $$('#filters .chip').forEach(ch => ch.onclick = () => {
       const key = ch.dataset.diff ? 'diff' : 'status';
@@ -747,13 +763,18 @@
       const q = list[index];
       if (q.type === 'choice' && !answered(q.id)) {
         const i = 'ABCD'.indexOf(e.key.toUpperCase());
-        if (i >= 0 && q.options[i]) { record(q, 'ABCD'[i], 'ABCD'[i] === q.answer); renderCard(q); }
+        if (i >= 0 && q.options[i]) {
+          const pick = 'ABCD'[i];
+          record(q, pick, pick === q.answer); renderCard(q);
+          if (pick === q.answer) { confetti(); autoNext(); }
+        }
       }
       if (['ArrowRight','ArrowDown','ArrowLeft','ArrowUp','Enter'].includes(e.key)) e.preventDefault();
       if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === 'Enter') {
+        cancelAutoNext();
         if (index < list.length - 1) { index++; renderPractice(); }
       }
-      if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { if (index > 0) { index--; renderPractice(); } }
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { cancelAutoNext(); if (index > 0) { index--; renderPractice(); } }
       if (e.key.toLowerCase() === 'f') $('#bookmarkBtn') && $('#bookmarkBtn').click();
     });
   }

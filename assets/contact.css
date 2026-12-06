@@ -223,3 +223,21 @@
   border-color:color-mix(in srgb,var(--primary) 45%,var(--line));
   box-shadow:0 0 0 4px color-mix(in srgb,var(--primary) 16%,transparent),var(--shadow)
 }
+
+/* 联系页：顶部合并为一张宽卡，与下方三列对齐 */
+.contact-top{display:block}
+.teacher-strip{flex-wrap:wrap;gap:18px 24px}
+.teacher-strip .ts-main{flex:1 1 320px}
+.scope-inline{
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  padding-left:22px;border-left:1px solid var(--line)
+}
+.scope-inline>span{font-size:10.5px;letter-spacing:1.8px;color:var(--faint);font-weight:700;text-transform:uppercase}
+.scope-inline .scope-chips{display:flex;gap:8px;flex-wrap:wrap}
+.contact-hero p{max-width:940px;white-space:nowrap}
+@media (max-width:1000px){
+  .scope-inline{width:100%;padding-left:0;border-left:0;border-top:1px solid var(--line);padding-top:14px}
+}
+@media (max-width:980px){
+  .contact-hero p{white-space:normal;max-width:640px}
+}

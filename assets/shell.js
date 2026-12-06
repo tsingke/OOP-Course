@@ -10,11 +10,19 @@
   var theme = saved || (prefersDark ? 'dark' : 'light');
   root.setAttribute('data-theme', theme);
 
+  var MOON_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 13.2A8.4 8.4 0 0 1 10.8 3.2a8.4 8.4 0 1 0 10 10Z"/><path d="M17.8 4.2v2M16.8 5.2h2"/></svg>';
+  var SUN_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M4.7 4.7l1.4 1.4M17.9 17.9l1.4 1.4M2.5 12h2M19.5 12h2M6.1 17.9l-1.4 1.4M19.3 4.7l-1.4 1.4"/></svg>';
+  function paintThemeIcon() {
+    var btn = document.getElementById('themeBtn');
+    if (btn) btn.innerHTML = theme === 'dark' ? SUN_SVG : MOON_SVG;
+  }
   function setTheme(t) {
     theme = t;
     root.setAttribute('data-theme', t);
     try { localStorage.setItem(KEY, t); } catch (e) {}
+    paintThemeIcon();
   }
+  paintThemeIcon();
   var themeBtn = document.getElementById('themeBtn');
   if (themeBtn) themeBtn.addEventListener('click', function () {
     setTheme(theme === 'dark' ? 'light' : 'dark');

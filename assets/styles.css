@@ -576,3 +576,26 @@ svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
   box-shadow:0 30px 60px -30px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.08)
 }
 #spa-practice .float-chip{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.35);color:#fff}
+
+/* ---------- 答题布局：题卡列与题目导航等高对齐 ---------- */
+@media (min-width:981px){
+  .practice-body{
+    grid-template-columns:minmax(0,1fr) 288px;
+    align-items:stretch
+  }
+  .practice-main{
+    display:flex;flex-direction:column;
+    min-height:clamp(560px, calc(100vh - 260px), 840px)
+  }
+  .practice-main .pager{margin-top:auto;padding-top:26px}
+  .qgrid-panel{
+    position:sticky;top:96px;height:auto;
+    display:flex;flex-direction:column;
+    contain:size;contain-intrinsic-size:auto 640px
+  }
+  .qgrid-panel .qgrid{
+    flex:1;min-height:0;max-height:none;overflow:auto;
+    align-content:start
+  }
+  .qgrid-panel .qgrid-head,.qgrid-panel .qgrid-legend{flex:none}
+}

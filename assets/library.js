@@ -170,10 +170,15 @@
     searchInput.value = ''; query = ''; clearBtn.hidden = true; render(); searchInput.focus();
   });
 
-  /* ---------- PDF 查看器 ---------- */
-  var pdfState = { doc: null, task: null, page: 1, zoom: 1, fit: 1, item: null, renderTask: null };
-  var viewer = $('#viewer'), stage = $('#viewerStage'), scrollBox = $('#viewerScroll');
-  var canvas = $('#pdfCanvas'), pageInput = $('#pageInput'), pageTotal = $('#pageTotal');
+  /* ---------- PDF 查看器：缩略图 + 连续滚动 ---------- */
+  var pdfState = {
+    doc: null, task: null, zoom: 1, item: null,
+    pageEls: [], thumbEls: [], rendered: new Set(), thumbRendered: new Set(),
+    pageIO: null, thumbIO: null, baseW: 0, baseH: 0, current: 1
+  };
+  var viewer = $('#viewer'), viewerBody = $('#viewerBody');
+  var pdfPages = $('#pdfPages'), pdfThumbs = $('#pdfThumbs');
+  var pageInput = $('#pageInput'), pageTotal = $('#pageTotal');
   var zoomLabel = $('#zoomLabel'), stateBox = $('#viewerState'), stateText = $('#viewerStateText');
 
   if (window.pdfjsLib) {
@@ -193,7 +198,10 @@
     zoomLabel.textContent = '100%';
     stateBox.hidden = false;
     stateText.textContent = '正在加载资料…';
-    canvas.width = 0; canvas.height = 0;
+    pdfPages.innerHTML = ''; pdfThumbs.innerHTML = '';
+    pdfState.pageEls = []; pdfState.thumbEls = [];
+    pdfState.rendered.clear(); pdfState.thumbRendered.clear();
+    pdfState.zoom = 1; pdfState.current = 1;
     loadPdf(item.file);
   }
 
@@ -203,43 +211,152 @@
       return;
     }
     if (pdfState.task) { try { pdfState.task.destroy(); } catch (e) {} }
-    pdfState.page = 1; pdfState.zoom = 1;
     pdfState.task = window.pdfjsLib.getDocument(url);
     pdfState.task.promise.then(function (doc) {
       pdfState.doc = doc;
       pageTotal.textContent = doc.numPages;
+      buildPages(doc);
       stateBox.hidden = true;
-      renderPage();
     }).catch(function () {
       stateText.textContent = '资料加载失败，可点击右上角「新窗口打开」或下载后查看。';
     });
   }
 
-  function renderPage() {
+  function buildPages(doc) {
+    doc.getPage(1).then(function (page) {
+      var vp = page.getViewport({ scale: 1 });
+      pdfState.baseW = vp.width;
+      pdfState.baseH = vp.height;
+      var fragP = document.createDocumentFragment();
+      var fragT = document.createDocumentFragment();
+      for (var i = 1; i <= doc.numPages; i++) {
+        var pe = document.createElement('div');
+        pe.className = 'pdf-page';
+        pe.dataset.page = i;
+        var c = document.createElement('canvas');
+        pe.appendChild(c);
+        var no = document.createElement('span');
+        no.className = 'pdf-pno';
+        no.textContent = i;
+        pe.appendChild(no);
+        fragP.appendChild(pe);
+        pdfState.pageEls.push(pe);
+
+        var te = document.createElement('button');
+        te.type = 'button';
+        te.className = 'pdf-thumb';
+        te.dataset.page = i;
+        var tc = document.createElement('canvas');
+        te.appendChild(tc);
+        var tn = document.createElement('span');
+        tn.textContent = i;
+        te.appendChild(tn);
+        te.addEventListener('click', function () { gotoPage(+this.dataset.page); });
+        fragT.appendChild(te);
+        pdfState.thumbEls.push(te);
+      }
+      pdfPages.appendChild(fragP);
+      pdfThumbs.appendChild(fragT);
+      layoutPages();
+      setupObservers();
+      renderPage(1);
+      updateThumbActive();
+    });
+  }
+
+  function layoutPages() {
+    var avail = pdfPages.clientWidth - 32;
+    var width = Math.min(avail, 880) * pdfState.zoom;
+    pdfState.pageEls.forEach(function (pe) {
+      pe.style.width = Math.round(width) + 'px';
+      pe.style.height = Math.round(width * pdfState.baseH / pdfState.baseW) + 'px';
+    });
+  }
+
+  function renderVisible() {
+    if (!pdfState.doc) return;
+    var cur = pdfState.current || 1;
+    var from = Math.max(1, cur - 1);
+    var to = Math.min(pdfState.pageEls.length, cur + 2);
+    for (var i = from; i <= to; i++) renderPage(i);
+  }
+
+  function renderThumbsVisible() {
+    if (!pdfState.doc) return;
+    var cur = pdfState.current || 1;
+    var from = Math.max(1, cur - 10);
+    var to = Math.min(pdfState.thumbEls.length, cur + 14);
+    for (var i = from; i <= to; i++) renderThumb(i);
+  }
+
+  function setupObservers() {
+    renderPage(1);
+    var n = Math.min(8, pdfState.thumbEls.length);
+    for (var i = 1; i <= n; i++) renderThumb(i);
+    setTimeout(function () { renderVisible(); renderThumbsVisible(); }, 60);
+  }
+
+  function renderPage(n) {
     var doc = pdfState.doc;
-    if (!doc) return;
-    if (pdfState.renderTask) { try { pdfState.renderTask.cancel(); } catch (e) {} }
-    var pageNum = Math.min(Math.max(pdfState.page, 1), doc.numPages);
-    pdfState.page = pageNum;
-    pageInput.value = pageNum;
-    doc.getPage(pageNum).then(function (page) {
-      var unscaled = page.getViewport({ scale: 1 });
-      var avail = scrollBox.clientWidth - 32;
-      pdfState.fit = Math.max(avail / unscaled.width, 0.2);
-      var viewport = page.getViewport({ scale: pdfState.fit * pdfState.zoom });
-      var dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = Math.round(viewport.width * dpr);
-      canvas.height = Math.round(viewport.height * dpr);
-      canvas.style.width = Math.round(viewport.width) + 'px';
-      canvas.style.height = Math.round(viewport.height) + 'px';
+    if (!doc || pdfState.rendered.has(n)) return;
+    var pe = pdfState.pageEls[n - 1];
+    if (!pe) return;
+    pdfState.rendered.add(n);
+    doc.getPage(n).then(function (page) {
+      var width = pe.clientWidth || 700;
+      var scale = width / pdfState.baseW;
+      var vp = page.getViewport({ scale: scale });
+      var canvas = pe.querySelector('canvas');
+      var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      canvas.width = Math.round(vp.width * dpr);
+      canvas.height = Math.round(vp.height * dpr);
+      canvas.style.width = Math.round(vp.width) + 'px';
+      canvas.style.height = Math.round(vp.height) + 'px';
       var ctx = canvas.getContext('2d');
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      var task = page.render({ canvasContext: ctx, viewport: viewport });
-      pdfState.renderTask = task;
-      task.promise.then(function () {
-        zoomLabel.textContent = Math.round(pdfState.zoom * 100) + '%';
-      }).catch(function () {});
+      page.render({ canvasContext: ctx, viewport: vp }).promise.catch(function () {});
+    }).catch(function () { pdfState.rendered.delete(n); });
+  }
+
+  function renderThumb(n) {
+    if (pdfState.thumbRendered.has(n) || !pdfState.doc) return;
+    pdfState.thumbRendered.add(n);
+    var te = pdfState.thumbEls[n - 1];
+    if (!te) return;
+    pdfState.doc.getPage(n).then(function (page) {
+      var vp = page.getViewport({ scale: 1 });
+      var v = page.getViewport({ scale: 120 / vp.width });
+      var canvas = te.querySelector('canvas');
+      canvas.width = Math.round(v.width);
+      canvas.height = Math.round(v.height);
+      var ctx = canvas.getContext('2d');
+      page.render({ canvasContext: ctx, viewport: v }).promise.catch(function () {});
+    }).catch(function () { pdfState.thumbRendered.delete(n); });
+  }
+
+  function gotoPage(n) {
+    if (!pdfState.doc) return;
+    n = Math.min(Math.max(n, 1), pdfState.doc.numPages);
+    var pe = pdfState.pageEls[n - 1];
+    if (pe) pe.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    pdfState.current = n;
+    pageInput.value = n;
+    updateThumbActive();
+    renderPage(n);
+  }
+
+  function updateThumbActive() {
+    pdfState.thumbEls.forEach(function (te) {
+      te.classList.toggle('active', +te.dataset.page === pdfState.current);
     });
+    var active = pdfState.thumbEls[pdfState.current - 1];
+    if (active) {
+      var top = active.offsetTop;
+      var h = pdfThumbs.clientHeight;
+      if (top < pdfThumbs.scrollTop || top > pdfThumbs.scrollTop + h - 60) {
+        pdfThumbs.scrollTo({ top: Math.max(0, top - h / 2 + 40), behavior: 'smooth' });
+      }
+    }
   }
 
   function closeViewer() {
@@ -249,52 +366,82 @@
     pdfState.doc = null; pdfState.task = null;
   }
 
-  function stepPage(delta) {
-    if (!pdfState.doc) return;
-    var next = pdfState.page + delta;
-    if (next < 1 || next > pdfState.doc.numPages) return;
-    pdfState.page = next;
-    renderPage();
-  }
-
   function setZoom(delta) {
-    var next = Math.min(Math.max(pdfState.zoom * delta, 0.6), 3);
+    var next = Math.min(Math.max(pdfState.zoom * delta, 0.6), 2.2);
+    if (Math.abs(next - pdfState.zoom) < 0.001) return;
     pdfState.zoom = next;
     zoomLabel.textContent = Math.round(next * 100) + '%';
-    renderPage();
+    pdfState.rendered.clear();
+    pdfState.pageEls.forEach(function (pe) {
+      var c = pe.querySelector('canvas');
+      c.width = 0; c.height = 0;
+    });
+    layoutPages();
+    renderVisible();
+    renderPage(pdfState.current);
   }
+
+  var scrollTick = false;
+  function currentPageFromScroll() {
+    if (!pdfState.pageEls.length) return;
+    var top = pdfPages.scrollTop + 60;
+    var best = 1;
+    for (var i = 0; i < pdfState.pageEls.length; i++) {
+      if (pdfState.pageEls[i].offsetTop <= top) best = i + 1; else break;
+    }
+    if (best !== pdfState.current) {
+      pdfState.current = best;
+      pageInput.value = best;
+      updateThumbActive();
+    }
+  }
+  var thumbTick = false;
+  var renderTimer = null;
+  pdfPages.addEventListener('scroll', function () {
+    if (scrollTick) return;
+    scrollTick = true;
+    requestAnimationFrame(function () {
+      scrollTick = false;
+      currentPageFromScroll();
+      clearTimeout(renderTimer);
+      renderTimer = setTimeout(renderVisible, 180);
+    });
+  }, { passive: true });
+  pdfThumbs.addEventListener('scroll', function () {
+    if (thumbTick) return;
+    thumbTick = true;
+    requestAnimationFrame(function () { thumbTick = false; renderThumbsVisible(); });
+  }, { passive: true });
 
   function openPdf(item) { showViewer(item); }
 
   $('#zoomIn').addEventListener('click', function () { setZoom(1.15); });
   $('#zoomOut').addEventListener('click', function () { setZoom(1 / 1.15); });
-  $('#prevPage').addEventListener('click', function () { stepPage(-1); });
-  $('#nextPage').addEventListener('click', function () { stepPage(1); });
+  $('#prevPage').addEventListener('click', function () { gotoPage(pdfState.current - 1); });
+  $('#nextPage').addEventListener('click', function () { gotoPage(pdfState.current + 1); });
   $('#viewerClose').addEventListener('click', closeViewer);
   pageInput.addEventListener('change', function () {
     var n = parseInt(pageInput.value, 10);
-    if (!isNaN(n) && pdfState.doc) { pdfState.page = Math.min(Math.max(n, 1), pdfState.doc.numPages); renderPage(); }
+    if (!isNaN(n)) gotoPage(n);
   });
   viewer.addEventListener('click', function (e) { if (e.target === viewer) closeViewer(); });
 
-  var touchX = 0, touchY = 0;
-  stage.addEventListener('touchstart', function (e) {
-    if (e.touches.length !== 1) return;
-    touchX = e.touches[0].clientX; touchY = e.touches[0].clientY;
-  }, { passive: true });
-  stage.addEventListener('touchend', function (e) {
-    if (!e.changedTouches.length) return;
-    var dx = e.changedTouches[0].clientX - touchX;
-    var dy = e.changedTouches[0].clientY - touchY;
-    if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) stepPage(dx < 0 ? 1 : -1);
-  }, { passive: true });
-
   /* ---------- 图片灯箱 ---------- */
   var lightbox = $('#lightbox');
+  var lbZoom = 1;
+  function applyLbZoom() {
+    $('#lightboxImg').style.width = Math.round(lbZoom * 100) + '%';
+    $('#lbZoomLabel').textContent = Math.round(lbZoom * 100) + '%';
+  }
   function openLightbox(item) {
+    lbZoom = 1;
     $('#lightboxImg').src = item.file;
     $('#lightboxImg').alt = item.title;
-    $('#lightboxCaption').textContent = item.title + ' · ' + (item.desc || '');
+    $('#lightboxCaption').textContent = item.title + (item.desc ? ' · ' + item.desc : '');
+    var dl = $('#lbDownload');
+    dl.href = item.file;
+    dl.setAttribute('download', '');
+    applyLbZoom();
     lightbox.hidden = false;
     document.body.style.overflow = 'hidden';
   }
@@ -302,18 +449,25 @@
     lightbox.hidden = true;
     document.body.style.overflow = '';
   }
+  $('#lbZoomIn').addEventListener('click', function () { lbZoom = Math.min(lbZoom * 1.25, 2.5); applyLbZoom(); });
+  $('#lbZoomOut').addEventListener('click', function () { lbZoom = Math.max(lbZoom / 1.25, 0.5); applyLbZoom(); });
   $('#lightboxClose').addEventListener('click', closeLightbox);
-  lightbox.addEventListener('click', function (e) { if (e.target === lightbox) closeLightbox(); });
+  lightbox.addEventListener('click', function (e) {
+    if (e.target === lightbox || e.target.id === 'lbStage') closeLightbox();
+  });
 
   /* ---------- 代码浏览器 ---------- */
   var codeModal = $('#codeModal');
   var codeChapters = $('#codeChapters'), codeFiles = $('#codeFiles');
   var codeContent = $('#codeContent'), codeFilename = $('#codeFilename');
   var codeCopy = $('#codeCopy'), codeDownloadOne = $('#codeDownloadOne');
-  var currentCode = { item: null, chapter: null, file: null };
+  var currentCode = { item: null, chapter: null, file: null, chapterIndex: 0 };
+  var codeQuery = '';
 
   function openCode(item) {
-    currentCode = { item: item, chapter: null, file: null };
+    currentCode = { item: item, chapter: null, file: null, chapterIndex: 0 };
+    codeQuery = '';
+    if ($('#codeSearch')) $('#codeSearch').value = '';
     $('#codeTitle').textContent = item.title;
     var zip = $('#codeZip'); zip.href = item.zip;
     zip.setAttribute('download', '');
@@ -332,11 +486,16 @@
     var item = currentCode.item;
     if (!item) return;
     currentCode.chapter = item.chapters[i];
+    currentCode.chapterIndex = i;
     $$('#codeChapters button').forEach(function (b) { b.classList.toggle('is-on', +b.dataset.ch === i); });
-    codeFiles.innerHTML = currentCode.chapter.files.map(function (f, fi) {
-      return '<button data-file="' + fi + '">' + esc(f.name) + '</button>';
-    }).join('');
-    if (currentCode.chapter.files.length) selectFile(0);
+    var files = currentCode.chapter.files;
+    var list = [];
+    files.forEach(function (f, fi) {
+      if (codeQuery && f.name.toLowerCase().indexOf(codeQuery) < 0) return;
+      list.push('<button data-file="' + fi + '">' + esc(f.name) + '</button>');
+    });
+    codeFiles.innerHTML = list.length ? list.join('') : '<p class="code-empty">没有匹配的文件</p>';
+    if (files.length && !codeQuery) selectFile(0);
     else { codeContent.textContent = '本章暂无源码文件。'; codeFilename.textContent = '空'; }
   }
 
@@ -381,6 +540,13 @@
     var btn = e.target.closest('button[data-file]');
     if (btn) selectFile(+btn.dataset.file);
   });
+  var codeSearchEl = $('#codeSearch');
+  if (codeSearchEl) {
+    codeSearchEl.addEventListener('input', function () {
+      codeQuery = codeSearchEl.value.trim().toLowerCase();
+      if (currentCode.item) selectChapter(currentCode.chapterIndex);
+    });
+  }
   codeCopy.addEventListener('click', function () {
     var text = codeCopy.dataset.code || '';
     if (navigator.clipboard) navigator.clipboard.writeText(text).then(function () { codeCopy.textContent = '已复制'; setTimeout(function () { codeCopy.textContent = '复制代码'; }, 1400); });
@@ -405,8 +571,8 @@
       return;
     }
     if (!viewer.hidden) {
-      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); stepPage(1); }
-      if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); stepPage(-1); }
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); gotoPage(pdfState.current + 1); }
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); gotoPage(pdfState.current - 1); }
       if (e.key === '+' || e.key === '=') { e.preventDefault(); setZoom(1.15); }
       if (e.key === '-') { e.preventDefault(); setZoom(1 / 1.15); }
     } else {

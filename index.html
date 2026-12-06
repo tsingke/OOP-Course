@@ -7,13 +7,13 @@
 <meta name="description" content="《面向对象程序设计》课程学习平台：课程资料、答题练习、学习统计与答疑反馈，单页切换、导航固定。山东师范大学。">
 <meta name="theme-color" content="#155eef">
 <link rel="icon" href="assets/logo.png" type="image/png">
-<link rel="stylesheet" href="assets/styles.css?v=20261208m">
-<link rel="stylesheet" href="assets/landing.css?v=20261208m">
-<link rel="stylesheet" href="assets/library.css?v=20261208m">
-<link rel="stylesheet" href="assets/contact.css?v=20261208m">
-<link rel="stylesheet" href="assets/code.css?v=20261208m">
-<link rel="stylesheet" href="assets/nav.css?v=20261208m">
-<link rel="stylesheet" href="assets/shell.css?v=20261208m">
+<link rel="stylesheet" href="assets/styles.css?v=20261208u">
+<link rel="stylesheet" href="assets/landing.css?v=20261208u">
+<link rel="stylesheet" href="assets/library.css?v=20261208u">
+<link rel="stylesheet" href="assets/contact.css?v=20261208u">
+<link rel="stylesheet" href="assets/code.css?v=20261208u">
+<link rel="stylesheet" href="assets/nav.css?v=20261208u">
+<link rel="stylesheet" href="assets/shell.css?v=20261208u">
 </head>
 <body>
 <div class="bg-orbs" aria-hidden="true"><span></span><span></span><span></span></div>
@@ -736,10 +736,9 @@
       </button>
     </div>
   </div>
-  <div class="viewer-stage" id="viewerStage">
-    <div class="viewer-scroll" id="viewerScroll">
-      <canvas id="pdfCanvas"></canvas>
-    </div>
+  <div class="viewer-body" id="viewerBody">
+    <aside class="pdf-thumbs" id="pdfThumbs" aria-label="页面缩略图"></aside>
+    <div class="pdf-pages" id="pdfPages"></div>
     <div class="viewer-state" id="viewerState">
       <div class="spinner"></div>
       <p id="viewerStateText">正在加载资料…</p>
@@ -747,11 +746,17 @@
   </div>
 </div>
 <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true">
-  <button class="lb-close" id="lightboxClose" aria-label="关闭">
-    <svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg>
-  </button>
-  <img id="lightboxImg" alt="">
-  <div class="lb-caption" id="lightboxCaption"></div>
+  <div class="lb-bar">
+    <span class="lb-title" id="lightboxCaption"></span>
+    <div class="lb-tools">
+      <button class="vbtn" id="lbZoomOut" title="缩小" aria-label="缩小">−</button>
+      <span class="lb-zoom" id="lbZoomLabel">100%</span>
+      <button class="vbtn" id="lbZoomIn" title="放大" aria-label="放大">+</button>
+      <a class="vbtn" id="lbDownload" title="下载图片" download>下载</a>
+      <button class="vbtn close" id="lightboxClose" title="关闭" aria-label="关闭">×</button>
+    </div>
+  </div>
+  <div class="lb-stage" id="lbStage"><img id="lightboxImg" alt=""></div>
 </div>
 <div class="code-modal" id="codeModal" hidden role="dialog" aria-modal="true">
   <div class="code-shell">
@@ -777,6 +782,7 @@
         <div class="code-side-head">章节目录</div>
         <div class="code-chapters" id="codeChapters"></div>
         <div class="code-side-head files">文件</div>
+        <div class="code-search"><input id="codeSearch" type="search" placeholder="搜索文件…"></div>
         <div class="code-files" id="codeFiles"></div>
       </aside>
       <section class="code-main">
@@ -844,20 +850,20 @@
 <div class="toast" id="toast" role="status"></div>
 <canvas id="confetti" aria-hidden="true"></canvas>
 
-<script src="assets/pdfjs/pdf.min.js?v=20261208m"></script>
-<script src="assets/prism/prism.min.js?v=20261208m"></script>
-<script src="assets/prism/prism-clike.min.js?v=20261208m"></script>
-<script src="assets/prism/prism-c.min.js?v=20261208m"></script>
-<script src="assets/prism/prism-cpp.min.js?v=20261208m"></script>
-<script src="assets/prism/prism-line-numbers.min.js?v=20261208m"></script>
-<script src="assets/code-theme.js?v=20261208m"></script>
-<script src="assets/library.js?v=20261208m"></script>
-<script src="assets/app.js?v=20261208m"></script>
+<script src="assets/pdfjs/pdf.min.js?v=20261208u"></script>
+<script src="assets/prism/prism.min.js?v=20261208u"></script>
+<script src="assets/prism/prism-clike.min.js?v=20261208u"></script>
+<script src="assets/prism/prism-c.min.js?v=20261208u"></script>
+<script src="assets/prism/prism-cpp.min.js?v=20261208u"></script>
+<script src="assets/prism/prism-line-numbers.min.js?v=20261208u"></script>
+<script src="assets/code-theme.js?v=20261208u"></script>
+<script src="assets/library.js?v=20261208u"></script>
+<script src="assets/app.js?v=20261208u"></script>
 <script>window.OOP_MESSAGES_ENDPOINT = ''; /* 部署 Worker 后填写，如 https://oop-course-messages.xxx.workers.dev */</script>
-<script src="assets/contact.js?v=20261208n"></script>
-<script src="assets/home.js?v=20261208m"></script>
-<script src="assets/dashboard.js?v=20261208m"></script>
-<script src="assets/nav.js?v=20261208m"></script>
-<script src="assets/shell.js?v=20261208m"></script>
+<script src="assets/contact.js?v=20261208u"></script>
+<script src="assets/home.js?v=20261208u"></script>
+<script src="assets/dashboard.js?v=20261208u"></script>
+<script src="assets/nav.js?v=20261208u"></script>
+<script src="assets/shell.js?v=20261208u"></script>
 </body>
 </html>

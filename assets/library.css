@@ -292,3 +292,77 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
   .code-chapters{max-height:none;width:50%;border-right:1px solid var(--line)}
   .code-files{width:50%}
 }
+
+/* ---------- PDF 连续滚动查看器 ---------- */
+.viewer-body{position:relative;flex:1;display:flex;min-height:0}
+.pdf-thumbs{
+  width:168px;flex:none;overflow:auto;padding:12px 10px;
+  background:rgba(10,18,32,.88);border-right:1px solid rgba(120,170,255,.15);
+  display:flex;flex-direction:column;gap:10px
+}
+.pdf-thumb{
+  position:relative;flex:none;padding:0;border:2px solid transparent;border-radius:6px;
+  overflow:hidden;background:#fff;cursor:pointer;transition:border-color .18s,transform .18s
+}
+.pdf-thumb:hover{border-color:rgba(125,211,252,.55)}
+.pdf-thumb.active{border-color:#38bdf8;box-shadow:0 0 0 2px rgba(56,189,248,.25)}
+.pdf-thumb canvas{display:block;width:100%;height:auto}
+.pdf-thumb span{
+  position:absolute;right:4px;bottom:4px;font-size:10px;line-height:1;
+  background:rgba(6,14,28,.65);color:#dbe6f5;padding:2px 6px;border-radius:6px
+}
+.pdf-pages{
+  position:relative;flex:1;overflow:auto;padding:20px 16px 60px;
+  display:flex;flex-direction:column;align-items:center;gap:18px;
+  scroll-behavior:smooth;overscroll-behavior:contain
+}
+.pdf-page{
+  position:relative;flex:none;background:#fff;border-radius:6px;overflow:hidden;
+  box-shadow:0 18px 50px -22px rgba(0,0,0,.6);
+  display:flex;align-items:flex-start;justify-content:center
+}
+.pdf-page canvas{display:block;background:#fff}
+.pdf-page .pdf-pno{
+  position:absolute;right:8px;bottom:6px;font-size:10px;color:rgba(30,40,60,.45);
+  background:rgba(255,255,255,.72);padding:1px 6px;border-radius:5px
+}
+.viewer-state{
+  position:absolute;inset:0;z-index:2;background:rgba(6,12,24,.55)
+}
+@media (max-width:680px){
+  .pdf-thumbs{width:96px;padding:8px 6px;gap:8px}
+  .pdf-thumb span{font-size:9px;padding:1px 4px}
+  .pdf-pages{padding:10px 6px 40px;gap:12px}
+}
+
+/* ---------- 图片灯箱（工具栏 + 缩放） ---------- */
+.lightbox{
+  position:fixed;inset:0;z-index:80;display:flex;flex-direction:column;
+  background:rgba(4,9,18,.94);padding:0;gap:0;animation:fadeIn .2s
+}
+.lb-bar{
+  display:flex;align-items:center;gap:12px;padding:10px 16px;flex:none;
+  background:rgba(13,27,52,.95);border-bottom:1px solid rgba(120,170,255,.16);color:#dbe6f5
+}
+.lb-title{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:62vw}
+.lb-tools{margin-left:auto;display:flex;align-items:center;gap:6px}
+.lb-zoom{font-size:11.5px;color:#8fa8c6;min-width:42px;text-align:center;font-family:var(--mono)}
+.lb-stage{flex:1;overflow:auto;display:flex;justify-content:center;align-items:flex-start;padding:24px}
+.lb-stage img{max-width:none;height:auto;background:#fff;border-radius:6px;box-shadow:0 30px 80px -20px rgba(0,0,0,.8)}
+@media (max-width:680px){
+  .lb-title{max-width:42vw}
+  .lb-stage{padding:10px}
+}
+
+/* ---------- 代码文件搜索 ---------- */
+.code-search{padding:0 10px 8px}
+.code-search input{
+  width:100%;padding:7px 10px;border-radius:8px;border:1px solid var(--line);
+  background:var(--surface);color:var(--ink);font-size:12px;outline:none
+}
+.code-search input:focus{border-color:color-mix(in srgb,var(--primary) 45%,var(--line))}
+.code-empty{padding:10px 12px;font-size:12px;color:var(--faint);margin:0}
+
+/* 灯箱全宽修正 */
+.lightbox{align-items:stretch;justify-content:flex-start}
+.lightbox .lb-bar,.lightbox .lb-stage{width:100%}

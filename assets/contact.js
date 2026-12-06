@@ -2,19 +2,6 @@
 (function () {
   'use strict';
 
-  var key = 'oop-landing-theme';
-  var root = document.documentElement;
-  var saved = null;
-  try { saved = localStorage.getItem(key); } catch (e) {}
-  var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-  root.setAttribute('data-theme', saved || (prefersDark ? 'dark' : 'light'));
-  var themeBtn = document.getElementById('themeBtn');
-  if (themeBtn) themeBtn.addEventListener('click', function () {
-    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-    root.setAttribute('data-theme', next);
-    try { localStorage.setItem(key, next); } catch (e) {}
-  });
-
   var toastEl = document.getElementById('toast');
   var toastTimer = null;
   function toast(msg) {

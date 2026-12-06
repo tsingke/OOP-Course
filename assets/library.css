@@ -440,3 +440,29 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
   .code-shell{height:100vh;max-height:none;min-height:0}
   .code-body{max-height:none}
 }
+
+/* ---------- 范例代码卡：水平正位 + 跟随主题 ---------- */
+.code-card{
+  transform:none !important;animation:none !important;
+  background:
+    radial-gradient(120% 130% at 100% 0%,color-mix(in srgb,var(--primary) 34%,transparent),transparent 58%),
+    linear-gradient(150deg,color-mix(in srgb,var(--primary) 24%,#0b1424) 0%,#0b1526 58%,color-mix(in srgb,var(--primary-2) 20%,#0b1526) 100%);
+  border-color:color-mix(in srgb,var(--primary) 38%,transparent);
+  box-shadow:0 22px 50px -28px color-mix(in srgb,var(--primary) 55%,transparent)
+}
+.code-card:hover{transform:translateY(-3px) !important;animation:none !important}
+.code-card::after{
+  background:radial-gradient(circle,color-mix(in srgb,var(--primary-2) 45%,transparent),transparent 70%)
+}
+.code-card .cc-icon{
+  background:color-mix(in srgb,var(--primary-2) 20%,transparent);
+  color:color-mix(in srgb,var(--primary-2) 78%,#fff)
+}
+.code-card .cc-label{color:rgba(215,232,255,.55)}
+.code-card .cc-meta{color:rgba(200,220,245,.55)}
+.code-card .cc-meta b{color:#e2ecfa}
+.code-card .cc-open{
+  background:linear-gradient(135deg,var(--primary-2),color-mix(in srgb,var(--primary-2) 68%,#fff));
+  color:#082033;box-shadow:0 10px 24px -12px color-mix(in srgb,var(--primary-2) 75%,transparent)
+}
+.code-card:hover .cc-open{box-shadow:0 12px 28px -10px color-mix(in srgb,var(--primary-2) 85%,transparent)}

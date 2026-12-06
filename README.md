@@ -19,6 +19,7 @@
 - **键盘操作**：`←` `→` `↑` `↓` 切题，`Enter` 下一题，`A–D` 选择，`F` 收藏。
 - **导出备份**：作答记录一键导出 JSON / CSV / Markdown。
 - **深浅色主题**：跟随系统或手动切换，手机与电脑自适应。
+- **课程知识库**：6 章课件、思维导图、复习指导、推荐阅读与两版教材源码，支持 PDF 在线阅读、图片放大与源码逐文件查看。
 - **零依赖**：纯静态 HTML / CSS / JavaScript，无需安装任何环境。
 
 ## 题库构成
@@ -51,6 +52,20 @@
 
 ![班级统计](assets/screens/class-safe.png)
 
+## 课程知识库
+
+`library.html` 是课程资料中心，收录：
+
+| 分类 | 内容 | 能力 |
+| --- | --- | --- |
+| 课件讲义 | 第 1–6 章课堂讲义，共 499 页 | 内置 PDF 阅读器：翻页、缩放、下载、新窗口 |
+| 思维导图 | 全书知识结构总结 | PDF 在线阅读 |
+| 复习总结 | 期末复习综合指导 | PDF 在线阅读 |
+| 推荐阅读 | 教材封面、参考资料 | 大图预览与下载 |
+| 范例代码 | 第 2 / 3 版教材源码 | 章节 + 文件浏览、复制、单文件下载、整包 ZIP |
+
+资料源目录为 `library/`，构建时由 `scripts/build_library.py` 自动生成首页缩略图、资料清单 `data.json` 与源码压缩包，并同步到 `docs/library/`。新增资料只需放入对应目录并重新构建。
+
 ## 本地预览
 
 静态页面无需构建，任意静态服务器即可：
@@ -78,15 +93,21 @@ git add -A && git commit -m "update site" && git push
 .
 ├── index.html               # 项目主页（GitHub Pages 首页）
 ├── practice.html            # 练习应用（SPA）
+├── library.html             # 课程知识库
 ├── assets/
 │   ├── landing.css          # 主页样式
+│   ├── library.css          # 知识库样式
+│   ├── library.js           # 知识库交互与 PDF 阅读器
 │   ├── styles.css           # 应用样式
 │   ├── app.js               # 作答、导航、统计、导出
+│   ├── pdfjs/               # 自托管 PDF.js
 │   ├── logo.png             # 课程徽标
 │   └── screens/             # 界面截图
 ├── data/
 │   └── questions.json       # 223 题结构化数据
+├── library/                 # 知识库源资料（课件、导图、源码等）
 ├── scripts/
+│   ├── build_library.py     # 生成缩略图、清单与源码压缩包
 │   └── build_pages.sh       # 同步静态站点到 docs/
 ├── docs/                    # GitHub Pages 发布目录
 └── README.md

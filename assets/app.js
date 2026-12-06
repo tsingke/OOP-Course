@@ -11,7 +11,6 @@
   let view = 'home';
   let list = [], index = 0;
   let filters = { diff: new Set(), status: new Set(), search: '' };
-  let explainOpen = new Set();
   let state = { answers: {}, bookmarks: [], theme: 'light' };
   const API = '';
   let auth = { token: localStorage.getItem('oop-token') || '', user: null };
@@ -374,14 +373,18 @@
         <div class="hint-head" id="hintHead">✦ 思路提示 <span style="margin-left:auto;font-size:11px;color:var(--faint)">点击展开</span></div>
         <div class="hint-body" id="hintBody" hidden>${esc(q.hint)}</div>
       </div>
-      <div id="solutionHost">${a ? solutionHTML(q) : `<button class="btn ghost" id="revealSolution">查看参考实现与解析</button>`}</div>`;
+      <div id="solutionHost">${a ? solutionHTML(q) : `<div class="self-mark">
+        <p>先独立完成本题（编写并运行程序），再完成自评以解锁参考实现与解析。</p>
+        <button class="btn primary sm" data-mark="mastered">我已独立完成</button>
+        <button class="btn ghost sm" data-mark="review">标记为待复习</button>
+      </div>`}</div>`;
     }
 
     const fb = a ? (q.type === 'program'
       ? `<span class="feedback ${a.correct ? 'ok' : 'bad'}">${a.correct ? '已标记为掌握' : '已加入待复习'}</span>`
       : `<span class="feedback ${a.correct ? 'ok' : 'bad'}">${a.correct ? '回答正确' : '回答错误'}${q.type === 'choice' ? ' · 正确答案 ' + q.answer : ''}</span>`) : '';
 
-    const explain = a || explainOpen.has(q.id) ? explainHTML(q) : '';
+    const explain = a ? explainHTML(q) : '';
 
     $('#cardHost').innerHTML = `
       <article class="qcard" data-id="${q.id}">
@@ -398,7 +401,7 @@
         ${body}
         <div class="actions-row">
           ${fb}
-          ${a || explainOpen.has(q.id) ? '' : `<button class="btn ghost sm" id="toggleExplain">查看解析</button>`}
+          ${a || q.type === 'program' ? '' : `<button class="btn ghost sm" disabled title="请先作答本题">作答后查看解析</button>`}
           <span class="spacer"></span>
           ${a ? `<button class="btn ghost sm" id="redoBtn">重做本题</button>` : ''}
         </div>
@@ -418,8 +421,6 @@
     };
     const redo = $('#redoBtn');
     if (redo) redo.onclick = () => { delete state.answers[q.id]; save(); updateGlobalStats(); renderCard(q); };
-    const tgl = $('#toggleExplain');
-    if (tgl) tgl.onclick = () => { explainOpen.add(q.id); $('#explainHost').innerHTML = explainHTML(q); bindExplain(q); };
     bindExplain(q);
 
     if (q.type === 'choice' && !a) {

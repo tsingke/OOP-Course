@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>课程知识库 · 面向对象程序设计</title>
+<meta name="description" content="《面向对象程序设计》课程知识库：6 章课件讲义、思维导图、期末复习指导、推荐阅读与教材源代码，支持在线预览与下载。山东师范大学。">
+<meta name="theme-color" content="#155eef">
+<link rel="icon" href="assets/logo.png" type="image/png">
+<link rel="stylesheet" href="assets/landing.css">
+<link rel="stylesheet" href="assets/library.css">
+</head>
+<body>
+<div class="bg-orbs" aria-hidden="true"><span></span><span></span><span></span></div>
+
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <img class="brand-logo" src="assets/logo.png" alt="面向对象程序设计徽标">
+    <span class="brand-text">
+      <strong>面向对象程序设计</strong>
+      <em>综合辅导与练习</em>
+    </span>
+  </a>
+  <nav class="topnav" aria-label="页面导航">
+    <a href="index.html">学习概览</a>
+    <a href="practice.html">在线练习</a>
+    <a href="library.html" class="is-current">知识库</a>
+  </nav>
+  <div class="top-actions">
+    <button class="icon-btn" id="themeBtn" title="切换深浅色" aria-label="切换深浅色">
+      <svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9Z"/></svg>
+    </button>
+    <a class="btn primary" href="practice.html">开始练习
+      <svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+    </a>
+  </div>
+</header>
+
+<main>
+  <section class="lib-hero">
+    <div class="lib-hero-copy">
+      <p class="eyebrow">COURSE LIBRARY · 课程资料中心</p>
+      <h1>课程知识库</h1>
+      <p class="lib-sub">课件讲义、思维导图、复习指导与教材源码集中归档。支持在线预览，也可一键下载离线查阅。</p>
+      <div class="lib-search">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="libSearch" type="search" placeholder="搜索课件、章节或资料名称…" aria-label="搜索资料">
+        <button id="clearSearch" class="clear-btn" hidden aria-label="清空搜索">×</button>
+      </div>
+    </div>
+    <div class="lib-hero-stats" id="heroStats">
+      <div class="hstat"><strong>6</strong><span>章课件讲义</span></div>
+      <div class="hstat"><strong>499</strong><span>页 PDF 内容</span></div>
+      <div class="hstat"><strong>12</strong><span>项学习资料</span></div>
+      <div class="hstat"><strong>2</strong><span>套教材源码</span></div>
+    </div>
+  </section>
+
+  <nav class="lib-tabs" id="libTabs" aria-label="资料分类">
+    <button class="lib-tab is-on" data-cat="all">全部</button>
+    <button class="lib-tab" data-cat="slides">课件讲义</button>
+    <button class="lib-tab" data-cat="mindmap">思维导图</button>
+    <button class="lib-tab" data-cat="review">复习总结</button>
+    <button class="lib-tab" data-cat="reading">推荐阅读</button>
+    <button class="lib-tab" data-cat="code">范例代码</button>
+  </nav>
+
+  <section class="lib-body">
+    <div id="libSections" class="lib-sections"></div>
+    <div class="lib-empty" id="libEmpty" hidden>
+      <div class="empty-icon"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></div>
+      <h3>没有找到相关资料</h3>
+      <p>试试更换关键词，或切换上方分类。</p>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="footer-brand">
+    <img src="assets/logo.png" alt="">
+    <div>
+      <strong>面向对象程序设计 · 课程知识库</strong>
+      <span>山东师范大学 · 张庆科 / 王红 / 康春萌</span>
+    </div>
+  </div>
+  <p class="footer-note">资料仅供课程学习使用，未经作者书面许可不得用于商业出版、复制或发行。© 2026 张庆科 · 王红 · 康春萌</p>
+</footer>
+
+<!-- PDF 阅读器 -->
+<div class="viewer" id="viewer" hidden aria-modal="true" role="dialog">
+  <div class="viewer-bar">
+    <div class="viewer-title" id="viewerTitle">资料预览</div>
+    <div class="viewer-tools">
+      <button class="vbtn" id="zoomOut" title="缩小" aria-label="缩小">
+        <svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg>
+      </button>
+      <span class="vzoom" id="zoomLabel">100%</span>
+      <button class="vbtn" id="zoomIn" title="放大" aria-label="放大">
+        <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+      </button>
+      <span class="vdivider"></span>
+      <button class="vbtn" id="prevPage" title="上一页" aria-label="上一页">
+        <svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg>
+      </button>
+      <span class="vpage"><input id="pageInput" inputmode="numeric" value="1"> / <b id="pageTotal">1</b></span>
+      <button class="vbtn" id="nextPage" title="下一页" aria-label="下一页">
+        <svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg>
+      </button>
+      <span class="vdivider"></span>
+      <a class="vbtn" id="viewerDownload" title="下载" aria-label="下载" download>
+        <svg viewBox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+      </a>
+      <a class="vbtn" id="viewerNewtab" title="新窗口打开" aria-label="新窗口打开" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg>
+      </a>
+      <button class="vbtn close" id="viewerClose" title="关闭" aria-label="关闭">
+        <svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="viewer-stage" id="viewerStage">
+    <div class="viewer-scroll" id="viewerScroll">
+      <canvas id="pdfCanvas"></canvas>
+    </div>
+    <div class="viewer-state" id="viewerState">
+      <div class="spinner"></div>
+      <p id="viewerStateText">正在加载资料…</p>
+    </div>
+  </div>
+</div>
+
+<!-- 图片灯箱 -->
+<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true">
+  <button class="lb-close" id="lightboxClose" aria-label="关闭">
+    <svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg>
+  </button>
+  <img id="lightboxImg" alt="">
+  <div class="lb-caption" id="lightboxCaption"></div>
+</div>
+
+<!-- 代码浏览器 -->
+<div class="code-modal" id="codeModal" hidden role="dialog" aria-modal="true">
+  <div class="code-shell">
+    <header class="code-top">
+      <div class="code-title" id="codeTitle">教材源代码</div>
+      <div class="code-actions">
+        <a class="btn ghost sm" id="codeZip" download>下载全部源码</a>
+        <button class="vbtn close" id="codeClose" aria-label="关闭">
+          <svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+    </header>
+    <div class="code-body">
+      <aside class="code-side">
+        <div class="code-side-head">章节目录</div>
+        <div class="code-chapters" id="codeChapters"></div>
+        <div class="code-side-head files">文件</div>
+        <div class="code-files" id="codeFiles"></div>
+      </aside>
+      <section class="code-main">
+        <div class="code-filebar">
+          <span id="codeFilename">请选择文件</span>
+          <div>
+            <button class="btn ghost sm" id="codeCopy" hidden>复制代码</button>
+            <a class="btn ghost sm" id="codeDownloadOne" hidden download>下载文件</a>
+          </div>
+        </div>
+        <pre class="code-pre"><code id="codeContent">从左侧选择章节与文件查看源码。</code></pre>
+      </section>
+    </div>
+  </div>
+</div>
+
+<script src="assets/pdfjs/pdf.min.js"></script>
+<script src="assets/library.js"></script>
+</body>
+</html>

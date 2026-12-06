@@ -366,3 +366,51 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
 /* 灯箱全宽修正 */
 .lightbox{align-items:stretch;justify-content:flex-start}
 .lightbox .lb-bar,.lightbox .lb-stage{width:100%}
+
+/* ---------- 查看器：轻快渐变毛玻璃（浅色） ---------- */
+.viewer{
+  background:linear-gradient(135deg,rgba(240,247,255,.88) 0%,rgba(231,241,253,.90) 46%,rgba(247,252,255,.90) 100%);
+  backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3)
+}
+.viewer-bar{
+  background:rgba(255,255,255,.72);border-bottom-color:rgba(120,150,200,.22);color:#173a5e;
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)
+}
+.viewer-title{color:#173a5e}
+.vbtn{color:#47617f}
+.vbtn:hover{background:rgba(37,99,235,.10);color:#1f5fbf}
+.vbtn.close{color:#d64545}
+.vbtn.close:hover{background:rgba(239,68,68,.12);color:#b91c1c}
+.vdivider{background:rgba(120,150,200,.28)}
+.vzoom{color:#5b708b}
+.vpage{color:#47617f}
+.vpage input{background:#fff;border-color:rgba(120,150,200,.35);color:#173a5e}
+.vpage b{color:#173a5e}
+.pdf-thumbs{background:rgba(255,255,255,.62);border-right-color:rgba(120,150,200,.20)}
+.pdf-thumb{box-shadow:0 6px 16px -10px rgba(15,45,90,.28)}
+.pdf-thumb.active{border-color:#2563eb;box-shadow:0 0 0 2px rgba(37,99,235,.18)}
+.pdf-thumb span{background:rgba(255,255,255,.88);color:#47617f}
+.viewer-state{background:rgba(240,246,255,.72);color:#47617f}
+.viewer-state .spinner{border-color:rgba(37,99,235,.22);border-top-color:#2563eb}
+/* 深色模式：保留深色玻璃 */
+[data-theme="dark"] .viewer{background:linear-gradient(135deg,rgba(8,16,32,.90) 0%,rgba(13,26,48,.92) 50%,rgba(9,18,36,.92) 100%)}
+[data-theme="dark"] .viewer-bar{background:rgba(13,27,52,.94);border-bottom-color:rgba(120,170,255,.16);color:#dbe6f5}
+[data-theme="dark"] .viewer-title{color:#dbe6f5}
+[data-theme="dark"] .vbtn{color:#b8cae2}
+[data-theme="dark"] .vbtn:hover{background:rgba(125,211,252,.12);color:#fff}
+[data-theme="dark"] .vbtn.close{color:#fca5a5}
+[data-theme="dark"] .vdivider{background:rgba(120,170,255,.18)}
+[data-theme="dark"] .vzoom{color:#8fa8c6}
+[data-theme="dark"] .vpage{color:#b8cae2}
+[data-theme="dark"] .vpage input{background:rgba(255,255,255,.06);border-color:rgba(120,170,255,.22);color:#e8eef8}
+[data-theme="dark"] .vpage b{color:#e8eef8}
+[data-theme="dark"] .pdf-thumbs{background:rgba(10,18,32,.88);border-right-color:rgba(120,170,255,.15)}
+[data-theme="dark"] .pdf-thumb{box-shadow:none}
+[data-theme="dark"] .pdf-thumb.active{border-color:#38bdf8;box-shadow:0 0 0 2px rgba(56,189,248,.25)}
+[data-theme="dark"] .pdf-thumb span{background:rgba(6,14,28,.65);color:#dbe6f5}
+[data-theme="dark"] .viewer-state{background:rgba(6,12,24,.55);color:#a9bfd8}
+[data-theme="dark"] .viewer-state .spinner{border-color:rgba(125,211,252,.25);border-top-color:#7dd3fc}
+
+/* 缩略图默认细边框，浅背景中保持轮廓 */
+.pdf-thumb{border-color:rgba(120,150,200,.18)}
+[data-theme="dark"] .pdf-thumb{border-color:transparent}

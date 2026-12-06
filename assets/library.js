@@ -211,7 +211,7 @@
       return;
     }
     if (pdfState.task) { try { pdfState.task.destroy(); } catch (e) {} }
-    pdfState.task = window.pdfjsLib.getDocument(url);
+    pdfState.task = window.pdfjsLib.getDocument({ url: url, disableAutoFetch: false, disableStream: false, rangeChunkSize: 65536 });
     pdfState.task.promise.then(function (doc) {
       pdfState.doc = doc;
       pageTotal.textContent = doc.numPages;

@@ -119,3 +119,16 @@
 .sw.cangjia{background:linear-gradient(135deg,#0f766e,#2dd4bf)}
 .sw.xiangye{background:linear-gradient(135deg,#b45309,#f59e0b)}
 .sw.zichen{background:linear-gradient(135deg,#5b3fc4,#a78bfa)}
+
+/* 顶部导航：品牌左 / 主菜单居中 / 操作右 的三栏对称布局 */
+@media (min-width:981px){
+  .topbar{
+    display:grid;
+    grid-template-columns:minmax(200px,1fr) auto minmax(200px,1fr);
+    gap:18px;align-items:center
+  }
+  .brand{justify-self:start;min-width:0}
+  .mainnav{justify-self:center;margin-left:0}
+  .top-actions{justify-self:end;margin-left:0}
+  .mainnav .nav-link{padding:7px 15px}
+}

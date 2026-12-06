@@ -692,7 +692,7 @@
       else if (b.dataset.mode) startMode(b.dataset.mode);
     });
     $$('[data-mode]').forEach(b => b.addEventListener('click', () => startMode(b.dataset.mode)));
-    $('#brand').onclick = e => { e.preventDefault(); setView('home'); };
+    $('#brand').onclick = e => { e.preventDefault(); location.href = 'index.html'; };
     $('#startBtn').onclick = () => startPart('choice');
     $('#prevBtn').onclick = () => { if (index > 0) { index--; renderPractice(); } };
     $('#nextBtn').onclick = () => { if (index < list.length - 1) { index++; renderPractice(); } else toast('已经是最后一题'); };

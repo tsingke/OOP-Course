@@ -3,94 +3,66 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>OOP 习题集 · 在线练习</title>
-<meta name="description" content="面向对象程序设计综合辅导与练习：100 道单选、30 道填空、60 道判断、33 道程序设计题，支持在线作答、进度统计与解析。">
+<title>面向对象程序设计 · 综合辅导与练习</title>
+<meta name="description" content="《面向对象程序设计综合辅导与练习》在线习题集：223 道题，覆盖封装、继承、多态与 C++ 语法细节，支持在线作答、即时解析、错题本与学习统计。山东师范大学。">
+<meta name="theme-color" content="#155eef">
 <link rel="icon" href="assets/logo.png" type="image/png">
-<link rel="stylesheet" href="assets/styles.css">
+<link rel="stylesheet" href="assets/landing.css">
 </head>
 <body>
 <div class="bg-orbs" aria-hidden="true"><span></span><span></span><span></span></div>
 
 <header class="topbar">
-  <a class="brand" href="#home" id="brand">
+  <a class="brand" href="index.html">
     <img class="brand-logo" src="assets/logo.png" alt="面向对象程序设计徽标">
     <span class="brand-text">
       <strong>面向对象程序设计</strong>
       <em>综合辅导与练习</em>
     </span>
   </a>
-  <nav class="topnav">
-    <button class="navlink is-active" data-view="home">概览</button>
-    <button class="navlink" data-view="practice">练习</button>
-    <button class="navlink" data-view="stats">统计</button>
+  <nav class="topnav" aria-label="页面导航">
+    <a href="#overview">题库</a>
+    <a href="#features">功能</a>
+    <a href="#shots">界面</a>
+    <a href="#start">使用</a>
   </nav>
   <div class="top-actions">
-    <div class="user-box" id="userBox"></div>
     <button class="icon-btn" id="themeBtn" title="切换深浅色" aria-label="切换深浅色">
       <svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9Z"/></svg>
     </button>
-    <button class="btn ghost" id="exportBtn">
-      <svg viewBox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
-      导出
-    </button>
+    <a class="btn primary" href="practice.html">
+      开始练习
+      <svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+    </a>
   </div>
 </header>
 
-<div class="layout">
-  <aside class="sidebar" id="sidebar">
-    <div class="side-block">
-      <p class="side-label">学习导航</p>
-      <nav class="side-nav" id="sideNav">
-        <button class="side-link is-active" data-view="home"><span class="dot"></span>学习概览</button>
-        <button class="side-link" data-part="choice"><span class="dot"></span>单选题 <i>100</i></button>
-        <button class="side-link" data-part="fill"><span class="dot"></span>填空题 <i>30</i></button>
-        <button class="side-link" data-part="tf"><span class="dot"></span>判断题 <i>60</i></button>
-        <button class="side-link" data-part="program"><span class="dot"></span>程序设计题 <i>33</i></button>
-      </nav>
-    </div>
-    <div class="side-block">
-      <p class="side-label">强化训练</p>
-      <nav class="side-nav">
-        <button class="side-link" data-mode="random"><span class="dot amber"></span>随机 20 题</button>
-        <button class="side-link" data-mode="wrong"><span class="dot red"></span>错题本 <i id="wrongCount">0</i></button>
-        <button class="side-link" data-mode="bookmark"><span class="dot violet"></span>我的收藏 <i id="bookmarkCount">0</i></button>
-      </nav>
-    </div>
-    <div class="side-progress">
-      <div class="ring" id="sideRing" style="--p:0">
-        <span>0%</span>
+<main>
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">2026—2027 学年第一学期 · 山东师范大学</p>
+      <h1>面向对象程序设计<br><span>综合辅导与练习</span></h1>
+      <p class="hero-sub">223 道精选题目，覆盖封装、继承、多态与 C++ 语法细节。打开即练、即时判分、逐题解析，学习进度保存在本机，随时继续。</p>
+      <div class="hero-actions">
+        <a class="btn primary lg" href="practice.html">
+          进入在线练习
+          <svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+        </a>
+        <a class="btn ghost lg" href="#overview">查看题库构成</a>
       </div>
-      <div>
-        <strong>总体进度</strong>
-        <p><b id="doneCount">0</b> / 223 题</p>
-      </div>
+      <ul class="hero-tags">
+        <li>免注册登录</li>
+        <li>即时判分与解析</li>
+        <li>手机 / 电脑自适应</li>
+      </ul>
+      <p class="hero-meta">编著：张庆科 · 王红 · 康春萌</p>
     </div>
-    <p class="side-foot">数据仅保存在本机浏览器<br>可随时导出备份</p>
-  </aside>
 
-  <main class="main" id="main">
-    <!-- 概览 -->
-    <section class="view" id="view-home">
-      <div class="hero">
-        <div class="hero-copy">
-          <p class="eyebrow">2026—2027 学年第一学期 · 在线习题集</p>
-          <h1>把面向对象<br><span>练成一种直觉</span></h1>
-          <p class="hero-sub">223 道精选题目，覆盖封装、继承、多态与 C++ 语法细节。随时作答、即时解析、进度可追踪。</p>
-          <div class="hero-actions">
-            <button class="btn primary lg" id="startBtn">开始练习
-              <svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
-            </button>
-            <button class="btn ghost lg" data-mode="random">随机测试</button>
-          </div>
-          <div class="hero-meta">
-            <span>编著：张庆科 · 王红 · 康春萌</span>
-            <span>山东师范大学</span>
-          </div>
-        </div>
-        <div class="hero-visual" aria-hidden="true">
-          <div class="code-card">
-            <div class="code-dots"><i></i><i></i><i></i></div>
-            <pre><span class="k">class</span> <span class="t">Student</span> {
+    <div class="hero-visual" aria-hidden="true">
+      <div class="code-card">
+        <div class="code-dots"><i></i><i></i><i></i></div>
+        <pre><span class="k">class</span> <span class="t">Student</span> {
   <span class="k">public</span>:
     <span class="f">Student</span>(<span class="k">const</span> string&amp; n);
     <span class="k">virtual</span> <span class="k">void</span> <span class="f">show</span>() <span class="k">const</span>;
@@ -98,176 +70,168 @@
     string name;
     <span class="k">double</span> score;
 };</pre>
-            <div class="code-glow"></div>
-          </div>
-          <div class="float-chip chip-a">封装</div>
-          <div class="float-chip chip-b">继承</div>
-          <div class="float-chip chip-c">多态</div>
-        </div>
+        <div class="code-glow"></div>
       </div>
-
-      <div class="stat-grid">
-        <div class="stat-card">
-          <div class="ring big" id="heroRing" style="--p:0"><span>0%</span></div>
-          <div><p>完成进度</p><h3 id="statDone">0 / 223</h3></div>
-        </div>
-        <div class="stat-card">
-          <div><p>正确率</p><h3 id="statAcc">—</h3><small id="statAccSub">完成题目后自动计算</small></div>
-        </div>
-        <div class="stat-card">
-          <div><p>连续学习</p><h3><span id="statStreak">0</span> 天</h3><small>每天作答即计入</small></div>
-        </div>
-        <div class="stat-card">
-          <div><p>待复习错题</p><h3 id="statWrong">0</h3><small>来自错题本</small></div>
-        </div>
+      <div class="float-chip chip-a">封装</div>
+      <div class="float-chip chip-b">继承</div>
+      <div class="float-chip chip-c">多态</div>
+      <div class="float-card">
+        <span>题库总量</span>
+        <strong>223</strong>
+        <em>题 · 4 种题型</em>
       </div>
-
-      <h2 class="section-title">按题型练习 <span>Choose your path</span></h2>
-      <div class="part-grid" id="partGrid"></div>
-
-      <div class="tip-banner">
-        <div class="tip-icon">✦</div>
-        <div>
-          <strong>学习建议</strong>
-          <p>先完成单选与判断题建立概念框架，再用填空题巩固术语，最后集中训练程序设计题。每道题都可以随时查看解析与拓展提示。</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- 练习 -->
-    <section class="view" id="view-practice" hidden>
-      <div class="practice-top">
-        <div class="crumbs" id="crumbs">单选题 · 第 1 题</div>
-        <div class="practice-tools">
-          <div class="searchbox">
-            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-            <input id="searchInput" type="search" placeholder="搜索题干、知识点…">
-          </div>
-          <button class="btn ghost sm" id="filterBtn">筛选</button>
-        </div>
-      </div>
-      <div class="filters" id="filters" hidden>
-        <div class="filter-row"><span>难度</span>
-          <button class="chip" data-diff="1">★ 基础</button>
-          <button class="chip" data-diff="2">★★ 进阶</button>
-          <button class="chip" data-diff="3">★★★ 挑战</button>
-        </div>
-        <div class="filter-row"><span>状态</span>
-          <button class="chip" data-status="todo">未作答</button>
-          <button class="chip" data-status="wrong">答错</button>
-          <button class="chip" data-status="done">已作答</button>
-          <button class="chip" data-status="bookmark">已收藏</button>
-        </div>
-      </div>
-      <div class="progress-line"><i id="listProgress"></i></div>
-      <div class="practice-body">
-        <div class="practice-main">
-          <div id="cardHost" class="card-host"></div>
-          <div class="pager">
-            <button class="btn ghost" id="prevBtn">上一题</button>
-            <span id="pagerInfo">1 / 100</span>
-            <button class="btn primary" id="nextBtn">下一题</button>
-          </div>
-        </div>
-        <aside class="qgrid-panel">
-          <div class="qgrid-head"><h4>题目导航</h4><span id="qgridMeta"></span></div>
-          <div id="qgrid" class="qgrid"></div>
-          <div class="qgrid-legend"><i class="lg-ok"></i>正确 <i class="lg-bad"></i>错误 <i class="lg-todo"></i>未答</div>
-        </aside>
-      </div>
-    </section>
-
-    <!-- 统计 -->
-    <section class="view" id="view-stats" hidden>
-      <h1 class="page-title">学习统计 <span>Your progress, at a glance</span></h1>
-      <div class="stat-grid">
-        <div class="stat-card"><div class="ring big" id="statsRing" style="--p:0"><span>0%</span></div><div><p>总完成度</p><h3 id="statsDone">0 / 223</h3></div></div>
-        <div class="stat-card"><div><p>总正确率</p><h3 id="statsAcc">—</h3><small>基于已作答题目</small></div></div>
-        <div class="stat-card"><div><p>已收藏</p><h3 id="statsBookmark">0</h3><small>随时回看</small></div></div>
-        <div class="stat-card"><div><p>错题</p><h3 id="statsWrong">0</h3><small>建议优先复习</small></div></div>
-      </div>
-      <div class="panel-grid">
-        <div class="panel">
-          <h3>各题型完成情况</h3>
-          <div id="partBars" class="bars"></div>
-        </div>
-        <div class="panel">
-          <h3>难度分布</h3>
-          <div id="diffBars" class="bars"></div>
-        </div>
-      </div>
-      <div class="panel">
-        <h3>最近作答</h3>
-        <div id="recentList" class="recent"></div>
-      </div>
-      <div class="panel" id="classPanel" hidden>
-        <div class="panel-head">
-          <h3>班级统计</h3>
-          <select id="classSelect" class="select"></select>
-        </div>
-        <div class="class-summary" id="classSummary"></div>
-        <div class="class-table" id="classTable"></div>
-        <div class="q-compare" id="qCompare"></div>
-      </div>
-    </section>
-  </main>
-</div>
-
-<div class="modal auth-modal" id="authModal" hidden>
-  <div class="auth-card">
-    <div class="auth-brand">
-      <img src="assets/logo.png" alt="课程徽标">
-      <h2>加入 OOP 习题集</h2>
-      <p>登录后可跨设备同步作答记录，教师可按班级查看每道题的得分情况。</p>
-      <ul>
-        <li>学号即账号，名单学生初始密码为「姓名全拼@2026」</li>
-        <li>作答记录与错题本自动同步</li>
-        <li>班级维度统计与跨班题目对比</li>
-      </ul>
     </div>
-    <div class="auth-form">
-      <div class="auth-tabs"><button data-tab="login" class="on">登录</button><button data-tab="register">注册</button></div>
-      <form id="loginForm" class="form">
-        <label>学号<input name="student_id" inputmode="numeric" autocomplete="username" required placeholder="请输入学号"></label>
-        <label>密码<input name="password" type="password" autocomplete="current-password" required placeholder="姓名全拼@2026"></label>
-        <button class="btn primary lg" type="submit">登录</button>
-        <p class="form-hint">未注册？切换到「注册」完善姓名、学号、手机号与班级。</p>
-      </form>
-      <form id="registerForm" class="form" hidden>
-        <label>真实姓名<input name="name" required placeholder="与选课名单一致"></label>
-        <label>学号<input name="student_id" inputmode="numeric" required placeholder="登录账号"></label>
-        <label>手机号<input name="phone" inputmode="tel" required placeholder="11 位手机号"></label>
-        <label>班级<select name="class" id="registerClass" required></select></label>
-        <label>登录密码<input name="password" type="password" minlength="6" required placeholder="至少 6 位，可用 姓名全拼@2026"></label>
-        <button class="btn primary lg" type="submit">完成注册</button>
-      </form>
-      <p class="form-error" id="authError"></p>
+  </section>
+
+  <!-- 题库构成 -->
+  <section id="overview" class="section">
+    <div class="section-head">
+      <p class="kicker">题库构成</p>
+      <h2>四种题型，覆盖课程核心考点</h2>
+      <p>从概念辨析到完整程序设计，按题型循序推进；每道题标注难度与知识点。</p>
     </div>
-  </div>
-</div>
+    <div class="part-grid">
+      <article class="part-card" style="--tone:var(--primary)">
+        <span class="part-num">100</span>
+        <h3>单选题</h3>
+        <p>概念、语法与程序阅读，点选即判，附答案解析与范例拓展。</p>
+      </article>
+      <article class="part-card" style="--tone:var(--primary-2)">
+        <span class="part-num">30</span>
+        <h3>填空题</h3>
+        <p>逐空校验，聚焦关键字与语义细节，帮助夯实基础表达。</p>
+      </article>
+      <article class="part-card" style="--tone:var(--success)">
+        <span class="part-num">60</span>
+        <h3>判断题</h3>
+        <p>快速辨析易混概念，答错自动进入错题本，便于集中复习。</p>
+      </article>
+      <article class="part-card" style="--tone:var(--violet)">
+        <span class="part-num">33</span>
+        <h3>程序设计题</h3>
+        <p>思路提示 + 参考代码，支持复制与下载，按「已掌握 / 待复习」自评。</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- 功能 -->
+  <section id="features" class="section">
+    <div class="section-head">
+      <p class="kicker">功能一览</p>
+      <h2>专注练习本身的学习工具</h2>
+      <p>无需安装、无需账号，打开浏览器即可开始。</p>
+    </div>
+    <div class="feature-grid">
+      <article class="feature">
+        <div class="ficon blue"><svg viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg></div>
+        <h3>即时判分</h3>
+        <p>选择题点选即判，填空题逐空比对，判断题一键作答；答对触发轻量动画。</p>
+      </article>
+      <article class="feature">
+        <div class="ficon sky"><svg viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></svg></div>
+        <h3>逐题解析</h3>
+        <p>每题给出考察知识点、答案解析与范例拓展，做错也能当场弄懂。</p>
+      </article>
+      <article class="feature">
+        <div class="ficon amber"><svg viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h10"/></svg></div>
+        <h3>题号导航</h3>
+        <p>右侧面板显示当前题型全部题号，答对绿色、答错红色，点击直达。</p>
+      </article>
+      <article class="feature">
+        <div class="ficon red"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.5-9 9-9 9Z"/></svg></div>
+        <h3>错题本与收藏</h3>
+        <p>自动汇总错题，也可手动收藏重点题，支持随机 20 题强化训练。</p>
+      </article>
+      <article class="feature">
+        <div class="ficon green"><svg viewBox="0 0 24 24"><path d="M4 19V9m5 10V5m5 14v-7m5 7V8"/></svg></div>
+        <h3>学习统计</h3>
+        <p>完成度、正确率、连续学习天数、题型与难度分布，一屏掌握进度。</p>
+      </article>
+      <article class="feature">
+        <div class="ficon violet"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></div>
+        <h3>导出备份</h3>
+        <p>学习记录保存在本机浏览器，可一键导出 JSON / CSV / Markdown。</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- 界面 -->
+  <section id="shots" class="section">
+    <div class="section-head">
+      <p class="kicker">界面预览</p>
+      <h2>清爽的练习界面</h2>
+      <p>亮蓝主色、轻量扁平化设计，支持深浅色主题与手机端。</p>
+    </div>
+    <div class="shot-grid">
+      <figure class="shot">
+        <img src="assets/screens/home.png" alt="学习概览首页" loading="lazy">
+        <figcaption><b>学习概览</b><span>进度环、正确率与题型入口</span></figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="assets/screens/practice.png" alt="在线作答与题号导航" loading="lazy">
+        <figcaption><b>在线作答</b><span>即时判分 + 题号导航 + 解析</span></figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="assets/screens/program.png" alt="程序设计题" loading="lazy">
+        <figcaption><b>程序设计题</b><span>思路提示与参考代码</span></figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="assets/screens/stats.png" alt="学习统计" loading="lazy">
+        <figcaption><b>学习统计</b><span>完成度与难度分布</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 使用 -->
+  <section id="start" class="section">
+    <div class="start-panel">
+      <div class="start-copy">
+        <p class="kicker">开始使用</p>
+        <h2>三步进入练习</h2>
+        <ol class="steps">
+          <li><b>打开页面</b><span>点击「开始练习」，无需注册或登录。</span></li>
+          <li><b>选择题型</b><span>按单选、填空、判断、程序设计逐项练习，或随机 20 题。</span></li>
+          <li><b>查看统计</b><span>练习进度与错题自动记录，可随时导出备份。</span></li>
+        </ol>
+        <a class="btn primary lg" href="practice.html">立即开始
+          <svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+        </a>
+      </div>
+      <aside class="start-note">
+        <h3>关于数据</h3>
+        <p>本静态站点不收集任何个人信息。作答记录仅保存在你当前浏览器的本地存储中，清除浏览器数据会同时清除记录，建议定期使用「导出」备份。</p>
+        <h3>课堂教学版</h3>
+        <p>带账号登录、跨设备同步与班级统计的完整版部署在校内 NAS，由任课教师统一管理；公开页面仅提供纯本地练习模式。</p>
+      </aside>
+    </div>
+  </section>
+</main>
 
 <footer class="footer">
-  <span>面向对象程序设计综合辅导与练习</span>
-  <span>制作：张庆科（tsingke@sdnu.edu.cn）</span>
-  <span>山东师范大学</span>
+  <div class="footer-brand">
+    <img src="assets/logo.png" alt="">
+    <div>
+      <strong>面向对象程序设计 · 综合辅导与练习</strong>
+      <span>山东师范大学 · 张庆科 / 王红 / 康春萌</span>
+    </div>
+  </div>
+  <p class="footer-note">本习题集仅供教学与学习参考，未经作者书面许可不得用于商业出版、复制或发行。© 2026 张庆科 · 王红 · 康春萌</p>
 </footer>
 
-<div class="toast" id="toast" role="status"></div>
-<canvas id="confetti" aria-hidden="true"></canvas>
-
-<div class="modal" id="exportModal" hidden>
-  <div class="modal-card">
-    <h2>导出学习记录</h2>
-    <p>选择格式，文件将直接下载到本地。</p>
-    <div class="export-grid">
-      <button class="export-opt" data-format="json"><b>JSON</b><span>完整作答与收藏数据，可重新导入</span></button>
-      <button class="export-opt" data-format="csv"><b>CSV</b><span>适合 Excel 查看与统计</span></button>
-      <button class="export-opt" data-format="md"><b>Markdown</b><span>可读的答题报告</span></button>
-    </div>
-    <button class="btn ghost" id="closeExport">取消</button>
-  </div>
-</div>
-
-<script src="assets/app.js"></script>
+<script>
+(function () {
+  var key = 'oop-landing-theme';
+  var root = document.documentElement;
+  var saved = null;
+  try { saved = localStorage.getItem(key); } catch (e) {}
+  var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  root.setAttribute('data-theme', saved || (prefersDark ? 'dark' : 'light'));
+  document.getElementById('themeBtn').addEventListener('click', function () {
+    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem(key, next); } catch (e) {}
+  });
+})();
+</script>
 </body>
 </html>

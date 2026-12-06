@@ -661,34 +661,103 @@
   }
 
   /* ---------------- export ---------------- */
+  const TYPE_CN = { choice: '选择题', fill: '填空题', tf: '判断题', program: '程序设计题' };
+  const PART_ORDER = ['choice', 'fill', 'tf', 'program'];
+  function fmtTime(ts) {
+    const d = new Date(ts);
+    const p = n => String(n).padStart(2, '0');
+    return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;
+  }
+  function answerText(q, a) {
+    if (!a) return '—';
+    if (q.type === 'choice') return String(a.value);
+    if (q.type === 'tf') return a.value === true ? '正确' : '错误';
+    if (q.type === 'fill') return Array.isArray(a.value) ? a.value.join(' / ') : String(a.value);
+    if (q.type === 'program') return a.value === 'mastered' ? '已掌握' : '待复习';
+    return String(a.value);
+  }
+  function answeredList() {
+    return Q.filter(q => state.answers[q.id]).sort((a, b) => {
+      const pa = PART_ORDER.indexOf(a.part), pb = PART_ORDER.indexOf(b.part);
+      return pa === pb ? a.number - b.number : pa - pb;
+    });
+  }
+
   function exportData(fmt) {
     const s = stats();
     const stamp = new Date().toISOString().slice(0, 10);
+    const list = answeredList();
+
     if (fmt === 'json') {
       download(`oop-answers-${stamp}.json`, JSON.stringify({ exportedAt: new Date().toISOString(), stats: s, answers: state.answers, bookmarks: state.bookmarks }, null, 2), 'application/json');
     } else if (fmt === 'csv') {
-      const rows = [['题目ID', '题型', '题号', '知识点', '作答', '是否正确', '时间']];
-      Object.entries(state.answers).forEach(([id, a]) => {
-        const q = BY_ID[id]; if (!q) return;
-        rows.push([id, q.type, q.number, q.knowledge, JSON.stringify(a.value), a.correct ? '是' : '否', new Date(a.ts).toLocaleString('zh-CN')]);
+      const rows = [['题目ID', '题号', '题型', '知识点', '作答', '结果', '时间']];
+      list.forEach(q => {
+        const a = state.answers[q.id];
+        rows.push([
+          q.id,
+          q.number,
+          TYPE_CN[q.type] || q.type,
+          q.knowledge,
+          answerText(q, a),
+          a.correct ? '✅ 正确' : '❌ 错误',
+          fmtTime(a.ts)
+        ]);
       });
-      const csv = '﻿' + rows.map(r => r.map(x => `"${String(x).replace(/"/g, '""')}"`).join(',')).join('\n');
+      const csv = '\ufeff' + rows.map(r => r.map(x => `"${String(x).replace(/"/g, '""')}"`).join(',')).join('\r\n');
       download(`oop-answers-${stamp}.csv`, csv, 'text/csv');
     } else {
-      const lines = [`# 面向对象程序设计 · 学习记录`, '', `导出时间：${new Date().toLocaleString('zh-CN')}`, '', `- 完成：${s.done} / ${s.total}（${s.pct}%）`, `- 正确率：${s.acc === null ? '—' : s.acc + '%'}`, `- 错题：${s.wrong}`, ''];
-      DATA.parts.forEach(p => {
-        const b = s.byPart[p.id];
-        lines.push(`## ${p.name}`, `完成 ${b.done}/${b.total}，进度 ${b.pct}%`, '');
-        Q.filter(q => q.part === p.id && answered(q.id)).forEach(q => {
-          const a = state.answers[q.id];
-          lines.push(`- [${a.correct ? 'x' : ' '}] ${q.type === 'program' ? '题' : '第'} ${q.number} 题：${q.stem.slice(0, 60)}`);
-        });
+      const lines = [];
+      lines.push('# 面向对象程序设计 · 学习记录', '');
+      lines.push(`> 导出时间：${fmtTime(Date.now())}`, '');
+      lines.push('## 学习概览', '');
+      lines.push('| 指标 | 数值 |', '| --- | --- |');
+      lines.push(`| 已完成 | ${s.done} / ${s.total}（${s.pct}%） |`);
+      lines.push(`| 正确率 | ${s.acc === null ? '—' : s.acc + '%'}（${s.graded} 题已判分） |`);
+      lines.push(`| 错题 | ${s.wrong} |`);
+      lines.push(`| 收藏 | ${state.bookmarks.length} |`);
+      lines.push(`| 连续学习 | ${s.streak} 天 |`, '');
+
+      lines.push('## 分题型统计', '');
+      lines.push('| 题型 | 完成 | 正确 | 错误 | 正确率 |', '| --- | --- | --- | --- | --- |');
+      PART_ORDER.forEach(part => {
+        const partQs = Q.filter(q => q.part === part);
+        const doneQs = partQs.filter(q => state.answers[q.id]);
+        const ok = doneQs.filter(q => state.answers[q.id].correct).length;
+        const bad = doneQs.length - ok;
+        const acc = doneQs.length ? Math.round(ok / doneQs.length * 100) + '%' : '—';
+        lines.push(`| ${TYPE_CN[part]} | ${doneQs.length} / ${partQs.length} | ${ok} | ${bad} | ${acc} |`);
+      });
+      lines.push('');
+
+      lines.push('## 答题明细', '');
+      PART_ORDER.forEach(part => {
+        const partList = list.filter(q => q.part === part);
+        if (!partList.length) return;
+        lines.push(`### ${TYPE_CN[part]}`, '');
+        if (part === 'program') {
+          lines.push('| 题号 | 知识点 | 自评 | 状态 | 时间 |', '| --- | --- | --- | --- | --- |');
+          partList.forEach(q => {
+            const a = state.answers[q.id];
+            lines.push(`| ${q.number} | ${mdCell(q.knowledge)} | ${a.value === 'mastered' ? '已掌握' : '待复习'} | **${a.correct ? '✅ 已掌握' : '❌ 待复习'}** | ${fmtTime(a.ts)} |`);
+          });
+        } else {
+          lines.push('| 题号 | 知识点 | 作答 | 结果 | 时间 |', '| --- | --- | --- | --- | --- |');
+          partList.forEach(q => {
+            const a = state.answers[q.id];
+            lines.push(`| ${q.number} | ${mdCell(q.knowledge)} | ${mdCell(answerText(q, a))} | **${a.correct ? '✅ 正确' : '❌ 错误'}** | ${fmtTime(a.ts)} |`);
+          });
+        }
         lines.push('');
       });
+      if (!list.length) lines.push('_暂无作答记录_', '');
+      lines.push('---', '', '✅ 正确 · ❌ 错误（程序题为自评状态）');
       download(`oop-report-${stamp}.md`, lines.join('\n'), 'text/markdown');
     }
     toast('已导出学习记录');
   }
+  function mdCell(v) { return String(v == null ? '' : v).replace(/\|/g, '\\|').replace(/\n/g, ' '); }
+
   function download(name, content, type) {
     const blob = new Blob([content], { type: type + ';charset=utf-8' });
     const a = document.createElement('a');

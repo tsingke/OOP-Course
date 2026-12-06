@@ -90,4 +90,6 @@
   if (coop) coop.addEventListener('click', function () { selectType('课程咨询', true); });
   var corr = document.getElementById('toCorrection');
   if (corr) corr.addEventListener('click', function () { selectType('习题勘误', true); });
+  var plat = document.getElementById('toPlatform');
+  if (plat) plat.addEventListener('click', function () { selectType('平台建议', true); });
 })();

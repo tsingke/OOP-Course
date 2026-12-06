@@ -121,3 +121,51 @@
   .contact-intro-block{padding:16px 20px}
   .ci-icon{width:40px;height:40px;border-radius:12px}
 }
+
+/* 联系我们：模块化布局 */
+.contact-board{max-width:1180px;margin:0 auto;padding:6px clamp(20px,4vw,32px) 0}
+.cb-grid{display:grid;grid-template-columns:360px 1fr;gap:18px;align-items:start}
+.cb-side{display:flex;flex-direction:column;gap:16px}
+.info-card{
+  padding:22px;border-radius:18px;background:var(--surface);
+  border:1px solid var(--line);box-shadow:var(--shadow-sm)
+}
+.info-title{margin:0 0 12px;font-size:13.5px;letter-spacing:.3px;color:var(--ink)}
+.scope-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:11px}
+.scope-list li{display:flex;gap:10px;font-size:12.5px;color:var(--muted);line-height:1.65}
+.scope-list b{color:var(--ink-2);font-weight:600;margin-right:4px}
+.dot{width:7px;height:7px;border-radius:50%;margin-top:.6em;flex:none}
+.dot.blue{background:var(--primary)}
+.dot.amber{background:var(--accent)}
+.dot.green{background:var(--success)}
+
+.cb-main{display:flex;flex-direction:column;gap:16px}
+.module-card{
+  display:flex;gap:16px;padding:22px;border-radius:18px;background:var(--surface);
+  border:1px solid var(--line);box-shadow:var(--shadow-sm);scroll-margin-top:84px;
+  transition:border-color .2s,box-shadow .2s
+}
+.module-card:hover{border-color:color-mix(in srgb,var(--primary) 22%,var(--line));box-shadow:var(--shadow)}
+.mc-icon{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;flex:none}
+.mc-icon.blue{background:color-mix(in srgb,var(--primary) 10%,transparent);color:var(--primary)}
+.mc-icon.amber{background:color-mix(in srgb,var(--accent) 13%,transparent);color:#b45309}
+.mc-icon.green{background:color-mix(in srgb,var(--success) 12%,transparent);color:var(--success)}
+.mc-icon svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.mc-body{min-width:0}
+.mc-body h2{margin:0 0 6px;font-size:17px;letter-spacing:-.2px}
+.mc-body p{margin:0 0 12px;font-size:13px;color:var(--muted);line-height:1.75}
+
+.contact-form-section{
+  max-width:1180px;margin:22px auto 0;padding:0 clamp(20px,4vw,32px);scroll-margin-top:84px
+}
+.form-card{
+  padding:clamp(24px,3vw,36px);border-radius:20px;background:var(--surface);
+  border:1px solid var(--line);box-shadow:var(--shadow)
+}
+@media (max-width:1000px){
+  .cb-grid{grid-template-columns:1fr}
+  .cb-side{order:2}
+}
+@media (max-width:620px){
+  .module-card{padding:18px;flex-direction:column;gap:12px}
+}

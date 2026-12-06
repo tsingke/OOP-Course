@@ -7,13 +7,13 @@
 <meta name="description" content="《面向对象程序设计》课程学习平台：课程资料、答题练习、学习统计与答疑反馈，单页切换、导航固定。山东师范大学。">
 <meta name="theme-color" content="#155eef">
 <link rel="icon" href="assets/logo.png" type="image/png">
-<link rel="stylesheet" href="assets/styles.css?v=20261207h">
-<link rel="stylesheet" href="assets/landing.css?v=20261207h">
-<link rel="stylesheet" href="assets/library.css?v=20261207h">
-<link rel="stylesheet" href="assets/contact.css?v=20261207h">
-<link rel="stylesheet" href="assets/code.css?v=20261207h">
-<link rel="stylesheet" href="assets/nav.css?v=20261207h">
-<link rel="stylesheet" href="assets/shell.css?v=20261207h">
+<link rel="stylesheet" href="assets/styles.css?v=20261207i">
+<link rel="stylesheet" href="assets/landing.css?v=20261207i">
+<link rel="stylesheet" href="assets/library.css?v=20261207i">
+<link rel="stylesheet" href="assets/contact.css?v=20261207i">
+<link rel="stylesheet" href="assets/code.css?v=20261207i">
+<link rel="stylesheet" href="assets/nav.css?v=20261207i">
+<link rel="stylesheet" href="assets/shell.css?v=20261207i">
 </head>
 <body>
 <div class="bg-orbs" aria-hidden="true"><span></span><span></span><span></span></div>
@@ -560,59 +560,78 @@
   </section>
 
   <section class="spa-view" id="spa-contact" hidden>
-
   <section class="contact-hero">
     <p class="eyebrow">CONTACT · 课程支持</p>
     <h1>联系我们</h1>
-    <p>课程咨询、教学合作、习题勘误或平台使用建议，欢迎随时联系课程团队。我们会尽快回复。</p>
+    <p>课程咨询、教学合作、习题勘误或平台使用建议，欢迎随时联系课程团队，我们会尽快回复。</p>
   </section>
 
-  <section id="cooperation" class="contact-intro-block">
-    <div class="ci-icon"><svg viewBox="0 0 24 24"><path d="M8 12h8M12 8v8"/><circle cx="12" cy="12" r="9"/></svg></div>
-    <div class="ci-body">
-      <h2>咨询合作</h2>
-      <p>面向兄弟院校与课程团队开放交流：课程资源建设经验、面向对象程序设计教学设计、在线习题与学习平台的使用方式，均可来信沟通。也欢迎就课程共建、资源共享与教学研究提出合作意向。</p>
-      <a class="btn ghost sm" href="#contact-form" id="toCoop">填写合作咨询</a>
+  <section class="contact-board">
+    <div class="cb-grid">
+      <aside class="cb-side" id="contact-info">
+        <div class="info-card teacher-card">
+          <div class="tc-top">
+            <span class="tc-avatar">张</span>
+            <div>
+              <b>张庆科</b>
+              <em>课程建设 · 山东师范大学</em>
+            </div>
+          </div>
+          <dl class="tc-info">
+            <div><dt>学院</dt><dd>计算机与人工智能学院</dd></div>
+            <div><dt>邮箱</dt><dd><a href="mailto:tsingke@sdnu.edu.cn">tsingke@sdnu.edu.cn</a></dd></div>
+            <div><dt>课程</dt><dd>面向对象程序设计 · 2026—2027-1</dd></div>
+          </dl>
+          <button class="btn ghost sm" id="copyEmail">复制邮箱</button>
+        </div>
+
+        <div class="info-card">
+          <h3 class="info-title">反馈范围</h3>
+          <ul class="scope-list">
+            <li><i class="dot blue"></i><span><b>课程咨询</b>章节内容、学习安排与资料使用</span></li>
+            <li><i class="dot amber"></i><span><b>习题勘误</b>题干、答案或解析有误</span></li>
+            <li><i class="dot green"></i><span><b>平台建议</b>页面使用问题与功能建议</span></li>
+          </ul>
+        </div>
+      </aside>
+
+      <div class="cb-main">
+        <article class="module-card" id="cooperation">
+          <div class="mc-icon blue"><svg viewBox="0 0 24 24"><path d="M8 12h8M12 8v8"/><circle cx="12" cy="12" r="9"/></svg></div>
+          <div class="mc-body">
+            <h2>咨询合作</h2>
+            <p>面向兄弟院校与课程团队开放交流：课程资源建设经验、面向对象程序设计教学设计、在线习题与学习平台的使用方式，均可来信沟通；也欢迎就课程共建、资源共享与教学研究提出合作意向。</p>
+            <a class="btn ghost sm" href="#contact-form" id="toCoop">填写合作咨询</a>
+          </div>
+        </article>
+
+        <article class="module-card" id="correction">
+          <div class="mc-icon amber"><svg viewBox="0 0 24 24"><path d="M12 8v5M12 16h.01"/><circle cx="12" cy="12" r="9"/></svg></div>
+          <div class="mc-body">
+            <h2>勘误建议</h2>
+            <p>发现题干、选项、答案或解析有误？请注明题型、题号与具体位置，并说明判断依据。课程团队会逐条核对，修订结果将同步更新到在线题库与资料库。</p>
+            <a class="btn ghost sm" href="#contact-form" id="toCorrection">提交勘误反馈</a>
+          </div>
+        </article>
+
+        <article class="module-card" id="platform">
+          <div class="mc-icon green"><svg viewBox="0 0 24 24"><path d="M4 5h16v12H4zM8 21h8M12 17v4"/></svg></div>
+          <div class="mc-body">
+            <h2>平台建议</h2>
+            <p>页面显示、资料预览或练习功能出现问题时，请描述所用设备与浏览器，并附上所需资料名称，便于快速定位。</p>
+            <a class="btn ghost sm" href="#contact-form" id="toPlatform">提交使用建议</a>
+          </div>
+        </article>
+      </div>
     </div>
   </section>
 
-  <section id="contact-info" class="contact-wrap">
-    <aside class="contact-side">
-      <div class="teacher-card">
-        <div class="tc-top">
-          <span class="tc-avatar">张</span>
-          <div>
-            <b>张庆科</b>
-            <em>课程建设 · 山东师范大学</em>
-          </div>
-        </div>
-        <dl class="tc-info">
-          <div><dt>学院</dt><dd>山东师范大学 计算机与人工智能学院</dd></div>
-          <div><dt>邮箱</dt><dd><a href="mailto:tsingke@sdnu.edu.cn">tsingke@sdnu.edu.cn</a></dd></div>
-          <div><dt>课程</dt><dd>面向对象程序设计 · 2026—2027-1</dd></div>
-        </dl>
-        <button class="btn ghost sm" id="copyEmail">复制邮箱</button>
-      </div>
-
-      <div class="contact-tips">
-        <h3>反馈范围</h3>
-        <ul>
-          <li><b>课程咨询</b>：章节内容、学习安排、资料使用</li>
-          <li><b>习题勘误</b>：题干、答案或解析有误，请注明题号</li>
-          <li><b>平台建议</b>：页面使用问题与功能建议</li>
-        </ul>
-      </div>
-
-      <div class="team-mini">
-        <span>课程建设</span>
-        <div class="mini-members"><i>张庆科</i></div>
-      </div>
-    </aside>
-
-    <section class="contact-form-card" id="contact-form">
+  <section class="contact-form-section" id="contact-form">
+    <div class="form-card">
       <div class="cf-head">
-        <h2>发送信息</h2>
-        <p>填写后点击提交，将打开你的邮件客户端并自动填入内容，发送至课程邮箱。</p>
+        <p class="kicker">发送信息</p>
+        <h2>告诉我们你的问题</h2>
+        <p>填写后点击提交，将打开邮件客户端并自动填入内容，发送至课程邮箱。</p>
       </div>
       <form id="contactForm" class="cf-form" novalidate>
         <div class="field-row">
@@ -637,7 +656,7 @@
           </label>
         </div>
         <label class="field-full">信息内容
-          <textarea name="content" rows="7" required placeholder="请描述你的问题或建议；若为习题勘误，请注明题号与具体位置。"></textarea>
+          <textarea name="content" rows="6" required placeholder="请描述你的问题或建议；若为习题勘误，请注明题号与具体位置。"></textarea>
         </label>
         <div class="cf-actions">
           <p class="cf-hint">提交后将调用本机邮件客户端，不会上传任何数据。</p>
@@ -645,15 +664,6 @@
         </div>
         <p class="cf-error" id="cfError" hidden></p>
       </form>
-    </section>
-  </section>
-
-  <section id="correction" class="contact-intro-block">
-    <div class="ci-icon amber"><svg viewBox="0 0 24 24"><path d="M12 8v5M12 16h.01"/><circle cx="12" cy="12" r="9"/></svg></div>
-    <div class="ci-body">
-      <h2>勘误建议</h2>
-      <p>发现题干、选项、答案或解析有误？请注明题型、题号与具体位置，并说明你的判断依据。课程团队会逐条核对，修订结果将同步更新到在线题库与资料库。</p>
-      <a class="btn ghost sm" href="#contact-form" id="toCorrection">提交勘误反馈</a>
     </div>
   </section>
 
@@ -676,8 +686,6 @@
         <p>请通过表单选择「习题勘误」，注明题号、题型与你的判断，便于课程团队核对修订。</p>
       </div>
     </div>
-  </section>
-
   </section>
 </main>
 
@@ -831,19 +839,19 @@
 <div class="toast" id="toast" role="status"></div>
 <canvas id="confetti" aria-hidden="true"></canvas>
 
-<script src="assets/pdfjs/pdf.min.js?v=20261207h"></script>
-<script src="assets/prism/prism.min.js?v=20261207h"></script>
-<script src="assets/prism/prism-clike.min.js?v=20261207h"></script>
-<script src="assets/prism/prism-c.min.js?v=20261207h"></script>
-<script src="assets/prism/prism-cpp.min.js?v=20261207h"></script>
-<script src="assets/prism/prism-line-numbers.min.js?v=20261207h"></script>
-<script src="assets/code-theme.js?v=20261207h"></script>
-<script src="assets/library.js?v=20261207h"></script>
-<script src="assets/app.js?v=20261207h"></script>
-<script src="assets/contact.js?v=20261207h"></script>
-<script src="assets/home.js?v=20261207h"></script>
-<script src="assets/dashboard.js?v=20261207h"></script>
-<script src="assets/nav.js?v=20261207h"></script>
-<script src="assets/shell.js?v=20261207h"></script>
+<script src="assets/pdfjs/pdf.min.js?v=20261207i"></script>
+<script src="assets/prism/prism.min.js?v=20261207i"></script>
+<script src="assets/prism/prism-clike.min.js?v=20261207i"></script>
+<script src="assets/prism/prism-c.min.js?v=20261207i"></script>
+<script src="assets/prism/prism-cpp.min.js?v=20261207i"></script>
+<script src="assets/prism/prism-line-numbers.min.js?v=20261207i"></script>
+<script src="assets/code-theme.js?v=20261207i"></script>
+<script src="assets/library.js?v=20261207i"></script>
+<script src="assets/app.js?v=20261207i"></script>
+<script src="assets/contact.js?v=20261207i"></script>
+<script src="assets/home.js?v=20261207i"></script>
+<script src="assets/dashboard.js?v=20261207i"></script>
+<script src="assets/nav.js?v=20261207i"></script>
+<script src="assets/shell.js?v=20261207i"></script>
 </body>
 </html>

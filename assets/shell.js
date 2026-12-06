@@ -114,6 +114,28 @@
 
   window.addEventListener('hashchange', apply);
 
+  /* 顶栏搜索：跳转资料库并填入关键词 */
+  var topSearchForm = document.getElementById('topSearchForm');
+  if (topSearchForm) {
+    topSearchForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var input = document.getElementById('topSearchInput');
+      var q = (input && input.value || '').trim();
+      if (!q) return;
+      if (location.hash !== '#library') location.hash = '#library';
+      setTimeout(function () {
+        var libSearch = document.getElementById('libSearch');
+        if (libSearch) {
+          libSearch.value = q;
+          libSearch.dispatchEvent(new Event('input', { bubbles: true }));
+          libSearch.focus();
+          var body = document.querySelector('.lib-body');
+          if (body) body.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }, 360);
+    });
+  }
+
   window.SPA = {
     apply: apply,
     setNav: function (v) { highlight(v); },

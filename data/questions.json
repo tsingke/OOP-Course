@@ -258,7 +258,7 @@
    "part": "choice",
    "type": "choice",
    "number": 13,
-   "stem": "已知数组arr的定义如下，下列语句中输出结果不是2的为。 [代码]",
+   "stem": "已知数组arr的定义如下，下列语句中输出结果不是2的为。 （代码如下）",
    "options": [
     "cout << *arr + 1 << endl;",
     "cout << *(arr+1) << endl;",
@@ -269,7 +269,14 @@
    "difficulty": 3,
    "knowledge": "数组与字符串",
    "explanation": "正确答案为 D。本题考查「数组与字符串」。正确选项是“cout << *arr << endl;”。建议结合课程中关于「数组与字符串」的定义与典型例子理解，排除明显不符合题意的选项。",
-   "extension": "数组名会退化为指针，传参时通常还要额外传入长度。"
+   "extension": "数组名会退化为指针，传参时通常还要额外传入长度。",
+   "given": [
+    {
+     "name": "题目代码 1.cpp",
+     "lang": "cpp",
+     "content": "int arr[5] = {1, 2, 3, 4, 5};"
+    }
+   ]
   },
   {
    "id": "c14",
@@ -287,7 +294,14 @@
    "difficulty": 2,
    "knowledge": "常成员与 const",
    "explanation": "正确答案为 D。本题考查「常成员与 const」。正确选项是“指向字符串常量的普通指针”。建议结合课程中关于「常成员与 const」的定义与典型例子理解，排除明显不符合题意的选项。",
-   "extension": "const 成员函数不能修改数据成员，常对象只能调用常成员函数。"
+   "extension": "const 成员函数不能修改数据成员，常对象只能调用常成员函数。",
+   "given": [
+    {
+     "name": "题目代码 1.cpp",
+     "lang": "cpp",
+     "content": "int arr[5] = {1, 2, 3, 4, 5};"
+    }
+   ]
   },
   {
    "id": "c15",
@@ -312,7 +326,7 @@
    "part": "choice",
    "type": "choice",
    "number": 16,
-   "stem": "阅读如下程序，程序输出结果为。 [代码]",
+   "stem": "阅读如下程序，程序输出结果为。 （代码如下）",
    "options": [
     "10;",
     "20;",
@@ -323,7 +337,14 @@
    "difficulty": 3,
    "knowledge": "C++ 语言基础",
    "explanation": "正确答案为 A。本题考查「C++ 语言基础」。正确选项是“10;”。建议结合课程中关于「C++ 语言基础」的定义与典型例子理解，排除明显不符合题意的选项。",
-   "extension": "把题目与课程中的语法点对应起来，先判断考查的是概念、语法还是程序行为。"
+   "extension": "把题目与课程中的语法点对应起来，先判断考查的是概念、语法还是程序行为。",
+   "given": [
+    {
+     "name": "题目代码 1.cpp",
+     "lang": "cpp",
+     "content": "#include <iostream>\nusing namespace std;\nvoid f1(int &x, int &y)\n{\n    int z = x;\n    x = y;\n    y = z;\n}\nvoid f2(int x, int y)\n{\n    int z = x;\n    x = y;\n    y = z;\n}\nvoid f3(int *x, int *y)\n{\n    int z = *x;\n    *x = *y;\n    *y = z;\n}\nint main()\n{\n    int x = 10, y = 20;\n    f1(x, y);\n    f2(x, y);\n    f3(&x, &y);\n    cout << x << endl;\n    return 0;\n}"
+    }
+   ]
   },
   {
    "id": "c17",
@@ -341,7 +362,14 @@
    "difficulty": 2,
    "knowledge": "C++ 语言基础",
    "explanation": "正确答案为 B。本题考查「C++ 语言基础」。正确选项是“int x=1, y=2, int z=func(x, y+=x);”。建议结合课程中关于「C++ 语言基础」的定义与典型例子理解，排除明显不符合题意的选项。",
-   "extension": "把题目与课程中的语法点对应起来，先判断考查的是概念、语法还是程序行为。"
+   "extension": "把题目与课程中的语法点对应起来，先判断考查的是概念、语法还是程序行为。",
+   "given": [
+    {
+     "name": "题目代码 1.cpp",
+     "lang": "cpp",
+     "content": "#include <iostream>\nusing namespace std;\nvoid f1(int &x, int &y)\n{\n    int z = x;\n    x = y;\n    y = z;\n}\nvoid f2(int x, int y)\n{\n    int z = x;\n    x = y;\n    y = z;\n}\nvoid f3(int *x, int *y)\n{\n    int z = *x;\n    *x = *y;\n    *y = z;\n}\nint main()\n{\n    int x = 10, y = 20;\n    f1(x, y);\n    f2(x, y);\n    f3(&x, &y);\n    cout << x << endl;\n    return 0;\n}"
+    }
+   ]
   },
   {
    "id": "c18",
@@ -618,7 +646,7 @@
    "part": "choice",
    "type": "choice",
    "number": 33,
-   "stem": "若有如下类的声明： [代码] 那么执行语句： Myclass x, y(2), z[3], *p[2]; Myclass &r = x; 程序的输出结果为",
+   "stem": "若有如下类的声明： （代码如下） 那么执行语句： Myclass x, y(2), z[3], *p[2]; Myclass &r = x; 程序的输出结果为",
    "options": [
     "**",
     "****",
@@ -629,7 +657,14 @@
    "difficulty": 3,
    "knowledge": "类与对象",
    "explanation": "正确答案为 C。本题考查「类与对象」。正确选项是“*****”。建议结合课程中关于「类与对象」的定义与典型例子理解，排除明显不符合题意的选项。",
-   "extension": ""
+   "extension": "",
+   "given": [
+    {
+     "name": "题目代码 1.cpp",
+     "lang": "cpp",
+     "content": "class Mclass\n{\nprivate:\n    int a;\n\npublic:\n    Myclass(int a = 10)\n    {\n        cout << \"*\";\n    }\n};"
+    }
+   ]
   },
   {
    "id": "c34",
@@ -647,7 +682,14 @@
    "difficulty": 2,
    "knowledge": "拷贝构造与深拷贝",
    "explanation": "正确答案为 C。本题考查「拷贝构造与深拷贝」。正确选项是“Student(const Student &other);”。建议结合课程中关于「拷贝构造与深拷贝」的定义与典型例子理解，排除明显不符合题意的选项。",
-   "extension": "当类中含有指针成员时，务必实现深拷贝，避免两个对象共享同一块堆内存。"
+   "extension": "当类中含有指针成员时，务必实现深拷贝，避免两个对象共享同一块堆内存。",
+   "given": [
+    {
+     "name": "题目代码 1.cpp",
+     "lang": "cpp",
+     "content": "class Mclass\n{\nprivate:\n    int a;\n\npublic:\n    Myclass(int a = 10)\n    {\n        cout << \"*\";\n    }\n};"
+    }
+   ]
   },
   {
    "id": "c35",
@@ -726,7 +768,7 @@
    "part": "choice",
    "type": "choice",
    "number": 39,
-   "stem": "某程序的头文件内容如下，在所有描述的函数中，函数第一形参隐藏this指针的函数是。 [代码]",
+   "stem": "某程序的头文件内容如下，在所有描述的函数中，函数第一形参隐藏this指针的函数是。 （代码如下）",
    "options": [
     "f1",
     "f2",
@@ -737,14 +779,21 @@
    "difficulty": 3,
    "knowledge": "指针与动态内存",
    "explanation": "正确答案为 C。本题考查「指针与动态内存」。正确选项是“f3”。建议结合课程中关于「指针与动态内存」的定义与典型例子理解，排除明显不符合题意的选项。",
-   "extension": "new 与 delete 必须成对出现，数组要用 delete[]，防止内存泄漏。"
+   "extension": "new 与 delete 必须成对出现，数组要用 delete[]，防止内存泄漏。",
+   "given": [
+    {
+     "name": "题目代码 1.cpp",
+     "lang": "cpp",
+     "content": "int f1();\nstatic int f2();\nclass Mclass\n{\npublic:\n    int f3();\n    static int f4();\n};"
+    }
+   ]
   },
   {
    "id": "c40",
    "part": "choice",
    "type": "choice",
    "number": 40,
-   "stem": "执行下面的程序，将输出结果为。 [代码]",
+   "stem": "执行下面的程序，将输出结果为。 （代码如下）",
    "options": [
     "m = 100; m = 200;",
     "m = 100; const: m = 200;",
@@ -755,14 +804,21 @@
    "difficulty": 3,
    "knowledge": "常成员与 const",
    "explanation": "正确答案为 B。本题考查「常成员与 const」。正确选项是“m = 100; const: m = 200;”。建议结合课程中关于「常成员与 const」的定义与典型例子理解，排除明显不符合题意的选项。",
-   "extension": "const 成员函数不能修改数据成员，常对象只能调用常成员函数。"
+   "extension": "const 成员函数不能修改数据成员，常对象只能调用常成员函数。",
+   "given": [
+    {
+     "name": "题目代码 1.cpp",
+     "lang": "cpp",
+     "content": "#include <iostream>\nusing namesapce std;\nclass Myclass\n{\nprivate:\n    int m;\n\npublic:\n    Myclass(int x) : m(x)\n    {\n    }\n    void print()\n    {\n        cout << \"m = \" << m << endl;\n    }\n    void print() const\n    {\n        cout << \"const: m = \" << m << endl;\n    }\n};\nint main()\n{\n    Myclass obj1(100);\n    const Myclass obj2(200);\n\n    obj1.print();\n    obj2.print();\n\n    return 0;\n}"
+    }
+   ]
   },
   {
    "id": "c41",
    "part": "choice",
    "type": "choice",
    "number": 41,
-   "stem": "下列程序中，错误的语句是：。 [代码]",
+   "stem": "下列程序中，错误的语句是：。 （代码如下）",
    "options": [
     "语句1",
     "语句2",
@@ -773,7 +829,14 @@
    "difficulty": 3,
    "knowledge": "C++ 语言基础",
    "explanation": "正确答案为 C。本题考查「C++ 语言基础」。正确选项是“语句3”。建议结合课程中关于「C++ 语言基础」的定义与典型例子理解，排除明显不符合题意的选项。",
-   "extension": "把题目与课程中的语法点对应起来，先判断考查的是概念、语法还是程序行为。"
+   "extension": "把题目与课程中的语法点对应起来，先判断考查的是概念、语法还是程序行为。",
+   "given": [
+    {
+     "name": "题目代码 1.cpp",
+     "lang": "cpp",
+     "content": "#include <iostream>\nusing namesapce std;\nclass Myclass\n{\nprivate:\n    int val;\n\npublic:\n    Myclass(int x) : val(x)\n    {\n    }\n    void set(int x)\n    {\n        val = x;\n    }\n    void print() const\n    {\n        cout << \"val = \" << val << endl;\n    }\n};\nint main()\n{\n    const Myclass Obj1(10);\n    Myclass obj2(20);\n\n    obj1.print(); //语句1\n    obj2.print(); //语句2\n    obj1.set();   //语句3\n    obj2.set();   //语句4\n}"
+    }
+   ]
   },
   {
    "id": "c42",
@@ -791,7 +854,14 @@
    "difficulty": 2,
    "knowledge": "友元",
    "explanation": "正确答案为 D。本题考查「友元」。正确选项是“友元函数声明和定义都需要添加friend修饰；”。建议结合课程中关于「友元」的定义与典型例子理解，排除明显不符合题意的选项。",
-   "extension": "友元打破了封装，但能在必要时提高访问效率，使用时要克制。"
+   "extension": "友元打破了封装，但能在必要时提高访问效率，使用时要克制。",
+   "given": [
+    {
+     "name": "题目代码 1.cpp",
+     "lang": "cpp",
+     "content": "#include <iostream>\nusing namesapce std;\nclass Myclass\n{\nprivate:\n    int val;\n\npublic:\n    Myclass(int x) : val(x)\n    {\n    }\n    void set(int x)\n    {\n        val = x;\n    }\n    void print() const\n    {\n        cout << \"val = \" << val << endl;\n    }\n};\nint main()\n{\n    const Myclass Obj1(10);\n    Myclass obj2(20);\n\n    obj1.print(); //语句1\n    obj2.print(); //语句2\n    obj1.set();   //语句3\n    obj2.set();   //语句4\n}"
+    }
+   ]
   },
   {
    "id": "c43",
@@ -906,7 +976,7 @@
    "part": "choice",
    "type": "choice",
    "number": 49,
-   "stem": "下面程序在进行编译时，哪几行无法编译通过。 [代码]",
+   "stem": "下面程序在进行编译时，哪几行无法编译通过。 （代码如下）",
    "options": [
     "1 2 3 4",
     "1 2 3",
@@ -917,14 +987,21 @@
    "difficulty": 3,
    "knowledge": "C++ 语言基础",
    "explanation": "正确答案为 C。本题考查「C++ 语言基础」。正确选项是“1 3 4”。建议结合课程中关于「C++ 语言基础」的定义与典型例子理解，排除明显不符合题意的选项。",
-   "extension": "把题目与课程中的语法点对应起来，先判断考查的是概念、语法还是程序行为。"
+   "extension": "把题目与课程中的语法点对应起来，先判断考查的是概念、语法还是程序行为。",
+   "given": [
+    {
+     "name": "题目代码 1.cpp",
+     "lang": "cpp",
+     "content": "#include <iostream>\nusing namesapce std;\nclass Circle\n{\nprivate:\n    int radius;\n    static int total;\n    const double PI;\n\npublic:\n    Circle() // 1\n    {\n        radius = 0.0;\n        total++;   // 2\n        PI = 3.14; // 3\n    }\n    static int GetPI()\n    {\n        return PI;\n    }\n    double area() const\n    {\n        return PI * radius * radius;\n    }\n};\nstatic int Circle::total = 0; // 4\nint main()\n{\n    Circle c;\n    cout << \"c.area() = \" << c.area() << endl; // 5\n    return 0;\n}"
+    }
+   ]
   },
   {
    "id": "c50",
    "part": "choice",
    "type": "choice",
    "number": 50,
-   "stem": "下列代码声明了三个类, 关于这些类之间关系的描述错误的是 [代码]",
+   "stem": "下列代码声明了三个类, 关于这些类之间关系的描述错误的是 （代码如下）",
    "options": [
     "类Person 是类Undergraduate的基类",
     "类Undergraduate从类Student公有继承",
@@ -935,7 +1012,14 @@
    "difficulty": 3,
    "knowledge": "继承与派生",
    "explanation": "正确答案为 B。本题考查「继承与派生」。正确选项是“类Undergraduate从类Student公有继承”。建议结合课程中关于「继承与派生」的定义与典型例子理解，排除明显不符合题意的选项。",
-   "extension": "用箭头图画出基类与派生类关系，并标注 public/protected/private 继承后的访问属性。"
+   "extension": "用箭头图画出基类与派生类关系，并标注 public/protected/private 继承后的访问属性。",
+   "given": [
+    {
+     "name": "题目代码 1.cpp",
+     "lang": "cpp",
+     "content": "class Person\n{\n};\nclass Student : public Person\n{\n};\nclass Undergraduate : Student\n{\n};"
+    }
+   ]
   },
   {
    "id": "c51",
@@ -953,7 +1037,14 @@
    "difficulty": 2,
    "knowledge": "继承与派生",
    "explanation": "正确答案为 D。本题考查「继承与派生」。正确选项是“采用私有继承时，基类中的私有成员在派生类中仍然是私有成员”。建议结合课程中关于「继承与派生」的定义与典型例子理解，排除明显不符合题意的选项。",
-   "extension": "用箭头图画出基类与派生类关系，并标注 public/protected/private 继承后的访问属性。"
+   "extension": "用箭头图画出基类与派生类关系，并标注 public/protected/private 继承后的访问属性。",
+   "given": [
+    {
+     "name": "题目代码 1.cpp",
+     "lang": "cpp",
+     "content": "class Person\n{\n};\nclass Student : public Person\n{\n};\nclass Undergraduate : Student\n{\n};"
+    }
+   ]
   },
   {
    "id": "c52",
@@ -1050,7 +1141,7 @@
    "part": "choice",
    "type": "choice",
    "number": 57,
-   "stem": "有如下类定义，其中横线处应该填写的内容是。 [代码]",
+   "stem": "有如下类定义，其中横线处应该填写的内容是。 （代码如下）",
    "options": [
     ": a(n)",
     ": AA(n)",
@@ -1061,14 +1152,21 @@
    "difficulty": 3,
    "knowledge": "类与对象",
    "explanation": "正确答案为 B。本题考查「类与对象」。正确选项是“: AA(n)”。建议结合课程中关于「类与对象」的定义与典型例子理解，排除明显不符合题意的选项。",
-   "extension": ""
+   "extension": "",
+   "given": [
+    {
+     "name": "题目代码 1.cpp",
+     "lang": "cpp",
+     "content": "#include <iostream>\nusing namesapce std;\nclass AA\n{\nprivate:\n    int a;\n\npublic:\n    AA(int x = 0)\n    {\n        this->a = x;\n    }\n};\nclass BB : public AA\n{\npublic:\n    BB(int n)\n    _____________;\n};"
+    }
+   ]
   },
   {
    "id": "c58",
    "part": "choice",
    "type": "choice",
    "number": 58,
-   "stem": "如有如下类的定义， [代码] 已知obj是类Derived的对象，下列语句中不违反成员访问控制权限的是 。",
+   "stem": "如有如下类的定义， （代码如下） 已知obj是类Derived的对象，下列语句中不违反成员访问控制权限的是 。",
    "options": [
     "obj.fun1();",
     "obj.var1;",
@@ -1079,7 +1177,14 @@
    "difficulty": 3,
    "knowledge": "类与对象",
    "explanation": "正确答案为 C。本题考查「类与对象」。正确选项是“obj.fun2();”。建议结合课程中关于「类与对象」的定义与典型例子理解，排除明显不符合题意的选项。",
-   "extension": ""
+   "extension": "",
+   "given": [
+    {
+     "name": "题目代码 1.cpp",
+     "lang": "cpp",
+     "content": "class Base\n{\n    void fun1()\n    {\n    }\n\nprotected:\n    double var1;\n\npublic:\n    void fun2()\n    {\n    }\n} class Derived : public Base\n{\nprotected:\n    void fun3()\n    {\n    }\n}"
+    }
+   ]
   },
   {
    "id": "c59",
@@ -1097,7 +1202,14 @@
    "difficulty": 2,
    "knowledge": "继承与派生",
    "explanation": "正确答案为 B。本题考查「继承与派生」。正确选项是“保护数据成员”。建议结合课程中关于「继承与派生」的定义与典型例子理解，排除明显不符合题意的选项。",
-   "extension": "用箭头图画出基类与派生类关系，并标注 public/protected/private 继承后的访问属性。"
+   "extension": "用箭头图画出基类与派生类关系，并标注 public/protected/private 继承后的访问属性。",
+   "given": [
+    {
+     "name": "题目代码 1.cpp",
+     "lang": "cpp",
+     "content": "class Base\n{\n    void fun1()\n    {\n    }\n\nprotected:\n    double var1;\n\npublic:\n    void fun2()\n    {\n    }\n} class Derived : public Base\n{\nprotected:\n    void fun3()\n    {\n    }\n}"
+    }
+   ]
   },
   {
    "id": "c60",
@@ -1176,7 +1288,7 @@
    "part": "choice",
    "type": "choice",
    "number": 64,
-   "stem": "有如下类定义，其中横线处应该填写的内容是。 [代码]",
+   "stem": "有如下类定义，其中横线处应该填写的内容是。 （代码如下）",
    "options": [
     ": a(n),m(n)",
     ": AA(n),m(n)",
@@ -1187,14 +1299,21 @@
    "difficulty": 3,
    "knowledge": "类与对象",
    "explanation": "正确答案为 B。本题考查「类与对象」。正确选项是“: AA(n),m(n)”。建议结合课程中关于「类与对象」的定义与典型例子理解，排除明显不符合题意的选项。",
-   "extension": ""
+   "extension": "",
+   "given": [
+    {
+     "name": "题目代码 1.cpp",
+     "lang": "cpp",
+     "content": "#include <iostream>\nusing namesapce std;\nclass AA\n{\nprivate:\n    int a;\n\npublic:\n    AA(int x = 0)\n    {\n        this->a = x;\n    }\n};\nclass BB : public AA\n{\npublic:\n    BB(int n)\n    _____________;\n};"
+    }
+   ]
   },
   {
    "id": "c65",
    "part": "choice",
    "type": "choice",
    "number": 65,
-   "stem": "阅读如下程序，程序的输出结果为：。 [代码]",
+   "stem": "阅读如下程序，程序的输出结果为：。 （代码如下）",
    "options": [
     "0",
     "1",
@@ -1205,14 +1324,21 @@
    "difficulty": 3,
    "knowledge": "C++ 语言基础",
    "explanation": "正确答案为 D。本题考查「C++ 语言基础」。正确选项是“001”。建议结合课程中关于「C++ 语言基础」的定义与典型例子理解，排除明显不符合题意的选项。",
-   "extension": "把题目与课程中的语法点对应起来，先判断考查的是概念、语法还是程序行为。"
+   "extension": "把题目与课程中的语法点对应起来，先判断考查的是概念、语法还是程序行为。",
+   "given": [
+    {
+     "name": "题目代码 1.cpp",
+     "lang": "cpp",
+     "content": "#include <iostream>\nusing namespace std;\nclass Base\n{\nprivate:\n    int a;\n\npublic:\n    Base(int x = 0) : a(x)\n    {\n        cout << x;\n    }\n};\n\nclass Derived : public Base\n{\nprivate:\n    Base val;\n\npublic:\n    Derived(int x = 0)\n    {\n        cout << x;\n    }\n};\nint main()\n{\n    Derived d(1);\n    return 0;\n}"
+    }
+   ]
   },
   {
    "id": "c66",
    "part": "choice",
    "type": "choice",
    "number": 66,
-   "stem": "如下程序中，有语法错误的语句是。 [代码]",
+   "stem": "如下程序中，有语法错误的语句是。 （代码如下）",
    "options": [
     "1 2 3 5 7",
     "2 3 4 5 6",
@@ -1223,7 +1349,14 @@
    "difficulty": 3,
    "knowledge": "C++ 语言基础",
    "explanation": "正确答案为 C。本题考查「C++ 语言基础」。正确选项是“3 4 5 6”。建议结合课程中关于「C++ 语言基础」的定义与典型例子理解，排除明显不符合题意的选项。",
-   "extension": "把题目与课程中的语法点对应起来，先判断考查的是概念、语法还是程序行为。"
+   "extension": "把题目与课程中的语法点对应起来，先判断考查的是概念、语法还是程序行为。",
+   "given": [
+    {
+     "name": "题目代码 1.cpp",
+     "lang": "cpp",
+     "content": "class Base\n{\npublic:\n    int a;\n    void f1();\n\nprotected:\n    int b;\n    void f2();\n\nprivate:\n    int c;\n    void f3();\n};\nclass Derive : protected Base\n{\npublic:\n    void f4()\n    {\n        a = 1; //1\n        b = 2; //2\n        c = 3; //3\n    }\n};\nint main()\n{\n    Derive d;\n    d.f1(); // 4\n    d.f2(); // 5\n    d.f3(); // 6\n    d.f4(); // 7\n    return 0;\n}"
+    }
+   ]
   },
   {
    "id": "c67",
@@ -1241,7 +1374,14 @@
    "difficulty": 2,
    "knowledge": "继承与派生",
    "explanation": "正确答案为 D。本题考查「继承与派生」。正确选项是“class B: virtual public A”。建议结合课程中关于「继承与派生」的定义与典型例子理解，排除明显不符合题意的选项。",
-   "extension": "用箭头图画出基类与派生类关系，并标注 public/protected/private 继承后的访问属性。"
+   "extension": "用箭头图画出基类与派生类关系，并标注 public/protected/private 继承后的访问属性。",
+   "given": [
+    {
+     "name": "题目代码 1.cpp",
+     "lang": "cpp",
+     "content": "class Base\n{\npublic:\n    int a;\n    void f1();\n\nprotected:\n    int b;\n    void f2();\n\nprivate:\n    int c;\n    void f3();\n};\nclass Derive : protected Base\n{\npublic:\n    void f4()\n    {\n        a = 1; //1\n        b = 2; //2\n        c = 3; //3\n    }\n};\nint main()\n{\n    Derive d;\n    d.f1(); // 4\n    d.f2(); // 5\n    d.f3(); // 6\n    d.f4(); // 7\n    return 0;\n}"
+    }
+   ]
   },
   {
    "id": "c68",
@@ -1266,7 +1406,7 @@
    "part": "choice",
    "type": "choice",
    "number": 69,
-   "stem": "如下程序代码，程序执行结果为。 [代码]",
+   "stem": "如下程序代码，程序执行结果为。 （代码如下）",
    "options": [
     "BCAD D A C B",
     "ABCCD D C C B A",
@@ -1277,7 +1417,14 @@
    "difficulty": 3,
    "knowledge": "C++ 语言基础",
    "explanation": "正确答案为 B。本题考查「C++ 语言基础」。正确选项是“ABCCD D C C B A”。建议结合课程中关于「C++ 语言基础」的定义与典型例子理解，排除明显不符合题意的选项。",
-   "extension": "把题目与课程中的语法点对应起来，先判断考查的是概念、语法还是程序行为。"
+   "extension": "把题目与课程中的语法点对应起来，先判断考查的是概念、语法还是程序行为。",
+   "given": [
+    {
+     "name": "题目代码 1.cpp",
+     "lang": "cpp",
+     "content": "#include <iostream>\nusing namespace std;\nclass AA\n{\nprivate:\n    int a;\n\npublic:\n    AA()\n    {\n        cout << \"A\";\n    }\n    ~AA()\n    {\n        cout << \"~A\";\n    }\n};\nclass BB\n{\nprivate:\n    int b;\n\npublic:\n    BB()\n    {\n        cout << \"B\";\n    }\n    ~BB()\n    {\n        cout << \"~B\";\n    }\n};\nclass CC\n{\nprivate:\n    int c;\n\npublic:\n    CC()\n    {\n        cout << \"C\";\n    }\n    ~CC()\n    {\n        cout << \"~C\";\n    }\n};\nclass DD : public BB, public CC, virtual public AA\n{\nprivate:\n    CC c;\n\npublic:\n    DD()\n    {\n        cout << \"D\";\n    }\n    ~DD()\n    {\n        cout << \"~D\";\n    }\n};\nint main()\n{\n    DD *p = new DD;\n    delete p;\n    return 0;\n}"
+    }
+   ]
   },
   {
    "id": "c70",
@@ -1295,14 +1442,21 @@
    "difficulty": 2,
    "knowledge": "继承与派生",
    "explanation": "正确答案为 D。本题考查「继承与派生」。正确选项是“在最后派生类构造函数的调用中，优先调用虚基类的构造函数，再调用其他基类的构造函数时，不再重复调用虚基类的构造函数。”。建议结合课程中关于「继承与派生」的定义与典型例子理解，排除明显不符合题意的选项。",
-   "extension": "用箭头图画出基类与派生类关系，并标注 public/protected/private 继承后的访问属性。"
+   "extension": "用箭头图画出基类与派生类关系，并标注 public/protected/private 继承后的访问属性。",
+   "given": [
+    {
+     "name": "题目代码 1.cpp",
+     "lang": "cpp",
+     "content": "#include <iostream>\nusing namespace std;\nclass AA\n{\nprivate:\n    int a;\n\npublic:\n    AA()\n    {\n        cout << \"A\";\n    }\n    ~AA()\n    {\n        cout << \"~A\";\n    }\n};\nclass BB\n{\nprivate:\n    int b;\n\npublic:\n    BB()\n    {\n        cout << \"B\";\n    }\n    ~BB()\n    {\n        cout << \"~B\";\n    }\n};\nclass CC\n{\nprivate:\n    int c;\n\npublic:\n    CC()\n    {\n        cout << \"C\";\n    }\n    ~CC()\n    {\n        cout << \"~C\";\n    }\n};\nclass DD : public BB, public CC, virtual public AA\n{\nprivate:\n    CC c;\n\npublic:\n    DD()\n    {\n        cout << \"D\";\n    }\n    ~DD()\n    {\n        cout << \"~D\";\n    }\n};\nint main()\n{\n    DD *p = new DD;\n    delete p;\n    return 0;\n}"
+    }
+   ]
   },
   {
    "id": "c71",
    "part": "choice",
    "type": "choice",
    "number": 71,
-   "stem": "假设类B是类A的公有派生类，并且已定义如下语句,则根据赋值兼容规则，下列正确赋值的语句是。 [代码]",
+   "stem": "假设类B是类A的公有派生类，并且已定义如下语句,则根据赋值兼容规则，下列正确赋值的语句是。 （代码如下）",
    "options": [
     "a = b;",
     "*pb = *pa",
@@ -1313,7 +1467,14 @@
    "difficulty": 3,
    "knowledge": "继承与派生",
    "explanation": "正确答案为 A。本题考查「继承与派生」。正确选项是“a = b;”。建议结合课程中关于「继承与派生」的定义与典型例子理解，排除明显不符合题意的选项。",
-   "extension": "用箭头图画出基类与派生类关系，并标注 public/protected/private 继承后的访问属性。"
+   "extension": "用箭头图画出基类与派生类关系，并标注 public/protected/private 继承后的访问属性。",
+   "given": [
+    {
+     "name": "题目代码 1.cpp",
+     "lang": "cpp",
+     "content": "A a, *pa = &a;\nB b, *pb = &b;"
+    }
+   ]
   },
   {
    "id": "c72",
@@ -1331,7 +1492,14 @@
    "difficulty": 1,
    "knowledge": "虚函数与动态多态",
    "explanation": "正确答案为 A。本题考查「虚函数与动态多态」。正确选项是“函数重载和运算符重载。”。建议结合课程中关于「虚函数与动态多态」的定义与典型例子理解，排除明显不符合题意的选项。",
-   "extension": "只有通过基类指针或引用调用虚函数才会发生动态绑定；直接调用对象不会。"
+   "extension": "只有通过基类指针或引用调用虚函数才会发生动态绑定；直接调用对象不会。",
+   "given": [
+    {
+     "name": "题目代码 1.cpp",
+     "lang": "cpp",
+     "content": "A a, *pa = &a;\nB b, *pb = &b;"
+    }
+   ]
   },
   {
    "id": "c73",
@@ -1734,7 +1902,7 @@
    "part": "choice",
    "type": "choice",
    "number": 95,
-   "stem": "类Shape的定义如下： [代码] 关于Shape类的描述中，正确的是。",
+   "stem": "类Shape的定义如下： （代码如下） 关于Shape类的描述中，正确的是。",
    "options": [
     "类Shape是抽象类",
     "类Shape是虚基类",
@@ -1745,7 +1913,14 @@
    "difficulty": 3,
    "knowledge": "抽象类与纯虚函数",
    "explanation": "正确答案为 A。本题考查「抽象类与纯虚函数」。正确选项是“类Shape是抽象类”。建议结合课程中关于「抽象类与纯虚函数」的定义与典型例子理解，排除明显不符合题意的选项。",
-   "extension": "抽象类不能实例化，但它可以定义统一接口，让派生类实现具体行为。"
+   "extension": "抽象类不能实例化，但它可以定义统一接口，让派生类实现具体行为。",
+   "given": [
+    {
+     "name": "题目代码 1.cpp",
+     "lang": "cpp",
+     "content": "class Shape\n{\npublic:\n    virtual void Draw() = 0;\n}"
+    }
+   ]
   },
   {
    "id": "c96",
@@ -1763,7 +1938,14 @@
    "difficulty": 2,
    "knowledge": "虚函数与动态多态",
    "explanation": "正确答案为 C。本题考查「虚函数与动态多态」。正确选项是“一个基类中如果具有纯虚函数，该基类的派生类不能再是抽象类”。建议结合课程中关于「虚函数与动态多态」的定义与典型例子理解，排除明显不符合题意的选项。",
-   "extension": "只有通过基类指针或引用调用虚函数才会发生动态绑定；直接调用对象不会。"
+   "extension": "只有通过基类指针或引用调用虚函数才会发生动态绑定；直接调用对象不会。",
+   "given": [
+    {
+     "name": "题目代码 1.cpp",
+     "lang": "cpp",
+     "content": "class Shape\n{\npublic:\n    virtual void Draw() = 0;\n}"
+    }
+   ]
   },
   {
    "id": "c97",
@@ -1824,7 +2006,7 @@
    "part": "choice",
    "type": "choice",
    "number": 100,
-   "stem": "下面程序执行结果是。 [代码]",
+   "stem": "下面程序执行结果是。 （代码如下）",
    "options": [
     "BCBC",
     "BBCC",
@@ -1835,7 +2017,14 @@
    "difficulty": 3,
    "knowledge": "C++ 语言基础",
    "explanation": "正确答案为 A。本题考查「C++ 语言基础」。正确选项是“BCBC”。建议结合课程中关于「C++ 语言基础」的定义与典型例子理解，排除明显不符合题意的选项。",
-   "extension": "把题目与课程中的语法点对应起来，先判断考查的是概念、语法还是程序行为。"
+   "extension": "把题目与课程中的语法点对应起来，先判断考查的是概念、语法还是程序行为。",
+   "given": [
+    {
+     "name": "题目代码 1.cpp",
+     "lang": "cpp",
+     "content": "#include <iostream>\nusing namespace std;\nclass A\n{\npublic:\n    virtual double area() = 0; //纯虚函数\n};\nclass B : public A\n{\npublic:\n    double area() //自动成为虚函数\n    {\n        cout << \"B\";\n    }\n};\nclass C : public A\n{\npublic:\n    double area() //自动成为虚函数\n    {\n        cout << \"C\";\n    }\n};\nvoid f(A &r)\n{\n    r.area();\n}\n//---------主函数---------\nint main()\n{\n    //A a;\n    B b;\n    C c;\n    A *p[2];\n    //1.基类指针实现动态多态\n    p[0] = &b;\n    p[1] = &c;\n    p[0]->area();\n    p[1]->area();\n    //2.基类引用实现动态多态\n    f(b);\n    f(c);\n    return 0;\n}"
+    }
+   ]
   },
   {
    "id": "f1",

@@ -340,6 +340,10 @@
   function richBlock(text) {
     return window.Rich ? Rich.md(text) : esc(text).replace(/\n/g, '<br>');
   }
+  function givenHTML(q) {
+    if (!q.given || !q.given.length) return '';
+    return `<div class="given-wrap">${q.given.map(c => codeBlockHTML(c, '题目代码')).join('')}</div>`;
+  }
   function stemHTML(q) {
     var raw = String(q.stem || '').replace(/\{\{blank\}\}/g, ' <span class="blank">?</span> ');
     if (window.Rich) return Rich.md(raw);
@@ -405,6 +409,7 @@
           </button>
         </div>
         ${q.type === 'fill' ? '' : `<div class="stem">${stemHTML(q)}</div>`}
+        ${q.type === 'program' ? '' : givenHTML(q)}
         ${body}
         <div class="actions-row">
           ${fb}

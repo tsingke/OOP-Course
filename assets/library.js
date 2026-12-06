@@ -401,6 +401,7 @@
   var thumbTick = false;
   var renderTimer = null;
   pdfPages.addEventListener('scroll', function () {
+    if (laserOn && laserPos) { laserPos = null; drawLaser(); }
     if (scrollTick) return;
     scrollTick = true;
     requestAnimationFrame(function () {
@@ -434,38 +435,36 @@
     laserCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
 
+  var laserPos = null;
+
+  function drawLaser() {
+    if (!laserCtx) return;
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    laserCtx.clearRect(0, 0, laserCanvas.width / dpr, laserCanvas.height / dpr);
+    if (!laserPos) return;
+    var p = laserPos;
+    var r = 11;
+    var g = laserCtx.createRadialGradient(p.x, p.y, 0, p.x, p.y, r * 2);
+    g.addColorStop(0, 'rgba(255,70,70,.95)');
+    g.addColorStop(0.35, 'rgba(255,40,60,.5)');
+    g.addColorStop(1, 'rgba(255,0,0,0)');
+    laserCtx.fillStyle = g;
+    laserCtx.beginPath();
+    laserCtx.arc(p.x, p.y, r * 2, 0, Math.PI * 2);
+    laserCtx.fill();
+    laserCtx.fillStyle = 'rgba(255,235,235,.95)';
+    laserCtx.beginPath();
+    laserCtx.arc(p.x, p.y, 4, 0, Math.PI * 2);
+    laserCtx.fill();
+  }
+
   function setLaser(on) {
     laserOn = !!on;
     if (laserBtn) laserBtn.classList.toggle('active', laserOn);
     viewer.classList.toggle('laser', laserOn);
-    laserPoints = [];
-    if (laserCtx) laserCtx.clearRect(0, 0, laserCanvas.width, laserCanvas.height);
+    laserPos = null;
     if (laserOn) resizeLaser();
-  }
-
-  function laserLoop() {
-    var now = performance.now();
-    laserPoints = laserPoints.filter(function (p) { return now - p.t < 700; });
-    var dpr = Math.min(window.devicePixelRatio || 1, 2);
-    laserCtx.clearRect(0, 0, laserCanvas.width / dpr, laserCanvas.height / dpr);
-    laserCtx.save();
-    laserCtx.globalCompositeOperation = 'lighter';
-    laserPoints.forEach(function (p) {
-      var age = (now - p.t) / 700;
-      var a = Math.max(0, 1 - age);
-      var rad = 7 + (1 - a) * 5;
-      var g = laserCtx.createRadialGradient(p.x, p.y, 0, p.x, p.y, rad * 2.2);
-      g.addColorStop(0, 'rgba(255,90,90,' + (0.9 * a) + ')');
-      g.addColorStop(0.45, 'rgba(255,40,60,' + (0.35 * a) + ')');
-      g.addColorStop(1, 'rgba(255,0,0,0)');
-      laserCtx.fillStyle = g;
-      laserCtx.beginPath();
-      laserCtx.arc(p.x, p.y, rad * 2.2, 0, Math.PI * 2);
-      laserCtx.fill();
-    });
-    laserCtx.restore();
-    if (laserPoints.length) laserRAF = requestAnimationFrame(laserLoop);
-    else laserRAF = null;
+    drawLaser();
   }
 
   function renderPresentPage(n) {
@@ -511,6 +510,7 @@
     if (presentBtn) presentBtn.classList.add('active');
     setPresentPage(pdfState.current || 1);
     resizeLaser();
+    showBar();
     if (viewer.requestFullscreen) {
       var p = viewer.requestFullscreen();
       if (p && p.catch) p.catch(function () {});
@@ -521,6 +521,8 @@
     if (!presenting) return;
     presenting = false;
     viewer.classList.remove('presenting');
+    viewer.classList.remove('bar-visible');
+    clearTimeout(barHideTimer);
     setLaser(false);
     if (presentBtn) presentBtn.classList.remove('active');
     if (document.fullscreenElement && document.exitFullscreen) {
@@ -543,18 +545,25 @@
   document.addEventListener('fullscreenchange', function () {
     if (!document.fullscreenElement && presenting) exitPresent();
   });
+  var barHideTimer = null;
+  function showBar() {
+    if (!presenting) return;
+    viewer.classList.add('bar-visible');
+    clearTimeout(barHideTimer);
+    barHideTimer = setTimeout(function () { viewer.classList.remove('bar-visible'); }, 2600);
+  }
   viewer.addEventListener('pointermove', function (e) {
-    if (!laserOn || !presenting) return;
+    if (presenting) showBar();
+    if (!laserOn) return;
     var r = laserCanvas.getBoundingClientRect();
-    laserPoints.push({ x: e.clientX - r.left, y: e.clientY - r.top, t: performance.now() });
-    if (!laserRAF) laserRAF = requestAnimationFrame(laserLoop);
+    laserPos = { x: e.clientX - r.left, y: e.clientY - r.top };
+    drawLaser();
   });
   viewer.addEventListener('pointerdown', function (e) {
-    if (!laserOn || !presenting) return;
+    if (!laserOn) return;
     var r = laserCanvas.getBoundingClientRect();
-    var x = e.clientX - r.left, y = e.clientY - r.top, now = performance.now();
-    for (var i = 0; i < 12; i++) laserPoints.push({ x: x, y: y, t: now - i * 20 });
-    if (!laserRAF) laserRAF = requestAnimationFrame(laserLoop);
+    laserPos = { x: e.clientX - r.left, y: e.clientY - r.top };
+    drawLaser();
   });
   pdfPages.addEventListener('click', function (e) {
     if (!presenting) return;
@@ -563,7 +572,9 @@
     else setPresentPage(pdfState.current + 1);
   });
   window.addEventListener('resize', function () {
-    if (presenting) { resizeLaser(); renderPresentPage(pdfState.current); }
+    if (viewer.hidden) return;
+    resizeLaser();
+    if (presenting) renderPresentPage(pdfState.current);
   });
 
   $('#zoomIn').addEventListener('click', function () { setZoom(1.15); });

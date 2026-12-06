@@ -512,3 +512,8 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
 .viewer.laser .pdf-pages{cursor:none}
 .vbtn.active{color:#f43f5e;background:rgba(244,63,94,.16);border-color:rgba(244,63,94,.35)}
 .viewer.presenting .vbtn.active{color:#fda4af;background:rgba(244,63,94,.22)}
+
+/* 演示模式：工具栏自动隐藏，避免遮挡页面 */
+.viewer-bar{position:relative;z-index:8}
+.viewer.presenting .viewer-bar{opacity:0;pointer-events:none;transition:opacity .3s}
+.viewer.presenting.bar-visible .viewer-bar{opacity:1;pointer-events:auto}

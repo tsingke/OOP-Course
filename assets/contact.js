@@ -71,3 +71,23 @@
     toast('已打开邮件客户端，请确认发送');
   });
 })();
+
+/* 子菜单入口：预选反馈类型 */
+(function () {
+  var form = document.getElementById('contactForm');
+  if (!form) return;
+  function selectType(val, focus) {
+    var sel = form.querySelector('select[name="type"]');
+    if (sel) sel.value = val;
+    if (focus) {
+      setTimeout(function () {
+        var ta = form.querySelector('textarea[name="content"]');
+        if (ta) ta.focus({ preventScroll: true });
+      }, 320);
+    }
+  }
+  var coop = document.getElementById('toCoop');
+  if (coop) coop.addEventListener('click', function () { selectType('课程咨询', true); });
+  var corr = document.getElementById('toCorrection');
+  if (corr) corr.addEventListener('click', function () { selectType('习题勘误', true); });
+})();

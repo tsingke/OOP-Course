@@ -102,3 +102,22 @@
   .field-row{grid-template-columns:1fr}
   .contact-hero{text-align:left}
 }
+
+/* 咨询合作 / 勘误建议 */
+.contact-intro-block{
+  max-width:1180px;margin:0 auto;padding:20px clamp(20px,4vw,32px);
+  display:flex;gap:18px;align-items:flex-start
+}
+.ci-icon{
+  width:46px;height:46px;border-radius:14px;display:grid;place-items:center;flex:none;
+  background:color-mix(in srgb,var(--primary) 9%,transparent);color:var(--primary)
+}
+.ci-icon.amber{background:color-mix(in srgb,var(--accent) 14%,transparent);color:#b45309}
+.ci-icon svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.ci-body{flex:1;min-width:0}
+.ci-body h2{margin:0 0 6px;font-family:var(--display);font-size:19px;letter-spacing:-.2px}
+.ci-body p{margin:0 0 12px;font-size:13.5px;color:var(--muted);line-height:1.8;max-width:860px}
+@media (max-width:620px){
+  .contact-intro-block{padding:16px 20px}
+  .ci-icon{width:40px;height:40px;border-radius:12px}
+}

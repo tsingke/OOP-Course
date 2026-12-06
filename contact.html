@@ -10,6 +10,8 @@
 <link rel="stylesheet" href="assets/landing.css">
 <link rel="stylesheet" href="assets/nav.css">
 <link rel="stylesheet" href="assets/contact.css">
+<link rel="stylesheet" href="assets/shell.css">
+<script>if(window.self!==window.top||location.search.indexOf('embed=1')>=0)document.documentElement.classList.add('embedded');</script>
 </head>
 <body>
 <div class="bg-orbs" aria-hidden="true"><span></span><span></span><span></span></div>
@@ -67,10 +69,19 @@
   <section class="contact-hero">
     <p class="eyebrow">CONTACT · 课程支持</p>
     <h1>联系我们</h1>
-    <p>课程咨询、习题勘误或平台使用建议，欢迎随时联系课程团队。我们会尽快回复。</p>
+    <p>课程咨询、教学合作、习题勘误或平台使用建议，欢迎随时联系课程团队。我们会尽快回复。</p>
   </section>
 
-  <section class="contact-wrap">
+  <section id="cooperation" class="contact-intro-block">
+    <div class="ci-icon"><svg viewBox="0 0 24 24"><path d="M8 12h8M12 8v8"/><circle cx="12" cy="12" r="9"/></svg></div>
+    <div class="ci-body">
+      <h2>咨询合作</h2>
+      <p>面向兄弟院校与课程团队开放交流：课程资源建设经验、面向对象程序设计教学设计、在线习题与学习平台的使用方式，均可来信沟通。也欢迎就课程共建、资源共享与教学研究提出合作意向。</p>
+      <a class="btn ghost sm" href="#contact-form" id="toCoop">填写合作咨询</a>
+    </div>
+  </section>
+
+  <section id="contact-info" class="contact-wrap">
     <aside class="contact-side">
       <div class="teacher-card">
         <div class="tc-top">
@@ -98,12 +109,12 @@
       </div>
 
       <div class="team-mini">
-        <span>教材编著</span>
-        <div class="mini-members"><i>张庆科</i><i>王红</i><i>康春萌</i></div>
+        <span>课程建设</span>
+        <div class="mini-members"><i>张庆科</i></div>
       </div>
     </aside>
 
-    <section class="contact-form-card">
+    <section class="contact-form-card" id="contact-form">
       <div class="cf-head">
         <h2>发送信息</h2>
         <p>填写后点击提交，将打开你的邮件客户端并自动填入内容，发送至课程邮箱。</p>
@@ -142,6 +153,15 @@
     </section>
   </section>
 
+  <section id="correction" class="contact-intro-block">
+    <div class="ci-icon amber"><svg viewBox="0 0 24 24"><path d="M12 8v5M12 16h.01"/><circle cx="12" cy="12" r="9"/></svg></div>
+    <div class="ci-body">
+      <h2>勘误建议</h2>
+      <p>发现题干、选项、答案或解析有误？请注明题型、题号与具体位置，并说明你的判断依据。课程团队会逐条核对，修订结果将同步更新到在线题库与资料库。</p>
+      <a class="btn ghost sm" href="#contact-form" id="toCorrection">提交勘误反馈</a>
+    </div>
+  </section>
+
   <section class="faq-section">
     <div class="section-head">
       <p class="kicker">常见问题</p>
@@ -172,7 +192,7 @@
       <span>课程建设：张庆科（tsingke@sdnu.edu.cn）· 山东师范大学</span>
     </div>
   </div>
-  <p class="footer-note">© 2026 张庆科 · 王红 · 康春萌 版权所有。资料仅供课程学习使用，未经作者书面许可不得用于商业出版、复制或发行。</p>
+  <p class="footer-note">© 2026 张庆科 版权所有。资料仅供课程学习使用，未经作者书面许可不得用于商业出版、复制或发行。</p>
 </footer>
 
 <div class="toast" id="toast" role="status"></div>

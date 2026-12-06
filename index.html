@@ -4,17 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>面向对象程序设计 · 课程学习平台</title>
-<meta name="description" content="《面向对象程序设计》课程学习平台：6 章课件讲义、思维导图、期末复习、教材源码与在线练习，一站式课程资料与学习支持。山东师范大学。">
+<meta name="description" content="《面向对象程序设计》课程学习平台：课程资料、答题练习、学习统计与答疑反馈，固定导航、内容自动加载。山东师范大学。">
 <meta name="theme-color" content="#155eef">
 <link rel="icon" href="assets/logo.png" type="image/png">
 <link rel="stylesheet" href="assets/landing.css">
 <link rel="stylesheet" href="assets/nav.css">
+<link rel="stylesheet" href="assets/shell.css">
 </head>
 <body>
-<div class="bg-orbs" aria-hidden="true"><span></span><span></span><span></span></div>
-
 <header class="topbar">
-  <a class="brand" href="index.html">
+  <a class="brand" href="#home">
     <img class="brand-logo" src="assets/logo.png" alt="面向对象程序设计徽标">
     <span class="brand-text">
       <strong>面向对象程序设计</strong>
@@ -25,246 +24,57 @@
     <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
   </button>
   <nav class="mainnav" id="mainnav" aria-label="主导航">
-    <a class="nav-item is-active" href="index.html"><span class="nav-link">首页</span></a>
+    <a class="nav-item" href="#home"><span class="nav-link">首页</span></a>
     <div class="nav-item has-menu">
-      <a class="nav-link" href="library.html">课程资料
+      <a class="nav-link" href="#library">课程资料
         <svg class="chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
       </a>
       <div class="submenu">
-        <a href="library.html#slides"><i></i><span>课件讲义<em>6 章 · 499 页</em></span></a>
-        <a href="library.html#mindmap"><i></i><span>思维导图<em>知识结构总览</em></span></a>
-        <a href="library.html#review"><i></i><span>复习总结<em>期末考点与易错点</em></span></a>
-        <a href="library.html#code"><i></i><span>范例代码<em>第 2 / 3 版教材源码</em></span></a>
-        <a href="library.html#reading"><i></i><span>推荐阅读<em>教材与参考资料</em></span></a>
+        <a href="#library/slides"><i></i><span>课件讲义<em>6 章 · 499 页</em></span></a>
+        <a href="#library/mindmap"><i></i><span>思维导图<em>知识结构总览</em></span></a>
+        <a href="#library/review"><i></i><span>复习总结<em>期末考点与易错点</em></span></a>
+        <a href="#library/code"><i></i><span>范例代码<em>第 2 / 3 版教材源码</em></span></a>
+        <a href="#library/reading"><i></i><span>推荐阅读<em>教材与参考资料</em></span></a>
       </div>
     </div>
     <div class="nav-item has-menu">
-      <a class="nav-link" href="practice.html">答题练习
+      <a class="nav-link" href="#practice">答题练习
         <svg class="chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
       </a>
       <div class="submenu">
-        <a href="practice.html?part=choice"><i></i><span>选择题<em>100 题</em></span></a>
-        <a href="practice.html?part=fill"><i></i><span>填空题<em>30 题</em></span></a>
-        <a href="practice.html?part=tf"><i></i><span>判断题<em>60 题</em></span></a>
-        <a href="practice.html?part=program"><i></i><span>程序设计题<em>33 题</em></span></a>
+        <a href="#practice/choice"><i></i><span>选择题<em>100 题</em></span></a>
+        <a href="#practice/fill"><i></i><span>填空题<em>30 题</em></span></a>
+        <a href="#practice/tf"><i></i><span>判断题<em>60 题</em></span></a>
+        <a href="#practice/program"><i></i><span>程序设计题<em>33 题</em></span></a>
       </div>
     </div>
-    <a class="nav-item" href="practice.html#stats"><span class="nav-link">学习统计</span></a>
-    <a class="nav-item" href="contact.html"><span class="nav-link">联系我们</span></a>
+    <a class="nav-item" href="#stats"><span class="nav-link">学习统计</span></a>
+    <div class="nav-item has-menu">
+      <a class="nav-link" href="#contact">联系我们
+        <svg class="chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+      </a>
+      <div class="submenu">
+        <a href="#contact/contact-info"><i></i><span>联系方式<em>教师邮箱与学院</em></span></a>
+        <a href="#contact/cooperation"><i></i><span>咨询合作<em>课程建设与交流</em></span></a>
+        <a href="#contact/correction"><i></i><span>勘误建议<em>习题与资料反馈</em></span></a>
+      </div>
+    </div>
   </nav>
   <div class="top-actions">
     <button class="icon-btn" id="themeBtn" title="切换深浅色" aria-label="切换深浅色">
       <svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9Z"/></svg>
     </button>
-    <a class="btn primary" href="library.html">开始学习
+    <a class="btn primary" href="#library">开始学习
       <svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
     </a>
   </div>
 </header>
 
-<main>
-  <section class="hero">
-    <div class="hero-copy">
-      <p class="eyebrow">2026—2027 学年第一学期 · 山东师范大学</p>
-      <h1>面向对象程序设计<br><span>课程学习平台</span></h1>
-      <p class="hero-sub">课件讲义、思维导图、复习指导、教材源码与在线练习集中于此。按章节系统学习，随时查阅资料，自测巩固理解。</p>
-      <div class="hero-actions">
-        <a class="btn primary lg" href="library.html">浏览课程资料
-          <svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
-        </a>
-        <a class="btn ghost lg" href="practice.html">进入答题练习</a>
-      </div>
-      <ul class="hero-tags">
-        <li>6 章课件 · 499 页</li>
-        <li>223 道自测题</li>
-        <li>两版教材源码</li>
-      </ul>
-      <p class="hero-meta">课程建设：张庆科（tsingke@sdnu.edu.cn）· 山东师范大学</p>
-    </div>
-
-    <div class="hero-visual" aria-hidden="true">
-      <div class="course-panel">
-        <div class="cp-head">
-          <span>课程章节</span>
-          <b>6 章 · 499 页</b>
-        </div>
-        <ul class="cp-list">
-          <li><i>01</i><span>面向对象及 C++ 概述</span><em>62 页</em></li>
-          <li><i>02</i><span>C++ 对 C 的改进和扩展</span><em>120 页</em></li>
-          <li><i>03</i><span>类和对象</span><em>128 页</em></li>
-          <li><i>04</i><span>类中数据的共享和保护</span><em>42 页</em></li>
-          <li><i>05</i><span>继承性</span><em>65 页</em></li>
-          <li><i>06</i><span>多态性</span><em>82 页</em></li>
-        </ul>
-        <div class="cp-foot">课件 · 思维导图 · 复习指导 · 源码</div>
-      </div>
-    </div>
-  </section>
-
-  <section id="chapters" class="section">
-    <div class="section-head">
-      <p class="kicker">课程内容</p>
-      <h2>六个章节，循序渐进</h2>
-      <p>从面向对象思想与 C++ 语言基础，到封装、继承与多态三大特征，按章节组织课件与练习。</p>
-    </div>
-    <div class="chapter-grid">
-      <a class="chapter-card" href="library.html#slides">
-        <span class="ch-no">01</span>
-        <div><h3>面向对象及 C++ 概述</h3><p>从面向过程到面向对象，认识类、对象与 C++ 程序结构。</p></div>
-        <em>62 页</em>
-      </a>
-      <a class="chapter-card" href="library.html#slides">
-        <span class="ch-no">02</span>
-        <div><h3>C++ 对 C 的改进和扩展</h3><p>引用、函数重载、默认参数、动态内存与命名空间。</p></div>
-        <em>120 页</em>
-      </a>
-      <a class="chapter-card" href="library.html#slides">
-        <span class="ch-no">03</span>
-        <div><h3>类和对象</h3><p>类的定义、构造与析构、对象数组、对象指针与 this 指针。</p></div>
-        <em>128 页</em>
-      </a>
-      <a class="chapter-card" href="library.html#slides">
-        <span class="ch-no">04</span>
-        <div><h3>类中数据的共享和保护</h3><p>静态成员、友元、const 成员与常对象。</p></div>
-        <em>42 页</em>
-      </a>
-      <a class="chapter-card" href="library.html#slides">
-        <span class="ch-no">05</span>
-        <div><h3>继承性</h3><p>派生类、继承方式、构造析构顺序与多重继承。</p></div>
-        <em>65 页</em>
-      </a>
-      <a class="chapter-card" href="library.html#slides">
-        <span class="ch-no">06</span>
-        <div><h3>多态性</h3><p>虚函数、抽象类、动态绑定与运算符重载。</p></div>
-        <em>82 页</em>
-      </a>
-    </div>
-  </section>
-
-  <section id="resources" class="section">
-    <div class="section-head">
-      <p class="kicker">课程资料</p>
-      <h2>学习资料，分类查阅</h2>
-      <p>所有资料支持在线预览，课件与讲义可在阅读器中翻页、缩放与下载。</p>
-    </div>
-    <div class="resource-grid">
-      <a class="resource-card" href="library.html#slides">
-        <div class="rc-icon blue"><svg viewBox="0 0 24 24"><path d="M4 5h16v12H4zM8 21h8M12 17v4"/></svg></div>
-        <h3>课件讲义</h3>
-        <p>6 章课堂讲义，499 页核心内容，按章节在线阅读。</p>
-        <span class="rc-more">进入课件 →</span>
-      </a>
-      <a class="resource-card" href="library.html#mindmap">
-        <div class="rc-icon violet"><svg viewBox="0 0 24 24"><path d="M12 4v6m0 0-6 4m6-4 6 4M6 14v4m12-4v4"/><circle cx="12" cy="4" r="2"/><circle cx="6" cy="20" r="2"/><circle cx="18" cy="20" r="2"/></svg></div>
-        <h3>思维导图</h3>
-        <p>用一张图梳理全书知识结构，快速建立概念框架。</p>
-        <span class="rc-more">查看导图 →</span>
-      </a>
-      <a class="resource-card" href="library.html#review">
-        <div class="rc-icon amber"><svg viewBox="0 0 24 24"><path d="M5 4h11l3 3v13H5zM8 9h8M8 13h8M8 17h5"/></svg></div>
-        <h3>复习总结</h3>
-        <p>期末复习综合指导，归纳考点、易错点与典型题型。</p>
-        <span class="rc-more">开始复习 →</span>
-      </a>
-      <a class="resource-card" href="library.html#code">
-        <div class="rc-icon green"><svg viewBox="0 0 24 24"><path d="m8 9-3 3 3 3M16 9l3 3-3 3M13 6l-2 12"/></svg></div>
-        <h3>范例代码</h3>
-        <p>第 2 / 3 版教材配套源码，逐文件查看、复制与下载。</p>
-        <span class="rc-more">浏览源码 →</span>
-      </a>
-      <a class="resource-card" href="library.html#reading">
-        <div class="rc-icon sky"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v18H6a2 2 0 0 0-2 2z"/></svg></div>
-        <h3>推荐阅读</h3>
-        <p>课程教材与延伸参考资料，配套学习建议。</p>
-        <span class="rc-more">查看书目 →</span>
-      </a>
-      <a class="resource-card" href="practice.html">
-        <div class="rc-icon red"><svg viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg></div>
-        <h3>在线自测</h3>
-        <p>223 道题覆盖四种题型，即时判分与解析，巩固章节理解。</p>
-        <span class="rc-more">开始自测 →</span>
-      </a>
-    </div>
-  </section>
-
-  <section id="path" class="section">
-    <div class="start-panel">
-      <div class="start-copy">
-        <p class="kicker">学习路径</p>
-        <h2>三步开始课程学习</h2>
-        <ol class="steps">
-          <li><b>通读章节资料</b><span>从课件讲义建立概念，配合思维导图梳理结构。</span></li>
-          <li><b>动手练习与阅读源码</b><span>按题型自测，对照教材源码理解实现细节。</span></li>
-          <li><b>复习与统计复盘</b><span>用复习指导查漏补缺，在学习统计中查看掌握情况。</span></li>
-        </ol>
-        <a class="btn primary lg" href="library.html">进入课程资料库
-          <svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
-        </a>
-      </div>
-      <aside class="start-note">
-        <h3>课程自测</h3>
-        <p>平台内置 223 道自测题，覆盖单选、填空、判断与程序设计。答对自动进入下一题，答错停留解析，学习进度保存在本机。</p>
-        <a class="btn ghost sm" href="practice.html" style="margin-top:12px">进入答题练习</a>
-        <h3>学习支持</h3>
-        <p>课程咨询、习题勘误或平台建议，可通过「联系我们」向授课教师反馈。</p>
-        <a class="btn ghost sm" href="contact.html" style="margin-top:12px">联系我们</a>
-      </aside>
-    </div>
-  </section>
-
-  <section id="team" class="section">
-    <div class="section-head">
-      <p class="kicker">课程建设</p>
-      <h2>建设者与版权</h2>
-      <p>本平台配套《面向对象程序设计综合辅导与练习》课程建设。</p>
-    </div>
-    <div class="team-row build-row">
-      <div class="build-card">
-        <span class="avatar">张</span>
-        <div>
-          <b>张庆科</b>
-          <em>课程建设 · 山东师范大学</em>
-          <a href="mailto:tsingke@sdnu.edu.cn">tsingke@sdnu.edu.cn</a>
-        </div>
-      </div>
-      <div class="copyright-card">
-        <h3>版权说明</h3>
-        <p>本平台及配套《面向对象程序设计综合辅导与练习》资料版权归张庆科、王红、康春萌共同所有，仅供课程学习使用。未经作者书面许可，不得用于商业出版、复制、发行或网络传播。</p>
-      </div>
-      <a class="team-contact" href="contact.html">
-        <span>课程咨询 · 习题勘误 · 平台建议</span>
-        <b>联系我们 →</b>
-      </a>
-    </div>
-  </section>
-</main>
-
-<footer class="footer">
-  <div class="footer-brand">
-    <img src="assets/logo.png" alt="">
-    <div>
-      <strong>面向对象程序设计 · 课程学习平台</strong>
-      <span>课程建设：张庆科（tsingke@sdnu.edu.cn）· 山东师范大学</span>
-    </div>
-  </div>
-  <p class="footer-note">© 2026 张庆科 · 王红 · 康春萌 版权所有。资料仅供课程学习使用，未经作者书面许可不得用于商业出版、复制或发行。</p>
-</footer>
+<div class="shell-frame">
+  <iframe id="viewFrame" src="home.html?embed=1" title="课程内容" loading="eager"></iframe>
+</div>
 
 <script src="assets/nav.js"></script>
-<script>
-(function () {
-  var key = 'oop-landing-theme';
-  var root = document.documentElement;
-  var saved = null;
-  try { saved = localStorage.getItem(key); } catch (e) {}
-  var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-  root.setAttribute('data-theme', saved || (prefersDark ? 'dark' : 'light'));
-  document.getElementById('themeBtn').addEventListener('click', function () {
-    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-    root.setAttribute('data-theme', next);
-    try { localStorage.setItem(key, next); } catch (e) {}
-  });
-})();
-</script>
+<script src="assets/shell.js"></script>
 </body>
 </html>

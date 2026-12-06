@@ -140,7 +140,6 @@ b,strong{font-weight:700}
   background:linear-gradient(160deg,#0d1b34,#0a1528 60%,#0b2347);
   border:1px solid rgba(120,170,255,.18);
   box-shadow:0 30px 70px -24px rgba(9,30,66,.55), inset 0 1px 0 rgba(255,255,255,.06);
-  transform:rotate(-1.4deg);
 }
 .code-dots{display:flex;gap:6px;padding:14px 16px}
 .code-dots i{width:9px;height:9px;border-radius:50%;background:#2c4064}
@@ -319,7 +318,7 @@ b,strong{font-weight:700}
 /* ---------- 课程学习平台：章节与资料 ---------- */
 .course-panel{
   width:100%;max-width:468px;border-radius:18px;overflow:hidden;background:var(--surface);
-  border:1px solid var(--line);box-shadow:var(--shadow-lg);transform:rotate(-1.2deg)
+  border:1px solid var(--line);box-shadow:var(--shadow-lg)
 }
 .cp-head{
   display:flex;align-items:center;justify-content:space-between;padding:16px 20px;
@@ -419,3 +418,72 @@ b,strong{font-weight:700}
 .copyright-card h3{margin:0 0 6px;font-size:13.5px;letter-spacing:.4px}
 .copyright-card p{margin:0;font-size:12px;color:var(--muted);line-height:1.75}
 @media (max-width:1000px){.build-row{grid-template-columns:1fr}}
+
+/* ---------- 首页图文展示与动效 ---------- */
+.chapter-card{display:block;padding:0;overflow:hidden}
+.ch-cover{position:relative;aspect-ratio:16/9;overflow:hidden;background:var(--surface-2)}
+.ch-cover img{
+  width:100%;height:100%;object-fit:cover;object-position:top center;
+  transition:transform .6s cubic-bezier(.2,.7,.3,1)
+}
+.chapter-card:hover .ch-cover img{transform:scale(1.045)}
+.ch-no{
+  position:absolute;left:12px;top:12px;font-family:var(--sans);font-size:11px;font-weight:700;
+  color:#fff;background:rgba(11,26,46,.55);backdrop-filter:blur(6px);
+  padding:4px 9px;border-radius:7px;letter-spacing:1px;opacity:1;line-height:1.2
+}
+.ch-body{padding:15px 18px 17px;display:flex;flex-direction:column;gap:5px}
+.ch-body h3{margin:0;font-size:14.5px;line-height:1.4}
+.ch-body p{margin:0;font-size:12.5px;color:var(--muted);line-height:1.62}
+.ch-body em{font-style:normal;font-size:11px;color:var(--faint);align-self:flex-end;margin-top:2px}
+
+.showcase-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:16px;align-items:stretch}
+.show-main{
+  margin:0;position:relative;border-radius:18px;overflow:hidden;
+  border:1px solid var(--line);box-shadow:var(--shadow);background:var(--surface)
+}
+.show-main img{display:block;width:100%;height:100%;object-fit:cover;object-position:top center;transition:transform .7s}
+.show-main:hover img{transform:scale(1.03)}
+.show-main figcaption{
+  position:absolute;left:0;right:0;bottom:0;padding:36px 20px 16px;color:#fff;
+  background:linear-gradient(transparent,rgba(6,14,28,.84));display:flex;flex-direction:column;gap:2px
+}
+.show-main figcaption b{font-size:14.5px}
+.show-main figcaption span{font-size:12px;opacity:.82}
+.show-side{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.show-side figure{
+  margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line);
+  background:var(--surface);box-shadow:var(--shadow-sm);transition:transform .25s,box-shadow .25s
+}
+.show-side figure:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.show-side img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top center}
+.show-side figcaption{padding:8px 12px 9px;font-size:11.5px;color:var(--muted)}
+
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.3,1)}
+.reveal.in{opacity:1;transform:none}
+.hero-copy{animation:heroIn .75s cubic-bezier(.2,.7,.3,1) both}
+.hero-visual{animation:heroIn .9s .1s cubic-bezier(.2,.7,.3,1) both}
+@keyframes heroIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){
+  .reveal{opacity:1;transform:none}
+  .hero-copy,.hero-visual{animation:none}
+}
+@media (max-width:1000px){
+  .showcase-grid{grid-template-columns:1fr}
+  .show-main img{max-height:420px}
+}
+
+/* 习题资料展示 */
+.paper-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.paper-grid figure{
+  margin:0;border-radius:16px;overflow:hidden;background:var(--surface);
+  border:1px solid var(--line);box-shadow:var(--shadow-sm);
+  transition:transform .25s,box-shadow .25s
+}
+.paper-grid figure:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.paper-grid img{display:block;width:100%;aspect-ratio:16/11;object-fit:cover;object-position:top center;background:var(--surface-2)}
+.paper-grid figcaption{display:flex;flex-direction:column;gap:2px;padding:13px 16px 15px}
+.paper-grid figcaption b{font-size:13.5px}
+.paper-grid figcaption span{font-size:11.5px;color:var(--muted);line-height:1.55}
+@media (max-width:1000px){.paper-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:620px){.paper-grid{grid-template-columns:1fr}}

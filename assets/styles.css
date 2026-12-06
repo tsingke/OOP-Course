@@ -419,7 +419,7 @@ svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 .qgrid-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:12px}
 .qgrid-head h4{margin:0;font-size:13px;font-weight:700;letter-spacing:.5px}
 .qgrid-head span{font-size:11px;color:var(--faint)}
-.qgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;max-height:calc(100vh - 300px);overflow:auto;padding-right:2px}
+.qgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;max-height:calc(100vh - 300px);overflow:auto;padding:4px 4px 4px 2px}
 .qbtn{
   aspect-ratio:1;border-radius:7px;border:1px solid var(--line);background:var(--surface-2);
   font-size:11.5px;font-weight:600;color:var(--muted);display:grid;place-items:center;transition:.15s;position:relative
@@ -430,8 +430,8 @@ svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 .qbtn:focus,.qbtn:focus-visible{outline:none}
 .qbtn.cur{
   outline:none;border-color:var(--primary);color:var(--primary);
-  background:color-mix(in srgb,var(--primary) 8%,var(--surface));
-  box-shadow:0 0 0 2px color-mix(in srgb,var(--primary) 30%,transparent)
+  background:color-mix(in srgb,var(--primary) 10%,var(--surface));
+  box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--primary) 32%,transparent)
 }
 .qgrid-legend{display:flex;align-items:center;gap:12px;margin-top:12px;font-size:10.5px;color:var(--faint);flex-wrap:wrap}
 .qgrid-legend i{width:8px;height:8px;border-radius:2px;display:inline-block;margin-right:3px}

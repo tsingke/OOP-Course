@@ -22,10 +22,12 @@
 
   /* 多配色主题 */
   var CKEY = 'oop-color-theme';
-  var COLORS = ['blue', 'navy', 'teal', 'violet'];
-  var colorTheme = 'blue';
-  try { colorTheme = localStorage.getItem(CKEY) || 'blue'; } catch (e) {}
-  if (COLORS.indexOf(colorTheme) < 0) colorTheme = 'blue';
+  var COLORS = ['qingjin', 'cangjia', 'xiangye', 'zichen'];
+  var colorTheme = 'qingjin';
+  try { colorTheme = localStorage.getItem(CKEY) || 'qingjin'; } catch (e) {}
+  var ALIAS = { blue: 'qingjin', teal: 'cangjia', violet: 'zichen', navy: 'zichen' };
+  if (ALIAS[colorTheme]) colorTheme = ALIAS[colorTheme];
+  if (COLORS.indexOf(colorTheme) < 0) colorTheme = 'qingjin';
   function applyColor(name) {
     colorTheme = name;
     root.setAttribute('data-color-theme', name);

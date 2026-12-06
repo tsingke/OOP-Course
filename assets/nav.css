@@ -115,7 +115,7 @@
 .palette-menu button:hover{background:var(--surface-2);color:var(--ink)}
 .palette-menu button.is-on{background:color-mix(in srgb,var(--primary) 9%,var(--surface));color:var(--primary);font-weight:600}
 .sw{width:15px;height:15px;border-radius:50%;border:1px solid rgba(0,0,0,.12);flex:none}
-.sw.blue{background:linear-gradient(135deg,#2563eb,#38bdf8)}
-.sw.navy{background:linear-gradient(135deg,#1e3a8a,#7c5cff)}
-.sw.teal{background:linear-gradient(135deg,#0f766e,#2dd4bf)}
-.sw.violet{background:linear-gradient(135deg,#6d28d9,#a78bfa)}
+.sw.qingjin{background:linear-gradient(135deg,#1f5fbf,#3b8fd9)}
+.sw.cangjia{background:linear-gradient(135deg,#0f766e,#2dd4bf)}
+.sw.xiangye{background:linear-gradient(135deg,#b45309,#f59e0b)}
+.sw.zichen{background:linear-gradient(135deg,#5b3fc4,#a78bfa)}

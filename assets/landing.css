@@ -2,7 +2,7 @@
   --bg:#f3f6fb; --surface:#ffffff; --surface-2:#f8fafd;
   --ink:#0b1a2e; --ink-2:#243b55; --muted:#61748d; --faint:#93a4b8;
   --line:#e2eaf4; --line-2:#d3dfee;
-  --primary:#2563eb; --primary-2:#38bdf8; --primary-deep:#1e3a8a;
+  --primary:#1f5fbf; --primary-2:#3b8fd9; --primary-deep:#164a94;
   --accent:#f59e0b; --success:#10b981; --danger:#ef4444; --violet:#e8862e;
   --shadow-sm:0 2px 8px rgba(13,38,74,.05);
   --shadow:0 18px 40px -18px rgba(13,38,74,.22);
@@ -16,7 +16,7 @@
   --bg:#070d18; --surface:#0e1726; --surface-2:#121d30;
   --ink:#e8eef8; --ink-2:#c3d1e4; --muted:#8fa2ba; --faint:#64788f;
   --line:#1c2b42; --line-2:#263852;
-  --primary:#60a5fa; --primary-2:#93c5fd; --primary-deep:#0b2a55;
+  --primary:#6fa8f0; --primary-2:#9dc7f5; --primary-deep:#0f2f5c;
   --shadow-sm:0 2px 8px rgba(0,0,0,.25);
   --shadow:0 20px 50px -20px rgba(0,0,0,.65);
   --shadow-lg:0 36px 80px -30px rgba(0,0,0,.8);
@@ -596,12 +596,12 @@ b,strong{font-weight:700}
   background:linear-gradient(135deg,var(--primary),var(--primary-2));color:#fff;
   box-shadow:0 16px 34px -18px rgba(37,99,235,.55)
 }
-.home-hero .hero-actions .btn.primary:hover{background:linear-gradient(135deg,#1e3a8a,#2563eb);color:#fff}
+.home-hero .hero-actions .btn.primary:hover{background:linear-gradient(135deg,color-mix(in srgb,var(--primary) 86%,#000),var(--primary));color:#fff}
 .home-hero .hero-actions .btn.primary svg{stroke:#fff}
 .home-hero .hero-actions .btn.ghost{background:#fff;border-color:#dbe7f3;color:#1d4a76;backdrop-filter:none}
 .home-hero .hero-actions .btn.ghost:hover{background:#f5f9fd;border-color:#c5d9ec;box-shadow:0 10px 24px -18px rgba(12,52,92,.35)}
 .home-hero .hero-tags li{color:#5b6b7f}
-.home-hero .hero-tags li::before{background:#2563eb;box-shadow:0 0 0 3px color-mix(in srgb,var(--primary) 12%,transparent)}
+.home-hero .hero-tags li::before{background:var(--primary);box-shadow:0 0 0 3px color-mix(in srgb,var(--primary) 12%,transparent)}
 .home-hero .hero-meta{display:block;color:#8fa1b5;margin-top:22px;font-size:13px}
 
 /* 章节面板：白色悬浮卡片 */
@@ -611,11 +611,11 @@ b,strong{font-weight:700}
   box-shadow:0 24px 50px -34px rgba(12,52,92,.28)
 }
 .home-hero .cp-head{
-  background:linear-gradient(90deg,#f3f8fd,#fbfdff);color:#2563eb;
+  background:linear-gradient(90deg,#f3f8fd,#fbfdff);color:var(--primary);
   border-bottom:1px solid #eaf1f8
 }
 .home-hero .cp-head b{color:#7b93aa;font-weight:500}
-.home-hero .cp-list i{background:#eef5fc;color:#2563eb}
+.home-hero .cp-list i{background:color-mix(in srgb,var(--primary) 7%,#fff);color:var(--primary)}
 .home-hero .cp-list li:hover{background:#f6fafd}
 .home-hero .cp-list span{color:#22384f}
 .home-hero .cp-list em{color:#93a5b8}
@@ -626,9 +626,9 @@ b,strong{font-weight:700}
   --radar-grid:rgba(34,68,199,.20);
   --radar-axis:color-mix(in srgb,var(--primary) 12%,transparent);
   --radar-label:#64748b;
-  --radar-main:#2563eb;
+  --radar-main:var(--primary);
   --radar-main-fill:rgba(34,68,199,.18);
-  --radar-alt:#f59e0b;
+  --radar-alt:var(--accent);
   --radar-alt-fill:rgba(245,179,1,.14);
   --radar-dot:#ffffff;
 }
@@ -695,12 +695,18 @@ b,strong{font-weight:700}
 }
 
 /* ---------- 多配色主题 ---------- */
-html[data-color-theme="navy"]{--primary:#2244c7;--primary-2:#7c5cff;--primary-deep:#17256b;--radar-main:#2244c7;--hero-title-end:#a78bfa}
-html[data-color-theme="teal"]{--primary:#0f766e;--primary-2:#2dd4bf;--primary-deep:#134e4a;--radar-main:#0f766e;--hero-title-end:#5eead4}
-html[data-color-theme="violet"]{--primary:#6d28d9;--primary-2:#a78bfa;--primary-deep:#4c1d95;--radar-main:#6d28d9;--hero-title-end:#c4b5fd}
-html[data-theme="dark"][data-color-theme="navy"]{--primary:#7d95ff;--primary-2:#a78bfa;--primary-deep:#101a4d;--radar-main:#8ba3ff;--hero-title-end:#c4b5fd}
-html[data-theme="dark"][data-color-theme="teal"]{--primary:#2dd4bf;--primary-2:#5eead4;--primary-deep:#0b3a35;--radar-main:#2dd4bf;--hero-title-end:#99f6e4}
-html[data-theme="dark"][data-color-theme="violet"]{--primary:#a78bfa;--primary-2:#c4b5fd;--primary-deep:#2e1065;--radar-main:#a78bfa;--hero-title-end:#ddd6fe}
+/* 青衿 · 学术蓝（参考中国大学 MOOC / Coursera） */
+html[data-color-theme="qingjin"]{--primary:#1f5fbf;--primary-2:#3b8fd9;--primary-deep:#164a94;--radar-main:#1f5fbf;--hero-title-end:#f0b429}
+/* 苍葭 · 青碧（参考学堂在线 / 网易云课堂） */
+html[data-color-theme="cangjia"]{--primary:#0f766e;--primary-2:#2dd4bf;--primary-deep:#134e4a;--radar-main:#0f766e;--hero-title-end:#5eead4}
+/* 缃叶 · 秋金（参考网易公开课暖色系） */
+html[data-color-theme="xiangye"]{--primary:#b45309;--primary-2:#f59e0b;--primary-deep:#7c2d12;--radar-main:#b45309;--hero-title-end:#fcd34d}
+/* 紫宸 · 紫微（参考清华雨课堂 / 智慧树） */
+html[data-color-theme="zichen"]{--primary:#5b3fc4;--primary-2:#a78bfa;--primary-deep:#3b2a86;--radar-main:#5b3fc4;--hero-title-end:#c4b5fd}
+html[data-theme="dark"][data-color-theme="qingjin"]{--primary:#6fa8f0;--primary-2:#9dc7f5;--primary-deep:#0f2f5c;--radar-main:#6fa8f0;--hero-title-end:#fbbf24}
+html[data-theme="dark"][data-color-theme="cangjia"]{--primary:#2dd4bf;--primary-2:#5eead4;--primary-deep:#0b3a35;--radar-main:#2dd4bf;--hero-title-end:#99f6e4}
+html[data-theme="dark"][data-color-theme="xiangye"]{--primary:#fbbf24;--primary-2:#fcd34d;--primary-deep:#4a2108;--radar-main:#fbbf24;--hero-title-end:#fde68a}
+html[data-theme="dark"][data-color-theme="zichen"]{--primary:#a78bfa;--primary-2:#c4b5fd;--primary-deep:#2e1065;--radar-main:#a78bfa;--hero-title-end:#ddd6fe}
 
 /* 雷达默认跟随主题 */
 :root{--radar-main:var(--primary);--radar-alt:var(--accent)}

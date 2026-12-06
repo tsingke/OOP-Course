@@ -169,3 +169,50 @@
 @media (max-width:620px){
   .module-card{padding:18px;flex-direction:column;gap:12px}
 }
+
+/* 联系页：横向信息条 + 三列等宽模块 */
+.contact-top{
+  max-width:1180px;margin:0 auto;padding:6px clamp(20px,4vw,32px) 0;
+  display:grid;grid-template-columns:1.55fr .95fr;gap:16px;align-items:stretch
+}
+.teacher-strip{
+  display:flex;align-items:center;gap:18px;padding:22px 24px;border-radius:18px;
+  background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow-sm)
+}
+.ts-main{min-width:0;flex:1}
+.ts-main h2{margin:0;font-size:19px;letter-spacing:-.2px}
+.ts-main p{margin:3px 0 0;font-size:12.5px;color:var(--muted)}
+.ts-meta{display:flex;gap:18px;margin-top:8px;font-size:12.5px;flex-wrap:wrap}
+.ts-meta a{color:var(--primary);font-weight:600}
+.ts-meta a:hover{text-decoration:underline}
+.ts-meta span{color:var(--faint)}
+.scope-strip{
+  padding:20px 22px;border-radius:18px;background:var(--surface);
+  border:1px solid var(--line);box-shadow:var(--shadow-sm);
+  display:flex;flex-direction:column;justify-content:center;gap:10px
+}
+.scope-strip>span{font-size:10.5px;letter-spacing:1.8px;color:var(--faint);font-weight:700;text-transform:uppercase}
+.scope-chips{display:flex;flex-wrap:wrap;gap:8px}
+.scope-chips i{
+  font-style:normal;font-size:12px;color:var(--ink-2);background:var(--surface-2);
+  border:1px solid var(--line);padding:5px 12px;border-radius:999px;
+  display:inline-flex;align-items:center;gap:6px
+}
+.scope-chips .dot{width:6px;height:6px;margin:0;flex:none}
+
+.contact-modules{
+  max-width:1180px;margin:16px auto 0;padding:0 clamp(20px,4vw,32px);
+  display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:stretch
+}
+.contact-modules .module-card{flex-direction:column;gap:12px;padding:22px}
+.contact-modules .mc-body{display:flex;flex-direction:column;flex:1}
+.contact-modules .mc-body p{flex:1;margin-bottom:14px}
+.contact-modules .mc-body .btn{align-self:flex-start;margin-top:auto}
+@media (max-width:1000px){
+  .contact-top{grid-template-columns:1fr}
+  .contact-modules{grid-template-columns:1fr}
+}
+@media (max-width:620px){
+  .teacher-strip{flex-wrap:wrap;gap:12px}
+  .teacher-strip .btn{width:100%}
+}

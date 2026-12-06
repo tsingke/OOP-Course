@@ -427,7 +427,12 @@ svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 .qbtn:hover{transform:translateY(-1px);border-color:var(--primary);color:var(--primary)}
 .qbtn.ok{background:color-mix(in srgb,var(--success) 15%,var(--surface));border-color:color-mix(in srgb,var(--success) 40%,var(--line));color:#0b7a5a}
 .qbtn.bad{background:color-mix(in srgb,var(--danger) 12%,var(--surface));border-color:color-mix(in srgb,var(--danger) 40%,var(--line));color:#b42318}
-.qbtn.cur{outline:2px solid var(--primary);outline-offset:1px;color:var(--primary)}
+.qbtn:focus,.qbtn:focus-visible{outline:none}
+.qbtn.cur{
+  outline:none;border-color:var(--primary);color:var(--primary);
+  background:color-mix(in srgb,var(--primary) 8%,var(--surface));
+  box-shadow:0 0 0 2px color-mix(in srgb,var(--primary) 30%,transparent)
+}
 .qgrid-legend{display:flex;align-items:center;gap:12px;margin-top:12px;font-size:10.5px;color:var(--faint);flex-wrap:wrap}
 .qgrid-legend i{width:8px;height:8px;border-radius:2px;display:inline-block;margin-right:3px}
 .lg-ok{background:var(--success)}.lg-bad{background:var(--danger)}.lg-todo{background:var(--line-2)}

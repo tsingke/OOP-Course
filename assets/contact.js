@@ -93,14 +93,16 @@
     if (sel) sel.value = val;
     if (focus) {
       setTimeout(function () {
-        var ta = form.querySelector('textarea[name="content"]');
-        if (ta) ta.focus({ preventScroll: true });
+        var nameInput = form.querySelector('input[name="name"]');
+        if (nameInput) nameInput.focus({ preventScroll: true });
       }, 320);
     }
   }
-  function focusForm(type) {
-    selectType(type, true);
+  function focusForm(type, e) {
+    if (e && e.preventDefault) e.preventDefault();
     var card = document.querySelector('.form-card');
+    if (card) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    selectType(type, true);
     if (card) {
       card.classList.remove('flash');
       void card.offsetWidth;
@@ -109,9 +111,9 @@
     }
   }
   var coop = document.getElementById('toCoop');
-  if (coop) coop.addEventListener('click', function () { focusForm('课程咨询'); });
+  if (coop) coop.addEventListener('click', function (e) { focusForm('咨询合作', e); });
   var corr = document.getElementById('toCorrection');
-  if (corr) corr.addEventListener('click', function () { focusForm('习题勘误'); });
+  if (corr) corr.addEventListener('click', function (e) { focusForm('勘误建议', e); });
   var plat = document.getElementById('toPlatform');
-  if (plat) plat.addEventListener('click', function () { focusForm('平台建议'); });
+  if (plat) plat.addEventListener('click', function (e) { focusForm('平台建议', e); });
 })();

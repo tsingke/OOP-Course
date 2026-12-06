@@ -7,7 +7,7 @@
 [![在线访问](https://img.shields.io/badge/在线访问-tsingke.github.io%2FOOP--Course-155EEF?style=flat-square&logo=github&logoColor=white)](https://tsingke.github.io/OOP-Course/)
 [![题库](https://img.shields.io/badge/题库-223%20道-0EA5E9?style=flat-square)](https://tsingke.github.io/OOP-Course/#practice)
 [![课件](https://img.shields.io/badge/课件-6%20章%20·%20499%20页-10B981?style=flat-square)](https://tsingke.github.io/OOP-Course/#library)
-[![技术栈](https://img.shields.io/badge/技术栈-HTML%20·%20CSS%20·%20JS-F59E0B?style=flat-square)](https://tsingke.github.io/OOP-Course/)
+[![Release](https://img.shields.io/github/v/release/tsingke/OOP-Course?style=flat-square&label=Release&color=2EA44F)](https://github.com/tsingke/OOP-Course/releases)
 [![授权](https://img.shields.io/badge/授权-课程学习使用-8B5CF6?style=flat-square)](#版权与致谢)
 
 <img src="assets/screens/show-home.jpg" alt="面向对象程序设计课程学习平台首页" width="92%">

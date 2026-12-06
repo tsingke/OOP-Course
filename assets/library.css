@@ -414,3 +414,29 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
 /* 缩略图默认细边框，浅背景中保持轮廓 */
 .pdf-thumb{border-color:rgba(120,150,200,.18)}
 [data-theme="dark"] .pdf-thumb{border-color:transparent}
+
+/* ---------- 代码浏览器：工具栏统一与高度自适应 ---------- */
+.code-actions{gap:8px}
+.code-actions .btn,.code-actions .theme-btn{
+  display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 13px;
+  border-radius:9px;font-size:12.5px;border:1px solid var(--line);background:var(--surface);
+  color:var(--ink-2);transition:.18s
+}
+.code-actions .btn:hover,.code-actions .theme-btn:hover{
+  border-color:color-mix(in srgb,var(--primary) 35%,var(--line));color:var(--primary)
+}
+.code-actions svg{width:15px;height:15px;flex:none}
+.code-actions .vbtn.close{
+  width:34px;height:34px;border:1px solid var(--line);border-radius:9px;
+  color:#94a3b8;background:var(--surface)
+}
+.code-actions .vbtn.close:hover{
+  color:#ef4444;background:color-mix(in srgb,#ef4444 8%,var(--surface));
+  border-color:color-mix(in srgb,#ef4444 28%,var(--line))
+}
+.code-shell{height:auto;max-height:min(720px,88vh);min-height:440px}
+.code-body{max-height:calc(min(720px,88vh) - 56px)}
+@media (max-width:680px){
+  .code-shell{height:100vh;max-height:none;min-height:0}
+  .code-body{max-height:none}
+}

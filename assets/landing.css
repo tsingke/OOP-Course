@@ -625,7 +625,7 @@ b,strong{font-weight:700}
 :root{
   --radar-grid:rgba(34,68,199,.20);
   --radar-axis:color-mix(in srgb,var(--primary) 12%,transparent);
-  --radar-label:#4b5563;
+  --radar-label:#64748b;
   --radar-main:#2563eb;
   --radar-main-fill:rgba(34,68,199,.18);
   --radar-alt:#f59e0b;
@@ -686,7 +686,7 @@ b,strong{font-weight:700}
 [data-theme="dark"]{
   --radar-grid:rgba(139,163,255,.22);
   --radar-axis:rgba(139,163,255,.16);
-  --radar-label:#9fb0c8;
+  --radar-label:#c7d5e6;
   --radar-main:#8ba3ff;
   --radar-main-fill:rgba(139,163,255,.18);
   --radar-alt:#fbbf24;
@@ -704,3 +704,12 @@ html[data-theme="dark"][data-color-theme="violet"]{--primary:#a78bfa;--primary-2
 
 /* 雷达默认跟随主题 */
 :root{--radar-main:var(--primary);--radar-alt:var(--accent)}
+
+/* 雷达图标签：改用 HTML 文本，渲染更清晰 */
+.radar-wrap{position:relative}
+.radar-label{
+  position:absolute;transform:translate(-50%,-50%);
+  font-size:12px;font-weight:400;color:var(--radar-label);
+  white-space:nowrap;line-height:1;letter-spacing:.3px;
+  pointer-events:none
+}

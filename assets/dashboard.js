@@ -76,18 +76,19 @@
         fill: '#ffffff', stroke: 'var(--radar-main)', 'stroke-width': 1.8
       }, svg);
     });
-    LABELS.forEach(function (label, i) {
-      var p = point(i, R + 22);
-      var anchor = Math.abs(p[0] - cx) < 8 ? 'middle' : (p[0] > cx ? 'start' : 'end');
-      var t = el('text', {
-        x: p[0].toFixed(1), y: (p[1] + 4).toFixed(1),
-        'text-anchor': anchor,
-        fill: 'var(--radar-label)',
-        'font-size': '11',
-        'font-family': '"PingFang SC","Noto Sans SC",sans-serif'
-      }, svg);
-      t.textContent = label;
-    });
+    var wrap = document.querySelector('.radar-wrap');
+    if (wrap) {
+      wrap.querySelectorAll('.radar-label').forEach(function (n) { n.remove(); });
+      LABELS.forEach(function (label, i) {
+        var p = point(i, R + 24);
+        var span = document.createElement('span');
+        span.className = 'radar-label';
+        span.textContent = label;
+        span.style.left = (p[0] / 320 * 100).toFixed(2) + '%';
+        span.style.top = (p[1] / 300 * 100).toFixed(2) + '%';
+        wrap.appendChild(span);
+      });
+    }
 
     if (!reduce) {
       var shapes = svg.querySelectorAll('polygon');

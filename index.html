@@ -7,26 +7,24 @@
 <meta name="description" content="《面向对象程序设计》课程学习平台：课程资料、答题练习、学习统计与答疑反馈，单页切换、导航固定。山东师范大学。">
 <meta name="theme-color" content="#155eef">
 <link rel="icon" href="assets/logo.png" type="image/png">
-<link rel="stylesheet" href="assets/styles.css?v=202612146">
-<link rel="stylesheet" href="assets/landing.css?v=202612146">
-<link rel="stylesheet" href="assets/library.css?v=202612146">
-<link rel="stylesheet" href="assets/contact.css?v=202612146">
-<link rel="stylesheet" href="assets/code.css?v=202612146">
+<link rel="stylesheet" href="assets/styles.css?v=202612149">
+<link rel="stylesheet" href="assets/landing.css?v=202612149">
+<link rel="stylesheet" href="assets/library.css?v=202612149">
+<link rel="stylesheet" href="assets/contact.css?v=202612149">
+<link rel="stylesheet" href="assets/code.css?v=202612149">
 <link rel="stylesheet" href="assets/katex/katex.min.css">
-<link rel="stylesheet" href="assets/nav.css?v=202612146">
-<link rel="stylesheet" href="assets/shell.css?v=202612146">
+<link rel="stylesheet" href="assets/nav.css?v=202612149">
+<link rel="stylesheet" href="assets/shell.css?v=202612149">
 </head>
 <body>
 <div class="bg-orbs" aria-hidden="true"><span></span><span></span><span></span></div>
 
 <header class="topbar">
   <a class="brand" href="#home">
-    <img class="brand-sdnu" src="assets/sdnu-logo-512.png" alt="山东师范大学校徽">
-    <span class="brand-sep" aria-hidden="true"></span>
     <img class="brand-logo" src="assets/logo.png" alt="面向对象程序设计徽标">
     <span class="brand-text">
       <strong>面向对象程序设计</strong>
-      <em>课程学习平台</em>
+      <em>Object-Oriented Programming · 课程学习平台</em>
     </span>
   </a>
   <button class="menu-toggle" id="menuToggle" aria-label="打开菜单" aria-expanded="false">
@@ -126,12 +124,48 @@
     <div class="hero-visual">
       <div class="bubble-scene">
         <svg class="bubble-links" viewBox="0 0 500 430" aria-hidden="true">
-          <path style="stroke-dasharray:3 6" d="M250 215 C 238 160, 226 108, 215 68"/>
-          <path style="stroke-dasharray:5 9" d="M250 215 C 304 190, 352 150, 405 125"/>
-          <path style="stroke-dasharray:2 5" d="M250 215 C 322 222, 382 236, 420 255"/>
-          <path style="stroke-dasharray:4 8" d="M250 215 C 300 286, 332 330, 360 368"/>
-          <path style="stroke-dasharray:3 7" d="M250 215 C 230 286, 208 336, 195 378"/>
-          <path style="stroke-dasharray:5 10" d="M250 215 C 180 190, 128 166, 88 148"/>
+          <path id="p1" d="M250 215 C 242 165, 234 112, 229 66"/>
+          <path id="p2" d="M250 215 C 300 192, 352 160, 398 136"/>
+          <path id="p3" d="M250 215 C 300 242, 344 282, 376 313"/>
+          <path id="p4" d="M250 215 C 244 268, 236 322, 229 368"/>
+          <path id="p5" d="M250 215 C 200 238, 148 258, 100 275"/>
+          <path id="p6" d="M250 215 C 200 192, 156 160, 116 131"/>
+          <circle class="drop" r="2.8">
+            <animateMotion dur="5.2s" begin="-0s" repeatCount="indefinite"><mpath href="#p1"/></animateMotion>
+          </circle>
+          <circle class="drop" r="2.2">
+            <animateMotion dur="5.2s" begin="-2.6s" repeatCount="indefinite"><mpath href="#p1"/></animateMotion>
+          </circle>
+          <circle class="drop" r="2.8">
+            <animateMotion dur="5.8s" begin="-0s" repeatCount="indefinite"><mpath href="#p2"/></animateMotion>
+          </circle>
+          <circle class="drop" r="2.2">
+            <animateMotion dur="5.8s" begin="-2.9s" repeatCount="indefinite"><mpath href="#p2"/></animateMotion>
+          </circle>
+          <circle class="drop" r="2.8">
+            <animateMotion dur="5.4s" begin="-0s" repeatCount="indefinite"><mpath href="#p3"/></animateMotion>
+          </circle>
+          <circle class="drop" r="2.2">
+            <animateMotion dur="5.4s" begin="-2.7s" repeatCount="indefinite"><mpath href="#p3"/></animateMotion>
+          </circle>
+          <circle class="drop" r="2.8">
+            <animateMotion dur="6.0s" begin="-0s" repeatCount="indefinite"><mpath href="#p4"/></animateMotion>
+          </circle>
+          <circle class="drop" r="2.2">
+            <animateMotion dur="6.0s" begin="-3.0s" repeatCount="indefinite"><mpath href="#p4"/></animateMotion>
+          </circle>
+          <circle class="drop" r="2.8">
+            <animateMotion dur="5.6s" begin="-0s" repeatCount="indefinite"><mpath href="#p5"/></animateMotion>
+          </circle>
+          <circle class="drop" r="2.2">
+            <animateMotion dur="5.6s" begin="-2.8s" repeatCount="indefinite"><mpath href="#p5"/></animateMotion>
+          </circle>
+          <circle class="drop" r="2.8">
+            <animateMotion dur="5.0s" begin="-0s" repeatCount="indefinite"><mpath href="#p6"/></animateMotion>
+          </circle>
+          <circle class="drop" r="2.2">
+            <animateMotion dur="5.0s" begin="-2.5s" repeatCount="indefinite"><mpath href="#p6"/></animateMotion>
+          </circle>
         </svg>
         <div class="bubble-core"><b>课程平台</b><small>OOP · C++</small></div>
         <span class="bubble-item b1">教学课件</span>
@@ -974,25 +1008,25 @@
 <div class="toast" id="toast" role="status"></div>
 <canvas id="confetti" aria-hidden="true"></canvas>
 
-<script src="assets/pdfjs/pdf.min.js?v=202612146"></script>
-<script src="assets/prism/prism.min.js?v=202612146"></script>
-<script src="assets/prism/prism-clike.min.js?v=202612146"></script>
-<script src="assets/prism/prism-c.min.js?v=202612146"></script>
-<script src="assets/prism/prism-cpp.min.js?v=202612146"></script>
-<script src="assets/prism/prism-line-numbers.min.js?v=202612146"></script>
+<script src="assets/pdfjs/pdf.min.js?v=202612149"></script>
+<script src="assets/prism/prism.min.js?v=202612149"></script>
+<script src="assets/prism/prism-clike.min.js?v=202612149"></script>
+<script src="assets/prism/prism-c.min.js?v=202612149"></script>
+<script src="assets/prism/prism-cpp.min.js?v=202612149"></script>
+<script src="assets/prism/prism-line-numbers.min.js?v=202612149"></script>
 <script src="assets/katex/katex.min.js"></script>
 <script src="assets/katex/contrib/auto-render.min.js"></script>
 <script src="assets/marked/marked.min.js"></script>
 <script src="assets/purify/purify.min.js"></script>
 <script src="assets/rich.js"></script>
-<script src="assets/code-theme.js?v=202612146"></script>
-<script src="assets/library.js?v=202612146"></script>
-<script src="assets/app.js?v=202612146"></script>
+<script src="assets/code-theme.js?v=202612149"></script>
+<script src="assets/library.js?v=202612149"></script>
+<script src="assets/app.js?v=202612149"></script>
 <script>window.OOP_MESSAGES_ENDPOINT = ''; /* 部署 Worker 后填写，如 https://oop-course-messages.xxx.workers.dev */</script>
-<script src="assets/contact.js?v=202612146"></script>
-<script src="assets/home.js?v=202612146"></script>
-<script src="assets/dashboard.js?v=202612146"></script>
-<script src="assets/nav.js?v=202612146"></script>
-<script src="assets/shell.js?v=202612146"></script>
+<script src="assets/contact.js?v=202612149"></script>
+<script src="assets/home.js?v=202612149"></script>
+<script src="assets/dashboard.js?v=202612149"></script>
+<script src="assets/nav.js?v=202612149"></script>
+<script src="assets/shell.js?v=202612149"></script>
 </body>
 </html>

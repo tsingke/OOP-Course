@@ -475,7 +475,8 @@
       ? `<span class="feedback ${a.correct ? 'ok' : 'bad'}">${a.correct ? '已标记为掌握' : '已加入待复习'}</span>`
       : `<span class="feedback ${a.correct ? 'ok' : 'bad'}">${a.correct ? '回答正确' : '回答错误'}${q.type === 'choice' ? ' · 正确答案 ' + q.answer : ''}</span>`) : '';
 
-    const explain = a && q.type !== 'reading' ? explainHTML(q) : '';
+    /* 程序设计题与阅读题的解析已包含在 solutionHTML / readingSolutionHTML 中，避免重复 */
+    const explain = a && !['program', 'reading'].includes(q.type) ? explainHTML(q) : '';
 
     $('#cardHost').innerHTML = `
       <article class="qcard" data-id="${q.id}">

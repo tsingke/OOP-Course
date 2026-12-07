@@ -716,7 +716,6 @@
     currentCode.chapter = item.chapters[i];
     currentCode.chapterIndex = i;
     if (codeCrumbChapter) codeCrumbChapter.textContent = cleanName(currentCode.chapter.name);
-    if (codeFileCount) codeFileCount.textContent = currentCode.chapter.files.length + ' 个';
     $$('#codeChapters button').forEach(function (b) { b.classList.toggle('is-on', +b.dataset.ch === i); });
     var files = currentCode.chapter.files;
     var list = [];
@@ -724,6 +723,7 @@
       if (codeQuery && f.name.toLowerCase().indexOf(codeQuery) < 0) return;
       list.push('<button data-file="' + fi + '">' + esc(f.name) + '</button>');
     });
+    if (codeFileCount) codeFileCount.textContent = list.length + ' 个';
     codeFiles.innerHTML = list.length ? list.join('') : '<p class="code-empty">没有匹配的文件</p>';
     if (files.length && !codeQuery) selectFile(0);
     else {

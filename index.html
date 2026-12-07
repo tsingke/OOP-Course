@@ -7,14 +7,14 @@
 <meta name="description" content="《面向对象程序设计》课程学习平台：课程资料、答题练习、学习统计与答疑反馈，单页切换、导航固定。山东师范大学。">
 <meta name="theme-color" content="#155eef">
 <link rel="icon" href="assets/logo.png" type="image/png">
-<link rel="stylesheet" href="assets/styles.css?v=202612086">
-<link rel="stylesheet" href="assets/landing.css?v=202612086">
-<link rel="stylesheet" href="assets/library.css?v=202612086">
-<link rel="stylesheet" href="assets/contact.css?v=202612086">
-<link rel="stylesheet" href="assets/code.css?v=202612086">
+<link rel="stylesheet" href="assets/styles.css?v=202612087">
+<link rel="stylesheet" href="assets/landing.css?v=202612087">
+<link rel="stylesheet" href="assets/library.css?v=202612087">
+<link rel="stylesheet" href="assets/contact.css?v=202612087">
+<link rel="stylesheet" href="assets/code.css?v=202612087">
 <link rel="stylesheet" href="assets/katex/katex.min.css">
-<link rel="stylesheet" href="assets/nav.css?v=202612086">
-<link rel="stylesheet" href="assets/shell.css?v=202612086">
+<link rel="stylesheet" href="assets/nav.css?v=202612087">
+<link rel="stylesheet" href="assets/shell.css?v=202612087">
 </head>
 <body>
 <div class="bg-orbs" aria-hidden="true"><span></span><span></span><span></span></div>
@@ -780,10 +780,16 @@
   </div>
   <div class="lb-stage" id="lbStage"><img id="lightboxImg" alt=""></div>
 </div>
-<div class="code-modal" id="codeModal" hidden role="dialog" aria-modal="true">
-  <div class="code-shell">
+<div class="code-modal" id="codeModal" hidden role="dialog" aria-modal="true" aria-labelledby="codeTitle">
+  <div class="code-shell" id="codeShell">
     <header class="code-top">
-      <div class="code-title" id="codeTitle">教材源代码</div>
+      <button class="code-nav-toggle" id="codeNavToggle" aria-label="打开源码目录" aria-expanded="false">
+        <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+      </button>
+      <div class="code-heading">
+        <span class="code-kicker">教材配套源码</span>
+        <h2 class="code-title" id="codeTitle">教材源代码</h2>
+      </div>
       <div class="code-actions">
         <span class="theme-pick">
           <button class="theme-btn" title="切换代码配色">
@@ -791,14 +797,20 @@
             配色
           </button>
           <span class="theme-list" hidden>
+            <span class="theme-group-label">深色</span>
             <button data-code-theme-set="ocean"><i class="theme-swatch ocean"></i>深海</button>
             <button data-code-theme-set="midnight"><i class="theme-swatch midnight"></i>暗夜</button>
+            <span class="theme-group-label">浅色</span>
             <button data-code-theme-set="light"><i class="theme-swatch light"></i>浅色</button>
+            <button data-code-theme-set="paper"><i class="theme-swatch paper"></i>纸张</button>
+            <button data-code-theme-set="solarized"><i class="theme-swatch solarized"></i>日光</button>
+            <button data-code-theme-set="one-light"><i class="theme-swatch one-light"></i>素雅</button>
+            <button data-code-theme-set="xcode"><i class="theme-swatch xcode"></i>Xcode</button>
           </span>
         </span>
         <a class="btn ghost sm" id="codeZip" download>
           <svg viewBox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
-          下载全部源码
+          <span class="btn-label">下载全部源码</span>
         </a>
         <button class="vbtn close" id="codeClose" aria-label="关闭">
           <svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg>
@@ -806,22 +818,36 @@
       </div>
     </header>
     <div class="code-body">
-      <aside class="code-side">
-        <div class="code-side-head">章节目录</div>
+      <div class="code-side-scrim" id="codeSideScrim"></div>
+      <aside class="code-side" id="codeSide">
+        <div class="code-side-top">
+          <span class="code-side-title">源码目录</span>
+          <button class="code-side-close" id="codeSideClose" aria-label="收起源码目录">收起</button>
+        </div>
         <div class="code-chapters" id="codeChapters"></div>
-        <div class="code-side-head files">文件</div>
-        <div class="code-search"><input id="codeSearch" type="search" placeholder="搜索文件…"></div>
+        <div class="code-files-head">
+          <span>文件</span>
+          <span id="codeFileCount">0</span>
+        </div>
+        <div class="code-search"><input id="codeSearch" type="search" placeholder="搜索文件名…"></div>
         <div class="code-files" id="codeFiles"></div>
       </aside>
       <section class="code-main">
         <div class="code-filebar">
-          <span id="codeFilename">请选择文件</span>
-          <div>
+          <div class="code-crumb">
+            <span class="code-crumb-chapter" id="codeCrumbChapter">请选择章节</span>
+            <span class="code-crumb-sep">/</span>
+            <span id="codeFilename">请选择文件</span>
+          </div>
+          <div class="code-file-actions">
+            <span class="code-file-meta" id="codeFileMeta"></span>
             <button class="btn ghost sm" id="codeCopy" hidden>复制代码</button>
             <a class="btn ghost sm" id="codeDownloadOne" hidden download>下载文件</a>
           </div>
         </div>
-        <pre class="code-pre line-numbers"><code id="codeContent" class="language-cpp">从左侧选择章节与文件查看源码。</code></pre>
+        <div class="code-scroll" id="codeScroll">
+          <pre class="code-pre line-numbers"><code id="codeContent" class="language-cpp">从左侧选择章节与文件查看源码。</code></pre>
+        </div>
       </section>
     </div>
   </div>
@@ -878,25 +904,25 @@
 <div class="toast" id="toast" role="status"></div>
 <canvas id="confetti" aria-hidden="true"></canvas>
 
-<script src="assets/pdfjs/pdf.min.js?v=202612086"></script>
-<script src="assets/prism/prism.min.js?v=202612086"></script>
-<script src="assets/prism/prism-clike.min.js?v=202612086"></script>
-<script src="assets/prism/prism-c.min.js?v=202612086"></script>
-<script src="assets/prism/prism-cpp.min.js?v=202612086"></script>
-<script src="assets/prism/prism-line-numbers.min.js?v=202612086"></script>
+<script src="assets/pdfjs/pdf.min.js?v=202612087"></script>
+<script src="assets/prism/prism.min.js?v=202612087"></script>
+<script src="assets/prism/prism-clike.min.js?v=202612087"></script>
+<script src="assets/prism/prism-c.min.js?v=202612087"></script>
+<script src="assets/prism/prism-cpp.min.js?v=202612087"></script>
+<script src="assets/prism/prism-line-numbers.min.js?v=202612087"></script>
 <script src="assets/katex/katex.min.js"></script>
 <script src="assets/katex/contrib/auto-render.min.js"></script>
 <script src="assets/marked/marked.min.js"></script>
 <script src="assets/purify/purify.min.js"></script>
 <script src="assets/rich.js"></script>
-<script src="assets/code-theme.js?v=202612086"></script>
-<script src="assets/library.js?v=202612086"></script>
-<script src="assets/app.js?v=202612086"></script>
+<script src="assets/code-theme.js?v=202612087"></script>
+<script src="assets/library.js?v=202612087"></script>
+<script src="assets/app.js?v=202612087"></script>
 <script>window.OOP_MESSAGES_ENDPOINT = ''; /* 部署 Worker 后填写，如 https://oop-course-messages.xxx.workers.dev */</script>
-<script src="assets/contact.js?v=202612086"></script>
-<script src="assets/home.js?v=202612086"></script>
-<script src="assets/dashboard.js?v=202612086"></script>
-<script src="assets/nav.js?v=202612086"></script>
-<script src="assets/shell.js?v=202612086"></script>
+<script src="assets/contact.js?v=202612087"></script>
+<script src="assets/home.js?v=202612087"></script>
+<script src="assets/dashboard.js?v=202612087"></script>
+<script src="assets/nav.js?v=202612087"></script>
+<script src="assets/shell.js?v=202612087"></script>
 </body>
 </html>

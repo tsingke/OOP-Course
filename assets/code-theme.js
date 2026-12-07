@@ -6,7 +6,11 @@
   var THEMES = {
     ocean: '深海',
     midnight: '暗夜',
-    light: '浅色'
+    light: '浅色',
+    paper: '纸张',
+    solarized: '日光',
+    'one-light': '素雅',
+    xcode: 'Xcode'
   };
 
   function current() { return root.getAttribute('data-code-theme') || 'ocean'; }

@@ -651,16 +651,44 @@
   });
 
   /* ---------- 代码浏览器 ---------- */
-  var codeModal = $('#codeModal');
+  var codeModal = $('#codeModal'), codeShell = $('#codeShell');
   var codeChapters = $('#codeChapters'), codeFiles = $('#codeFiles');
   var codeContent = $('#codeContent'), codeFilename = $('#codeFilename');
   var codeCopy = $('#codeCopy'), codeDownloadOne = $('#codeDownloadOne');
+  var codeCrumbChapter = $('#codeCrumbChapter'), codeFileMeta = $('#codeFileMeta');
+  var codeFileCount = $('#codeFileCount'), codeScroll = $('#codeScroll');
+  var codePre = codeContent && codeContent.closest('.code-pre');
+  var codeNavToggle = $('#codeNavToggle'), codeSideClose = $('#codeSideClose');
+  var codeSideScrim = $('#codeSideScrim'), codeCloseBtn = $('#codeClose');
+  var codeMobile = window.matchMedia('(max-width:760px)');
   var currentCode = { item: null, chapter: null, file: null, chapterIndex: 0 };
   var codeQuery = '';
+  var codeLoadSeq = 0;
+  var codeSidePref = 'open';
+  try { if (localStorage.getItem('oop-code-side') === 'closed') codeSidePref = 'closed'; } catch (e) {}
+
+  function codeIsMobile() { return codeMobile.matches; }
+
+  function setCodeSide(open) {
+    if (codeIsMobile()) {
+      codeShell.classList.toggle('side-open', !!open);
+    } else {
+      codeShell.classList.toggle('side-collapsed', !open);
+      codeSidePref = open ? 'open' : 'closed';
+      try { localStorage.setItem('oop-code-side', codeSidePref); } catch (e) {}
+    }
+    if (codeNavToggle) codeNavToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+
+  function syncCodeLayout() {
+    if (codeIsMobile()) codeShell.classList.remove('side-collapsed');
+    else codeShell.classList.remove('side-open');
+  }
 
   function openCode(item) {
     currentCode = { item: item, chapter: null, file: null, chapterIndex: 0 };
     codeQuery = '';
+    codeLoadSeq++;
     if ($('#codeSearch')) $('#codeSearch').value = '';
     $('#codeTitle').textContent = item.title;
     var zip = $('#codeZip'); zip.href = item.zip;
@@ -670,10 +698,16 @@
     }).join('');
     codeModal.hidden = false;
     document.body.style.overflow = 'hidden';
+    codeShell.classList.remove('side-open');
+    codeShell.classList.toggle('side-collapsed', !codeIsMobile() && codeSidePref === 'closed');
     codeContent.textContent = '从左侧选择章节与文件查看源码。';
     codeFilename.textContent = '请选择文件';
+    if (codeCrumbChapter) codeCrumbChapter.textContent = '请选择章节';
+    if (codeFileMeta) codeFileMeta.textContent = '';
     codeCopy.hidden = true; codeDownloadOne.hidden = true;
+    if (codePre) { codePre.scrollTop = 0; codePre.scrollLeft = 0; }
     selectChapter(0);
+    if (codeCloseBtn) codeCloseBtn.focus();
   }
 
   function selectChapter(i) {
@@ -681,6 +715,8 @@
     if (!item) return;
     currentCode.chapter = item.chapters[i];
     currentCode.chapterIndex = i;
+    if (codeCrumbChapter) codeCrumbChapter.textContent = cleanName(currentCode.chapter.name);
+    if (codeFileCount) codeFileCount.textContent = currentCode.chapter.files.length + ' 个';
     $$('#codeChapters button').forEach(function (b) { b.classList.toggle('is-on', +b.dataset.ch === i); });
     var files = currentCode.chapter.files;
     var list = [];
@@ -690,39 +726,55 @@
     });
     codeFiles.innerHTML = list.length ? list.join('') : '<p class="code-empty">没有匹配的文件</p>';
     if (files.length && !codeQuery) selectFile(0);
-    else { codeContent.textContent = '本章暂无源码文件。'; codeFilename.textContent = '空'; }
+    else {
+      codeContent.textContent = codeQuery ? '没有匹配的文件，试试其他关键词。' : '本章暂无源码文件。';
+      codeFilename.textContent = codeQuery ? '搜索结果为空' : '空';
+      if (codeFileMeta) codeFileMeta.textContent = '';
+    }
   }
 
   function selectFile(fi) {
     var item = currentCode.item;
     var file = currentCode.chapter.files[fi];
+    var seq = ++codeLoadSeq;
     currentCode.file = file;
     $$('#codeFiles button').forEach(function (b) { b.classList.toggle('is-on', +b.dataset.file === fi); });
     codeFilename.textContent = file.name;
     codeContent.textContent = '正在加载…';
+    if (codeFileMeta) codeFileMeta.textContent = '';
     codeCopy.hidden = true; codeDownloadOne.hidden = true;
+    if (codePre) { codePre.scrollTop = 0; codePre.scrollLeft = 0; }
+    if (codeIsMobile()) setCodeSide(false);
     fetch(file.path).then(function (r) {
       if (!r.ok) throw new Error('load failed');
       return r.arrayBuffer();
     }).then(function (buf) {
-      var text;
+      if (seq !== codeLoadSeq) return;
+      var text, encoding = 'UTF-8';
       try {
         text = new TextDecoder('utf-8', { fatal: true }).decode(buf);
       } catch (e) {
         text = new TextDecoder('gbk').decode(buf);
+        encoding = 'GBK';
       }
       var lines = text.replace(/\r\n/g, '\n');
       codeContent.textContent = lines;
       codeContent.className = 'language-cpp';
       codeContent.removeAttribute('data-highlighted');
       if (window.Prism) window.Prism.highlightElement(codeContent);
+      var lineCount = lines.split('\n').length;
+      var size = buf.byteLength < 1024 ? buf.byteLength + ' B' : (buf.byteLength / 1024).toFixed(1) + ' KB';
+      if (codeFileMeta) codeFileMeta.textContent = lineCount + ' 行 · ' + size + ' · ' + encoding;
       codeCopy.hidden = false;
       codeCopy.dataset.code = lines;
       codeDownloadOne.hidden = false;
       codeDownloadOne.href = file.path;
       codeDownloadOne.setAttribute('download', file.name);
+      if (codePre) { codePre.scrollTop = 0; codePre.scrollLeft = 0; }
     }).catch(function () {
+      if (seq !== codeLoadSeq) return;
       codeContent.textContent = '文件加载失败，请下载整包源码查看。';
+      if (codeFileMeta) codeFileMeta.textContent = '';
     });
   }
 
@@ -745,11 +797,23 @@
     var text = codeCopy.dataset.code || '';
     if (navigator.clipboard) navigator.clipboard.writeText(text).then(function () { codeCopy.textContent = '已复制'; setTimeout(function () { codeCopy.textContent = '复制代码'; }, 1400); });
   });
+  if (codeNavToggle) codeNavToggle.addEventListener('click', function () {
+    if (codeIsMobile()) {
+      codeShell.classList.toggle('side-open');
+      codeNavToggle.setAttribute('aria-expanded', codeShell.classList.contains('side-open') ? 'true' : 'false');
+    } else {
+      setCodeSide(true);
+    }
+  });
+  if (codeSideClose) codeSideClose.addEventListener('click', function () { setCodeSide(false); });
+  if (codeSideScrim) codeSideScrim.addEventListener('click', function () { setCodeSide(false); });
+  if (codeMobile.addEventListener) codeMobile.addEventListener('change', syncCodeLayout);
   function closeCode() {
     codeModal.hidden = true;
     document.body.style.overflow = '';
+    codeShell.classList.remove('side-open');
   }
-  $('#codeClose').addEventListener('click', closeCode);
+  codeCloseBtn.addEventListener('click', closeCode);
   codeModal.addEventListener('click', function (e) { if (e.target === codeModal) closeCode(); });
 
   /* ---------- 键盘 ---------- */

@@ -228,25 +228,54 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
 .lb-close svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
 .lb-close:hover{background:rgba(255,255,255,.2)}
 
-/* ---------- 代码浏览器 ---------- */
+/* ---------- 代码浏览器：固定视口的全屏工作台 ---------- */
 .code-modal{
-  position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:24px;
+  position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;
+  padding:clamp(8px,2vh,22px) clamp(8px,2.4vw,28px);
   background:rgba(6,12,24,.86);backdrop-filter:blur(10px);animation:fadeIn .2s
 }
 .code-shell{
-  width:min(1120px,96vw);height:min(760px,90vh);display:flex;flex-direction:column;
-  border-radius:16px;overflow:hidden;background:var(--surface);border:1px solid var(--line);
+  width:min(1560px,100%);height:min(960px,94dvh);min-height:0;
+  display:flex;flex-direction:column;border-radius:16px;overflow:hidden;
+  background:var(--surface);border:1px solid var(--line);
   box-shadow:0 40px 100px -30px rgba(0,0,0,.7)
 }
-.code-top{display:flex;align-items:center;gap:14px;padding:12px 18px;background:var(--surface-2);border-bottom:1px solid var(--line)}
-.code-title{font-size:14px;font-weight:600}
-.code-actions{margin-left:auto;display:flex;align-items:center;gap:8px}
-.code-body{flex:1;display:grid;grid-template-columns:300px 1fr;min-height:0}
-.code-side{display:flex;flex-direction:column;border-right:1px solid var(--line);background:var(--surface-2);min-height:0}
-.code-side-head{padding:12px 16px 8px;font-size:11px;letter-spacing:1.8px;color:var(--faint);font-weight:700;text-transform:uppercase}
-.code-side-head.files{border-top:1px solid var(--line)}
-.code-chapters{overflow:auto;padding:0 8px 8px;max-height:38%}
-.code-files{overflow:auto;padding:0 8px 12px;flex:1}
+.code-top{
+  display:flex;align-items:center;gap:12px;padding:10px 14px 10px 16px;
+  background:var(--surface-2);border-bottom:1px solid var(--line);flex:none;min-height:58px
+}
+.code-nav-toggle{
+  display:none;width:36px;height:36px;flex:none;border-radius:9px;border:1px solid var(--line);
+  background:var(--surface);color:var(--ink-2);align-items:center;justify-content:center;cursor:pointer
+}
+.code-nav-toggle:hover{color:var(--primary);border-color:color-mix(in srgb,var(--primary) 35%,var(--line))}
+.code-nav-toggle svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.code-heading{display:flex;flex-direction:column;gap:1px;min-width:0}
+.code-kicker{font-size:10px;letter-spacing:1.6px;text-transform:uppercase;color:var(--faint);font-weight:700;white-space:nowrap}
+.code-title{
+  font-size:14.5px;font-weight:650;margin:0;color:var(--ink);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:min(46vw,520px)
+}
+.code-actions{margin-left:auto;display:flex;align-items:center;gap:8px;flex:none}
+.code-body{flex:1;min-height:0;display:flex;position:relative;overflow:hidden}
+.code-side{
+  width:clamp(260px,21vw,330px);flex:none;min-height:0;display:flex;flex-direction:column;
+  border-right:1px solid var(--line);background:var(--surface-2);
+  transition:width .22s ease,opacity .18s ease
+}
+.code-side-top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 14px 6px;flex:none}
+.code-side-title{font-size:11px;letter-spacing:1.8px;color:var(--faint);font-weight:700;text-transform:uppercase}
+.code-side-close{font-size:11.5px;color:var(--muted);padding:3px 8px;border-radius:6px;border:1px solid transparent;cursor:pointer}
+.code-side-close:hover{color:var(--primary);border-color:var(--line);background:var(--surface)}
+.code-chapters{flex:0 1 auto;max-height:44%;min-height:0;overflow:auto;padding:0 8px 6px}
+.code-files-head{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 16px 4px;
+  border-top:1px solid var(--line);font-size:11px;letter-spacing:1.8px;color:var(--faint);
+  font-weight:700;text-transform:uppercase;flex:none
+}
+.code-files-head span:last-child{letter-spacing:0;font-weight:600;color:var(--muted)}
+.code-search{padding:4px 10px 8px;flex:none}
+.code-files{flex:1;min-height:0;overflow:auto;padding:0 8px 12px}
 .code-chapters button,.code-files button{
   display:block;width:100%;text-align:left;padding:8px 10px;border-radius:8px;
   font-size:12.5px;color:var(--ink-2);transition:.15s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis
@@ -254,15 +283,29 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
 .code-chapters button:hover,.code-files button:hover{background:var(--surface);color:var(--ink)}
 .code-chapters button.is-on,.code-files button.is-on{background:color-mix(in srgb,var(--primary) 11%,var(--surface));color:var(--primary);font-weight:600}
 .code-files button{font-family:var(--mono);font-size:12px}
-.code-main{display:flex;flex-direction:column;min-width:0;min-height:0;background:var(--surface)}
-.code-filebar{display:flex;align-items:center;gap:10px;padding:10px 16px;border-bottom:1px solid var(--line);font-size:12.5px;color:var(--muted)}
-.code-filebar>div{margin-left:auto;display:flex;gap:8px}
+.code-main{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;background:var(--surface)}
+.code-filebar{
+  display:flex;align-items:center;gap:10px;padding:9px 14px;border-bottom:1px solid var(--line);
+  font-size:12.5px;color:var(--muted);flex:none;min-height:46px
+}
+.code-crumb{display:flex;align-items:center;gap:7px;min-width:0;flex:1}
+.code-crumb-chapter{color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:40%}
+.code-crumb-sep{color:var(--faint)}
 .code-filebar #codeFilename{font-family:var(--mono);color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.code-file-actions{display:flex;align-items:center;gap:8px;flex:none}
+.code-file-meta{font-size:11.5px;color:var(--faint);white-space:nowrap}
+.code-scroll{flex:1;min-height:0;display:flex;overflow:hidden}
 .code-pre{
-  margin:0;padding:16px 18px 30px;overflow:auto;flex:1;font-family:var(--mono);font-size:12.5px;
+  margin:0;padding:16px 18px 34px;overflow:auto;flex:1;min-height:0;font-family:var(--mono);font-size:12.5px;
   line-height:1.75;color:var(--code-fg);background:var(--code-bg);tab-size:4;transition:background .3s,color .3s
 }
 .code-pre ::selection{background:var(--code-sel)}
+.code-empty{padding:10px 12px;font-size:12px;color:var(--faint);margin:0}
+.code-side-scrim{display:none}
+
+/* 桌面：折叠目录后代码区全宽 */
+.code-shell.side-collapsed .code-side{width:0;opacity:0;border-right:0;pointer-events:none}
+.code-shell.side-collapsed .code-nav-toggle{display:flex}
 
 /* ---------- responsive ---------- */
 @media (max-width:1000px){
@@ -272,7 +315,7 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
   .feature-grid,.reading-grid,.code-grid{grid-template-columns:1fr}
   .feature-card{grid-template-columns:170px 1fr}
 }
-@media (max-width:680px){
+@media (max-width:760px){
   .topnav{display:none}
   .lib-tabs{top:55px;padding:8px 16px}
   .lib-hero-stats{grid-template-columns:1fr 1fr}
@@ -284,13 +327,44 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
   .viewer-title{max-width:46vw;font-size:12.5px}
   .vzoom,.vdivider{display:none}
   .viewer-scroll{padding:12px 8px 30px}
+
   .code-modal{padding:0}
-  .code-shell{width:100vw;height:100vh;border-radius:0}
-  .code-body{grid-template-columns:1fr;grid-template-rows:auto 1fr}
-  .code-side{flex-direction:row;border-right:0;border-bottom:1px solid var(--line);height:132px}
-  .code-side-head{display:none}
-  .code-chapters{max-height:none;width:50%;border-right:1px solid var(--line)}
-  .code-files{width:50%}
+  .code-shell{width:100vw;height:100dvh;max-height:none;border-radius:0;border:0}
+  .code-top{min-height:54px;padding:8px 10px;gap:8px}
+  .code-nav-toggle{display:flex}
+  .code-kicker{display:none}
+  .code-heading{flex:1;min-width:0}
+  .code-title{font-size:13.5px;max-width:none;width:100%}
+  .code-actions{gap:6px}
+  .code-actions .btn-label{display:none}
+  .code-actions .btn,.code-actions .theme-btn{height:32px;padding:0 10px}
+  .code-actions .theme-btn svg{display:none}
+  .code-body{display:block}
+  .code-side{
+    position:absolute;inset:0 auto 0 0;width:min(86vw,360px);z-index:6;
+    transform:translateX(-104%);transition:transform .22s ease;
+    border-right:1px solid var(--line);box-shadow:24px 0 60px -24px rgba(0,0,0,.5)
+  }
+  .code-shell.side-open .code-side{transform:none}
+  .code-side-close{display:inline-flex}
+  .code-side-scrim{
+    display:block;position:absolute;inset:0;z-index:5;background:rgba(4,10,20,.5);
+    opacity:0;pointer-events:none;transition:opacity .2s
+  }
+  .code-shell.side-open .code-side-scrim{opacity:1;pointer-events:auto}
+  .code-main{position:absolute;inset:0;display:flex}
+  .code-filebar{padding:8px 10px;gap:8px;min-height:42px}
+  .code-crumb-chapter{max-width:34%}
+  .code-file-meta{display:none}
+  .code-file-actions .btn{padding:0 8px;font-size:11.5px}
+  .code-pre{padding:12px 12px 28px;font-size:12px;line-height:1.7}
+}
+@media (max-width:420px){
+  .code-actions .theme-btn{padding:0 8px}
+  .code-actions .btn{padding:0 8px}
+}
+@media (max-width:360px){
+  #codeZip{display:none}
 }
 
 /* ---------- PDF 连续滚动查看器 ---------- */
@@ -415,7 +489,7 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
 .pdf-thumb{border-color:rgba(120,150,200,.18)}
 [data-theme="dark"] .pdf-thumb{border-color:transparent}
 
-/* ---------- 代码浏览器：工具栏统一与高度自适应 ---------- */
+/* ---------- 代码浏览器：工具栏统一 ---------- */
 .code-actions{gap:8px}
 .code-actions .btn,.code-actions .theme-btn{
   display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 13px;
@@ -433,12 +507,6 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
 .code-actions .vbtn.close:hover{
   color:#ef4444;background:color-mix(in srgb,#ef4444 8%,var(--surface));
   border-color:color-mix(in srgb,#ef4444 28%,var(--line))
-}
-.code-shell{height:auto;max-height:min(720px,88vh);min-height:440px}
-.code-body{max-height:calc(min(720px,88vh) - 56px)}
-@media (max-width:680px){
-  .code-shell{height:100vh;max-height:none;min-height:0}
-  .code-body{max-height:none}
 }
 
 /* ---------- 范例代码卡：水平正位 + 跟随主题 ---------- */

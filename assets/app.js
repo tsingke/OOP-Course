@@ -636,9 +636,15 @@
           <span class="theme-pick">
             <button class="theme-btn" title="切换代码配色">配色</button>
             <span class="theme-list" hidden>
+              <span class="theme-group-label">深色</span>
               <button data-code-theme-set="ocean"><i class="theme-swatch ocean"></i>深海</button>
               <button data-code-theme-set="midnight"><i class="theme-swatch midnight"></i>暗夜</button>
+              <span class="theme-group-label">浅色</span>
               <button data-code-theme-set="light"><i class="theme-swatch light"></i>浅色</button>
+              <button data-code-theme-set="paper"><i class="theme-swatch paper"></i>纸张</button>
+              <button data-code-theme-set="solarized"><i class="theme-swatch solarized"></i>日光</button>
+              <button data-code-theme-set="one-light"><i class="theme-swatch one-light"></i>素雅</button>
+              <button data-code-theme-set="xcode"><i class="theme-swatch xcode"></i>Xcode</button>
             </span>
           </span>
           <button data-copy>复制</button><button data-download>下载</button>

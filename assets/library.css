@@ -368,7 +368,7 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
 }
 
 /* ---------- PDF 连续滚动查看器 ---------- */
-.viewer-body{position:relative;flex:1;display:flex;min-height:0}
+.viewer-body{position:relative;flex:1;display:flex;min-height:0;overflow:hidden}
 .pdf-thumbs{
   width:168px;flex:none;overflow:auto;padding:12px 10px;
   background:rgba(10,18,32,.88);border-right:1px solid rgba(120,170,255,.15);
@@ -586,9 +586,40 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
 .viewer.presenting .viewer-bar{opacity:0;pointer-events:none;transition:opacity .3s}
 .viewer.presenting.bar-visible .viewer-bar{opacity:1;pointer-events:auto}
 
-/* 移动端 PDF 阅读器：隐藏缩略图，保留翻页与工具栏 */
+/* 未渲染页面的骨架微光，改善移动端等待观感 */
+.pdf-page::before{
+  content:"";position:absolute;inset:0;z-index:2;pointer-events:none;
+  background:linear-gradient(100deg,#eef2f7 28%,#f8fafc 50%,#eef2f7 72%);
+  background-size:220% 100%;animation:pdfShimmer 1.4s linear infinite
+}
+.pdf-page.rendered::before{display:none}
+.pdf-page canvas{position:relative;z-index:1}
+.pdf-page .pdf-pno{z-index:3}
+@keyframes pdfShimmer{to{background-position:-220% 0}}
+[data-theme="dark"] .pdf-page::before{
+  background:linear-gradient(100deg,#121d30 28%,#1a2740 50%,#121d30 72%);
+  background-size:220% 100%
+}
+@media (prefers-reduced-motion:reduce){.pdf-page::before{animation:none}}
+
+/* 移动端 PDF 阅读器：缩略图改为侧滑抽屉，首屏按视口懒加载 */
+.thumb-toggle{display:none}
+.thumb-backdrop{display:none}
 @media (max-width:680px){
-  .pdf-thumbs{display:none}
+  .thumb-toggle{display:inline-flex}
+  .pdf-thumbs{
+    display:flex;position:absolute;left:0;top:0;bottom:0;z-index:13;
+    width:118px;padding:10px 8px;gap:8px;
+    transform:translateX(-108%);
+    transition:transform .26s cubic-bezier(.2,.7,.3,1);
+    box-shadow:14px 0 34px -22px rgba(0,0,0,.6)
+  }
+  .viewer.thumbs-open .pdf-thumbs{transform:translateX(0)}
+  .thumb-backdrop{
+    display:block;position:absolute;inset:0;z-index:12;
+    background:rgba(4,10,20,.38);backdrop-filter:blur(1px)
+  }
+  .thumb-backdrop[hidden]{display:none}
   .viewer-scroll{padding:8px 4px 28px}
   .viewer-title{max-width:34vw}
   .viewer-tools{gap:2px}

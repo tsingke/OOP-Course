@@ -177,12 +177,28 @@
   var pdfState = {
     doc: null, task: null, zoom: 1, item: null,
     pageEls: [], thumbEls: [], rendered: new Set(), thumbRendered: new Set(),
-    pageIO: null, thumbIO: null, baseW: 0, baseH: 0, current: 1
+    pageIO: null, thumbIO: null, baseW: 0, baseH: 0, current: 1, gen: 0
   };
   var viewer = $('#viewer'), viewerBody = $('#viewerBody');
   var pdfPages = $('#pdfPages'), pdfThumbs = $('#pdfThumbs');
+  var thumbToggle = $('#thumbToggle'), thumbBackdrop = $('#thumbBackdrop');
   var pageInput = $('#pageInput'), pageTotal = $('#pageTotal');
   var zoomLabel = $('#zoomLabel'), stateBox = $('#viewerState'), stateText = $('#viewerStateText');
+
+  function isNarrowViewer() {
+    return window.matchMedia && window.matchMedia('(max-width: 680px)').matches;
+  }
+
+  /* 移动端缩略图侧滑抽屉 */
+  function setThumbsOpen(open) {
+    viewer.classList.toggle('thumbs-open', open);
+    if (thumbToggle) thumbToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (thumbBackdrop) thumbBackdrop.hidden = !open;
+    if (open) renderThumbsVisible();
+  }
+  function closeThumbs() {
+    if (viewer.classList.contains('thumbs-open')) setThumbsOpen(false);
+  }
 
   if (window.pdfjsLib) {
     window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'assets/pdfjs/pdf.worker.min.js';
@@ -191,6 +207,7 @@
   function showViewer(item) {
     pdfState.item = item;
     viewer.hidden = false;
+    setThumbsOpen(false);
     document.body.style.overflow = 'hidden';
     $('#viewerTitle').textContent = item.title;
     $('#viewerDownload').href = item.file;
@@ -214,7 +231,13 @@
       return;
     }
     if (pdfState.task) { try { pdfState.task.destroy(); } catch (e) {} }
-    pdfState.task = window.pdfjsLib.getDocument({ url: url, disableAutoFetch: false, disableStream: false, rangeChunkSize: 65536 });
+    pdfState.task = window.pdfjsLib.getDocument({
+      url: url,
+      /* 按需拉取分块，避免手机上先把整份 PDF 下载完才显示首页 */
+      disableAutoFetch: true,
+      disableStream: false,
+      rangeChunkSize: 65536
+    });
     pdfState.task.promise.then(function (doc) {
       pdfState.doc = doc;
       pageTotal.textContent = doc.numPages;
@@ -268,7 +291,11 @@
   }
 
   function layoutPages() {
-    var avail = pdfPages.clientWidth - 32;
+    var cs = window.getComputedStyle(pdfPages);
+    var avail = pdfPages.clientWidth
+      - (parseFloat(cs.paddingLeft) || 0)
+      - (parseFloat(cs.paddingRight) || 0);
+    avail = Math.max(avail, 160);
     var width = Math.min(avail, 880) * pdfState.zoom;
     pdfState.pageEls.forEach(function (pe) {
       pe.style.width = Math.round(width) + 'px';
@@ -276,27 +303,51 @@
     });
   }
 
+  /* 按视口范围渲染：当前屏上下各预加载约 0.8 屏，滚动时不再出现大片空白页 */
   function renderVisible() {
-    if (!pdfState.doc) return;
-    var cur = pdfState.current || 1;
-    var from = Math.max(1, cur - 1);
-    var to = Math.min(pdfState.pageEls.length, cur + 2);
-    for (var i = from; i <= to; i++) renderPage(i);
+    if (!pdfState.doc || !pdfState.pageEls.length) return;
+    var top = pdfPages.scrollTop;
+    var vh = pdfPages.clientHeight || 600;
+    var pre = vh * 0.8;
+    var n = pdfState.pageEls.length;
+    var first = 1, last = 1;
+    for (var i = 0; i < n; i++) {
+      var pe = pdfState.pageEls[i];
+      if (pe.offsetTop + pe.offsetHeight >= top - pre) { first = i + 1; break; }
+    }
+    for (var j = first - 1; j < n; j++) {
+      var pj = pdfState.pageEls[j];
+      if (pj.offsetTop > top + vh + pre) break;
+      last = j + 1;
+    }
+    for (var k = first; k <= last; k++) renderPage(k);
   }
 
   function renderThumbsVisible() {
     if (!pdfState.doc) return;
+    /* 移动端抽屉未展开时不渲染缩略图，把首屏性能留给正文 */
+    if (isNarrowViewer() && !viewer.classList.contains('thumbs-open')) return;
     var cur = pdfState.current || 1;
-    var from = Math.max(1, cur - 10);
-    var to = Math.min(pdfState.thumbEls.length, cur + 14);
+    var from = Math.max(1, cur - 8);
+    var to = Math.min(pdfState.thumbEls.length, cur + 16);
     for (var i = from; i <= to; i++) renderThumb(i);
   }
 
   function setupObservers() {
-    renderPage(1);
-    var n = Math.min(8, pdfState.thumbEls.length);
+    var n = isNarrowViewer() ? 2 : Math.min(8, pdfState.thumbEls.length);
     for (var i = 1; i <= n; i++) renderThumb(i);
-    setTimeout(function () { renderVisible(); renderThumbsVisible(); }, 60);
+    renderVisible();
+    setTimeout(function () { renderVisible(); renderThumbsVisible(); }, 120);
+  }
+
+  function clearRendered() {
+    pdfState.gen++;
+    pdfState.rendered.clear();
+    pdfState.pageEls.forEach(function (pe) {
+      pe.classList.remove('rendered');
+      var c = pe.querySelector('canvas');
+      if (c) { c.width = 0; c.height = 0; }
+    });
   }
 
   function renderPage(n) {
@@ -305,19 +356,24 @@
     var pe = pdfState.pageEls[n - 1];
     if (!pe) return;
     pdfState.rendered.add(n);
+    var gen = pdfState.gen;
     doc.getPage(n).then(function (page) {
+      if (gen !== pdfState.gen) return null;
       var width = pe.clientWidth || 700;
       var scale = width / pdfState.baseW;
       var vp = page.getViewport({ scale: scale });
       var canvas = pe.querySelector('canvas');
-      var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      /* 手机上降低像素比，显著减少单页渲染耗时 */
+      var dpr = Math.min(window.devicePixelRatio || 1, isNarrowViewer() ? 1.25 : 1.5);
       canvas.width = Math.round(vp.width * dpr);
       canvas.height = Math.round(vp.height * dpr);
       canvas.style.width = Math.round(vp.width) + 'px';
       canvas.style.height = Math.round(vp.height) + 'px';
       var ctx = canvas.getContext('2d');
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      page.render({ canvasContext: ctx, viewport: vp }).promise.catch(function () {});
+      return page.render({ canvasContext: ctx, viewport: vp }).promise;
+    }).then(function () {
+      if (gen === pdfState.gen) pe.classList.add('rendered');
     }).catch(function () { pdfState.rendered.delete(n); });
   }
 
@@ -328,7 +384,8 @@
     if (!te) return;
     pdfState.doc.getPage(n).then(function (page) {
       var vp = page.getViewport({ scale: 1 });
-      var v = page.getViewport({ scale: 120 / vp.width });
+      var tw = isNarrowViewer() ? 92 : 120;
+      var v = page.getViewport({ scale: tw / vp.width });
       var canvas = te.querySelector('canvas');
       canvas.width = Math.round(v.width);
       canvas.height = Math.round(v.height);
@@ -346,6 +403,7 @@
     pageInput.value = n;
     updateThumbActive();
     renderPage(n);
+    if (isNarrowViewer()) closeThumbs();
   }
 
   function updateThumbActive() {
@@ -364,6 +422,7 @@
 
   function closeViewer() {
     if (presenting) exitPresent();
+    closeThumbs();
     viewer.hidden = true;
     document.body.style.overflow = '';
     if (pdfState.task) { try { pdfState.task.destroy(); } catch (e) {} }
@@ -375,13 +434,25 @@
     if (Math.abs(next - pdfState.zoom) < 0.001) return;
     pdfState.zoom = next;
     zoomLabel.textContent = Math.round(next * 100) + '%';
-    pdfState.rendered.clear();
-    pdfState.pageEls.forEach(function (pe) {
-      var c = pe.querySelector('canvas');
-      c.width = 0; c.height = 0;
+    clearRendered();
+    layoutPages();
+    renderVisible();
+    renderPage(pdfState.current);
+  }
+
+  /* 屏幕宽度变化（旋转/分屏）后按新宽度重排页面 */
+  var relayoutTimer = null, lastViewerWidth = 0;
+  function relayoutViewer() {
+    if (viewer.hidden) return;
+    clearRendered();
+    pdfState.thumbRendered.clear();
+    pdfState.thumbEls.forEach(function (te) {
+      var c = te.querySelector('canvas');
+      if (c) { c.width = 0; c.height = 0; }
     });
     layoutPages();
     renderVisible();
+    renderThumbsVisible();
     renderPage(pdfState.current);
   }
 
@@ -507,6 +578,7 @@
       return;
     }
     presenting = true;
+    closeThumbs();
     viewer.classList.add('presenting');
     if (presentBtn) presentBtn.classList.add('active');
     setPresentPage(pdfState.current || 1);
@@ -607,7 +679,18 @@
   window.addEventListener('resize', function () {
     if (viewer.hidden) return;
     resizeLaser();
-    if (presenting) renderPresentPage(pdfState.current);
+    if (!isNarrowViewer()) closeThumbs();
+    var w = pdfPages.clientWidth;
+    if (presenting) {
+      renderPresentPage(pdfState.current);
+      lastViewerWidth = w;
+      return;
+    }
+    if (w && w !== lastViewerWidth) {
+      lastViewerWidth = w;
+      clearTimeout(relayoutTimer);
+      relayoutTimer = setTimeout(relayoutViewer, 160);
+    }
   });
 
   $('#zoomIn').addEventListener('click', function () { setZoom(1.15); });
@@ -615,6 +698,10 @@
   $('#prevPage').addEventListener('click', function () { gotoPage(pdfState.current - 1); });
   $('#nextPage').addEventListener('click', function () { gotoPage(pdfState.current + 1); });
   $('#viewerClose').addEventListener('click', closeViewer);
+  if (thumbToggle) thumbToggle.addEventListener('click', function () {
+    setThumbsOpen(!viewer.classList.contains('thumbs-open'));
+  });
+  if (thumbBackdrop) thumbBackdrop.addEventListener('click', closeThumbs);
   pageInput.addEventListener('change', function () {
     var n = parseInt(pageInput.value, 10);
     if (!isNaN(n)) gotoPage(n);
@@ -824,6 +911,7 @@
       return;
     }
     if (e.key === 'Escape') {
+      if (!viewer.hidden && viewer.classList.contains('thumbs-open')) { closeThumbs(); return; }
       if (!viewer.hidden && presenting) { exitPresent(); return; }
       if (!viewer.hidden) closeViewer();
       else if (!lightbox.hidden) closeLightbox();

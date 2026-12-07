@@ -3221,7 +3221,7 @@
    "code": [],
    "given": [],
    "difficulty": 2,
-   "knowledge": "多态性",
+   "knowledge": "面向对象基础",
    "explanation": "面向过程编程（Procedural Programming）与面向对象编程（Object-Oriented Programming, OOP）在设计理念与实现方式上存在显著差异，具体表现如下： 1.面向过程编程将“函数”作为程序的核心，程序主要通过执行一系列\"函数\"或“过程”实现给定的任务。程序中的数据和函数通常是分开的，即数函分离。这种编程范式适用于结构简单、功能明确的小型程序。2. 面向对象编程以“对象”和“类”为基本单位，通过封装数据和操作数据的函数（或称为方法）来模拟现实世界的对象。程序更加强调代码的复用性、可扩展性与可维护性。面向对象编程通过封装、继承、多态等机制，使得系统数据更加安全，程序复用更加容易，代码扩展更加灵活。因此比较适合复杂和大型系统的开发。 3.在实际应用中，面向过程编程通常用于功能单一、对性能要求高的场景，而面向对象编程则更适用于需要长期维护和扩展的复杂应用。尽管两者在程序结构和复用方式上有所不同，但都采用了模块化设计来提高程序开发效率和代码质量，具体选择何种编程范式应依据具体项目的复杂性与用户需求来最终确定。",
    "extension": "用基类指针或引用调用虚函数，观察运行时到底执行哪一个版本的函数。"
   },
@@ -3241,7 +3241,7 @@
    ],
    "given": [],
    "difficulty": 2,
-   "knowledge": "C++ 语言基础",
+   "knowledge": "函数与数值计算",
    "explanation": "本题综合考查「C++ 语言基础」。先分析输入输出要求与数据规模，再确定算法与数据结构，最后在 main 中验证边界情况。",
    "extension": "把题目与课程中的语法点对应起来，先判断考查的是概念、语法还是程序行为。",
    "result": "assets/results/p2.png"
@@ -3262,7 +3262,7 @@
    ],
    "given": [],
    "difficulty": 2,
-   "knowledge": "C++ 语言基础",
+   "knowledge": "函数与结构体",
    "explanation": "本题综合考查「C++ 语言基础」。先分析输入输出要求与数据规模，再确定算法与数据结构，最后在 main 中验证边界情况。",
    "extension": "把题目与课程中的语法点对应起来，先判断考查的是概念、语法还是程序行为。",
    "result": "assets/results/p3.png"
@@ -3283,7 +3283,7 @@
    ],
    "given": [],
    "difficulty": 2,
-   "knowledge": "C++ 语言基础",
+   "knowledge": "函数与数学计算",
    "explanation": "本题综合考查「C++ 语言基础」。先分析输入输出要求与数据规模，再确定算法与数据结构，最后在 main 中验证边界情况。",
    "extension": "把题目与课程中的语法点对应起来，先判断考查的是概念、语法还是程序行为。",
    "result": "assets/results/p4.png"
@@ -3304,7 +3304,7 @@
    ],
    "given": [],
    "difficulty": 2,
-   "knowledge": "常成员与 const",
+   "knowledge": "字符串与函数",
    "explanation": "本题综合考查「常成员与 const」。先分析输入输出要求与数据规模，再确定算法与数据结构，最后在 main 中验证边界情况。",
    "extension": "const 成员函数不能修改数据成员，常对象只能调用常成员函数。",
    "result": "assets/results/p5.png"
@@ -3325,7 +3325,7 @@
    ],
    "given": [],
    "difficulty": 2,
-   "knowledge": "类与对象",
+   "knowledge": "函数与素数判断",
    "explanation": "本题综合考查「类与对象」。先设计类的数据成员与对外接口，再实现构造、析构与核心成员函数，最后在 main 中构造对象并验证。",
    "extension": "",
    "result": "assets/results/p6.png"
@@ -3346,7 +3346,7 @@
    ],
    "given": [],
    "difficulty": 2,
-   "knowledge": "C++ 语言基础",
+   "knowledge": "函数与整数分解",
    "explanation": "本题综合考查「C++ 语言基础」。先分析输入输出要求与数据规模，再确定算法与数据结构，最后在 main 中验证边界情况。",
    "extension": "把题目与课程中的语法点对应起来，先判断考查的是概念、语法还是程序行为。",
    "result": "assets/results/p7.png"
@@ -3394,7 +3394,7 @@
    ],
    "given": [],
    "difficulty": 2,
-   "knowledge": "C++ 语言基础",
+   "knowledge": "日期与函数",
    "explanation": "本题综合考查「C++ 语言基础」。先分析输入输出要求与数据规模，再确定算法与数据结构，最后在 main 中验证边界情况。",
    "extension": "把题目与课程中的语法点对应起来，先判断考查的是概念、语法还是程序行为。",
    "result": "assets/results/p9.png"
@@ -3415,7 +3415,7 @@
    ],
    "given": [],
    "difficulty": 2,
-   "knowledge": "常成员与 const",
+   "knowledge": "const 指针参数",
    "explanation": "本题综合考查「常成员与 const」。先分析输入输出要求与数据规模，再确定算法与数据结构，最后在 main 中验证边界情况。",
    "extension": "const 成员函数不能修改数据成员，常对象只能调用常成员函数。",
    "result": "assets/results/p10.png"
@@ -3457,39 +3457,18 @@
    ],
    "given": [],
    "difficulty": 2,
-   "knowledge": "指针与动态内存",
+   "knowledge": "数组排序与指针",
    "explanation": "本题综合考查「指针与动态内存」。先分析输入输出要求与数据规模，再确定算法与数据结构，最后在 main 中验证边界情况。",
    "extension": "new 与 delete 必须成对出现，数组要用 delete[]，防止内存泄漏。",
    "result": "assets/results/p12.png"
   },
   {
-   "id": "p13",
-   "part": "program",
-   "type": "program",
-   "number": 13,
-   "stem": "编写C++程序，统计区间[100,999]内水仙花数的个数N，然后将这N个数以数组形式存储在动态内存空间，然后按照从小到大的顺序输出所有的水仙花数。提示：水仙花数是指一个 3 位数，它的每个位上的数字的3次幂之和等于它本身。例如：$1^{3}+5^{3}+3^{3}=153$。",
-   "hint": "遍历 100 到 999，按位拆分并判断各位立方和是否等于自身，把结果存入动态数组，再按从小到大排序输出。",
-   "code": [
-    {
-     "name": "参考代码 1.cpp",
-     "lang": "cpp",
-     "content": "/*----------------------------------------*\n** 功能 : 动态内存申请(水仙花数) \n** 作者 : tsingke\n  ----------------------------------------*/\n#include <iostream>\nusing namespace std;\n\n//统计[100,999]之间的水仙花数\nint SearchWaterFlower(int *pArray)\n{\n    int pos = 0;   //存放水仙花序号\n    int count = 0; //统计水仙花个数\n\n    for (int i = 100; i <= 999; i++)\n    {\n\n        //1.拆解数字(/砍,%留)\n        int high = i / 100;\n        int middle = i / 10 % 10;\n        int low = i % 10;\n\n        //2. 判断水仙花数条件\n        if (pow(high, 3) + pow(middle, 3) + pow(low, 3) == i)\n        {\n            pArray[pos] = i;\n            count++;\n        }\n\n        pos++;\n    }\n    return count;\n}\n/*----------------------------------*\n          \t\t主函数\n*-----------------------------------*/\n\nint main()\n{\n    //1. 申请动态内存\n    int *p = new int[900]{0}; //100-999个数初始化为0\n\n    //2. 统计水仙花\n    int n = SearchWaterFlower(p);\n\n    //3. 输出所有水仙花数\n    cout << \"-------输出[100,999]间的水仙花数(共\" << n << \"个)-----------\" << endl;\n    for (int i = 0; i < 900; i++)\n    {\n        if (p[i] != 0)\n        {\n            cout << p[i] << endl;\n        }\n    }\n    cout << \"--------------------输出完毕----------------------\" << endl;\n\n    //4. 释放动态内存\n    delete[] p;\n    return 0;\n}\n\t"
-    }
-   ],
-   "given": [],
-   "difficulty": 2,
-   "knowledge": "数组与字符串",
-   "explanation": "本题综合考查「数组与字符串」。先分析输入输出要求与数据规模，再确定算法与数据结构，最后在 main 中验证边界情况。",
-   "extension": "数组名会退化为指针，传参时通常还要额外传入长度。",
-   "result": "assets/results/p13.png"
-  },
-  {
    "id": "p14",
    "part": "program",
    "type": "program",
-   "number": 14,
+   "number": 13,
    "stem": "设计一个三角形类，其中三角形信息包括：各边边长；三角形类对外能提供的接口功能包括：判断能否构成三角形、输出三角形周长、输出三角形面积、输出三角形类型（判断三角形是直角，锐角，还是钝角三角形）。",
-   "hint": "设计三角形类，数据成员为三条边；提供合法性判断、周长、面积与类型判断接口，面积用海伦公式，类型用勾股关系比较。",
+   "hint": "遍历 100 到 999，按位拆分并判断各位立方和是否等于自身，把结果存入动态数组，再按从小到大排序输出。",
    "code": [
     {
      "name": "参考代码 1.cpp",
@@ -3499,18 +3478,18 @@
    ],
    "given": [],
    "difficulty": 2,
-   "knowledge": "类与对象",
+   "knowledge": "类与对象设计",
    "explanation": "本题综合考查「类与对象」。先设计类的数据成员与对外接口，再实现构造、析构与核心成员函数，最后在 main 中构造对象并验证。",
    "extension": "",
-   "result": "assets/results/p14.png"
+   "result": "assets/results/p13.png"
   },
   {
    "id": "p15",
    "part": "program",
    "type": "program",
-   "number": 15,
+   "number": 14,
    "stem": "设计一个大学生类, 该类基本信息包括：姓名（string）、学号（int）、性别（bool）、出生日期、身高、体重、成绩、住址（string）。要求系统对外提供以下三个接口功能：初始化学生数据信息、输出学生数据信息、修改学生基本信息。",
-   "hint": "设计大学生类，成员包括姓名、学号、性别、出生日期、身高体重、成绩与住址；提供初始化、输出与修改三类接口，注意字符串成员的管理。",
+   "hint": "设计三角形类，数据成员为三条边；提供合法性判断、周长、面积与类型判断接口，面积用海伦公式，类型用勾股关系比较。",
    "code": [
     {
      "name": "参考代码 1.cpp",
@@ -3520,18 +3499,18 @@
    ],
    "given": [],
    "difficulty": 3,
-   "knowledge": "布尔类型",
+   "knowledge": "类与对象设计",
    "explanation": "本题综合考查「布尔类型」。先设计类的数据成员与对外接口，再实现构造、析构与核心成员函数，最后在 main 中构造对象并验证。",
    "extension": "bool 只有 true/false 两个值，可读性优于用 0/1 表示逻辑。",
-   "result": "assets/results/p15.png"
+   "result": "assets/results/p14.png"
   },
   {
    "id": "p16",
    "part": "program",
    "type": "program",
-   "number": 16,
+   "number": 15,
    "stem": "请采用C++语言模拟数据结构中的线性存储结构-栈，设计栈类Stack, 通过该类实现与栈相关的各种操作。常见栈类功能包括： 栈内数据初始化、数据进栈、数据出栈、判断栈是空的还是满的、计算当前栈的大小、对象空间释放。提示: 栈内数据存储可以借助动态内存数组实现.",
-   "hint": "设计栈类，用数组或动态空间保存元素并维护栈顶位置；实现入栈、出栈、判空判满、取大小与释放空间。",
+   "hint": "设计大学生类，成员包括姓名、学号、性别、出生日期、身高体重、成绩与住址；提供初始化、输出与修改三类接口，注意字符串成员的管理。",
    "code": [
     {
      "name": "参考代码 1.cpp",
@@ -3541,18 +3520,18 @@
    ],
    "given": [],
    "difficulty": 2,
-   "knowledge": "类与对象",
+   "knowledge": "栈类设计",
    "explanation": "本题综合考查「类与对象」。先设计类的数据成员与对外接口，再实现构造、析构与核心成员函数，最后在 main 中构造对象并验证。",
    "extension": "",
-   "result": "assets/results/p16.png"
+   "result": "assets/results/p15.png"
   },
   {
    "id": "p17",
    "part": "program",
    "type": "program",
-   "number": 17,
+   "number": 16,
    "stem": "请采用C++语言模拟数据结构中的线性存储结构-队列，设计队列类Quene，对列类的数据成员包括：队头索引（int front）、队尾索引（int rear），元素存储空间（float *p)、队列的最大存储容量（int maxSize）， 当前队列的大小（int currentSize）。通过该类实现与对列相关的操作：构造函数-初始化队列；拷贝构造函数-深度拷贝其他队列对象；检查队列是否为空；检查队列是否为满；元素入队操作：在对尾插入一个元素；元素出队操作：在队头删除一个元素；重载赋值运算符“=”，实现队列类对象间的赋值操作；析构函数：释放队列对象占用的存储空间。",
-   "hint": "设计队列类，用队头队尾索引与动态数组保存元素，遵循先入先出；实现入队、出队、判空判满与空间释放。",
+   "hint": "设计栈类，用数组或动态空间保存元素并维护栈顶位置；实现入栈、出栈、判空判满、取大小与释放空间。",
    "code": [
     {
      "name": "参考代码 1.cpp",
@@ -3562,18 +3541,18 @@
    ],
    "given": [],
    "difficulty": 3,
-   "knowledge": "函数重载",
+   "knowledge": "队列类设计",
    "explanation": "本题综合考查「函数重载」。先设计类的数据成员与对外接口，再实现构造、析构与核心成员函数，最后在 main 中构造对象并验证。",
    "extension": "重载只看参数个数、类型和顺序，返回值类型不能作为重载依据。",
-   "result": "assets/results/p17.png"
+   "result": "assets/results/p16.png"
   },
   {
    "id": "p18",
    "part": "program",
    "type": "program",
-   "number": 18,
+   "number": 17,
    "stem": "请设计一个字符串类 MyString,该类成员属性包含：字符串指针变量（char *p）、字符串长度变量(int length)。该类相关的函数访问接口包括：1.构造函数：在堆内存上完成字符串对象的动态存储空间分配与成员属性初始化（基本构造函数，深拷贝构造函数）；2.输出字符串对象信息；3.通过类的封装特性统计字符串对象创建的总数目；4.以友元函数方式比较两个字符串对象的大小；5. 析构函数：释放字符串对象占用的动态内存空间。",
-   "hint": "设计字符串类，用字符指针与长度成员管理堆内存；实现构造、拷贝构造、析构、赋值与拼接等接口，注意深拷贝与自赋值判断。",
+   "hint": "设计队列类，用队头队尾索引与动态数组保存元素，遵循先入先出；实现入队、出队、判空判满与空间释放。",
    "code": [
     {
      "name": "参考代码 1.cpp",
@@ -3583,18 +3562,18 @@
    ],
    "given": [],
    "difficulty": 3,
-   "knowledge": "拷贝构造与深拷贝",
+   "knowledge": "字符串类与深拷贝",
    "explanation": "本题综合考查「拷贝构造与深拷贝」。先设计类的数据成员与对外接口，再实现构造、析构与核心成员函数，最后在 main 中构造对象并验证。",
    "extension": "当类中含有指针成员时，务必实现深拷贝，避免两个对象共享同一块堆内存。",
-   "result": "assets/results/p18.png"
+   "result": "assets/results/p17.png"
   },
   {
    "id": "p19",
    "part": "program",
    "type": "program",
-   "number": 19,
+   "number": 18,
    "stem": "阅读下面的程序代码, 根据标注的错误信息, 加强对类的理解和设计。",
-   "hint": "阅读给定代码与错误提示，找出类定义、访问权限或对象使用中的问题，说明错误原因并给出修改方式。",
+   "hint": "设计字符串类，用字符指针与长度成员管理堆内存；实现构造、拷贝构造、析构、赋值与拼接等接口，注意深拷贝与自赋值判断。",
    "code": [],
    "given": [
     {
@@ -3604,18 +3583,18 @@
     }
    ],
    "difficulty": 2,
-   "knowledge": "类与对象",
+   "knowledge": "类设计纠错",
    "explanation": "本题综合考查「类与对象」。先设计类的数据成员与对外接口，再实现构造、析构与核心成员函数，最后在 main 中构造对象并验证。",
    "extension": "",
-   "result": "assets/results/p19.png"
+   "result": "assets/results/p18.png"
   },
   {
    "id": "p20",
    "part": "program",
    "type": "program",
-   "number": 20,
+   "number": 19,
    "stem": "设计一个矩形类Rectangle, 该类包含2个私有数据成员变量: double a, b; 对外提供的接口包括: 初始化类对象,释放对象(三构一析), 输出矩形的边长, 修改矩形的边长,判断矩形是否为正方形, 输出矩形的周长和面积. 然后, 基于该矩形类探索分析其对象作为函数void func(Rectangle v, Rectangle* p, Rectangle& r)参数时的用法. 具体包括: 1.论证分析不同传参方式(传对象, 传指针, 传引用)的特点; 2. 论证分析不同传参方式对实参对象的影响.",
-   "hint": "设计矩形类，私有成员为两条边长；实现构造、析构、输出、修改、判断正方形以及计算面积周长等接口。",
+   "hint": "阅读给定代码与错误提示，找出类定义、访问权限或对象使用中的问题，说明错误原因并给出修改方式。",
    "code": [],
    "given": [
     {
@@ -3625,39 +3604,18 @@
     }
    ],
    "difficulty": 2,
-   "knowledge": "引用类型",
+   "knowledge": "矩形类设计",
    "explanation": "本题综合考查「引用类型」。先设计类的数据成员与对外接口，再实现构造、析构与核心成员函数，最后在 main 中构造对象并验证。",
    "extension": "引用必须初始化且不能更换绑定对象，适合做输出参数，避免拷贝。",
-   "result": "assets/results/p20.png"
-  },
-  {
-   "id": "p21",
-   "part": "program",
-   "type": "program",
-   "number": 21,
-   "stem": "设计一个三角形类Triangle，其中三角形信息包括：各边边长；三角形类对外能提供的接口功能包括：判断能否构成三角形、输出三角形周长、输出三角形面积、输出三角形类型（判断三角形是直角，锐角，还是钝角三角形）。然后，基于该三角形类进行下列分析： 1. 某个对象存储内容大小分析：证明类的对象实例存储的是成员变量；2. 不同对象存储位置规律分析：分析类的不同对象在内存中的分布规律；3. 同一对象内部成员数据存储位置规律分析：分析对象内不同成员变量在内存中的分布规律；",
-   "hint": "先完成三角形类，再以它为基类派生等腰三角形类，重写面积或类型判断接口，体会继承与同名覆盖。",
-   "code": [
-    {
-     "name": "参考代码 1.cpp",
-     "lang": "cpp",
-     "content": "\t\n/*---------------------------------------------------\n** 功能 : 设计三角形类  \n----------------------------------------------------*/\n#include <iostream>\n#include <cmath>\nusing namespace std;\n//----------------------定义三角形类triangle------------------\nclass triangle\n{\nprivate:\n    double a, b, c;\n\npublic:\n    //-----------------1. 构造函数，析构函数--------------------------\n    triangle(int a = 1, int b = 1, int c = 1)\n    {\n        this->a = a;\n        this->b = b;\n        this->c = c;\n        //验证是否构成三角形\n        while ((a + b <= c) || (a + c <= b) || (b + c <= a))\n        {\n            cout << \"请重新输入三角形边长：\";\n            cin >> a >> b >> c;\n        }\n    }\n    ~triangle()\n    {\n    }\n    //-----------------2. 普通函数--------------------------\n    double perimeter()\n    {\n        return a + b + c;\n    }\n    double area()\n    {\n        double p = 0.5 * perimeter();\n        double s = sqrt(p * (p - a) * (p - b) * (p - c));\n        return s;\n    }\n    void shapeType()\n    {\n        if (a * a + b * b > c * c)\n            cout << \"钝角三角形\" << endl;\n        else if (a * a + b * b < c * c)\n            cout << \"锐角三角形\" << endl;\n        else\n            cout << \"直角三角形\" << endl;\n    }\n    void show()\n    {\n        cout << \"------\" << \"三角形( a=\" << a << \" b=\" << b << \" c=\" << c << \" )------\" << endl;\n        cout << \"* 三角形周长为：\" << this->perimeter() << endl;\n        cout << \"* 三角形面积为：\" << this->area() << endl;\n        cout << \"* 三角形类型为：\";\n        this->shapeType();\n    }\n    void getAddress()\n    {\n        cout << \"成员变量a的地址 &a = \" << &a << endl;\n        cout << \"成员变量b的地址 &b = \" << &b << endl;\n        cout << \"成员变量c的地址 &c = \" << &c << endl;\n    }\n};\n/*---------------主函数----------------------*/\nint main()\n{\n    triangle A(3, 4, 5); //栈对象\n    triangle B(6, 6, 6); //栈对象\n\n    triangle *p1 = new triangle(2, 2, 2); //堆对象,变量p1内存储了堆对象的地址\n    triangle *p2 = new triangle(5, 5, 5); //堆对象,变量p2内存储了堆对象的地址\n\n    cout << \"--------------1.对象占用内存大小分析-----------------------\" << endl;\n    cout << \"sizeof(triangle) = \" << sizeof(triangle) << endl;\n    cout << \"sizeof(A)        = \" << sizeof(A) << endl;\n    cout << \"sizeof(B)        = \" << sizeof(A) << endl;\n    cout << \"-------------2.不同对象内存存储位置规律分析-----------------\" << endl;\n    cout << \"栈对象A的内存位置为: \" << &A << endl;\n    cout << \"栈对象B的内存位置为: \" << &B << endl;\n    cout << \"栈对象位置规律: 先高地址后低地址(空中倒立的水杯)\" << endl;\n    cout << \"-----------\" << endl;\n    cout << \"堆对象p1的内存位置为: \" << p1 << endl;\n    cout << \"堆对象p2的内存位置为: \" << p2 << endl;\n    cout << \"堆对象位置规律: 先低地址后高地址(地面躺着的大湖)\" << endl\n         << endl;\n    cout << \"-------------3.同一对象内部数据的位置存储规律分析-----------\" << endl;\n    cout << \"对象内各个元素的存位置如下:\" << endl;\n    A.getAddress();\n    cout << \"内部数据存储: 按照从低到高依次排列\" << endl\n         << endl;\n    return 0;\n}\n\t"
-    }
-   ],
-   "given": [],
-   "difficulty": 3,
-   "knowledge": "类与对象",
-   "explanation": "本题综合考查「类与对象」。先设计类的数据成员与对外接口，再实现构造、析构与核心成员函数，最后在 main 中构造对象并验证。",
-   "extension": "",
-   "result": "assets/results/p21.png"
+   "result": "assets/results/p19.png"
   },
   {
    "id": "p22",
    "part": "program",
    "type": "program",
-   "number": 22,
+   "number": 20,
    "stem": "设计并实现一个学生类Student，其中学生的信息包括：姓名（char *name），学号（int id），年龄（int age）, 住址（string）。该类对外提供的接口功能包括，构造函数：初始化学生类对象（无参构造，有参构造，拷贝构造）；普通函数：获取学生信息，修改学生信息，输出学生信息；析构函数：释放学生类对象内存空间。要求：1）在主函数中定义多个学生类的对象，并采用不同形式实现对类对象的初始化。2）阐述普通构造函数（传值初始化新对象），拷贝构造函数（对象初始化对象）在初始化对象过程中的联系与区别。",
-   "hint": "设计学生类，成员包含姓名指针、学号、年龄与住址；实现无参构造、有参构造、拷贝构造与析构，注意动态内存的申请与释放。",
+   "hint": "设计矩形类，私有成员为两条边长；实现构造、析构、输出、修改、判断正方形以及计算面积周长等接口。",
    "code": [
     {
      "name": "参考代码 1.cpp",
@@ -3667,18 +3625,18 @@
    ],
    "given": [],
    "difficulty": 3,
-   "knowledge": "拷贝构造与深拷贝",
+   "knowledge": "学生类与动态内存",
    "explanation": "本题综合考查「拷贝构造与深拷贝」。先设计类的数据成员与对外接口，再实现构造、析构与核心成员函数，最后在 main 中构造对象并验证。",
    "extension": "当类中含有指针成员时，务必实现深拷贝，避免两个对象共享同一块堆内存。",
-   "result": "assets/results/p22.png"
+   "result": "assets/results/p20.png"
   },
   {
    "id": "p23",
    "part": "program",
    "type": "program",
-   "number": 23,
+   "number": 21,
    "stem": "设计一个二维空间下的坐标点类Point，该类包含2个私有数据成员：横坐标x和纵坐标y，与该类有关的函数如下所示： 三构造函数 : Point(); Point(double a, double b);Point(const Point& r); 一析构函数 : Point(); 提取横纵坐标 : double GetX();double GetY(); 修改横纵坐标 : void SetX(double ax);void SetY(double bx) 友元函数 : friend double GetLength(Point& A, Point& B));//计算两点距离 类外全局函数: void SwapAxis(double *xa，double *xb); //指针法交换坐标点对象的横纵坐标值 类外全局函数: void SwapAxis(double& ra，double& xb);//引用法交换坐标点对象的横纵坐标值 要求：在main()函数中首先定义两个普通对象，然后调用不同坐标交换函数实现对象横纵坐标值的交换。接着，分别定义两个相同大小的对象数组，一个数组array_stack存储栈对象, 另外一个数组array_heap存放堆对象，然后输出这两个对象数组中相同位置对象元素之间的距离。",
-   "hint": "设计坐标点类，私有成员为横纵坐标；实现多种构造函数、拷贝构造、析构、坐标输出与距离计算等接口。",
+   "hint": "先完成三角形类，再以它为基类派生等腰三角形类，重写面积或类型判断接口，体会继承与同名覆盖。",
    "code": [
     {
      "name": "参考代码 1.cpp",
@@ -3688,18 +3646,18 @@
    ],
    "given": [],
    "difficulty": 3,
-   "knowledge": "构造与析构",
+   "knowledge": "坐标点类设计",
    "explanation": "本题综合考查「构造与析构」。先设计类的数据成员与对外接口，再实现构造、析构与核心成员函数，最后在 main 中构造对象并验证。",
    "extension": "画出对象从创建到销毁的完整过程，标注每个阶段调用的构造函数与析构函数。",
-   "result": "assets/results/p23.png"
+   "result": "assets/results/p21.png"
   },
   {
    "id": "p24",
    "part": "program",
    "type": "program",
-   "number": 24,
+   "number": 22,
    "stem": "设计一个研究生类Graduate, 该类包含研究生姓名(char *name)、性别(bool gender)、学号(int id)、入学成绩（double score）、研究领域(string research)和指导教师(string tutor)，与该研究生类有关的函数如下：初始化研究生对象数据（三构一析）；采用普通成员函数形式输出研究生基本数据信息；采用常成员函数形式输出研究生的基本数据信息；输出多个研究生对象的平均成绩(要求在类内封装实现)；以友元函数形式计算每个研究生对象的成绩等级（90分以上输出A,80-89分输出B，70-79分输出C,60-69分输出D，60分以下输出E)； 要求：在类内定义研究生对象数组，输出研究生的平均成绩与成绩等级，另外再定义普通研究生对象与常对象，输出各对象的详细信息。",
-   "hint": "设计研究生类，包含姓名、性别、学号、成绩、研究方向与导师；提供构造、输出与修改接口，并正确管理字符串成员。",
+   "hint": "设计学生类，成员包含姓名指针、学号、年龄与住址；实现无参构造、有参构造、拷贝构造与析构，注意动态内存的申请与释放。",
    "code": [
     {
      "name": "参考代码 1.cpp",
@@ -3709,18 +3667,18 @@
    ],
    "given": [],
    "difficulty": 3,
-   "knowledge": "常成员与 const",
+   "knowledge": "研究生类设计",
    "explanation": "本题综合考查「常成员与 const」。先设计类的数据成员与对外接口，再实现构造、析构与核心成员函数，最后在 main 中构造对象并验证。",
    "extension": "const 成员函数不能修改数据成员，常对象只能调用常成员函数。",
-   "result": "assets/results/p24.png"
+   "result": "assets/results/p22.png"
   },
   {
    "id": "p25",
    "part": "program",
    "type": "program",
-   "number": 25,
+   "number": 23,
    "stem": "设计一个学生类Student ，要求：类内至少含学生姓名(string name)、性别(bool gender)、学号(string id)、绩点（double GPA，要求产生在0-4之间的随机小数，精确到小数点后2位）、所在学校（学校school类的对象，类成员自拟）、出生日期（日期date类的对象，类成员自拟）。类的相关函数为：初始化新建的学生类对象（构造函数+析构函数）；自动统计并输出当前已构建的学生类对象的个数（静态数据成员实现）；输出学生对象的出生日期（设计为const函数）；输出学生对象所在学校的相关信息。",
-   "hint": "设计学生类，包含姓名、性别、学号与绩点；用随机数生成 0 到 4 之间的绩点并保留两位小数，提供信息输出接口。",
+   "hint": "设计坐标点类，私有成员为横纵坐标；实现多种构造函数、拷贝构造、析构、坐标输出与距离计算等接口。",
    "code": [
     {
      "name": "参考代码 1.cpp",
@@ -3730,60 +3688,39 @@
    ],
    "given": [],
    "difficulty": 3,
-   "knowledge": "构造与析构",
+   "knowledge": "学生类设计",
    "explanation": "本题综合考查「构造与析构」。先设计类的数据成员与对外接口，再实现构造、析构与核心成员函数，最后在 main 中构造对象并验证。",
    "extension": "画出对象从创建到销毁的完整过程，标注每个阶段调用的构造函数与析构函数。",
-   "result": "assets/results/p25.png"
+   "result": "assets/results/p23.png"
   },
   {
-   "id": "p26",
+   "id": "p13",
    "part": "program",
    "type": "program",
-   "number": 26,
-   "stem": "采用C++设计一个基类Base，其内含有数据成员（public：int a， protected： int b，private： int c，public：static int count）,请采用三种不同的继承方式由基Base类分别派生出三个子类：Derived1，Derived2，Derived3，各子类分别定义一个func函数，请根据上述定义好的基类和派生类探究下面的三个问题：1. 派生类全盘接受基类的所有本类成员，其中包括基类的普通公有成员，保护成员和私有成员。2.根据继承类数据成员能否在类内或类外被访问的问题，探索分析三种不同继承方式各自的特点（参考课程ppt）。3.派生类对象被建立时派生类是如何调用构造函数的，给出构造函数调用的次序，析构函数析构次序，并分析其中规律。",
-   "hint": "设计基类，包含公有、保护与私有成员以及静态计数；用三种继承方式各派生一个类，观察访问权限的变化并验证静态成员共享。",
-   "code": [],
-   "given": [
-    {
-     "name": "题目代码 1.cpp",
-     "lang": "cpp",
-     "content": "\t\n/*---------------------------------------------------\n** 功能 : 类的三种继承方式探索  \n** 作者 : tsingke\n----------------------------------------------------*/\n#include <iostream>\nusing namespace std;\n//----------------------基类定义----------------------\nclass Base\n{\npublic:\n    int a;\n\nprotected:\n    int b;\n\nprivate:\n    int c;\n\npublic:\n    static int count;\n\n    Base(int _a = 0, int _b = 0, int _c = 0) : a(_a), b(_b), c(_c)\n    {\n        cout << \"Base() is called\" << endl;\n    }\n    ~Base()\n    {\n        cout << \"~Base() is called\" << endl;\n    }\n};\n\nint Base::count = 0;\n//----------------公有派生类Derived-----------------\nclass Derived1 : public Base\n{\npublic:\n    void fun1()\n    {\n        a = 1;\n        b = 2;\n        //c = 3;//永不可见\n    }\n    Derived1()\n    {\n        cout << \"Derived1() is called\" << endl;\n    }\n    ~Derived1()\n    {\n        cout << \"~Derived1() is called\" << endl;\n    }\n};\n\n//----------------保护派生类 Derived2-----------------\nclass Derived2 : protected Base\n{\npublic:\n    void fun2()\n    {\n        a = 1;\n        b = 2;\n        //c = 3;//永不可见\n    }\n    Derived2()\n    {\n        cout << \"Derived2() is called\" << endl;\n    }\n    ~Derived2()\n    {\n        cout << \"~Derived2() is called\" << endl;\n    }\n};\n\n//----------------私有派生类 Derived3-----------------\nclass Derived3 : private Base\n{\npublic:\n    void fun3()\n    {\n        a = 1;\n        b = 2;\n        //c = 3;//永不可见\n    }\n    Derived3()\n    {\n        cout << \"Derived3() is called\" << endl;\n    }\n    ~Derived3()\n    {\n        cout << \"~Derived3() is called\" << endl;\n    }\n};\n/*---------------------主函数------------------------*/\nint main()\n{\n    //1. 派生类全盘接收基类的自身成员(不含静态成员)\n    cout << \"sizeof(Base)     = \" << sizeof(Base) << endl;\n    cout << \"sizeof(Derived1) = \" << sizeof(Derived1) << endl;\n    cout << \"sizeof(Derived2) = \" << sizeof(Derived2) << endl;\n    cout << \"sizeof(Derived3) = \" << sizeof(Derived3) << endl;\n    cout << \"--------------------------\" << endl;\n    //2. 探索三种继承方式下,继承的数据在类外被访问的情况\n    Derived1 obj1;\n    cout << \"--------------------------\" << endl;\n    Derived2 obj2;\n    cout << \"--------------------------\" << endl;\n    Derived3 obj3;\n    cout << \"--------------------------\" << endl;\n\n    //------public继承时,从类外访问从基类继承的数据---------\n    obj1.a = 1; //正确: 类内可访问,类外可访问    (public属性)\n    obj1.b = 1; //错误: 类内可访问,类外不可访问  (protected属性)\n    obj1.c = 1; //错误: 永不可见\n\n    //------protected继承时,从类外访问从基类继承的数据------\n    obj2.a = 1; //错误: 类内可访问,类外不可访问(protected属性)\n    obj2.b = 1; //错误: 类内可访问,类外不可访问(protected属性)\n    obj2.c = 1; //错误: 永不可见\n\n    //-----private继承时,类外访问从基类继承的数据----------\n    obj3.a = 1; //错误: 类内可访问,类外不可访问(private属性)\n    obj3.b = 1; //错误: 类内可访问,类外不可访问(private属性)\n    obj3.c = 1; //错误: 永不可见\n\n    return 0;\n}"
-    }
-   ],
-   "difficulty": 2,
-   "knowledge": "继承与派生",
-   "explanation": "本题综合考查「继承与派生」。先设计类的数据成员与对外接口，再实现构造、析构与核心成员函数，最后在 main 中构造对象并验证。",
-   "extension": "用箭头图画出基类与派生类关系，并标注 public/protected/private 继承后的访问属性。",
-   "result": "assets/results/p26.png"
-  },
-  {
-   "id": "p27",
-   "part": "program",
-   "type": "program",
-   "number": 27,
-   "stem": "C++定义一个类Location，采用数据成员x，y表示该类对象在二维坐标系中的坐标位置，用函数成员move移动对象的坐标位置，然后，以Location为基类,派生出点类Point,在利用点类派生出圆圈类Circle,定义点类和圆圈类相应的move函数和draw函数(自由定义)。主函数定义各类对象并测试各成员函数的功能。",
-   "hint": "设计位置类，提供坐标移动接口；派生出点类，再派生圆类，逐层扩展数据与行为，理解多层继承的构造与析构顺序。",
+   "number": 24,
+   "stem": "编写C++程序，统计区间[100,999]内水仙花数的个数N，然后将这N个数以数组形式存储在动态内存空间，然后按照从小到大的顺序输出所有的水仙花数。提示：水仙花数是指一个 3 位数，它的每个位上的数字的3次幂之和等于它本身。例如：$1^{3}+5^{3}+3^{3}=153$。",
+   "hint": "设计研究生类，包含姓名、性别、学号、成绩、研究方向与导师；提供构造、输出与修改接口，并正确管理字符串成员。",
    "code": [
     {
      "name": "参考代码 1.cpp",
      "lang": "cpp",
-     "content": "\t\n/*---------------------------------------------------\n** 功能 : 同名冲突与赋值兼容性的考察 \n** 作者 : tsingke\n----------------------------------------------------*/\n#include <iostream>\nusing namespace std;\n//----------------定义基类Location-----------------\nclass Location\n{\nprotected:\n    double x, y;\n\npublic:\n    Location(int _x = 0, int _y = 0) : x(_x), y(_y)\n    {\n        cout << \"Location() \" << endl;\n    }\n    ~Location()\n    {\n        cout << \"~Location() \" << endl;\n    }\n    void move()\n    {\n        cout << \"Location-move()\" << endl;\n    }\n};\n//---------------公有派生类Point-----------------\nclass Point : public Location\n{\npublic:\n    Point(int _x = 1, int _y = 1) : Location(_x, _y)\n    {\n        cout << \"Point() \" << endl;\n    }\n    ~Point()\n    {\n        cout << \"~Point() \" << endl;\n    }\n    void move()\n    {\n        cout << \"Point-move()\" << endl;\n    }\n};\n\n//----------------公有派生类Circle------------------\nclass Cirecle : public Point\n{\nprivate:\n    double r;\n\npublic:\n    Cirecle(int _r = 1, int _x = 2, int _y = 2) : Point(_x, _y)\n    {\n        r = _r;\n        cout << \"Cirecle() \" << endl;\n    }\n    ~Cirecle()\n    {\n        cout << \"~Cirecle() \" << endl;\n    }\n    void move()\n    {\n        cout << \"circle-move()\" << endl;\n    }\n    void draw(int x, int y)\n    {\n        cout << \"draw circle: (x-\" << x << \")^2 + (y-\" << y << \")^2 = \" << r * r << endl;\n    }\n};\n\n/*-------------------主函数--------------------*/\nint main()\n{\n    //---------- 1. 对象调用自己的函数--------------\n    Location A; //构函调用: Location\n    A.move();\n    cout << \"--------------------\" << endl;\n    Point B; //构函调用次序: Location--Point，析构反之\n    B.move();\n    cout << \"--------------------\" << endl;\n    Cirecle C; //构函调用次序: Location--Point---Circle，析构反之\n    C.move();  //同名覆盖(子类覆盖父类)\n    cout << \"--------------------\" << endl;\n    //---------- 2. 访问继承到的同名函数--------------\n    C.Point::move();    //域解析访问被覆盖函数\n    C.Location::move(); //域解析访问被覆盖函数\n    cout << \"--------------------\" << endl;\n    //---------- 3. 赋值兼容性（左基 = 右派）---------\n    A = B;            //赋值兼容1： 基对象 = 派对象\n    Location *p = &B; //赋值兼容2： 基指针-->派对象\n    Location &r = C;  //赋值兼容3： 基引用---派对象\n\n    p->move(); // 访问的都是基类中的move函数\n    r.move();  // 访问的都是基类中的move函数\n\n    return 0;\n}\n\t"
+     "content": "/*----------------------------------------*\n** 功能 : 动态内存申请(水仙花数) \n** 作者 : tsingke\n  ----------------------------------------*/\n#include <iostream>\nusing namespace std;\n\n//统计[100,999]之间的水仙花数\nint SearchWaterFlower(int *pArray)\n{\n    int pos = 0;   //存放水仙花序号\n    int count = 0; //统计水仙花个数\n\n    for (int i = 100; i <= 999; i++)\n    {\n\n        //1.拆解数字(/砍,%留)\n        int high = i / 100;\n        int middle = i / 10 % 10;\n        int low = i % 10;\n\n        //2. 判断水仙花数条件\n        if (pow(high, 3) + pow(middle, 3) + pow(low, 3) == i)\n        {\n            pArray[pos] = i;\n            count++;\n        }\n\n        pos++;\n    }\n    return count;\n}\n/*----------------------------------*\n          \t\t主函数\n*-----------------------------------*/\n\nint main()\n{\n    //1. 申请动态内存\n    int *p = new int[900]{0}; //100-999个数初始化为0\n\n    //2. 统计水仙花\n    int n = SearchWaterFlower(p);\n\n    //3. 输出所有水仙花数\n    cout << \"-------输出[100,999]间的水仙花数(共\" << n << \"个)-----------\" << endl;\n    for (int i = 0; i < 900; i++)\n    {\n        if (p[i] != 0)\n        {\n            cout << p[i] << endl;\n        }\n    }\n    cout << \"--------------------输出完毕----------------------\" << endl;\n\n    //4. 释放动态内存\n    delete[] p;\n    return 0;\n}\n\t"
     }
    ],
    "given": [],
-   "difficulty": 3,
-   "knowledge": "继承与派生",
-   "explanation": "本题综合考查「继承与派生」。先设计类的数据成员与对外接口，再实现构造、析构与核心成员函数，最后在 main 中构造对象并验证。",
-   "extension": "用箭头图画出基类与派生类关系，并标注 public/protected/private 继承后的访问属性。",
-   "result": "assets/results/p27.png"
+   "difficulty": 2,
+   "knowledge": "动态数组",
+   "explanation": "本题综合考查「数组与字符串」。先分析输入输出要求与数据规模，再确定算法与数据结构，最后在 main 中验证边界情况。",
+   "extension": "数组名会退化为指针，传参时通常还要额外传入长度。",
+   "result": "assets/results/p24.png"
   },
   {
    "id": "p28",
    "part": "program",
    "type": "program",
-   "number": 28,
+   "number": 25,
    "stem": "请设计一个三角形类Triangle, 该类内包含三角形三条边长,且为本类的私有的数据成员(double a, b,c;), 类内对外提供如下的函数接口: 有参(含默认值)构造函数, 拷贝构造函数, 面积计算函数area(), 周长计算函数circulate() , 此外也包含3个运算符重载函数, 其中一个重载运算符函数\"operator+()\",实现求两个三角形类对象的面积之和; 另一个是赋值运算符函数\"operator=()\", 实现三角形类对象之间的赋值,第三个是输出运算符函数\"operator<<\",实现输出三角形对象基本信息的功能。 请根据上述要求设计并实现这个三角形类, 然后通过该类探索回答下面三个问题: 分析运算符重载的两种类型的区别与联系. 分析拷贝构造函数和赋值重载函数之间的联系与区别. 分析运算符重载的本质和意义",
-   "hint": "设计三角形类，私有成员为三边；提供带默认值构造、拷贝构造、面积计算等接口，并通过重载输出运算符展示对象信息。",
+   "hint": "设计学生类，包含姓名、性别、学号与绩点；用随机数生成 0 到 4 之间的绩点并保留两位小数，提供信息输出接口。",
    "code": [
     {
      "name": "参考代码 1.cpp",
@@ -3796,15 +3733,15 @@
    "knowledge": "运算符重载",
    "explanation": "本题综合考查「运算符重载」。先设计类的数据成员与对外接口，再实现构造、析构与核心成员函数，最后在 main 中构造对象并验证。",
    "extension": "优先用成员函数重载赋值、下标等运算符，用友元函数重载需要对称处理的运算符。",
-   "result": "assets/results/p28.png"
+   "result": "assets/results/p25.png"
   },
   {
    "id": "p29",
    "part": "program",
    "type": "program",
-   "number": 29,
+   "number": 26,
    "stem": "请基于 C++ 自定义一个模拟整型数组的类 MyArray，通过该类实现对一段连续动态存储空间的创建、管理与运算等操作。类内的私有数据成员包括：数组指针 int *p; 数组元素个数 int N; 该 MyArray 类对外提供公共访问接口功能（成员函数）包括：默认构造函数（创建空数组或指定默认容量）MyArray()；带有默认参数值的构造函数 MyArray(⋯))，如指定数组长度，动态分配数组空间拷贝构造函数 MyArray(const MyArray& ),从已有数组对象完成新对象的初始化，要求进行深拷贝，避免指针悬空或重复释放；析构函数 MyArray()释放动态分配的数组空间，确保无内存泄漏；成员函数重载赋值运算符=，实现两个数组对象之间的赋值；友元函数方式重载运算符++（前++和后++），实现数组对象元素的自加功能；友元函数方式重载输入运算符>>、和输出运算符<<，实现对数组对象的输入和输出功能。",
-   "hint": "设计动态数组类，私有成员为指针与元素个数；实现构造、析构、拷贝构造、赋值、下标访问与数组加法等接口。",
+   "hint": "设计基类，包含公有、保护与私有成员以及静态计数；用三种继承方式各派生一个类，观察访问权限的变化并验证静态成员共享。",
    "code": [
     {
      "name": "参考代码 1.cpp",
@@ -3820,9 +3757,72 @@
     }
    ],
    "difficulty": 3,
-   "knowledge": "函数重载",
+   "knowledge": "动态数组类",
    "explanation": "本题综合考查「函数重载」。先设计类的数据成员与对外接口，再实现构造、析构与核心成员函数，最后在 main 中构造对象并验证。",
    "extension": "重载只看参数个数、类型和顺序，返回值类型不能作为重载依据。",
+   "result": "assets/results/p26.png"
+  },
+  {
+   "id": "p21",
+   "part": "program",
+   "type": "program",
+   "number": 27,
+   "stem": "设计一个三角形类Triangle，其中三角形信息包括：各边边长；三角形类对外能提供的接口功能包括：判断能否构成三角形、输出三角形周长、输出三角形面积、输出三角形类型（判断三角形是直角，锐角，还是钝角三角形）。然后，基于该三角形类进行下列分析： 1. 某个对象存储内容大小分析：证明类的对象实例存储的是成员变量；2. 不同对象存储位置规律分析：分析类的不同对象在内存中的分布规律；3. 同一对象内部成员数据存储位置规律分析：分析对象内不同成员变量在内存中的分布规律；",
+   "hint": "设计位置类，提供坐标移动接口；派生出点类，再派生圆类，逐层扩展数据与行为，理解多层继承的构造与析构顺序。",
+   "code": [
+    {
+     "name": "参考代码 1.cpp",
+     "lang": "cpp",
+     "content": "\t\n/*---------------------------------------------------\n** 功能 : 设计三角形类  \n----------------------------------------------------*/\n#include <iostream>\n#include <cmath>\nusing namespace std;\n//----------------------定义三角形类triangle------------------\nclass triangle\n{\nprivate:\n    double a, b, c;\n\npublic:\n    //-----------------1. 构造函数，析构函数--------------------------\n    triangle(int a = 1, int b = 1, int c = 1)\n    {\n        this->a = a;\n        this->b = b;\n        this->c = c;\n        //验证是否构成三角形\n        while ((a + b <= c) || (a + c <= b) || (b + c <= a))\n        {\n            cout << \"请重新输入三角形边长：\";\n            cin >> a >> b >> c;\n        }\n    }\n    ~triangle()\n    {\n    }\n    //-----------------2. 普通函数--------------------------\n    double perimeter()\n    {\n        return a + b + c;\n    }\n    double area()\n    {\n        double p = 0.5 * perimeter();\n        double s = sqrt(p * (p - a) * (p - b) * (p - c));\n        return s;\n    }\n    void shapeType()\n    {\n        if (a * a + b * b > c * c)\n            cout << \"钝角三角形\" << endl;\n        else if (a * a + b * b < c * c)\n            cout << \"锐角三角形\" << endl;\n        else\n            cout << \"直角三角形\" << endl;\n    }\n    void show()\n    {\n        cout << \"------\" << \"三角形( a=\" << a << \" b=\" << b << \" c=\" << c << \" )------\" << endl;\n        cout << \"* 三角形周长为：\" << this->perimeter() << endl;\n        cout << \"* 三角形面积为：\" << this->area() << endl;\n        cout << \"* 三角形类型为：\";\n        this->shapeType();\n    }\n    void getAddress()\n    {\n        cout << \"成员变量a的地址 &a = \" << &a << endl;\n        cout << \"成员变量b的地址 &b = \" << &b << endl;\n        cout << \"成员变量c的地址 &c = \" << &c << endl;\n    }\n};\n/*---------------主函数----------------------*/\nint main()\n{\n    triangle A(3, 4, 5); //栈对象\n    triangle B(6, 6, 6); //栈对象\n\n    triangle *p1 = new triangle(2, 2, 2); //堆对象,变量p1内存储了堆对象的地址\n    triangle *p2 = new triangle(5, 5, 5); //堆对象,变量p2内存储了堆对象的地址\n\n    cout << \"--------------1.对象占用内存大小分析-----------------------\" << endl;\n    cout << \"sizeof(triangle) = \" << sizeof(triangle) << endl;\n    cout << \"sizeof(A)        = \" << sizeof(A) << endl;\n    cout << \"sizeof(B)        = \" << sizeof(A) << endl;\n    cout << \"-------------2.不同对象内存存储位置规律分析-----------------\" << endl;\n    cout << \"栈对象A的内存位置为: \" << &A << endl;\n    cout << \"栈对象B的内存位置为: \" << &B << endl;\n    cout << \"栈对象位置规律: 先高地址后低地址(空中倒立的水杯)\" << endl;\n    cout << \"-----------\" << endl;\n    cout << \"堆对象p1的内存位置为: \" << p1 << endl;\n    cout << \"堆对象p2的内存位置为: \" << p2 << endl;\n    cout << \"堆对象位置规律: 先低地址后高地址(地面躺着的大湖)\" << endl\n         << endl;\n    cout << \"-------------3.同一对象内部数据的位置存储规律分析-----------\" << endl;\n    cout << \"对象内各个元素的存位置如下:\" << endl;\n    A.getAddress();\n    cout << \"内部数据存储: 按照从低到高依次排列\" << endl\n         << endl;\n    return 0;\n}\n\t"
+    }
+   ],
+   "given": [],
+   "difficulty": 3,
+   "knowledge": "继承与派生",
+   "explanation": "本题综合考查「类与对象」。先设计类的数据成员与对外接口，再实现构造、析构与核心成员函数，最后在 main 中构造对象并验证。",
+   "extension": "",
+   "result": "assets/results/p27.png"
+  },
+  {
+   "id": "p26",
+   "part": "program",
+   "type": "program",
+   "number": 28,
+   "stem": "采用C++设计一个基类Base，其内含有数据成员（public：int a， protected： int b，private： int c，public：static int count）,请采用三种不同的继承方式由基Base类分别派生出三个子类：Derived1，Derived2，Derived3，各子类分别定义一个func函数，请根据上述定义好的基类和派生类探究下面的三个问题：1. 派生类全盘接受基类的所有本类成员，其中包括基类的普通公有成员，保护成员和私有成员。2.根据继承类数据成员能否在类内或类外被访问的问题，探索分析三种不同继承方式各自的特点（参考课程ppt）。3.派生类对象被建立时派生类是如何调用构造函数的，给出构造函数调用的次序，析构函数析构次序，并分析其中规律。",
+   "hint": "设计三角形类，私有成员为三边；提供带默认值构造、拷贝构造、面积计算等接口，并通过重载输出运算符展示对象信息。",
+   "code": [],
+   "given": [
+    {
+     "name": "题目代码 1.cpp",
+     "lang": "cpp",
+     "content": "\t\n/*---------------------------------------------------\n** 功能 : 类的三种继承方式探索  \n** 作者 : tsingke\n----------------------------------------------------*/\n#include <iostream>\nusing namespace std;\n//----------------------基类定义----------------------\nclass Base\n{\npublic:\n    int a;\n\nprotected:\n    int b;\n\nprivate:\n    int c;\n\npublic:\n    static int count;\n\n    Base(int _a = 0, int _b = 0, int _c = 0) : a(_a), b(_b), c(_c)\n    {\n        cout << \"Base() is called\" << endl;\n    }\n    ~Base()\n    {\n        cout << \"~Base() is called\" << endl;\n    }\n};\n\nint Base::count = 0;\n//----------------公有派生类Derived-----------------\nclass Derived1 : public Base\n{\npublic:\n    void fun1()\n    {\n        a = 1;\n        b = 2;\n        //c = 3;//永不可见\n    }\n    Derived1()\n    {\n        cout << \"Derived1() is called\" << endl;\n    }\n    ~Derived1()\n    {\n        cout << \"~Derived1() is called\" << endl;\n    }\n};\n\n//----------------保护派生类 Derived2-----------------\nclass Derived2 : protected Base\n{\npublic:\n    void fun2()\n    {\n        a = 1;\n        b = 2;\n        //c = 3;//永不可见\n    }\n    Derived2()\n    {\n        cout << \"Derived2() is called\" << endl;\n    }\n    ~Derived2()\n    {\n        cout << \"~Derived2() is called\" << endl;\n    }\n};\n\n//----------------私有派生类 Derived3-----------------\nclass Derived3 : private Base\n{\npublic:\n    void fun3()\n    {\n        a = 1;\n        b = 2;\n        //c = 3;//永不可见\n    }\n    Derived3()\n    {\n        cout << \"Derived3() is called\" << endl;\n    }\n    ~Derived3()\n    {\n        cout << \"~Derived3() is called\" << endl;\n    }\n};\n/*---------------------主函数------------------------*/\nint main()\n{\n    //1. 派生类全盘接收基类的自身成员(不含静态成员)\n    cout << \"sizeof(Base)     = \" << sizeof(Base) << endl;\n    cout << \"sizeof(Derived1) = \" << sizeof(Derived1) << endl;\n    cout << \"sizeof(Derived2) = \" << sizeof(Derived2) << endl;\n    cout << \"sizeof(Derived3) = \" << sizeof(Derived3) << endl;\n    cout << \"--------------------------\" << endl;\n    //2. 探索三种继承方式下,继承的数据在类外被访问的情况\n    Derived1 obj1;\n    cout << \"--------------------------\" << endl;\n    Derived2 obj2;\n    cout << \"--------------------------\" << endl;\n    Derived3 obj3;\n    cout << \"--------------------------\" << endl;\n\n    //------public继承时,从类外访问从基类继承的数据---------\n    obj1.a = 1; //正确: 类内可访问,类外可访问    (public属性)\n    obj1.b = 1; //错误: 类内可访问,类外不可访问  (protected属性)\n    obj1.c = 1; //错误: 永不可见\n\n    //------protected继承时,从类外访问从基类继承的数据------\n    obj2.a = 1; //错误: 类内可访问,类外不可访问(protected属性)\n    obj2.b = 1; //错误: 类内可访问,类外不可访问(protected属性)\n    obj2.c = 1; //错误: 永不可见\n\n    //-----private继承时,类外访问从基类继承的数据----------\n    obj3.a = 1; //错误: 类内可访问,类外不可访问(private属性)\n    obj3.b = 1; //错误: 类内可访问,类外不可访问(private属性)\n    obj3.c = 1; //错误: 永不可见\n\n    return 0;\n}"
+    }
+   ],
+   "difficulty": 2,
+   "knowledge": "继承与访问控制",
+   "explanation": "本题综合考查「继承与派生」。先设计类的数据成员与对外接口，再实现构造、析构与核心成员函数，最后在 main 中构造对象并验证。",
+   "extension": "用箭头图画出基类与派生类关系，并标注 public/protected/private 继承后的访问属性。",
+   "result": "assets/results/p28.png"
+  },
+  {
+   "id": "p27",
+   "part": "program",
+   "type": "program",
+   "number": 29,
+   "stem": "C++定义一个类Location，采用数据成员x，y表示该类对象在二维坐标系中的坐标位置，用函数成员move移动对象的坐标位置，然后，以Location为基类,派生出点类Point,在利用点类派生出圆圈类Circle,定义点类和圆圈类相应的move函数和draw函数(自由定义)。主函数定义各类对象并测试各成员函数的功能。",
+   "hint": "设计动态数组类，私有成员为指针与元素个数；实现构造、析构、拷贝构造、赋值、下标访问与数组加法等接口。",
+   "code": [
+    {
+     "name": "参考代码 1.cpp",
+     "lang": "cpp",
+     "content": "\t\n/*---------------------------------------------------\n** 功能 : 同名冲突与赋值兼容性的考察 \n** 作者 : tsingke\n----------------------------------------------------*/\n#include <iostream>\nusing namespace std;\n//----------------定义基类Location-----------------\nclass Location\n{\nprotected:\n    double x, y;\n\npublic:\n    Location(int _x = 0, int _y = 0) : x(_x), y(_y)\n    {\n        cout << \"Location() \" << endl;\n    }\n    ~Location()\n    {\n        cout << \"~Location() \" << endl;\n    }\n    void move()\n    {\n        cout << \"Location-move()\" << endl;\n    }\n};\n//---------------公有派生类Point-----------------\nclass Point : public Location\n{\npublic:\n    Point(int _x = 1, int _y = 1) : Location(_x, _y)\n    {\n        cout << \"Point() \" << endl;\n    }\n    ~Point()\n    {\n        cout << \"~Point() \" << endl;\n    }\n    void move()\n    {\n        cout << \"Point-move()\" << endl;\n    }\n};\n\n//----------------公有派生类Circle------------------\nclass Cirecle : public Point\n{\nprivate:\n    double r;\n\npublic:\n    Cirecle(int _r = 1, int _x = 2, int _y = 2) : Point(_x, _y)\n    {\n        r = _r;\n        cout << \"Cirecle() \" << endl;\n    }\n    ~Cirecle()\n    {\n        cout << \"~Cirecle() \" << endl;\n    }\n    void move()\n    {\n        cout << \"circle-move()\" << endl;\n    }\n    void draw(int x, int y)\n    {\n        cout << \"draw circle: (x-\" << x << \")^2 + (y-\" << y << \")^2 = \" << r * r << endl;\n    }\n};\n\n/*-------------------主函数--------------------*/\nint main()\n{\n    //---------- 1. 对象调用自己的函数--------------\n    Location A; //构函调用: Location\n    A.move();\n    cout << \"--------------------\" << endl;\n    Point B; //构函调用次序: Location--Point，析构反之\n    B.move();\n    cout << \"--------------------\" << endl;\n    Cirecle C; //构函调用次序: Location--Point---Circle，析构反之\n    C.move();  //同名覆盖(子类覆盖父类)\n    cout << \"--------------------\" << endl;\n    //---------- 2. 访问继承到的同名函数--------------\n    C.Point::move();    //域解析访问被覆盖函数\n    C.Location::move(); //域解析访问被覆盖函数\n    cout << \"--------------------\" << endl;\n    //---------- 3. 赋值兼容性（左基 = 右派）---------\n    A = B;            //赋值兼容1： 基对象 = 派对象\n    Location *p = &B; //赋值兼容2： 基指针-->派对象\n    Location &r = C;  //赋值兼容3： 基引用---派对象\n\n    p->move(); // 访问的都是基类中的move函数\n    r.move();  // 访问的都是基类中的move函数\n\n    return 0;\n}\n\t"
+    }
+   ],
+   "given": [],
+   "difficulty": 3,
+   "knowledge": "多层继承",
+   "explanation": "本题综合考查「继承与派生」。先设计类的数据成员与对外接口，再实现构造、析构与核心成员函数，最后在 main 中构造对象并验证。",
+   "extension": "用箭头图画出基类与派生类关系，并标注 public/protected/private 继承后的访问属性。",
    "result": "assets/results/p29.png"
   },
   {
@@ -3841,7 +3841,7 @@
    ],
    "given": [],
    "difficulty": 2,
-   "knowledge": "抽象类与纯虚函数",
+   "knowledge": "抽象类与多态",
    "explanation": "本题综合考查「抽象类与纯虚函数」。先设计类的数据成员与对外接口，再实现构造、析构与核心成员函数，最后在 main 中构造对象并验证。",
    "extension": "抽象类不能实例化，但它可以定义统一接口，让派生类实现具体行为。",
    "result": "assets/results/p30.png"
@@ -3862,7 +3862,7 @@
    ],
    "given": [],
    "difficulty": 2,
-   "knowledge": "多态性",
+   "knowledge": "继承与多态综合",
    "explanation": "本题综合考查「多态性」。先设计类的数据成员与对外接口，再实现构造、析构与核心成员函数，最后在 main 中构造对象并验证。",
    "extension": "用基类指针或引用调用虚函数，观察运行时到底执行哪一个版本的函数。",
    "result": "assets/results/p31.png"
@@ -3889,7 +3889,7 @@
     }
    ],
    "difficulty": 3,
-   "knowledge": "虚函数与动态多态",
+   "knowledge": "动态多态综合",
    "explanation": "本题综合考查「虚函数与动态多态」。先设计类的数据成员与对外接口，再实现构造、析构与核心成员函数，最后在 main 中构造对象并验证。",
    "extension": "只有通过基类指针或引用调用虚函数才会发生动态绑定；直接调用对象不会。",
    "result": "assets/results/p32.png"
@@ -3930,7 +3930,7 @@
    ],
    "given": [],
    "difficulty": 3,
-   "knowledge": "类与对象",
+   "knowledge": "综合实践",
    "explanation": "本题综合考查「类与对象」。先设计类的数据成员与对外接口，再实现构造、析构与核心成员函数，最后在 main 中构造对象并验证。",
    "extension": "",
    "result": "assets/results/p33.png"

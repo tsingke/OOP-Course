@@ -49,7 +49,7 @@
    "part": "choice",
    "type": "choice",
    "number": 1,
-   "stem": "面向对象程序设计的特征不包括",
+   "stem": "面向对象程序设计的特征不包括（　）",
    "options": [
     "封装性",
     "兼容性",
@@ -69,7 +69,7 @@
    "part": "choice",
    "type": "choice",
    "number": 2,
-   "stem": "在下列各种高级语言中, 不属于面向对象程序设计编程语言的是",
+   "stem": "在下列各种高级语言中, 不属于面向对象程序设计编程语言的是（　）",
    "options": [
     "C",
     "Java",
@@ -89,7 +89,7 @@
    "part": "choice",
    "type": "choice",
    "number": 3,
-   "stem": "C++对C作了很多改进，从面向过程成为面向对象的主要原因是",
+   "stem": "C++对C作了很多改进，从面向过程成为面向对象的主要原因是（　）",
    "options": [
     "引进了类和对象的概念",
     "增加了一些新的运算符",
@@ -109,7 +109,7 @@
    "part": "choice",
    "type": "choice",
    "number": 4,
-   "stem": "关于C++与C语言的关系描述中，错误的是",
+   "stem": "关于C++与C语言的关系描述中，错误的是（　）",
    "options": [
     "C++语言与C语言是兼容的",
     "C语言是C++语言的一个子集",
@@ -129,7 +129,7 @@
    "part": "choice",
    "type": "choice",
    "number": 5,
-   "stem": "C++通过下列哪种特性防止程序中变量命名冲突问题",
+   "stem": "C++通过下列哪种特性防止程序中变量命名冲突问题（　）",
    "options": [
     "强制转换",
     "名字空间",
@@ -149,7 +149,7 @@
    "part": "choice",
    "type": "choice",
    "number": 6,
-   "stem": "要求函数func()实现不太复杂的功能，且执行速度较快，可以将其设计为",
+   "stem": "要求函数func()实现不太复杂的功能，且执行速度较快，可以将其设计为（　）",
    "options": [
     "内联函数",
     "重载函数",
@@ -169,7 +169,7 @@
    "part": "choice",
    "type": "choice",
    "number": 7,
-   "stem": "假如有定义\"int a[5]; int *p;\",则下面的赋值语句不正确的是",
+   "stem": "假如有定义\"int a[5]; int *p;\",则下面的赋值语句不正确的是（　）",
    "options": [
     "p = a;",
     "p =&a[0];",
@@ -189,7 +189,7 @@
    "part": "choice",
    "type": "choice",
    "number": 8,
-   "stem": "假如有定义int** p = NULL,则下面的赋值语句正确的是",
+   "stem": "假如有定义int** p = NULL,则下面的赋值语句正确的是（　）",
    "options": [
     "p = new int;",
     "p = new int[10];",
@@ -209,7 +209,7 @@
    "part": "choice",
    "type": "choice",
    "number": 9,
-   "stem": "下列设置默认值的函数原型声明中错误的是。",
+   "stem": "下列设置默认值的函数原型声明中错误的是（　）。",
    "options": [
     "int func(int x, int y, int z);",
     "int func(int x=1, int y=2, int z);",
@@ -229,7 +229,7 @@
    "part": "choice",
    "type": "choice",
    "number": 10,
-   "stem": "C++中，局部变量可以隐藏全局变量，那么在有同名全局变量和局部变量的情形时，可以采用下面哪种特性实现对全局变量的访问。",
+   "stem": "C++中，局部变量可以隐藏全局变量，那么在有同名全局变量和局部变量的情形时，可以采用下面哪种特性实现对全局变量的访问（　）。",
    "options": [
     "域解析符",
     "类运算符",
@@ -249,7 +249,7 @@
    "part": "choice",
    "type": "choice",
    "number": 11,
-   "stem": "下列不符合函数重载条件要求的是。",
+   "stem": "下列不符合函数重载条件要求的是（　）。",
    "options": [
     "函数的参数类型不同",
     "函数的参数个数不同",
@@ -269,7 +269,7 @@
    "part": "choice",
    "type": "choice",
    "number": 12,
-   "stem": "主函数内使用f(10)调用下列各重载函数时,将导致二义性结果的是。",
+   "stem": "主函数内使用f(10)调用下列各重载函数时,将导致二义性结果的是（　）。",
    "options": [
     "void f(int x) 和 void f(double x);",
     "void f(const int& x) 和 void f(in x, int y=0);",
@@ -289,7 +289,7 @@
    "part": "choice",
    "type": "choice",
    "number": 13,
-   "stem": "已知数组arr的定义如下，下列语句中输出结果不是2的为。 （代码如下）",
+   "stem": "已知数组arr的定义如下，下列语句中输出结果不是2的为（　）。（代码如下）",
    "options": [
     "cout << *arr + 1 << endl;",
     "cout << *(arr+1) << endl;",
@@ -316,7 +316,7 @@
    "part": "choice",
    "type": "choice",
    "number": 14,
-   "stem": "在说明\"const char *ptr;\"中，这里的ptr确切含义应该是。",
+   "stem": "在说明\"const char *ptr;\"中，这里的ptr确切含义应该是（　）。",
    "options": [
     "指向字符的指针",
     "指向字符的常量指针",
@@ -343,7 +343,7 @@
    "part": "choice",
    "type": "choice",
    "number": 15,
-   "stem": "程序中已有定义 const char *p =“Tsinghua”;下面语句中错误的是。",
+   "stem": "程序中已有定义 const char *p =“Tsinghua”;下面语句中错误的是（　）。",
    "options": [
     "cout << p ;",
     "p[1]= ‘q’;",
@@ -363,7 +363,7 @@
    "part": "choice",
    "type": "choice",
    "number": 16,
-   "stem": "阅读如下程序，程序输出结果为。 （代码如下）",
+   "stem": "阅读如下程序，程序输出结果为（　）。（代码如下）",
    "options": [
     "10;",
     "20;",
@@ -390,7 +390,7 @@
    "part": "choice",
    "type": "choice",
    "number": 17,
-   "stem": "C++函数原型为int& func(int& m, int& n);下列错误的是",
+   "stem": "C++函数原型为int& func(int& m, int& n);下列错误的是（　）",
    "options": [
     "int x=1, y=2; func(x,y)=3;",
     "int x=1, y=2, int z=func(x, y+=x);",
@@ -417,7 +417,7 @@
    "part": "choice",
    "type": "choice",
    "number": 18,
-   "stem": "下面进行正确的引用定义是。",
+   "stem": "下面进行正确的引用定义是（　）。",
    "options": [
     "int &a[10];",
     "int &*p;",
@@ -437,7 +437,7 @@
    "part": "choice",
    "type": "choice",
    "number": 19,
-   "stem": "有关C++引用特性的叙述正确的是。",
+   "stem": "有关C++引用特性的叙述正确的是（　）。",
    "options": [
     "引用在内存中占有独立存储空间",
     "引用就是某个单一变量的别名",
@@ -457,7 +457,7 @@
    "part": "choice",
    "type": "choice",
    "number": 20,
-   "stem": "在C++源程序中，关于语句 int *p = new int(5);的语句描述正确的是。",
+   "stem": "在C++源程序中，关于语句 int *p = new int(5);的语句描述正确的是（　）。",
    "options": [
     "用指针p申请了连续5个int型的空间，但未向动态空间内初始化赋初值;",
     "用指针p申请了1个int型的空间，同时向该动态空间内赋入初始值为5;",
@@ -477,7 +477,7 @@
    "part": "choice",
    "type": "choice",
    "number": 21,
-   "stem": "下列语句中错误的是。",
+   "stem": "下列语句中错误的是（　）。",
    "options": [
     "int* p = new int;",
     "int* p = new int(10) ;",
@@ -497,7 +497,7 @@
    "part": "choice",
    "type": "choice",
    "number": 22,
-   "stem": "有关函数重载的叙述中错误的是。",
+   "stem": "有关函数重载的叙述中错误的是（　）。",
    "options": [
     "函数重载就是用相同的函数名定义多个函数",
     "重载函数的返回值类型必须不同",
@@ -517,7 +517,7 @@
    "part": "choice",
    "type": "choice",
    "number": 23,
-   "stem": "有如下语句序列: char str[ 10 ]; cin >> str; 当从键盘输入\"I love sdnu\" 时， 字符串str中存储的内容为：。",
+   "stem": "有如下语句序列: char str[ 10 ]; cin >> str; 当从键盘输入\"I love sdnu\" 时， 字符串str中存储的内容为（　）。",
    "options": [
     "\"I love sdnu\"",
     "\"I love sdn\"",
@@ -537,7 +537,7 @@
    "part": "choice",
    "type": "choice",
    "number": 24,
-   "stem": "为了提高函数调用的实际运行速度，可以将简单的函数定义为。",
+   "stem": "为了提高函数调用的实际运行速度，可以将简单的函数定义为（　）。",
    "options": [
     "内联函数",
     "重载函数",
@@ -557,7 +557,7 @@
    "part": "choice",
    "type": "choice",
    "number": 25,
-   "stem": "有关C++异常处理的过程不包括。",
+   "stem": "有关C++异常处理的过程不包括（　）。",
    "options": [
     "try语句块检查异常",
     "throw函数块抛出异常",
@@ -577,7 +577,7 @@
    "part": "choice",
    "type": "choice",
    "number": 26,
-   "stem": "已知函数func的原型为 void func(int a, int *p, int &r)，变量x，y，z的定义形式为：int x, y, z ;, 下列调用语句中正确的是。",
+   "stem": "已知函数func的原型为 void func(int a, int *p, int &r)，变量x，y，z的定义形式为：int x, y, z ;, 下列调用语句中正确的是（　）。",
    "options": [
     "func(x,&y,z);",
     "func(x,y,z);",
@@ -597,7 +597,7 @@
    "part": "choice",
    "type": "choice",
    "number": 27,
-   "stem": "某程序的头文件内容如下，在所有描述的函数中，函数第一形参隐藏this指针的函数是。 （代码如下）",
+   "stem": "某程序的头文件内容如下，在所有描述的函数中，函数第一形参隐藏this指针的函数是（　）。（代码如下）",
    "options": [
     "f1",
     "f2",
@@ -624,7 +624,7 @@
    "part": "choice",
    "type": "choice",
    "number": 28,
-   "stem": "下列程序中，错误的语句是：。 （代码如下）",
+   "stem": "下列程序中，错误的语句是（　）。（代码如下）",
    "options": [
     "语句1",
     "语句2",
@@ -651,7 +651,7 @@
    "part": "choice",
    "type": "choice",
    "number": 29,
-   "stem": "下面程序在进行编译时，哪几行无法编译通过。 （代码如下）",
+   "stem": "下面程序在进行编译时，哪几行无法编译通过（　）。（代码如下）",
    "options": [
     "1 2 3 4",
     "1 2 3",
@@ -678,7 +678,7 @@
    "part": "choice",
    "type": "choice",
    "number": 30,
-   "stem": "阅读如下程序，程序的输出结果为：。 （代码如下）",
+   "stem": "阅读如下程序，程序的输出结果为（　）。（代码如下）",
    "options": [
     "0",
     "1",
@@ -705,7 +705,7 @@
    "part": "choice",
    "type": "choice",
    "number": 31,
-   "stem": "如下程序中，有语法错误的语句是。 （代码如下）",
+   "stem": "如下程序中，有语法错误的语句是（　）。（代码如下）",
    "options": [
     "1 2 3 5 7",
     "2 3 4 5 6",
@@ -732,7 +732,7 @@
    "part": "choice",
    "type": "choice",
    "number": 32,
-   "stem": "如下程序代码，程序执行结果为。 （代码如下）",
+   "stem": "如下程序代码，程序执行结果为（　）。（代码如下）",
    "options": [
     "BCAD D A C B",
     "ABCCD D C C B A",
@@ -759,7 +759,7 @@
    "part": "choice",
    "type": "choice",
    "number": 33,
-   "stem": "函数重载的目的是。",
+   "stem": "函数重载的目的是（　）。",
    "options": [
     "提高可读性",
     "提高速度",
@@ -779,7 +779,7 @@
    "part": "choice",
    "type": "choice",
    "number": 34,
-   "stem": "c++编译器区分重载函数时，无任何意义的信息是。",
+   "stem": "c++编译器区分重载函数时，无任何意义的信息是（　）。",
    "options": [
     "函数形参的个数",
     "函数形参的类型",
@@ -799,7 +799,7 @@
    "part": "choice",
    "type": "choice",
    "number": 35,
-   "stem": "下列运算符中,不能够被重载的是。",
+   "stem": "下列运算符中,不能够被重载的是（　）。",
    "options": [
     "&&",
     "++",
@@ -819,7 +819,7 @@
    "part": "choice",
    "type": "choice",
    "number": 36,
-   "stem": "将运算符\"+\"重载为非成员函数，下列函数原型声明中，错误的是。",
+   "stem": "将运算符\"+\"重载为非成员函数，下列函数原型声明中，错误的是（　）。",
    "options": [
     "Myclass operator+(Myclass, Myclass);",
     "Myclass operator+(Myclass, double);",
@@ -839,7 +839,7 @@
    "part": "choice",
    "type": "choice",
    "number": 37,
-   "stem": "若将前缀运算符++重载为复数类Complex的友元函数，下列函数原型声明中，能正确用于在类中说明的是。",
+   "stem": "若将前缀运算符++重载为复数类Complex的友元函数，下列函数原型声明中，能正确用于在类中说明的是（　）。",
    "options": [
     "Complex& operator++(int);",
     "Complex& operator++(Complex &, int);",
@@ -859,7 +859,7 @@
    "part": "choice",
    "type": "choice",
    "number": 38,
-   "stem": "给定表达式\"operator++(), operator- -(c,0)\",其中c表示某类的对象。则以下叙述正确的是。",
+   "stem": "给定表达式\"operator++(), operator- -(c,0)\",其中c表示某类的对象。则以下叙述正确的是（　）。",
    "options": [
     "运算符\"++\",是非成员函数重载",
     "运算符\"- -\",是成员函数重载",
@@ -879,7 +879,7 @@
    "part": "choice",
    "type": "choice",
    "number": 39,
-   "stem": "有如下程序，执行该程序输出的结果是。",
+   "stem": "有如下程序，执行该程序输出的结果是（　）。",
    "options": [
     "A1A2;",
     "B1A2;",
@@ -899,7 +899,7 @@
    "part": "choice",
    "type": "choice",
    "number": 40,
-   "stem": "下面程序执行结果是。 （代码如下）",
+   "stem": "下面程序执行结果是（　）。（代码如下）",
    "options": [
     "BCBC",
     "BBCC",
@@ -927,7 +927,7 @@
    "knowledge": "const 指针与常量",
    "id": "c101",
    "number": 41,
-   "stem": "已知有声明 const char* label = \"OOP\";。下列说法正确的是。",
+   "stem": "已知有声明 const char* label = \"OOP\";。下列说法正确的是（　）。",
    "options": [
     "可以通过 label[0] = 'C' 修改字符串首字符",
     "label 必须始终指向同一地址",
@@ -947,7 +947,7 @@
    "knowledge": "函数重载与默认参数",
    "id": "c102",
    "number": 42,
-   "stem": "下列关于函数重载的描述，正确的是。",
+   "stem": "下列关于函数重载的描述，正确的是（　）。",
    "options": [
     "只要函数返回类型不同，就可以构成重载",
     "只要函数形参名称不同，就可以构成重载",
@@ -967,7 +967,7 @@
    "knowledge": "函数重载与默认参数",
    "id": "c103",
    "number": 43,
-   "stem": "已知函数声明为 int combine(int x, int y = 3, int z = 2);。执行 combine(4) 时，函数实际接收的三个参数值依次为。",
+   "stem": "已知函数声明为 int combine(int x, int y = 3, int z = 2);。执行 combine(4) 时，函数实际接收的三个参数值依次为（　）。",
    "options": [
     "4、0、0",
     "4、3、2",
@@ -987,7 +987,7 @@
    "knowledge": "函数重载与默认参数",
    "id": "c104",
    "number": 44,
-   "stem": "已知函数重载如下：\n\n```cpp\nvoid mark(char c) { cout << \"C\"; }\nvoid mark(int n)  { cout << \"I\"; }\n```\n\n执行 char key = 'R'; mark(key); 时，调用的是。",
+   "stem": "已知函数重载如下：\n\n```cpp\nvoid mark(char c) { cout << \"C\"; }\nvoid mark(int n)  { cout << \"I\"; }\n```\n\n执行 char key = 'R'; mark(key); 时，调用的是（　）。",
    "options": [
     "mark(char)",
     "mark(int)",
@@ -1007,7 +1007,7 @@
    "knowledge": "引用与引用返回",
    "id": "c105",
    "number": 45,
-   "stem": "已知函数声明为 int& element(int data[], int index) { return data[index]; }。执行下列语句后，数组 data 的第二个元素为。\n\n```cpp\nint data[3] = {4, 7, 9};\nelement(data, 1) = 12;\n```",
+   "stem": "已知函数声明为 int& element(int data[], int index) { return data[index]; }。执行下列语句后，数组 data 的第二个元素为（　）。\n\n```cpp\nint data[3] = {4, 7, 9};\nelement(data, 1) = 12;\n```",
    "options": [
     "4",
     "7",
@@ -1027,7 +1027,7 @@
    "knowledge": "引用与引用返回",
    "id": "c106",
    "number": 46,
-   "stem": "已知 int marks[3] = {60, 70, 80};，执行 int& best = marks[2]; best -= 5; 后，marks 数组第三个元素的值为。",
+   "stem": "已知 int marks[3] = {60, 70, 80};，执行 int& best = marks[2]; best -= 5; 后，marks 数组第三个元素的值为（　）。",
    "options": [
     "60",
     "65",
@@ -1047,7 +1047,7 @@
    "knowledge": "动态内存管理",
    "id": "c127",
    "number": 47,
-   "stem": "阅读下列动态数组操作。执行后，变量 answer 的值为。\n\n```cpp\nint* data = new int[4];\nfor (int i = 0; i < 4; ++i)\ndata[i] = (i + 1) * 3;\nint answer = *(data + 2);\ncout << answer << endl;\ndelete[] data;\n```",
+   "stem": "阅读下列动态数组操作。执行后，变量 answer 的值为（　）。\n\n```cpp\nint* data = new int[4];\nfor (int i = 0; i < 4; ++i)\ndata[i] = (i + 1) * 3;\nint answer = *(data + 2);\ncout << answer << endl;\ndelete[] data;\n```",
    "options": [
     "3",
     "6",
@@ -1067,7 +1067,7 @@
    "knowledge": "动态内存管理",
    "id": "c128",
    "number": 48,
-   "stem": "若需要一次性申请能够容纳 6 个 int 元素的动态数组，下列表达式正确的是。",
+   "stem": "若需要一次性申请能够容纳 6 个 int 元素的动态数组，下列表达式正确的是（　）。",
    "options": [
     "new int(6)",
     "new int[6]",
@@ -1086,7 +1086,7 @@
    "part": "choice",
    "type": "choice",
    "number": 49,
-   "stem": "在主函数内通过语句 f(10) 调用下列函数时, 将导致二义性结果的是。",
+   "stem": "在主函数内通过语句 f(10) 调用下列函数时, 将导致二义性结果的是（　）。",
    "options": [
     "void f(int x) 和 void f(double x);",
     "void f(const int x) 和 void f(int &x);",
@@ -1106,7 +1106,7 @@
    "part": "choice",
    "type": "choice",
    "number": 50,
-   "stem": "下列有关类和对象的描述不正确的是。",
+   "stem": "下列有关类和对象的描述不正确的是（　）。",
    "options": [
     "对象是类的一个实例",
     "一个类只能有一个对象",
@@ -1126,7 +1126,7 @@
    "part": "choice",
    "type": "choice",
    "number": 51,
-   "stem": "下列有关类的说法中不正确的是。",
+   "stem": "下列有关类的说法中不正确的是（　）。",
    "options": [
     "类中的成员函数可以访问和修改类内的私有数据。",
     "类在本质上是用户自定义的数据类型，对象则是类的一个变量。",
@@ -1146,7 +1146,7 @@
    "part": "choice",
    "type": "choice",
    "number": 52,
-   "stem": "在C++中每个类含有的构造函数的个数为：。",
+   "stem": "在C++中每个类含有的构造函数的个数为（　）。",
    "options": [
     "只能有一个",
     "可以有多个",
@@ -1166,7 +1166,7 @@
    "part": "choice",
    "type": "choice",
    "number": 53,
-   "stem": "假如已定义类A，则在类外对类A的构造函数和析构函数进行正确定义的是。",
+   "stem": "假如已定义类A，则在类外对类A的构造函数和析构函数进行正确定义的是（　）。",
    "options": [
     "void A::A(); void A:: ();",
     "A::A(参数); A:: (参数);",
@@ -1186,7 +1186,7 @@
    "part": "choice",
    "type": "choice",
    "number": 54,
-   "stem": "若有如下类的声明： （代码如下） 那么执行语句： Myclass x, y(2), z[3], *p[2]; Myclass &r = x; 程序的输出结果为",
+   "stem": "若有如下类的声明（　）（代码如下） 那么执行语句： Myclass x, y(2), z[3], *p[2]; Myclass &r = x; 程序的输出结果为",
    "options": [
     "**",
     "****",
@@ -1213,7 +1213,7 @@
    "part": "choice",
    "type": "choice",
    "number": 55,
-   "stem": "类Student的拷贝构造函数的声明语句为。",
+   "stem": "类Student的拷贝构造函数的声明语句为（　）。",
    "options": [
     "Student& Student (const Student other) ;",
     "Student Student(const Student other);",
@@ -1240,7 +1240,7 @@
    "part": "choice",
    "type": "choice",
    "number": 56,
-   "stem": "通常类的拷贝构造函数的形式参数是。",
+   "stem": "通常类的拷贝构造函数的形式参数是（　）。",
    "options": [
     "该类的某个对象名称;",
     "该类的某个对象指针;",
@@ -1260,7 +1260,7 @@
    "part": "choice",
    "type": "choice",
    "number": 57,
-   "stem": "下列关于类的拷贝构造函数的描述正确的是。",
+   "stem": "下列关于类的拷贝构造函数的描述正确的是（　）。",
    "options": [
     "通过拷贝构造函数可以实现不同类对象间数据的拷贝;",
     "不能在拷贝构造函数内直接访问类内私有成员变量;",
@@ -1280,7 +1280,7 @@
    "part": "choice",
    "type": "choice",
    "number": 58,
-   "stem": "假设a表示Book类的的一个对象，且赋有初始值，当执行语句Book b = a; 时，则编译系统会。",
+   "stem": "假设a表示Book类的的一个对象，且赋有初始值，当执行语句Book b = a; 时，则编译系统会（　）。",
    "options": [
     "程序执行出错，出现异常；",
     "自动调用无参构造函数；",
@@ -1300,7 +1300,7 @@
    "part": "choice",
    "type": "choice",
    "number": 59,
-   "stem": "若Time表示一个时间类，该类的普通成员函数隐含的第一个形式参数为this,则this参数的类型为。",
+   "stem": "若Time表示一个时间类，该类的普通成员函数隐含的第一个形式参数为this,则this参数的类型为（　）。",
    "options": [
     "Time",
     "Time&",
@@ -1320,7 +1320,7 @@
    "part": "choice",
    "type": "choice",
    "number": 60,
-   "stem": "执行下面的程序，将输出结果为。 （代码如下）",
+   "stem": "执行下面的程序，将输出结果为（　）。（代码如下）",
    "options": [
     "m = 100; m = 200;",
     "m = 100; const: m = 200;",
@@ -1347,7 +1347,7 @@
    "part": "choice",
    "type": "choice",
    "number": 61,
-   "stem": "下列有关友元函数的说法，不正确的是。",
+   "stem": "下列有关友元函数的说法，不正确的是（　）。",
    "options": [
     "友元函数可以访问类的私有数据成员；",
     "友元函数可以提高程序的运行效率；",
@@ -1374,7 +1374,7 @@
    "part": "choice",
    "type": "choice",
    "number": 62,
-   "stem": "下列关于常成员函数的说法中，不正确的是。",
+   "stem": "下列关于常成员函数的说法中，不正确的是（　）。",
    "options": [
     "常对象只能调用常成员函数；",
     "常对象的数据成员均为常数据成员；",
@@ -1394,7 +1394,7 @@
    "part": "choice",
    "type": "choice",
    "number": 63,
-   "stem": "关于使用const关键字修饰的对象的描述，错误的是。",
+   "stem": "关于使用const关键字修饰的对象的描述，错误的是（　）。",
    "options": [
     "该对象中的函数都是const函数",
     "该对象可以用一般的成员函数来访问",
@@ -1414,7 +1414,7 @@
    "part": "choice",
    "type": "choice",
    "number": 64,
-   "stem": "下列是对类的静态数据成员的描述，正确的是。",
+   "stem": "下列是对类的静态数据成员的描述，正确的是（　）。",
    "options": [
     "静态数据成员被类所有，并可以被类的所有对象所共享；",
     "类的每个对象在其内存空间内均存储一份静态数据成员；",
@@ -1434,7 +1434,7 @@
    "part": "choice",
    "type": "choice",
    "number": 65,
-   "stem": "下列函数中,只能访问类的静态成员变量的是。",
+   "stem": "下列函数中,只能访问类的静态成员变量的是（　）。",
    "options": [
     "构造函数；",
     "析构函数；",
@@ -1454,7 +1454,7 @@
    "part": "choice",
    "type": "choice",
    "number": 66,
-   "stem": "下列函数中,只能不能访问类的静态成员变量的是。",
+   "stem": "下列函数中,只能不能访问类的静态成员变量的是（　）。",
    "options": [
     "构造函数；",
     "析构函数；",
@@ -1474,7 +1474,7 @@
    "part": "choice",
    "type": "choice",
    "number": 67,
-   "stem": "静态成员遵循类的其他成员所遵循的访问限制，除了。",
+   "stem": "静态成员遵循类的其他成员所遵循的访问限制，除了（　）。",
    "options": [
     "静态成员函数",
     "静态数据成员初始化",
@@ -1494,7 +1494,7 @@
    "part": "choice",
    "type": "choice",
    "number": 68,
-   "stem": "有如下类定义，其中横线处应该填写的内容是。 （代码如下）",
+   "stem": "有如下类定义，其中横线处应该填写的内容是（　）。（代码如下）",
    "options": [
     ": a(n)",
     ": AA(n)",
@@ -1521,7 +1521,7 @@
    "part": "choice",
    "type": "choice",
    "number": 69,
-   "stem": "如有如下类的定义， （代码如下） 已知obj是类Derived的对象，下列语句中不违反成员访问控制权限的是 。",
+   "stem": "如有如下类的定义， （代码如下） 已知obj是类Derived的对象，下列语句中不违反成员访问控制权限的是（　）。",
    "options": [
     "obj.fun1();",
     "obj.var1;",
@@ -1548,7 +1548,7 @@
    "part": "choice",
    "type": "choice",
    "number": 70,
-   "stem": "在C++中，设置虚基类的目的是。",
+   "stem": "在C++中，设置虚基类的目的是（　）。",
    "options": [
     "避免二义性和 数据冗余",
     "简化程序代码",
@@ -1568,7 +1568,7 @@
    "part": "choice",
    "type": "choice",
    "number": 71,
-   "stem": "有如下类定义，其中横线处应该填写的内容是。 （代码如下）",
+   "stem": "有如下类定义，其中横线处应该填写的内容是（　）。（代码如下）",
    "options": [
     ": a(n),m(n)",
     ": AA(n),m(n)",
@@ -1596,7 +1596,7 @@
    "knowledge": "封装与访问控制",
    "id": "c107",
    "number": 72,
-   "stem": "某设备类将内部参数设为不可直接访问，并通过公开的设置与读取函数管理参数。下列设计最符合 C++ 类接口设计原则的是。",
+   "stem": "某设备类将内部参数设为不可直接访问，并通过公开的设置与读取函数管理参数。下列设计最符合 C++ 类接口设计原则的是（　）。",
    "options": [
     "外部代码直接修改对象的私有数据",
     "通过公开成员函数检查输入后再更新内部状态",
@@ -1616,7 +1616,7 @@
    "knowledge": "静态成员",
    "id": "c108",
    "number": 73,
-   "stem": "某类中有普通数据成员 value。若将成员函数 getValue() 声明为 static，下列哪种实现方式不合法。",
+   "stem": "某类中有普通数据成员 value。若将成员函数 getValue() 声明为 static，下列哪种实现方式不合法（　）。",
    "options": [
     "函数返回类中的静态数据成员",
     "函数调用另一个静态成员函数",
@@ -1636,7 +1636,7 @@
    "knowledge": "静态成员",
    "id": "c109",
    "number": 74,
-   "stem": "阅读下列程序。假设程序中的静态成员已按 C++98 规则在类外定义，程序输出的两个编号是。\n\n```cpp\nclass Ticket\n{\nstatic int next;\nint number;\npublic:\nTicket() : number(++next) { }\nint getNumber() const { return number; }\n};\nint Ticket::next = 40;\nint main()\n{\nTicket t1, t2;\ncout << t1.getNumber() << \" \" << t2.getNumber();\n}\n```",
+   "stem": "阅读下列程序。假设程序中的静态成员已按 C++98 规则在类外定义，程序输出的两个编号是（　）。\n\n```cpp\nclass Ticket\n{\nstatic int next;\nint number;\npublic:\nTicket() : number(++next) { }\nint getNumber() const { return number; }\n};\nint Ticket::next = 40;\nint main()\n{\nTicket t1, t2;\ncout << t1.getNumber() << \" \" << t2.getNumber();\n}\n```",
    "options": [
     "40 40",
     "41 42",
@@ -1656,7 +1656,7 @@
    "knowledge": "友元",
    "id": "c110",
    "number": 75,
-   "stem": "某函数需要比较两个类对象的私有编号。若不希望把该函数设计成类的成员函数，又需要它读取私有数据，可以采用的声明方式是。",
+   "stem": "某函数需要比较两个类对象的私有编号。若不希望把该函数设计成类的成员函数，又需要它读取私有数据，可以采用的声明方式是（　）。",
    "options": [
     "在类中将该函数声明为 friend",
     "在类中将该函数声明为 static",
@@ -1676,7 +1676,7 @@
    "knowledge": "this 指针",
    "id": "c111",
    "number": 76,
-   "stem": "在 const 成员函数内部，若需要用一个指针变量保存当前对象的地址，下面哪种声明能够正确接收 this。",
+   "stem": "在 const 成员函数内部，若需要用一个指针变量保存当前对象的地址，下面哪种声明能够正确接收 this（　）。",
    "options": [
     "int* self = this;",
     "T* self = this;",
@@ -1696,7 +1696,7 @@
    "knowledge": "成员初始化列表",
    "id": "c116",
    "number": 77,
-   "stem": "某设备由基类 Motor 和成员对象 Gear 组成。两类均只提供带一个 int 参数的构造函数。下列 Vehicle 构造函数定义能够正确完成两部分初始化的是。\n\n```cpp\nclass Vehicle : public Motor\n{\nGear gear;\npublic:\nVehicle() : Motor(150), gear(4) { }\n};\n```",
+   "stem": "某设备由基类 Motor 和成员对象 Gear 组成。两类均只提供带一个 int 参数的构造函数。下列 Vehicle 构造函数定义能够正确完成两部分初始化的是（　）。\n\n```cpp\nclass Vehicle : public Motor\n{\nGear gear;\npublic:\nVehicle() : Motor(150), gear(4) { }\n};\n```",
    "options": [
     "Vehicle() { }",
     "Vehicle() : Motor(), gear(4) { }",
@@ -1716,7 +1716,7 @@
    "knowledge": "构造与析构顺序",
    "id": "c121",
    "number": 78,
-   "stem": "某类同时公有继承两个基类，并在类中声明一个成员对象。创建该类对象时，以下哪项对初始化先后顺序的描述正确。",
+   "stem": "某类同时公有继承两个基类，并在类中声明一个成员对象。创建该类对象时，以下哪项对初始化先后顺序的描述正确（　）。",
    "options": [
     "完全按照构造函数初始化列表的书写顺序",
     "先执行派生类构造函数体，再构造基类",
@@ -1736,7 +1736,7 @@
    "knowledge": "拷贝构造与深拷贝",
    "id": "c129",
    "number": 79,
-   "stem": "对于内部使用 new 动态分配数组的类，复制构造函数若要实现深拷贝，应当。",
+   "stem": "对于内部使用 new 动态分配数组的类，复制构造函数若要实现深拷贝，应当（　）。",
    "options": [
     "为新对象分配独立存储空间，并复制原对象中的元素值",
     "直接将原对象的数组指针赋给新对象",
@@ -1755,7 +1755,7 @@
    "part": "choice",
    "type": "choice",
    "number": 80,
-   "stem": "下列代码声明了三个类, 关于这些类之间关系的描述错误的是 （代码如下）",
+   "stem": "下列代码声明了三个类, 关于这些类之间关系的描述错误的是（　）（代码如下）",
    "options": [
     "类Person 是类Undergraduate的基类",
     "类Undergraduate从类Student公有继承",
@@ -1782,7 +1782,7 @@
    "part": "choice",
    "type": "choice",
    "number": 81,
-   "stem": "下列关于继承方式的描述中，错误的是。",
+   "stem": "下列关于继承方式的描述中，错误的是（　）。",
    "options": [
     "如果不显式地指定继承方式，缺省的继承方式为私有private",
     "采用公有继承时，基类中的公有成员在派生类中仍然是公有成员",
@@ -1809,7 +1809,7 @@
    "part": "choice",
    "type": "choice",
    "number": 82,
-   "stem": "派生类的某个对象可以直接访问基类成员中的 。",
+   "stem": "派生类的某个对象可以直接访问基类成员中的（　）。",
    "options": [
     "公有继承的公有成员",
     "公有继承的私有成员",
@@ -1829,7 +1829,7 @@
    "part": "choice",
    "type": "choice",
    "number": 83,
-   "stem": "在类的访问属性和继承方式缺省的情况下，系统默认为。",
+   "stem": "在类的访问属性和继承方式缺省的情况下，系统默认为（　）。",
    "options": [
     "public",
     "private",
@@ -1849,7 +1849,7 @@
    "part": "choice",
    "type": "choice",
    "number": 84,
-   "stem": "下列关于基类和派生类关系的叙述中正确的是。",
+   "stem": "下列关于基类和派生类关系的叙述中正确的是（　）。",
    "options": [
     "每个类最多只能有一个直接基类。",
     "派生类中的成员可以访问基类中的所有成员。",
@@ -1869,7 +1869,7 @@
    "part": "choice",
    "type": "choice",
    "number": 85,
-   "stem": "下列对基类和派生类的关系描述中，错误的是。",
+   "stem": "下列对基类和派生类的关系描述中，错误的是（　）。",
    "options": [
     "派生类是基类定义的延续",
     "派生类是基类的具体化。",
@@ -1889,7 +1889,7 @@
    "part": "choice",
    "type": "choice",
    "number": 86,
-   "stem": "在公有派生的情况下，派生类中定义的成员函数只能访问原基类的。",
+   "stem": "在公有派生的情况下，派生类中定义的成员函数只能访问原基类的（　）。",
    "options": [
     "公有成员和私有成员",
     "私有成员和保护成员",
@@ -1909,7 +1909,7 @@
    "part": "choice",
    "type": "choice",
    "number": 87,
-   "stem": "基类内的哪一种数据成员可以被其派生类所继承，且允许在派生类内访问该成员，但不允许在派生类的外部访问该成员。。",
+   "stem": "基类内的哪一种数据成员可以被其派生类所继承，且允许在派生类内访问该成员，但不允许在派生类的外部访问该成员（　）。",
    "options": [
     "公有数据成员",
     "保护数据成员",
@@ -1936,7 +1936,7 @@
    "part": "choice",
    "type": "choice",
    "number": 88,
-   "stem": "下列关于派生类构造函数和析构函数的说法中错误的是。",
+   "stem": "下列关于派生类构造函数和析构函数的说法中错误的是（　）。",
    "options": [
     "派生类的构造函数会隐含调用基类的构造函数",
     "如果基类中没有缺省的构造函数，那么派生类必须显式调用基类构造函数",
@@ -1956,7 +1956,7 @@
    "part": "choice",
    "type": "choice",
    "number": 89,
-   "stem": "派生类构造函数的成员初始化列表中不能包括的初始化项是。",
+   "stem": "派生类构造函数的成员初始化列表中不能包括的初始化项是（　）。",
    "options": [
     "基类的构造函数",
     "派生类对象成员所属类的构造函数",
@@ -1976,7 +1976,7 @@
    "part": "choice",
    "type": "choice",
    "number": 90,
-   "stem": "当派生类中有和基类具有相同名字的成员时，下列说法正确的是。",
+   "stem": "当派生类中有和基类具有相同名字的成员时，下列说法正确的是（　）。",
    "options": [
     "派生类的同名成员将覆盖基类的成员",
     "基类的同名成员将覆盖派生类的成员",
@@ -1996,7 +1996,7 @@
    "part": "choice",
    "type": "choice",
    "number": 91,
-   "stem": "下列关于某派生类声明的开始部分，其中正确的是。",
+   "stem": "下列关于某派生类声明的开始部分，其中正确的是（　）。",
    "options": [
     "class virtual B: public A",
     "virtual class B: public A",
@@ -2023,7 +2023,7 @@
    "part": "choice",
    "type": "choice",
    "number": 92,
-   "stem": "下列关于虚基类的描述，错误的是。",
+   "stem": "下列关于虚基类的描述，错误的是（　）。",
    "options": [
     "使用虚基类可以消除由多继承产生的二义性",
     "建立派生类对象时，首先调用虚基类的构造函数",
@@ -2043,7 +2043,7 @@
    "part": "choice",
    "type": "choice",
    "number": 93,
-   "stem": "下列关于虚基类初始化的说法中正确的是。",
+   "stem": "下列关于虚基类初始化的说法中正确的是（　）。",
    "options": [
     "虚基类的初始化可由它的各层派生类构造函数引起，故不止一次初始化。",
     "虚基类直接派生类的构造函数的初始化列表中必须包含虚基类的构造函数。",
@@ -2070,7 +2070,7 @@
    "part": "choice",
    "type": "choice",
    "number": 94,
-   "stem": "假设类B是类A的公有派生类，并且已定义如下语句,则根据赋值兼容规则，下列正确赋值的语句是。 （代码如下）",
+   "stem": "假设类B是类A的公有派生类，并且已定义如下语句,则根据赋值兼容规则，下列正确赋值的语句是（　）。（代码如下）",
    "options": [
     "a = b;",
     "*pb = *pa",
@@ -2098,7 +2098,7 @@
    "knowledge": "继承与访问控制",
    "id": "c115",
    "number": 95,
-   "stem": "阅读下列类定义。关于派生类对象中继承自基类的数据成员，正确的是。\n\n```cpp\nclass Core\n{\nprivate:\nint serial;\nprotected:\nint level;\npublic:\nint getSerial() const { return serial; }\n};\nclass Module : public Core { };\n```",
+   "stem": "阅读下列类定义。关于派生类对象中继承自基类的数据成员，正确的是（　）。\n\n```cpp\nclass Core\n{\nprivate:\nint serial;\nprotected:\nint level;\npublic:\nint getSerial() const { return serial; }\n};\nclass Module : public Core { };\n```",
    "options": [
     "Module 的成员函数可直接使用 serial",
     "serial 不会成为 Module 对象基类部分的一部分",
@@ -2118,7 +2118,7 @@
    "knowledge": "继承与访问控制",
    "id": "c117",
    "number": 96,
-   "stem": "阅读下列成员函数片段：\n\n```cpp\nclass Child : public Parent\n{\nint code;\npublic:\nvoid printCode()\n{\ncout << code << \" \" << Parent::code;\n}\n};\n```\n\n若 Child 和 Parent 均声明了名为 code 的可访问成员，则 Parent::code 的作用是。",
+   "stem": "阅读下列成员函数片段：\n\n```cpp\nclass Child : public Parent\n{\nint code;\npublic:\nvoid printCode()\n{\ncout << code << \" \" << Parent::code;\n}\n};\n```\n\n若 Child 和 Parent 均声明了名为 code 的可访问成员，则 Parent::code 的作用是（　）。",
    "options": [
     "访问 Child 自身的 code",
     "访问 Parent 中声明的 code",
@@ -2138,7 +2138,7 @@
    "knowledge": "继承与访问控制",
    "id": "c118",
    "number": 97,
-   "stem": "基类采用 public 方式被派生类继承时，下列关于访问权限的描述正确的是。",
+   "stem": "基类采用 public 方式被派生类继承时，下列关于访问权限的描述正确的是（　）。",
    "options": [
     "基类的 public 成员在派生类中仍可作为 public 接口使用",
     "基类的 private 成员自动变为 protected",
@@ -2158,7 +2158,7 @@
    "knowledge": "赋值兼容与对象切片",
    "id": "c119",
    "number": 98,
-   "stem": "已知 Taxi 公有继承 Transport。下列语句体现合法的隐式向上转换的是。",
+   "stem": "已知 Taxi 公有继承 Transport。下列语句体现合法的隐式向上转换的是（　）。",
    "options": [
     "Taxi cab; Transport& ref = cab;",
     "Transport v; Taxi& ref = v;",
@@ -2178,7 +2178,7 @@
    "knowledge": "赋值兼容与对象切片",
    "id": "c120",
    "number": 99,
-   "stem": "已知类 DeluxeItem 在 Item 的基础上增加了成员 guarantee。执行 Item simple; DeluxeItem premium; simple = premium; 后，simple 不会保存 guarantee。这种现象称为。",
+   "stem": "已知类 DeluxeItem 在 Item 的基础上增加了成员 guarantee。执行 Item simple; DeluxeItem premium; simple = premium; 后，simple 不会保存 guarantee。这种现象称为（　）。",
    "options": [
     "动态绑定",
     "对象切片",
@@ -2197,7 +2197,7 @@
    "part": "choice",
    "type": "choice",
    "number": 100,
-   "stem": "下列有关运算符重载的叙述中,正确的是。",
+   "stem": "下列有关运算符重载的叙述中,正确的是（　）。",
    "options": [
     "重载运算符时可以改变其优先级。",
     "重载运算符时可以改变其结合性。",
@@ -2217,7 +2217,7 @@
    "part": "choice",
    "type": "choice",
    "number": 101,
-   "stem": "编译时的多态性可以通过使用哪种方式获得。",
+   "stem": "编译时的多态性可以通过使用哪种方式获得（　）。",
    "options": [
     "函数重载和运算符重载。",
     "虚函数和基类指针。",
@@ -2244,7 +2244,7 @@
    "part": "choice",
    "type": "choice",
    "number": 102,
-   "stem": "运算符重载不需要保持的性质是。",
+   "stem": "运算符重载不需要保持的性质是（　）。",
    "options": [
     "运算符操作数个数",
     "运算符操作数类型",
@@ -2264,7 +2264,7 @@
    "part": "choice",
    "type": "choice",
    "number": 103,
-   "stem": "下列关于运算符函数的描述中，错误的是。",
+   "stem": "下列关于运算符函数的描述中，错误的是（　）。",
    "options": [
     "运算符函数的参数可以是类的对象",
     "运算符函数只能定义为类的成员函数",
@@ -2284,7 +2284,7 @@
    "part": "choice",
    "type": "choice",
    "number": 104,
-   "stem": "下列关于运算符重载的叙述中，错误的是。",
+   "stem": "下列关于运算符重载的叙述中，错误的是（　）。",
    "options": [
     "有些运算符可以作为非成员函数重载",
     "所有运算符都可以通过重载而被赋予新的含义",
@@ -2304,7 +2304,7 @@
    "part": "choice",
    "type": "choice",
    "number": 105,
-   "stem": "假定要对类A定义加号运算符重载成员函数，实现两个A类对象的加法操作,并返回相加结果。则该成员函数的声明语句为。",
+   "stem": "假定要对类A定义加号运算符重载成员函数，实现两个A类对象的加法操作,并返回相加结果。则该成员函数的声明语句为（　）。",
    "options": [
     "A operator+(A &a, A &b);",
     "A operator+(A &a);",
@@ -2324,7 +2324,7 @@
    "part": "choice",
    "type": "choice",
    "number": 106,
-   "stem": "假定要对类A定义加号运算符重载为友元函数，实现两个A类对象的加法操作,并返回相加结果。则该成员函数的声明语句为。",
+   "stem": "假定要对类A定义加号运算符重载为友元函数，实现两个A类对象的加法操作,并返回相加结果。则该成员函数的声明语句为（　）。",
    "options": [
     "friend A operator+(A &a, A &b);",
     "friend A operator+(A &a);",
@@ -2344,7 +2344,7 @@
    "part": "choice",
    "type": "choice",
    "number": 107,
-   "stem": "通过运算符重载，可以改变运算符原有的是。",
+   "stem": "通过运算符重载，可以改变运算符原有的是（　）。",
    "options": [
     "优先级",
     "结合性",
@@ -2364,7 +2364,7 @@
    "part": "choice",
    "type": "choice",
    "number": 108,
-   "stem": "下列运算符重载的函数原型中，错误的是。",
+   "stem": "下列运算符重载的函数原型中，错误的是（　）。",
    "options": [
     "friend int operator+(Myclass &, int);",
     "int operator+(Myclass &);",
@@ -2384,7 +2384,7 @@
    "part": "choice",
    "type": "choice",
    "number": 109,
-   "stem": "将运算符重载为类的成员函数时，其参数表中没有参数，说明该运算符为。",
+   "stem": "将运算符重载为类的成员函数时，其参数表中没有参数，说明该运算符为（　）。",
    "options": [
     "不合法的运算符",
     "无操作数的运算符",
@@ -2404,7 +2404,7 @@
    "part": "choice",
    "type": "choice",
    "number": 110,
-   "stem": "运行时的多态性可以通过使用哪种方式获得。",
+   "stem": "运行时的多态性可以通过使用哪种方式获得（　）。",
    "options": [
     "函数重载",
     "运算符重载",
@@ -2424,7 +2424,7 @@
    "part": "choice",
    "type": "choice",
    "number": 111,
-   "stem": "C++动态多态性实现的前提条件不包括。",
+   "stem": "C++动态多态性实现的前提条件不包括（　）。",
    "options": [
     "派生类必须公有继承自基类",
     "派生类与基类必须具有原型相同的函数",
@@ -2444,7 +2444,7 @@
    "part": "choice",
    "type": "choice",
    "number": 112,
-   "stem": "在一个类体的下列声明中，正确的纯虚函数声明是。",
+   "stem": "在一个类体的下列声明中，正确的纯虚函数声明是（　）。",
    "options": [
     "friend virtual void func()=0;",
     "friend virtual void func();",
@@ -2464,7 +2464,7 @@
    "part": "choice",
    "type": "choice",
    "number": 113,
-   "stem": "虚函数必须是类的。",
+   "stem": "虚函数必须是类的（　）。",
    "options": [
     "成员函数",
     "友元函数",
@@ -2484,7 +2484,7 @@
    "part": "choice",
    "type": "choice",
    "number": 114,
-   "stem": "下列关于虚函数和虚基类的说明中，正确的是。",
+   "stem": "下列关于虚函数和虚基类的说明中，正确的是（　）。",
    "options": [
     "从虚基类继承的函数都是虚函数",
     "虚基类中的函数都是虚函数",
@@ -2504,7 +2504,7 @@
    "part": "choice",
    "type": "choice",
    "number": 115,
-   "stem": "在一个抽象类中，一定包含有。",
+   "stem": "在一个抽象类中，一定包含有（　）。",
    "options": [
     "虚函数",
     "纯虚函数",
@@ -2524,7 +2524,7 @@
    "part": "choice",
    "type": "choice",
    "number": 116,
-   "stem": "下面关于虚函数的描述中，错误的是。",
+   "stem": "下面关于虚函数的描述中，错误的是（　）。",
    "options": [
     "虚函数是构成动态多态性的必要条件之一",
     "纯虚函数一定是虚函数，但虚函数不一定是纯虚函数",
@@ -2544,7 +2544,7 @@
    "part": "choice",
    "type": "choice",
    "number": 117,
-   "stem": "一个在基类中说明了虚函数，但是在该基类中没有定义，需要其派生类都必须定义自己的版本，此类函数被称为。",
+   "stem": "一个在基类中说明了虚函数，但是在该基类中没有定义，需要其派生类都必须定义自己的版本，此类函数被称为（　）。",
    "options": [
     "静态成员函数",
     "纯虚函数",
@@ -2564,7 +2564,7 @@
    "part": "choice",
    "type": "choice",
    "number": 118,
-   "stem": "类Shape的定义如下： （代码如下） 关于Shape类的描述中，正确的是。",
+   "stem": "类Shape的定义如下： （代码如下） 关于Shape类的描述中，正确的是（　）。",
    "options": [
     "类Shape是抽象类",
     "类Shape是虚基类",
@@ -2591,7 +2591,7 @@
    "part": "choice",
    "type": "choice",
    "number": 119,
-   "stem": "下面关于纯虚函数与抽象类的描述中，错误的是。",
+   "stem": "下面关于纯虚函数与抽象类的描述中，错误的是（　）。",
    "options": [
     "纯虚函数是一种特殊的虚函数，它没有具体的实现",
     "抽象类是指带有纯虚函数的类",
@@ -2618,7 +2618,7 @@
    "part": "choice",
    "type": "choice",
    "number": 120,
-   "stem": "面向对象中设置“纯虚函数和抽象类”的目的是。",
+   "stem": "面向对象中设置“纯虚函数和抽象类”的目的是（　）。",
    "options": [
     "提高运行效率",
     "消除二义性",
@@ -2638,7 +2638,7 @@
    "part": "choice",
    "type": "choice",
    "number": 121,
-   "stem": "下列类中的哪些函数可以成为虚函数。",
+   "stem": "下列类中的哪些函数可以成为虚函数（　）。",
    "options": [
     "内联函数",
     "友元函数",
@@ -2659,7 +2659,7 @@
    "knowledge": "运算符重载",
    "id": "c112",
    "number": 122,
-   "stem": "若在类 T 内以成员函数方式重载一元负号运算符，合理的原型声明是。",
+   "stem": "若在类 T 内以成员函数方式重载一元负号运算符，合理的原型声明是（　）。",
    "options": [
     "T operator-() const;",
     "T operator-(T) const;",
@@ -2679,7 +2679,7 @@
    "knowledge": "运算符重载",
    "id": "c113",
    "number": 123,
-   "stem": "若希望表达式 --item 先修改对象状态，再以引用形式返回修改后的对象，类内成员函数可声明为。",
+   "stem": "若希望表达式 --item 先修改对象状态，再以引用形式返回修改后的对象，类内成员函数可声明为（　）。",
    "options": [
     "Item operator--(int);",
     "Item& operator--();",
@@ -2699,7 +2699,7 @@
    "knowledge": "运算符重载",
    "id": "c114",
    "number": 124,
-   "stem": "若要重载输入运算符，使 cin >> obj 能够把数据读入类 T 对象，常用的非成员友元函数原型是。",
+   "stem": "若要重载输入运算符，使 cin >> obj 能够把数据读入类 T 对象，常用的非成员友元函数原型是（　）。",
    "options": [
     "friend istream& operator>>(istream& in, T& obj);",
     "friend ostream& operator>>(ostream& out, const T& obj);",
@@ -2719,7 +2719,7 @@
    "knowledge": "虚函数与动态多态",
    "id": "c122",
    "number": 125,
-   "stem": "在 C++ 中，要通过接口类指针调用具体实现类重写的成员函数并实现运行时多态，关键条件是。",
+   "stem": "在 C++ 中，要通过接口类指针调用具体实现类重写的成员函数并实现运行时多态，关键条件是（　）。",
    "options": [
     "派生类必须包含静态数据成员",
     "接口类中的对应成员函数必须声明为 virtual",
@@ -2739,7 +2739,7 @@
    "knowledge": "抽象类与纯虚函数",
    "id": "c123",
    "number": 126,
-   "stem": "某接口类含有纯虚函数 execute()。下列关于该类的描述正确的是。",
+   "stem": "某接口类含有纯虚函数 execute()。下列关于该类的描述正确的是（　）。",
    "options": [
     "不能定义构造函数",
     "不能包含普通数据成员",
@@ -2759,7 +2759,7 @@
    "knowledge": "抽象类与纯虚函数",
    "id": "c124",
    "number": 127,
-   "stem": "若基类包含两个纯虚函数，派生类只重写其中一个，则该派生类。",
+   "stem": "若基类包含两个纯虚函数，派生类只重写其中一个，则该派生类（　）。",
    "options": [
     "自动成为普通具体类",
     "仍然是抽象类",
@@ -2779,7 +2779,7 @@
    "knowledge": "虚析构函数",
    "id": "c125",
    "number": 128,
-   "stem": "当通过 Device* 指针删除一个实际指向 SmartDevice 对象的动态对象时，为保证派生类和基类析构函数均能正确执行，Device 类应将析构函数声明为。",
+   "stem": "当通过 Device* 指针删除一个实际指向 SmartDevice 对象的动态对象时，为保证派生类和基类析构函数均能正确执行，Device 类应将析构函数声明为（　）。",
    "options": [
     "virtual",
     "static",
@@ -2799,7 +2799,7 @@
    "knowledge": "虚函数与动态多态",
    "id": "c126",
    "number": 129,
-   "stem": "下列关于静态多态和动态多态的描述，正确的是。",
+   "stem": "下列关于静态多态和动态多态的描述，正确的是（　）。",
    "options": [
     "函数重载属于动态多态，虚函数属于静态多态",
     "二者均必须通过基类指针实现",

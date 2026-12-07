@@ -5,7 +5,7 @@
 **把课程讲义、在线练习与学习数据，装进一个无需登录的网页。**
 
 [![在线访问](https://img.shields.io/badge/在线访问-tsingke.github.io%2FOOP--Course-155EEF?style=flat-square&logo=github&logoColor=white)](https://tsingke.github.io/OOP-Course/)
-[![题库](https://img.shields.io/badge/题库-318%20道-0EA5E9?style=flat-square)](https://tsingke.github.io/OOP-Course/#practice)
+[![题库](https://img.shields.io/badge/题库-321%20道-0EA5E9?style=flat-square)](https://tsingke.github.io/OOP-Course/#practice)
 [![课件](https://img.shields.io/badge/课件-6%20章%20·%20499%20页-10B981?style=flat-square)](https://tsingke.github.io/OOP-Course/#library)
 [![Release](https://img.shields.io/github/v/release/tsingke/OOP-Course?style=flat-square&label=Release&color=2EA44F)](https://github.com/tsingke/OOP-Course/releases)
 [![授权](https://img.shields.io/badge/授权-课程学习使用-8B5CF6?style=flat-square)](#版权与致谢)
@@ -20,7 +20,7 @@
 
 一门课的讲义散在网盘里，练习册躺在 PDF 里，错题记在纸上，进度只能靠自己估。这个平台把它们收进同一个页面：**打开浏览器就能读、能练、能看进度**，不需要注册账号，也不需要安装任何软件。
 
-面向对象程序设计课程学习平台把 6 章 499 页课件、318 道自测题、两版教材源码与学习统计整合为一个纯静态单页应用。首页、课程资料、答题练习、学习统计、联系我们五个模块在同一文档内切换，顶部导航固定不重建。学习记录保存在本机浏览器，可随时导出备份。
+面向对象程序设计课程学习平台把 6 章 499 页课件、321 道自测题、两版教材源码与学习统计整合为一个纯静态单页应用。首页、课程资料、答题练习、学习统计、联系我们五个模块在同一文档内切换，顶部导航固定不重建。学习记录保存在本机浏览器，可随时导出备份。
 
 ## 核心特色
 
@@ -91,12 +91,12 @@
 
 | 题型 | 数量 | 呈现方式 |
 | :--- | ---: | :--- |
-| 单选题 | 129 | 题干可内嵌代码，选项即时判分 |
-| 填空题 | 55 | 逐空校验，聚焦关键词与术语 |
+| 单选题 | 131 | 题干可内嵌代码，选项即时判分 |
+| 填空题 | 56 | 逐空校验，聚焦关键词与术语 |
 | 判断题 | 78 | 易混概念辨析，答错进入错题本 |
 | 程序阅读题 | 23 | 阅读完整程序，写出输出并核对逐条解析 |
 | 程序设计题 | 33 | 思路提示、参考实现、32 张运行结果截图 |
-| **合计** | **318** | 覆盖概念、语法、程序阅读与综合设计 |
+| **合计** | **321** | 覆盖概念、语法、程序阅读与综合设计 |
 
 课程资料共 12 项：
 
@@ -164,7 +164,7 @@ Gitee Pages 服务已全平台下线，暂无恢复时间；Gitee 仓库作为�
 │   ├── katex/ marked/ purify/    # 自托管公式与 Markdown
 │   ├── pdfjs/ prism/        # 自托管 PDF.js 与代码高亮
 │   └── screens/             # README 与页面使用的界面截图
-├── data/questions.json      # 318 题结构化题库
+├── data/questions.json      # 321 题结构化题库
 ├── library/                 # 课件 PDF、导图、复习资料与源码
 └── README.md
 ```
@@ -179,7 +179,7 @@ Gitee Pages 服务已全平台下线，暂无恢复时间；Gitee 仓库作为�
 ## 路线图
 
 - [x] 单页应用、课程资料库、PDF 阅读器与全屏演示
-- [x] 318 题题库、即时判分、错题本、收藏与学习统计
+- [x] 321 题题库、即时判分、错题本、收藏与学习统计
 - [x] 按思维导图六章重排全部题型，统一知识点顺序
 - [x] 四款配色、深浅模式、公式与 Markdown 渲染
 - [x] JSON / CSV / Markdown 学习记录导出

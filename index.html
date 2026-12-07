@@ -7,14 +7,14 @@
 <meta name="description" content="《面向对象程序设计》课程学习平台：课程资料、答题练习、学习统计与答疑反馈，单页切换、导航固定。山东师范大学。">
 <meta name="theme-color" content="#155eef">
 <link rel="icon" href="assets/logo.png" type="image/png">
-<link rel="stylesheet" href="assets/styles.css?v=202612116">
-<link rel="stylesheet" href="assets/landing.css?v=202612116">
-<link rel="stylesheet" href="assets/library.css?v=202612116">
-<link rel="stylesheet" href="assets/contact.css?v=202612116">
-<link rel="stylesheet" href="assets/code.css?v=202612116">
+<link rel="stylesheet" href="assets/styles.css?v=202612117">
+<link rel="stylesheet" href="assets/landing.css?v=202612117">
+<link rel="stylesheet" href="assets/library.css?v=202612117">
+<link rel="stylesheet" href="assets/contact.css?v=202612117">
+<link rel="stylesheet" href="assets/code.css?v=202612117">
 <link rel="stylesheet" href="assets/katex/katex.min.css">
-<link rel="stylesheet" href="assets/nav.css?v=202612116">
-<link rel="stylesheet" href="assets/shell.css?v=202612116">
+<link rel="stylesheet" href="assets/nav.css?v=202612117">
+<link rel="stylesheet" href="assets/shell.css?v=202612117">
 </head>
 <body>
 <div class="bg-orbs" aria-hidden="true"><span></span><span></span><span></span></div>
@@ -120,21 +120,24 @@
       <p class="hero-meta">课程建设：张庆科（tsingke@sdnu.edu.cn）· 山东师范大学</p>
     </div>
 
-    <div class="hero-visual" aria-hidden="true">
-      <div class="course-panel">
-        <div class="cp-head">
-          <span>课程章节</span>
-          <b>6 章 · 499 页</b>
-        </div>
-        <ul class="cp-list">
-          <li><i>01</i><span>面向对象及 C++ 概述</span><em>62 页</em></li>
-          <li><i>02</i><span>C++ 对 C 的改进和扩展</span><em>120 页</em></li>
-          <li><i>03</i><span>类和对象</span><em>128 页</em></li>
-          <li><i>04</i><span>类中数据的共享和保护</span><em>42 页</em></li>
-          <li><i>05</i><span>继承性</span><em>65 页</em></li>
-          <li><i>06</i><span>多态性</span><em>82 页</em></li>
-        </ul>
-        <div class="cp-foot">课件 · 思维导图 · 复习指导 · 源码</div>
+    <div class="hero-visual">
+      <div class="chapter-bubbles">
+        <svg class="bubble-links" viewBox="0 0 480 440" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M90 98 C 200 48, 260 58, 363 83" />
+          <path d="M363 83 C 444 140, 430 192, 406 252" />
+          <path d="M406 252 C 402 332, 384 362, 351 377" />
+          <path d="M351 377 C 302 392, 262 382, 225 353" />
+          <path d="M225 353 C 160 352, 118 330, 94 284" />
+          <path d="M94 284 C 54 228, 48 160, 90 98" />
+          <path d="M90 98 C 200 180, 300 220, 406 252" />
+        </svg>
+        <a class="bubble b1" href="#library/slides" target="_top" style="--d:0s"><b>01</b><span>概述</span><em>62 页</em></a>
+        <a class="bubble b2" href="#library/slides" target="_top" style="--d:-1.4s"><b>02</b><span>C++ 改进</span><em>120 页</em></a>
+        <a class="bubble b3" href="#library/slides" target="_top" style="--d:-2.8s"><b>03</b><span>类和对象</span><em>128 页</em></a>
+        <a class="bubble b4" href="#library/slides" target="_top" style="--d:-4.2s"><b>04</b><span>共享与保护</span><em>42 页</em></a>
+        <a class="bubble b5" href="#library/slides" target="_top" style="--d:-5.6s"><b>05</b><span>继承性</span><em>65 页</em></a>
+        <a class="bubble b6" href="#library/slides" target="_top" style="--d:-7s"><b>06</b><span>多态性</span><em>82 页</em></a>
+        <p class="bubble-hint">6 章 · 499 页 · 点击星球进入章节</p>
       </div>
     </div>
   </section>
@@ -910,25 +913,25 @@
 <div class="toast" id="toast" role="status"></div>
 <canvas id="confetti" aria-hidden="true"></canvas>
 
-<script src="assets/pdfjs/pdf.min.js?v=202612116"></script>
-<script src="assets/prism/prism.min.js?v=202612116"></script>
-<script src="assets/prism/prism-clike.min.js?v=202612116"></script>
-<script src="assets/prism/prism-c.min.js?v=202612116"></script>
-<script src="assets/prism/prism-cpp.min.js?v=202612116"></script>
-<script src="assets/prism/prism-line-numbers.min.js?v=202612116"></script>
+<script src="assets/pdfjs/pdf.min.js?v=202612117"></script>
+<script src="assets/prism/prism.min.js?v=202612117"></script>
+<script src="assets/prism/prism-clike.min.js?v=202612117"></script>
+<script src="assets/prism/prism-c.min.js?v=202612117"></script>
+<script src="assets/prism/prism-cpp.min.js?v=202612117"></script>
+<script src="assets/prism/prism-line-numbers.min.js?v=202612117"></script>
 <script src="assets/katex/katex.min.js"></script>
 <script src="assets/katex/contrib/auto-render.min.js"></script>
 <script src="assets/marked/marked.min.js"></script>
 <script src="assets/purify/purify.min.js"></script>
 <script src="assets/rich.js"></script>
-<script src="assets/code-theme.js?v=202612116"></script>
-<script src="assets/library.js?v=202612116"></script>
-<script src="assets/app.js?v=202612116"></script>
+<script src="assets/code-theme.js?v=202612117"></script>
+<script src="assets/library.js?v=202612117"></script>
+<script src="assets/app.js?v=202612117"></script>
 <script>window.OOP_MESSAGES_ENDPOINT = ''; /* 部署 Worker 后填写，如 https://oop-course-messages.xxx.workers.dev */</script>
-<script src="assets/contact.js?v=202612116"></script>
-<script src="assets/home.js?v=202612116"></script>
-<script src="assets/dashboard.js?v=202612116"></script>
-<script src="assets/nav.js?v=202612116"></script>
-<script src="assets/shell.js?v=202612116"></script>
+<script src="assets/contact.js?v=202612117"></script>
+<script src="assets/home.js?v=202612117"></script>
+<script src="assets/dashboard.js?v=202612117"></script>
+<script src="assets/nav.js?v=202612117"></script>
+<script src="assets/shell.js?v=202612117"></script>
 </body>
 </html>

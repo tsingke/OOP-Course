@@ -664,9 +664,10 @@
 
   function solutionHTML(q) {
     const codes = (q.code || []).map(c => codeBlockHTML(c, '参考实现')).join('');
+    const shot = q.result ? q.result + (q.result.indexOf('?') < 0 ? '?v=202612167' : '') : '';
     const result = q.result ? `<figure class="result-figure">
         <figcaption><span>运行结果</span><em>PROGRAM OUTPUT</em><b>点击放大</b></figcaption>
-        <img src="${q.result}" alt="程序运行结果截图" loading="lazy" data-zoom="${q.result}">
+        <img src="${shot}" alt="程序运行结果截图" loading="lazy" data-zoom="${shot}">
       </figure>` : '';
     return `<div class="explain solution">
       <div class="explain-head">

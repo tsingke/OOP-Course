@@ -935,23 +935,57 @@ html[data-theme="dark"][data-color-theme="yuanshan"]{--primary:#8fb4c9;--primary
 .b4{left:184px;top:323px;width:92px;height:92px;background:var(--tint-4);animation-delay:-6.2s;animation-duration:9.8s}
 .b5{left:52px;top:227px;width:94px;height:94px;background:var(--tint-5);animation-delay:-7.9s;animation-duration:10.6s}
 .b6{left:73px;top:89px;width:86px;height:86px;background:var(--tint-2);animation-delay:-2.2s;animation-duration:9.2s}
+/* 深色模式：水泡改用主题色系玻璃拟态，每个泡一个主色色相 */
 [data-theme="dark"] .bubble-item{
-  border-color:rgba(255,255,255,.14);color:var(--ink-2);
-  box-shadow:0 2px 6px rgba(0,0,0,.3),0 18px 40px -24px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.16)
+  --bub:var(--primary);
+  color:var(--ink);
+  border-color:color-mix(in srgb,var(--bub) 26%,rgba(255,255,255,.08));
+  background:
+    radial-gradient(circle at 30% 20%,color-mix(in srgb,var(--bub) 30%,transparent),transparent 60%),
+    linear-gradient(155deg,color-mix(in srgb,var(--bub) 18%,#0b111c),color-mix(in srgb,var(--bub) 5%,#070d16));
+  box-shadow:
+    0 16px 36px -22px rgba(0,0,0,.7),
+    0 0 26px -12px color-mix(in srgb,var(--bub) 40%,transparent),
+    inset 0 1px 0 rgba(255,255,255,.16),
+    inset 0 -14px 28px -18px color-mix(in srgb,var(--bub) 45%,transparent);
+  backdrop-filter:blur(12px)
 }
 [data-theme="dark"] .bubble-item::before{
-  background:radial-gradient(circle at 30% 22%,rgba(255,255,255,.18),rgba(255,255,255,.02) 46%,transparent 72%)
+  background:radial-gradient(circle at 30% 20%,rgba(255,255,255,.22),rgba(255,255,255,.03) 46%,transparent 70%)
 }
+[data-theme="dark"] .bubble-item:hover{
+  box-shadow:
+    0 2px 4px rgba(0,0,0,.35),
+    0 18px 38px -18px rgba(0,0,0,.75),
+    0 0 34px -8px color-mix(in srgb,var(--bub) 52%,transparent),
+    inset 0 1px 0 rgba(255,255,255,.24),
+    inset 0 -14px 28px -16px color-mix(in srgb,var(--bub) 55%,transparent)
+}
+[data-theme="dark"] .bubble-item.b1{--bub:var(--primary)}
+[data-theme="dark"] .bubble-item.b2{--bub:var(--primary-2)}
+[data-theme="dark"] .bubble-item.b3{
+  --bub:var(--accent);
+  background:
+    radial-gradient(circle at 30% 20%,color-mix(in srgb,var(--bub) 42%,transparent),transparent 62%),
+    linear-gradient(155deg,color-mix(in srgb,var(--bub) 26%,#0b111c),color-mix(in srgb,var(--bub) 8%,#070d16))
+}
+[data-theme="dark"] .bubble-item.b4{--bub:var(--primary)}
+[data-theme="dark"] .bubble-item.b5{--bub:var(--primary-2)}
+[data-theme="dark"] .bubble-item.b6{--bub:color-mix(in srgb,var(--primary) 60%,var(--primary-2))}
 @keyframes bubbleFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
-[data-theme="dark"] .bubble-item{
-  background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14);color:var(--ink-2);
-  box-shadow:0 16px 34px -22px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.12)
-}
 [data-theme="dark"] .bubble-core{
-  background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.20),rgba(255,255,255,.06) 40%,color-mix(in srgb,var(--primary) 30%,transparent) 100%);
-  border-color:rgba(255,255,255,.18);
-  box-shadow:0 22px 50px -22px rgba(0,0,0,.75),inset 0 1px 0 rgba(255,255,255,.2)
+  color:var(--primary-2);
+  background:
+    radial-gradient(circle at 32% 24%,color-mix(in srgb,var(--primary) 36%,transparent),transparent 62%),
+    radial-gradient(circle at 50% 50%,color-mix(in srgb,var(--primary) 20%,#0a1220),#070d17 80%);
+  border-color:color-mix(in srgb,var(--primary) 40%,rgba(255,255,255,.16));
+  box-shadow:
+    0 22px 50px -22px rgba(0,0,0,.78),
+    0 0 46px -12px color-mix(in srgb,var(--primary) 44%,transparent),
+    inset 0 1px 0 rgba(255,255,255,.22),
+    inset 0 -20px 36px -24px color-mix(in srgb,var(--primary) 55%,transparent)
 }
+[data-theme="dark"] .bubble-core b{color:var(--primary)}
 [data-theme="dark"] .bubble-links path{stroke:color-mix(in srgb,var(--primary) 34%,transparent)}
 @media (prefers-reduced-motion: reduce){.bubble-core,.bubble-item,.bubble-links path{animation:none}}
 @media (max-width:1180px){

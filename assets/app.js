@@ -639,6 +639,13 @@
               <span class="theme-group-label">深色</span>
               <button data-code-theme-set="ocean"><i class="theme-swatch ocean"></i>深海</button>
               <button data-code-theme-set="midnight"><i class="theme-swatch midnight"></i>暗夜</button>
+              <button data-code-theme-set="nord"><i class="theme-swatch nord"></i>北境</button>
+              <button data-code-theme-set="gruvbox"><i class="theme-swatch gruvbox"></i>复古</button>
+              <button data-code-theme-set="tokyo-night"><i class="theme-swatch tokyo-night"></i>东京夜</button>
+              <button data-code-theme-set="catppuccin"><i class="theme-swatch catppuccin"></i>摩卡</button>
+              <button data-code-theme-set="one-dark"><i class="theme-swatch one-dark"></i>石墨</button>
+              <button data-code-theme-set="monokai"><i class="theme-swatch monokai"></i>森语</button>
+              <button data-code-theme-set="kanagawa"><i class="theme-swatch kanagawa"></i>神奈川</button>
               <span class="theme-group-label">浅色</span>
               <button data-code-theme-set="light"><i class="theme-swatch light"></i>浅色</button>
               <button data-code-theme-set="paper"><i class="theme-swatch paper"></i>纸张</button>

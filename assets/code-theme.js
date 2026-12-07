@@ -6,6 +6,13 @@
   var THEMES = {
     ocean: '深海',
     midnight: '暗夜',
+    nord: '北境',
+    gruvbox: '复古',
+    'tokyo-night': '东京夜',
+    catppuccin: '摩卡',
+    'one-dark': '石墨',
+    monokai: '森语',
+    kanagawa: '神奈川',
     light: '浅色',
     paper: '纸张',
     solarized: '日光',

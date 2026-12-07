@@ -1067,3 +1067,13 @@ html[data-theme="dark"][data-color-theme="yuanshan"]{--primary:#8fb4c9;--primary
 }
 .footer p{margin:0;font-size:11.5px;line-height:1.9;color:var(--faint)}
 .footer p:first-child{color:var(--muted)}
+
+/* 首页 Hero：去边框，下方柔和渐变分割线 */
+.home-hero{border:0}
+.home-hero::after{
+  content:"";display:block;position:absolute;left:7%;right:7%;bottom:-16px;height:1px;
+  background:linear-gradient(90deg,transparent 0%,color-mix(in srgb,var(--primary) 34%,transparent) 50%,transparent 100%);
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent);
+  mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent);
+  filter:blur(.45px);opacity:.9;pointer-events:none
+}

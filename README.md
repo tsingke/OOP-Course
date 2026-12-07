@@ -64,11 +64,11 @@
 
 <table>
   <tr>
-    <td width="50%"><img src="assets/screens/show-home.jpg?v=202612168" alt="课程首页与数据看板" width="100%"></td>
+    <td width="50%"><img src="assets/screens/show-home.jpg?v=202612168" alt="课程首页水泡与数据看板" width="100%"></td>
     <td width="50%"><img src="assets/screens/show-library.jpg?v=202612168" alt="课程资料库" width="100%"></td>
   </tr>
   <tr>
-    <td align="center"><sub><b>课程首页</b> · 章节图卡与数据看板</sub></td>
+    <td align="center"><sub><b>课程首页</b> · 课程水泡与数据看板</sub></td>
     <td align="center"><sub><b>课程资料库</b> · 课件、导图、复习与源码</sub></td>
   </tr>
 </table>

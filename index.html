@@ -7,14 +7,14 @@
 <meta name="description" content="《面向对象程序设计》课程学习平台：课程资料、答题练习、学习统计与答疑反馈，单页切换、导航固定。山东师范大学。">
 <meta name="theme-color" content="#155eef">
 <link rel="icon" href="assets/logo.png" type="image/png">
-<link rel="stylesheet" href="assets/styles.css?v=202612117">
-<link rel="stylesheet" href="assets/landing.css?v=202612117">
-<link rel="stylesheet" href="assets/library.css?v=202612117">
-<link rel="stylesheet" href="assets/contact.css?v=202612117">
-<link rel="stylesheet" href="assets/code.css?v=202612117">
+<link rel="stylesheet" href="assets/styles.css?v=202612121">
+<link rel="stylesheet" href="assets/landing.css?v=202612121">
+<link rel="stylesheet" href="assets/library.css?v=202612121">
+<link rel="stylesheet" href="assets/contact.css?v=202612121">
+<link rel="stylesheet" href="assets/code.css?v=202612121">
 <link rel="stylesheet" href="assets/katex/katex.min.css">
-<link rel="stylesheet" href="assets/nav.css?v=202612117">
-<link rel="stylesheet" href="assets/shell.css?v=202612117">
+<link rel="stylesheet" href="assets/nav.css?v=202612121">
+<link rel="stylesheet" href="assets/shell.css?v=202612121">
 </head>
 <body>
 <div class="bg-orbs" aria-hidden="true"><span></span><span></span><span></span></div>
@@ -121,23 +121,69 @@
     </div>
 
     <div class="hero-visual">
-      <div class="chapter-bubbles">
-        <svg class="bubble-links" viewBox="0 0 480 440" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M90 98 C 200 48, 260 58, 363 83" />
-          <path d="M363 83 C 444 140, 430 192, 406 252" />
-          <path d="M406 252 C 402 332, 384 362, 351 377" />
-          <path d="M351 377 C 302 392, 262 382, 225 353" />
-          <path d="M225 353 C 160 352, 118 330, 94 284" />
-          <path d="M94 284 C 54 228, 48 160, 90 98" />
-          <path d="M90 98 C 200 180, 300 220, 406 252" />
+      <div class="tech-scene">
+        <svg class="scene-svg" viewBox="0 0 520 460" aria-hidden="true">
+          <defs>
+            <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#8fb4ff" stop-opacity=".5"/>
+              <stop offset="100%" stop-color="#8fb4ff" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="coreFill" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#2556c9"/>
+              <stop offset="55%" stop-color="#5b4bd8"/>
+              <stop offset="100%" stop-color="#8b5cf6"/>
+            </linearGradient>
+            <pattern id="sceneGrid" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M40 0H0V40" fill="none" stroke="rgba(140,170,230,.07)" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <rect width="520" height="460" fill="url(#sceneGrid)"/>
+          <g transform="rotate(-12 260 230)">
+            <ellipse cx="260" cy="230" rx="205" ry="118" fill="none" stroke="rgba(140,180,255,.22)" stroke-width="1.2" stroke-dasharray="3 6"/>
+            <g class="sat">
+              <g transform="scale(1.3)">
+                <rect x="-15" y="-5" width="12" height="10" rx="1.5" fill="#8fb4ff" opacity=".92"/>
+                <rect x="3" y="-5" width="12" height="10" rx="1.5" fill="#8fb4ff" opacity=".92"/>
+                <circle r="3.4" fill="#dbe8ff"/>
+                <path d="M0 -6v-5" stroke="#dbe8ff" stroke-width="1" stroke-linecap="round"/>
+                <circle cy="-13" r="1.2" fill="#dbe8ff"/>
+              </g>
+              <animateMotion dur="20s" repeatCount="indefinite" rotate="auto"
+                path="M55,230 a205,118 0 1,0 410,0 a205,118 0 1,0 -410,0"/>
+            </g>
+          </g>
+          <g transform="rotate(24 260 230)">
+            <ellipse cx="260" cy="230" rx="165" ry="95" fill="none" stroke="rgba(167,139,250,.2)" stroke-width="1" stroke-dasharray="2 7"/>
+            <g class="sat sat2">
+              <circle r="2.6" fill="#c4b5fd"/>
+              <animateMotion dur="28s" repeatCount="indefinite" rotate="auto"
+                path="M425,230 a165,95 0 1,1 -330,0 a165,95 0 1,1 330,0"/>
+            </g>
+          </g>
+          <g class="scene-deco" opacity=".6">
+            <rect x="404" y="368" width="66" height="44" rx="7" fill="none" stroke="rgba(140,180,255,.24)" stroke-width="1.2"/>
+            <rect x="411" y="375" width="52" height="30" rx="3" fill="none" stroke="rgba(140,180,255,.14)" stroke-width="1"/>
+            <path d="M420 412h34M437 412v9M425 421h24" stroke="rgba(140,180,255,.24)" stroke-width="1.2" stroke-linecap="round"/>
+            <path d="M414 380h10M414 386h16M414 392h12" stroke="rgba(160,200,255,.20)" stroke-width="1" stroke-linecap="round"/>
+          </g>
+          <circle cx="260" cy="230" r="88" fill="url(#coreGlow)"/>
+          <circle cx="260" cy="230" r="56" fill="none" stroke="rgba(160,180,255,.25)" stroke-width="1" stroke-dasharray="1 5"/>
+          <circle cx="260" cy="230" r="44" fill="url(#coreFill)"/>
+          <text x="260" y="239" text-anchor="middle" class="core-text">C++</text>
+          <path d="M212 198 L100 106" stroke="rgba(160,190,255,.28)" stroke-width="1" stroke-dasharray="2 4"/>
+          <path d="M300 226 L354 220" stroke="rgba(196,181,253,.28)" stroke-width="1" stroke-dasharray="2 4"/>
+          <path d="M270 270 L300 344" stroke="rgba(253,224,160,.25)" stroke-width="1" stroke-dasharray="2 4"/>
         </svg>
-        <a class="bubble b1" href="#library/slides" target="_top" style="--d:0s"><b>01</b><span>概述</span><em>62 页</em></a>
-        <a class="bubble b2" href="#library/slides" target="_top" style="--d:-1.4s"><b>02</b><span>C++ 改进</span><em>120 页</em></a>
-        <a class="bubble b3" href="#library/slides" target="_top" style="--d:-2.8s"><b>03</b><span>类和对象</span><em>128 页</em></a>
-        <a class="bubble b4" href="#library/slides" target="_top" style="--d:-4.2s"><b>04</b><span>共享与保护</span><em>42 页</em></a>
-        <a class="bubble b5" href="#library/slides" target="_top" style="--d:-5.6s"><b>05</b><span>继承性</span><em>65 页</em></a>
-        <a class="bubble b6" href="#library/slides" target="_top" style="--d:-7s"><b>06</b><span>多态性</span><em>82 页</em></a>
-        <p class="bubble-hint">6 章 · 499 页 · 点击星球进入章节</p>
+        <span class="scene-tag t1">封装</span>
+        <span class="scene-tag t2">继承</span>
+        <span class="scene-tag t3">多态</span>
+        <div class="scene-code c1"><pre>class Shape {
+  virtual double area() const = 0;
+};</pre></div>
+        <div class="scene-code c2"><pre>class Circle : public Shape {
+  double area() const override;
+};</pre></div>
+        <p class="scene-hint">面向对象 · 从概念到工程</p>
       </div>
     </div>
   </section>
@@ -913,25 +959,25 @@
 <div class="toast" id="toast" role="status"></div>
 <canvas id="confetti" aria-hidden="true"></canvas>
 
-<script src="assets/pdfjs/pdf.min.js?v=202612117"></script>
-<script src="assets/prism/prism.min.js?v=202612117"></script>
-<script src="assets/prism/prism-clike.min.js?v=202612117"></script>
-<script src="assets/prism/prism-c.min.js?v=202612117"></script>
-<script src="assets/prism/prism-cpp.min.js?v=202612117"></script>
-<script src="assets/prism/prism-line-numbers.min.js?v=202612117"></script>
+<script src="assets/pdfjs/pdf.min.js?v=202612121"></script>
+<script src="assets/prism/prism.min.js?v=202612121"></script>
+<script src="assets/prism/prism-clike.min.js?v=202612121"></script>
+<script src="assets/prism/prism-c.min.js?v=202612121"></script>
+<script src="assets/prism/prism-cpp.min.js?v=202612121"></script>
+<script src="assets/prism/prism-line-numbers.min.js?v=202612121"></script>
 <script src="assets/katex/katex.min.js"></script>
 <script src="assets/katex/contrib/auto-render.min.js"></script>
 <script src="assets/marked/marked.min.js"></script>
 <script src="assets/purify/purify.min.js"></script>
 <script src="assets/rich.js"></script>
-<script src="assets/code-theme.js?v=202612117"></script>
-<script src="assets/library.js?v=202612117"></script>
-<script src="assets/app.js?v=202612117"></script>
+<script src="assets/code-theme.js?v=202612121"></script>
+<script src="assets/library.js?v=202612121"></script>
+<script src="assets/app.js?v=202612121"></script>
 <script>window.OOP_MESSAGES_ENDPOINT = ''; /* 部署 Worker 后填写，如 https://oop-course-messages.xxx.workers.dev */</script>
-<script src="assets/contact.js?v=202612117"></script>
-<script src="assets/home.js?v=202612117"></script>
-<script src="assets/dashboard.js?v=202612117"></script>
-<script src="assets/nav.js?v=202612117"></script>
-<script src="assets/shell.js?v=202612117"></script>
+<script src="assets/contact.js?v=202612121"></script>
+<script src="assets/home.js?v=202612121"></script>
+<script src="assets/dashboard.js?v=202612121"></script>
+<script src="assets/nav.js?v=202612121"></script>
+<script src="assets/shell.js?v=202612121"></script>
 </body>
 </html>

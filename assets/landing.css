@@ -965,3 +965,34 @@ html[data-theme="dark"][data-color-theme="yuanshan"]{--primary:#8fb4c9;--primary
 }
 [data-theme="dark"] .hero-sdnu-watermark{opacity:.08}
 @media (max-width:720px){.hero-sdnu-watermark{display:none}}
+
+/* ---------- 页脚：三栏匀称布局 ---------- */
+.footer{
+  max-width:1180px;margin:0 auto;padding:28px clamp(20px,4vw,32px) 32px;
+  border-top:1px solid var(--line);
+  display:grid;grid-template-columns:1.18fr 1fr 1.32fr;gap:clamp(20px,3.4vw,44px);
+  align-items:start;text-align:left
+}
+.footer-col{min-width:0}
+.footer-brand{display:flex;align-items:center;gap:12px}
+.footer-brand>img{width:42px;height:42px;border-radius:50%;flex:none}
+.footer-brand strong{display:block;font-size:13.5px;line-height:1.4;color:var(--ink)}
+.footer-brand span{display:block;margin-top:3px;font-size:11.5px;color:var(--muted);line-height:1.6}
+.footer-org{display:flex;flex-direction:column;gap:9px}
+.footer-org-head{display:flex;align-items:center;gap:10px}
+.footer-sdnu{width:38px;height:38px;border-radius:50%;object-fit:cover;flex:none;opacity:.95;filter:saturate(.96)}
+.footer-org-head b{display:block;font-size:13px;color:var(--ink-2);line-height:1.35}
+.footer-org-head span{display:block;font-size:11.5px;color:var(--muted);line-height:1.5}
+.footer-org p{margin:0;font-size:11.5px;color:var(--faint);line-height:1.7}
+.footer-meta{display:flex;flex-direction:column;gap:10px}
+.footer-copy{margin:0;font-size:11.5px;color:var(--faint);line-height:1.75}
+.footer-links{display:flex;flex-wrap:wrap;gap:16px;font-size:12px}
+.footer-links a{color:var(--muted);transition:color .2s}
+.footer-links a:hover{color:var(--primary)}
+@media (max-width:900px){
+  .footer{grid-template-columns:1fr 1fr}
+  .footer-meta{grid-column:1/-1}
+}
+@media (max-width:640px){
+  .footer{grid-template-columns:1fr;gap:20px}
+}

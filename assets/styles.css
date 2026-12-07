@@ -83,6 +83,8 @@ svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
   color:#fff;font-weight:800;font-size:13px;letter-spacing:.5px;
   box-shadow:0 8px 20px -8px color-mix(in srgb,var(--primary) 32%,transparent)
 }
+.brand-sdnu{width:40px;height:40px;border-radius:50%;object-fit:cover;flex:none;opacity:.96}
+.brand-sep{width:1px;height:26px;background:var(--line-2);flex:none;margin:0 2px}
 .brand-logo{
   width:38px;height:38px;border-radius:50%;object-fit:cover;flex:none;
   box-shadow:0 6px 16px -8px color-mix(in srgb,var(--primary) 26%,transparent);background:#fff
@@ -749,6 +751,9 @@ svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
   body.qnav-open .qnav-fab{display:none!important}
   body:not([data-spa-view="practice"]) .qnav-fab{display:none!important}
   .practice-main .qcard{scroll-margin-top:78px}
+}
+@media (max-width:760px){
+  .brand-sdnu,.brand-sep{display:none}
 }
 @media (max-width:640px){
   .topbar{padding:9px 12px;gap:8px}

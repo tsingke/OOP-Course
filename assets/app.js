@@ -463,7 +463,7 @@
         <div class="qhead">
           <span class="badge ${badgeCls}">${typeLabel}</span>
           <span class="qno">No. ${String(q.number).padStart(2, '0')}</span>
-          <span class="knowledge">${richInline(q.knowledge)}</span>
+          <span class="knowledge" title="${esc(q.knowledge)}">${richInline(q.knowledge)}</span>
           ${diffDots(q.difficulty)}
           <button class="bookmark-btn ${isBookmarked(q.id) ? 'on' : ''}" id="bookmarkBtn" title="收藏">
             <svg viewBox="0 0 24 24"><path d="M6 4h12v17l-6-4-6 4V4Z"/></svg>

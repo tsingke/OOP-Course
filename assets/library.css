@@ -1,7 +1,7 @@
 /* 课程知识库 · 页面样式（复用 landing.css 的设计令牌） */
 [hidden]{display:none!important}
 button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer}
-.topnav a.is-current{color:#fff;background:linear-gradient(135deg,var(--primary),var(--primary-2));box-shadow:0 8px 18px -10px rgba(21,94,239,.8)}
+.topnav a.is-current{color:#fff;background:linear-gradient(135deg,var(--primary),var(--primary-2));box-shadow:0 8px 18px -10px color-mix(in srgb,var(--primary) 38%,transparent)}
 .topnav a.is-current:hover{color:#fff}
 
 /* ---------- hero ---------- */
@@ -80,7 +80,7 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
   position:absolute;left:12px;top:12px;padding:4px 10px;border-radius:999px;
   font-size:11.5px;font-weight:700;color:#fff;
   background:linear-gradient(135deg,var(--primary),var(--primary-2));
-  box-shadow:0 6px 16px -8px rgba(21,94,239,.9)
+  box-shadow:0 6px 16px -8px color-mix(in srgb,var(--primary) 42%,transparent)
 }
 .thumb .play{
   position:absolute;inset:0;display:grid;place-items:center;opacity:0;transition:.28s;
@@ -105,7 +105,7 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
 }
 .mini-btn:hover{border-color:var(--primary);color:var(--primary)}
 .mini-btn.primary{background:linear-gradient(135deg,var(--primary),var(--primary-2));border-color:transparent;color:#fff}
-.mini-btn.primary:hover{box-shadow:0 10px 22px -12px rgba(21,94,239,.9);color:#fff}
+.mini-btn.primary:hover{box-shadow:0 10px 22px -12px color-mix(in srgb,var(--primary) 42%,transparent);color:#fff}
 
 /* 特色卡（思维导图 / 复习） */
 .feature-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
@@ -150,7 +150,7 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
 .code-card:hover{transform:translateY(-4px);box-shadow:0 28px 60px -26px rgba(9,30,66,.75)}
 .code-card::after{
   content:"";position:absolute;right:-70px;bottom:-90px;width:220px;height:220px;border-radius:50%;
-  background:radial-gradient(circle,rgba(14,165,233,.3),transparent 70%);pointer-events:none
+  background:radial-gradient(circle,color-mix(in srgb,var(--primary-2) 26%,transparent),transparent 70%);pointer-events:none
 }
 .code-card .cc-top{display:flex;align-items:center;gap:10px}
 .cc-icon{
@@ -452,7 +452,7 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
 }
 .viewer-title{color:#173a5e}
 .vbtn{color:#47617f}
-.vbtn:hover{background:rgba(37,99,235,.10);color:#1f5fbf}
+.vbtn:hover{background:color-mix(in srgb,var(--primary) 9%,transparent);color:var(--primary)}
 .vbtn.close{color:#d64545}
 .vbtn.close:hover{background:rgba(239,68,68,.12);color:#b91c1c}
 .vdivider{background:rgba(120,150,200,.28)}
@@ -462,10 +462,10 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
 .vpage b{color:#173a5e}
 .pdf-thumbs{background:rgba(255,255,255,.62);border-right-color:rgba(120,150,200,.20)}
 .pdf-thumb{box-shadow:0 6px 16px -10px rgba(15,45,90,.28)}
-.pdf-thumb.active{border-color:#2563eb;box-shadow:0 0 0 2px rgba(37,99,235,.18)}
+.pdf-thumb.active{border-color:var(--primary);box-shadow:0 0 0 2px color-mix(in srgb,var(--primary) 16%,transparent)}
 .pdf-thumb span{background:rgba(255,255,255,.88);color:#47617f}
 .viewer-state{background:rgba(240,246,255,.72);color:#47617f}
-.viewer-state .spinner{border-color:rgba(37,99,235,.22);border-top-color:#2563eb}
+.viewer-state .spinner{border-color:color-mix(in srgb,var(--primary) 20%,transparent);border-top-color:var(--primary)}
 /* 深色模式：保留深色玻璃 */
 [data-theme="dark"] .viewer{background:linear-gradient(135deg,rgba(8,16,32,.90) 0%,rgba(13,26,48,.92) 50%,rgba(9,18,36,.92) 100%)}
 [data-theme="dark"] .viewer-bar{background:rgba(13,27,52,.94);border-bottom-color:rgba(120,170,255,.16);color:#dbe6f5}

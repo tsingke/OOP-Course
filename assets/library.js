@@ -422,7 +422,7 @@
   /* ---------- 全屏演示与激光笔 ---------- */
   var presentBtn = $('#presentBtn'), laserBtn = $('#laserBtn');
   var laserCanvas = $('#laserCanvas'), laserCtx = laserCanvas ? laserCanvas.getContext('2d') : null;
-  var presenting = false, laserOn = false, laserPoints = [], laserRAF = null;
+  var presenting = false, laserOn = false, laserPoints = [], laserRAF = null, usingFullscreen = false;
 
   function resizeLaser() {
     if (!laserCanvas) return;
@@ -511,15 +511,21 @@
     setPresentPage(pdfState.current || 1);
     resizeLaser();
     showBar();
+    usingFullscreen = false;
     if (viewer.requestFullscreen) {
-      var p = viewer.requestFullscreen();
-      if (p && p.catch) p.catch(function () {});
+      try {
+        var p = viewer.requestFullscreen();
+        if (p && p.then) {
+          p.then(function () { usingFullscreen = true; }).catch(function () { usingFullscreen = false; });
+        }
+      } catch (e) { usingFullscreen = false; }
     }
   }
 
   function exitPresent() {
     if (!presenting) return;
     presenting = false;
+    usingFullscreen = false;
     viewer.classList.remove('presenting');
     viewer.classList.remove('bar-visible');
     clearTimeout(barHideTimer);
@@ -543,7 +549,7 @@
   if (presentBtn) presentBtn.addEventListener('click', function () { presenting ? exitPresent() : enterPresent(); });
   if (laserBtn) laserBtn.addEventListener('click', function () { setLaser(!laserOn); });
   document.addEventListener('fullscreenchange', function () {
-    if (!document.fullscreenElement && presenting) exitPresent();
+    if (!document.fullscreenElement && presenting && usingFullscreen) exitPresent();
   });
   var barHideTimer = null;
   function showBar() {

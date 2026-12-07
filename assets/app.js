@@ -236,7 +236,7 @@
     backdrop.id = 'qnavBackdrop'; backdrop.className = 'qnav-backdrop';
     document.body.append(backdrop, fab);
     const close = () => { panel.classList.remove('open'); backdrop.classList.remove('show'); document.body.classList.remove('qnav-open'); };
-    const open = () => { panel.classList.add('open'); backdrop.classList.add('show'); document.body.classList.add('qnav-open'); };
+    const open = () => { panel.classList.add('open'); backdrop.classList.add('show'); document.body.classList.add('qnav-open'); requestAnimationFrame(() => setTimeout(scrollQGridToCurrent, 30)); };
     window.__closeQnav = close;
     fab.onclick = () => panel.classList.contains('open') ? close() : open();
     backdrop.onclick = close;
@@ -350,6 +350,23 @@
     const fab = document.getElementById('qnavFab'); if (fab) fab.style.display = '';
   }
 
+  function scrollQGridToCurrent() {
+    const grid = $('#qgrid');
+    if (!grid) return;
+    const cur = grid.querySelector('.qbtn.cur');
+    if (!cur) return;
+    const gr = grid.getBoundingClientRect();
+    const cr = cur.getBoundingClientRect();
+    const view = grid.clientHeight;
+    if (!view) return;
+    const target = grid.scrollTop + (cr.top - gr.top) - view / 2 + cr.height / 2;
+    const max = Math.max(0, grid.scrollHeight - view);
+    const y = Math.max(0, Math.min(max, target));
+    if (Math.abs(grid.scrollTop - y) > 2) {
+      grid.scrollTo({ top: y, behavior: 'smooth' });
+    }
+  }
+
   function renderQGrid(cur) {
     const grid = $('#qgrid'); if (!grid) return;
     const part = cur.part;
@@ -376,6 +393,7 @@
       if (window.__closeQnav) window.__closeQnav();
       setTimeout(scrollToCard, 60);
     });
+    requestAnimationFrame(scrollQGridToCurrent);
   }
 
   /* ---------------- question card ---------------- */

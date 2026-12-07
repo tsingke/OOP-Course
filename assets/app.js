@@ -415,7 +415,7 @@
           else if (a.value === L) cls += ' is-wrong';
         }
         return `<button class="${cls}" data-opt="${L}" ${a ? 'disabled' : ''}>
-          <span class="letter">${L}</span><span>${richInline(o)}</span></button>`;
+          <span class="letter">${L}</span><span>${esc(o)}</span></button>`;
       }).join('')}</div>`;
     } else if (q.type === 'fill') {
       const pieces = q.stem.split('{{blank}}');

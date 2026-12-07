@@ -536,8 +536,9 @@
       const submit = $('#submitFill');
       if (submit) submit.onclick = () => {
         const vals = $$('.fill-input').map(i => i.value);
-        const norm = x => (x || '').replace(/\s+/g, '').replace(/[，。；：、]/g, '').toLowerCase();
-        const ok = vals.every((v, i) => norm(v) === norm(q.answers[i] || ''));
+        const norm = x => (x || '').replace(/\s+/g, '').replace(/[，。；：、,;]/g, '').toLowerCase();
+        const match = (v, a) => String(a || '').split('|').some(x => norm(v) === norm(x));
+        const ok = vals.every((v, i) => match(v, q.answers[i]));
         record(q, vals, ok);
         renderCard(q);
         if (ok) { confetti(); autoNext(1400); }
@@ -610,7 +611,7 @@
   function explainHTML(q) {
     let ans = '';
     if (q.type === 'choice') ans = `<span class="ans-badge">${q.answer}</span>`;
-    else if (q.type === 'fill') ans = `<span class="ans-badge">${q.answers.map(esc).join(' / ')}</span>`;
+    else if (q.type === 'fill') ans = `<span class="ans-badge">${q.answers.map(a => esc(String(a).split('|').join(' / '))).join(' / ')}</span>`;
     else if (q.type === 'tf') ans = `<span class="ans-badge">${q.answer ? '正确' : '错误'}</span>`;
     return `<div class="explain">
       <div class="explain-head">

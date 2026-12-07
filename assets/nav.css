@@ -121,6 +121,8 @@
 .sw.qinglan{background:linear-gradient(135deg,#2f8fae,#6fc4da)}
 .sw.yuanshan{background:linear-gradient(135deg,#4f7f9e,#82b3c9)}
 .sw.xiangye{background:linear-gradient(135deg,#4f7f9e,#82b3c9)}
+.sw.theme-sw{background:linear-gradient(135deg,#26303c 50%,#f5f4ef 50%)}
+.palette-divider{height:1px;background:var(--line);margin:6px 8px}
 
 /* 顶部导航：品牌左 / 主菜单居中 / 操作右 的三栏对称布局 */
 @media (min-width:981px){

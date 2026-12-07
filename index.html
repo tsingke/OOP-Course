@@ -7,14 +7,14 @@
 <meta name="description" content="《面向对象程序设计》课程学习平台：课程资料、答题练习、学习统计与答疑反馈，单页切换、导航固定。山东师范大学。">
 <meta name="theme-color" content="#155eef">
 <link rel="icon" href="assets/logo.png" type="image/png">
-<link rel="stylesheet" href="assets/styles.css?v=202612113">
-<link rel="stylesheet" href="assets/landing.css?v=202612113">
-<link rel="stylesheet" href="assets/library.css?v=202612113">
-<link rel="stylesheet" href="assets/contact.css?v=202612113">
-<link rel="stylesheet" href="assets/code.css?v=202612113">
+<link rel="stylesheet" href="assets/styles.css?v=202612114">
+<link rel="stylesheet" href="assets/landing.css?v=202612114">
+<link rel="stylesheet" href="assets/library.css?v=202612114">
+<link rel="stylesheet" href="assets/contact.css?v=202612114">
+<link rel="stylesheet" href="assets/code.css?v=202612114">
 <link rel="stylesheet" href="assets/katex/katex.min.css">
-<link rel="stylesheet" href="assets/nav.css?v=202612113">
-<link rel="stylesheet" href="assets/shell.css?v=202612113">
+<link rel="stylesheet" href="assets/nav.css?v=202612114">
+<link rel="stylesheet" href="assets/shell.css?v=202612114">
 </head>
 <body>
 <div class="bg-orbs" aria-hidden="true"><span></span><span></span><span></span></div>
@@ -71,7 +71,7 @@
   <div class="top-actions">
     <form class="top-search" id="topSearchForm" role="search">
       <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-      <input id="topSearchInput" type="search" placeholder="搜索课件、资料、题目…" aria-label="搜索课程资料">
+      <input id="topSearchInput" type="search" placeholder="搜索资料、题目…" aria-label="搜索课程资料">
     </form>
     <div class="user-box" id="userBox"></div>
     <div class="palette-wrap">
@@ -88,15 +88,10 @@
         <button data-color-theme-set="zichen"><i class="sw zichen"></i>紫宸 · 藕荷</button>
         <button data-color-theme-set="qinglan"><i class="sw qinglan"></i>晴岚 · 天青</button>
         <button data-color-theme-set="yuanshan"><i class="sw yuanshan"></i>远山 · 青灰</button>
+        <div class="palette-divider"></div>
+        <button type="button" id="themeToggleItem"><i class="sw theme-sw"></i><span id="themeToggleLabel">深色模式</span></button>
       </div>
     </div>
-    <button class="icon-btn" id="themeBtn" title="切换深浅色" aria-label="切换深浅色">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M20.8 13.2A8.4 8.4 0 0 1 10.8 3.2a8.4 8.4 0 1 0 10 10Z"/>
-        <path d="M17.8 4.2v2M16.8 5.2h2"/>
-      </svg>
-    </button>
-    <button class="btn ghost sm" id="exportBtn">导出</button>
     <a class="btn primary" href="#library">开始学习
       <svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
     </a>
@@ -552,7 +547,10 @@
 
     <!-- 统计 -->
     <section class="view" id="view-stats" hidden>
-      <h1 class="page-title">学习统计 <span>Your progress, at a glance</span></h1>
+      <div class="stats-head">
+        <h1 class="page-title">学习统计 <span>Your progress, at a glance</span></h1>
+        <button class="btn ghost sm" id="exportBtn">导出学习记录</button>
+      </div>
       <div class="stat-grid">
         <div class="stat-card"><div class="ring big" id="statsRing" style="--p:0"><span>0%</span></div><div><p>总完成度</p><h3 id="statsDone">0 / 318</h3></div></div>
         <div class="stat-card"><div><p>总正确率</p><h3 id="statsAcc">—</h3><small>基于已作答题目</small></div></div>
@@ -912,25 +910,25 @@
 <div class="toast" id="toast" role="status"></div>
 <canvas id="confetti" aria-hidden="true"></canvas>
 
-<script src="assets/pdfjs/pdf.min.js?v=202612113"></script>
-<script src="assets/prism/prism.min.js?v=202612113"></script>
-<script src="assets/prism/prism-clike.min.js?v=202612113"></script>
-<script src="assets/prism/prism-c.min.js?v=202612113"></script>
-<script src="assets/prism/prism-cpp.min.js?v=202612113"></script>
-<script src="assets/prism/prism-line-numbers.min.js?v=202612113"></script>
+<script src="assets/pdfjs/pdf.min.js?v=202612114"></script>
+<script src="assets/prism/prism.min.js?v=202612114"></script>
+<script src="assets/prism/prism-clike.min.js?v=202612114"></script>
+<script src="assets/prism/prism-c.min.js?v=202612114"></script>
+<script src="assets/prism/prism-cpp.min.js?v=202612114"></script>
+<script src="assets/prism/prism-line-numbers.min.js?v=202612114"></script>
 <script src="assets/katex/katex.min.js"></script>
 <script src="assets/katex/contrib/auto-render.min.js"></script>
 <script src="assets/marked/marked.min.js"></script>
 <script src="assets/purify/purify.min.js"></script>
 <script src="assets/rich.js"></script>
-<script src="assets/code-theme.js?v=202612113"></script>
-<script src="assets/library.js?v=202612113"></script>
-<script src="assets/app.js?v=202612113"></script>
+<script src="assets/code-theme.js?v=202612114"></script>
+<script src="assets/library.js?v=202612114"></script>
+<script src="assets/app.js?v=202612114"></script>
 <script>window.OOP_MESSAGES_ENDPOINT = ''; /* 部署 Worker 后填写，如 https://oop-course-messages.xxx.workers.dev */</script>
-<script src="assets/contact.js?v=202612113"></script>
-<script src="assets/home.js?v=202612113"></script>
-<script src="assets/dashboard.js?v=202612113"></script>
-<script src="assets/nav.js?v=202612113"></script>
-<script src="assets/shell.js?v=202612113"></script>
+<script src="assets/contact.js?v=202612114"></script>
+<script src="assets/home.js?v=202612114"></script>
+<script src="assets/dashboard.js?v=202612114"></script>
+<script src="assets/nav.js?v=202612114"></script>
+<script src="assets/shell.js?v=202612114"></script>
 </body>
 </html>

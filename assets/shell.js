@@ -15,6 +15,8 @@
   function paintThemeIcon() {
     var btn = document.getElementById('themeBtn');
     if (btn) btn.innerHTML = theme === 'dark' ? SUN_SVG : MOON_SVG;
+    var label = document.getElementById('themeToggleLabel');
+    if (label) label.textContent = theme === 'dark' ? '浅色模式' : '深色模式';
   }
   function setTheme(t) {
     theme = t;
@@ -27,13 +29,18 @@
   if (themeBtn) themeBtn.addEventListener('click', function () {
     setTheme(theme === 'dark' ? 'light' : 'dark');
   });
+  var themeToggle = document.getElementById('themeToggleItem');
+  if (themeToggle) themeToggle.addEventListener('click', function (e) {
+    e.stopPropagation();
+    setTheme(theme === 'dark' ? 'light' : 'dark');
+  });
 
   /* 多配色主题 */
   var CKEY = 'oop-color-theme';
-  var COLORS = ['qingjin', 'cangjia', 'xiangye', 'zichen'];
+  var COLORS = ['qingjin', 'cangjia', 'zichen', 'qinglan', 'yuanshan'];
   var colorTheme = 'qingjin';
   try { colorTheme = localStorage.getItem(CKEY) || 'qingjin'; } catch (e) {}
-  var ALIAS = { blue: 'qingjin', teal: 'cangjia', violet: 'zichen', navy: 'zichen' };
+  var ALIAS = { blue: 'qingjin', teal: 'cangjia', violet: 'zichen', navy: 'zichen', xiangye: 'yuanshan' };
   if (ALIAS[colorTheme]) colorTheme = ALIAS[colorTheme];
   if (COLORS.indexOf(colorTheme) < 0) colorTheme = 'qingjin';
   function applyColor(name) {

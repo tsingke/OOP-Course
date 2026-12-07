@@ -34,7 +34,7 @@
   function renderUserBox() {
     const box = $('#userBox'); if (!box) return;
     if (!backendOnline && !auth.user) {
-      box.innerHTML = '<span class="mode-badge" title="当前为纯静态模式，作答记录保存在本机浏览器">本地练习</span>';
+      box.innerHTML = '';
       return;
     }
     if (auth.user) {

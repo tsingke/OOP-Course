@@ -7,14 +7,14 @@
 <meta name="description" content="《面向对象程序设计》课程学习平台：课程资料、答题练习、学习统计与答疑反馈，单页切换、导航固定。山东师范大学。">
 <meta name="theme-color" content="#155eef">
 <link rel="icon" href="assets/logo.png" type="image/png">
-<link rel="stylesheet" href="assets/styles.css?v=202612121">
-<link rel="stylesheet" href="assets/landing.css?v=202612121">
-<link rel="stylesheet" href="assets/library.css?v=202612121">
-<link rel="stylesheet" href="assets/contact.css?v=202612121">
-<link rel="stylesheet" href="assets/code.css?v=202612121">
+<link rel="stylesheet" href="assets/styles.css?v=202612125">
+<link rel="stylesheet" href="assets/landing.css?v=202612125">
+<link rel="stylesheet" href="assets/library.css?v=202612125">
+<link rel="stylesheet" href="assets/contact.css?v=202612125">
+<link rel="stylesheet" href="assets/code.css?v=202612125">
 <link rel="stylesheet" href="assets/katex/katex.min.css">
-<link rel="stylesheet" href="assets/nav.css?v=202612121">
-<link rel="stylesheet" href="assets/shell.css?v=202612121">
+<link rel="stylesheet" href="assets/nav.css?v=202612125">
+<link rel="stylesheet" href="assets/shell.css?v=202612125">
 </head>
 <body>
 <div class="bg-orbs" aria-hidden="true"><span></span><span></span><span></span></div>
@@ -120,72 +120,6 @@
       <p class="hero-meta">课程建设：张庆科（tsingke@sdnu.edu.cn）· 山东师范大学</p>
     </div>
 
-    <div class="hero-visual">
-      <div class="tech-scene">
-        <svg class="scene-svg" viewBox="0 0 520 460" aria-hidden="true">
-          <defs>
-            <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stop-color="#8fb4ff" stop-opacity=".5"/>
-              <stop offset="100%" stop-color="#8fb4ff" stop-opacity="0"/>
-            </radialGradient>
-            <linearGradient id="coreFill" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#2556c9"/>
-              <stop offset="55%" stop-color="#5b4bd8"/>
-              <stop offset="100%" stop-color="#8b5cf6"/>
-            </linearGradient>
-            <pattern id="sceneGrid" width="40" height="40" patternUnits="userSpaceOnUse">
-              <path d="M40 0H0V40" fill="none" stroke="rgba(140,170,230,.07)" stroke-width="1"/>
-            </pattern>
-          </defs>
-          <rect width="520" height="460" fill="url(#sceneGrid)"/>
-          <g transform="rotate(-12 260 230)">
-            <ellipse cx="260" cy="230" rx="205" ry="118" fill="none" stroke="rgba(140,180,255,.22)" stroke-width="1.2" stroke-dasharray="3 6"/>
-            <g class="sat">
-              <g transform="scale(1.3)">
-                <rect x="-15" y="-5" width="12" height="10" rx="1.5" fill="#8fb4ff" opacity=".92"/>
-                <rect x="3" y="-5" width="12" height="10" rx="1.5" fill="#8fb4ff" opacity=".92"/>
-                <circle r="3.4" fill="#dbe8ff"/>
-                <path d="M0 -6v-5" stroke="#dbe8ff" stroke-width="1" stroke-linecap="round"/>
-                <circle cy="-13" r="1.2" fill="#dbe8ff"/>
-              </g>
-              <animateMotion dur="20s" repeatCount="indefinite" rotate="auto"
-                path="M55,230 a205,118 0 1,0 410,0 a205,118 0 1,0 -410,0"/>
-            </g>
-          </g>
-          <g transform="rotate(24 260 230)">
-            <ellipse cx="260" cy="230" rx="165" ry="95" fill="none" stroke="rgba(167,139,250,.2)" stroke-width="1" stroke-dasharray="2 7"/>
-            <g class="sat sat2">
-              <circle r="2.6" fill="#c4b5fd"/>
-              <animateMotion dur="28s" repeatCount="indefinite" rotate="auto"
-                path="M425,230 a165,95 0 1,1 -330,0 a165,95 0 1,1 330,0"/>
-            </g>
-          </g>
-          <g class="scene-deco" opacity=".6">
-            <rect x="404" y="368" width="66" height="44" rx="7" fill="none" stroke="rgba(140,180,255,.24)" stroke-width="1.2"/>
-            <rect x="411" y="375" width="52" height="30" rx="3" fill="none" stroke="rgba(140,180,255,.14)" stroke-width="1"/>
-            <path d="M420 412h34M437 412v9M425 421h24" stroke="rgba(140,180,255,.24)" stroke-width="1.2" stroke-linecap="round"/>
-            <path d="M414 380h10M414 386h16M414 392h12" stroke="rgba(160,200,255,.20)" stroke-width="1" stroke-linecap="round"/>
-          </g>
-          <circle cx="260" cy="230" r="88" fill="url(#coreGlow)"/>
-          <circle cx="260" cy="230" r="56" fill="none" stroke="rgba(160,180,255,.25)" stroke-width="1" stroke-dasharray="1 5"/>
-          <circle cx="260" cy="230" r="44" fill="url(#coreFill)"/>
-          <text x="260" y="239" text-anchor="middle" class="core-text">C++</text>
-          <path d="M212 198 L100 106" stroke="rgba(160,190,255,.28)" stroke-width="1" stroke-dasharray="2 4"/>
-          <path d="M300 226 L354 220" stroke="rgba(196,181,253,.28)" stroke-width="1" stroke-dasharray="2 4"/>
-          <path d="M270 270 L300 344" stroke="rgba(253,224,160,.25)" stroke-width="1" stroke-dasharray="2 4"/>
-        </svg>
-        <span class="scene-tag t1">封装</span>
-        <span class="scene-tag t2">继承</span>
-        <span class="scene-tag t3">多态</span>
-        <div class="scene-code c1"><pre>class Shape {
-  virtual double area() const = 0;
-};</pre></div>
-        <div class="scene-code c2"><pre>class Circle : public Shape {
-  double area() const override;
-};</pre></div>
-        <p class="scene-hint">面向对象 · 从概念到工程</p>
-      </div>
-    </div>
   </section>
 
   <section id="dashboard" class="section">
@@ -358,27 +292,42 @@
   </section>
 
   <section id="path" class="section reveal">
-    <div class="start-panel">
-      <div class="start-copy">
-        <p class="kicker">学习路径</p>
-        <h2>三步开始课程学习</h2>
-        <ol class="steps">
-          <li><b>通读章节资料</b><span>从课件讲义建立概念，配合思维导图梳理结构。</span></li>
-          <li><b>动手练习与阅读源码</b><span>按题型自测，对照教材源码理解实现细节。</span></li>
-          <li><b>复习与统计复盘</b><span>用复习指导查漏补缺，在学习统计中查看掌握情况。</span></li>
-        </ol>
-        <a class="btn primary lg" href="#library" target="_top">进入课程资料库
-          <svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
-        </a>
-      </div>
-      <aside class="start-note">
+    <div class="section-head">
+      <p class="kicker">学习路径</p>
+      <h2>三步开始课程学习</h2>
+      <p>从建立概念到动手实践，再到复盘提升，按路径循序渐进。</p>
+    </div>
+    <div class="path-grid">
+      <a class="path-card p1" href="#library/slides" target="_top">
+        <b>01</b>
+        <h3>通读章节资料</h3>
+        <p>从课件讲义建立概念，配合思维导图梳理知识结构。</p>
+        <span>进入课件 →</span>
+      </a>
+      <a class="path-card p2" href="#practice" target="_top">
+        <b>02</b>
+        <h3>动手练习与阅读源码</h3>
+        <p>按题型自测，对照教材源码理解实现细节。</p>
+        <span>开始自测 →</span>
+      </a>
+      <a class="path-card p3" href="#stats" target="_top">
+        <b>03</b>
+        <h3>复习与统计复盘</h3>
+        <p>用复习指导查漏补缺，在学习统计中查看掌握情况。</p>
+        <span>查看统计 →</span>
+      </a>
+    </div>
+    <div class="path-support">
+      <div class="support-card">
         <h3>课程自测</h3>
-        <p>平台内置 318 道自测题，覆盖单选、填空、判断、程序设计与程序阅读。答对自动进入下一题，答错停留解析，学习进度保存在本机。</p>
-        <a class="btn ghost sm" href="#practice" target="_top" style="margin-top:12px">进入答题练习</a>
+        <p>平台内置 318 道自测题，覆盖单选、填空、判断、程序设计与程序阅读；答对自动跳题，答错停留解析，进度保存在本机。</p>
+        <a class="btn ghost sm" href="#practice" target="_top">进入答题练习</a>
+      </div>
+      <div class="support-card">
         <h3>学习支持</h3>
         <p>课程咨询、习题勘误或平台建议，可通过「联系我们」向授课教师反馈。</p>
-        <a class="btn ghost sm" href="#contact" target="_top" style="margin-top:12px">联系我们</a>
-      </aside>
+        <a class="btn ghost sm" href="#contact" target="_top">联系我们</a>
+      </div>
     </div>
   </section>
 
@@ -959,25 +908,25 @@
 <div class="toast" id="toast" role="status"></div>
 <canvas id="confetti" aria-hidden="true"></canvas>
 
-<script src="assets/pdfjs/pdf.min.js?v=202612121"></script>
-<script src="assets/prism/prism.min.js?v=202612121"></script>
-<script src="assets/prism/prism-clike.min.js?v=202612121"></script>
-<script src="assets/prism/prism-c.min.js?v=202612121"></script>
-<script src="assets/prism/prism-cpp.min.js?v=202612121"></script>
-<script src="assets/prism/prism-line-numbers.min.js?v=202612121"></script>
+<script src="assets/pdfjs/pdf.min.js?v=202612125"></script>
+<script src="assets/prism/prism.min.js?v=202612125"></script>
+<script src="assets/prism/prism-clike.min.js?v=202612125"></script>
+<script src="assets/prism/prism-c.min.js?v=202612125"></script>
+<script src="assets/prism/prism-cpp.min.js?v=202612125"></script>
+<script src="assets/prism/prism-line-numbers.min.js?v=202612125"></script>
 <script src="assets/katex/katex.min.js"></script>
 <script src="assets/katex/contrib/auto-render.min.js"></script>
 <script src="assets/marked/marked.min.js"></script>
 <script src="assets/purify/purify.min.js"></script>
 <script src="assets/rich.js"></script>
-<script src="assets/code-theme.js?v=202612121"></script>
-<script src="assets/library.js?v=202612121"></script>
-<script src="assets/app.js?v=202612121"></script>
+<script src="assets/code-theme.js?v=202612125"></script>
+<script src="assets/library.js?v=202612125"></script>
+<script src="assets/app.js?v=202612125"></script>
 <script>window.OOP_MESSAGES_ENDPOINT = ''; /* 部署 Worker 后填写，如 https://oop-course-messages.xxx.workers.dev */</script>
-<script src="assets/contact.js?v=202612121"></script>
-<script src="assets/home.js?v=202612121"></script>
-<script src="assets/dashboard.js?v=202612121"></script>
-<script src="assets/nav.js?v=202612121"></script>
-<script src="assets/shell.js?v=202612121"></script>
+<script src="assets/contact.js?v=202612125"></script>
+<script src="assets/home.js?v=202612125"></script>
+<script src="assets/dashboard.js?v=202612125"></script>
+<script src="assets/nav.js?v=202612125"></script>
+<script src="assets/shell.js?v=202612125"></script>
 </body>
 </html>

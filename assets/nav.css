@@ -115,10 +115,12 @@
 .palette-menu button:hover{background:var(--surface-2);color:var(--ink)}
 .palette-menu button.is-on{background:color-mix(in srgb,var(--primary) 9%,var(--surface));color:var(--primary);font-weight:600}
 .sw{width:15px;height:15px;border-radius:50%;border:1px solid rgba(0,0,0,.12);flex:none}
-.sw.qingjin{background:linear-gradient(135deg,#1f5fbf,#3b8fd9)}
-.sw.cangjia{background:linear-gradient(135deg,#0f766e,#2dd4bf)}
-.sw.xiangye{background:linear-gradient(135deg,#b45309,#f59e0b)}
-.sw.zichen{background:linear-gradient(135deg,#5b3fc4,#a78bfa)}
+.sw.qingjin{background:linear-gradient(135deg,#3b6fd4,#6ea8f0)}
+.sw.cangjia{background:linear-gradient(135deg,#1f9d8b,#5fcabb)}
+.sw.zichen{background:linear-gradient(135deg,#7b5cc7,#a98fe0)}
+.sw.qinglan{background:linear-gradient(135deg,#2f8fae,#6fc4da)}
+.sw.yuanshan{background:linear-gradient(135deg,#4f7f9e,#82b3c9)}
+.sw.xiangye{background:linear-gradient(135deg,#4f7f9e,#82b3c9)}
 
 /* 顶部导航：品牌左 / 主菜单居中 / 操作右 的三栏对称布局 */
 @media (min-width:981px){

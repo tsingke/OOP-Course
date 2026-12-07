@@ -670,18 +670,74 @@ b,strong{font-weight:700}
 }
 
 /* ---------- 多配色主题 ---------- */
-/* 青衿 · 学术蓝（参考中国大学 MOOC / Coursera） */
-html[data-color-theme="qingjin"]{--primary:#1f5fbf;--primary-2:#3b8fd9;--primary-deep:#164a94;--radar-main:#1f5fbf;--hero-title-end:#f0b429}
-/* 苍葭 · 青碧（参考学堂在线 / 网易云课堂） */
-html[data-color-theme="cangjia"]{--primary:#0f766e;--primary-2:#2dd4bf;--primary-deep:#134e4a;--radar-main:#0f766e;--hero-title-end:#5eead4}
-/* 缃叶 · 秋金（参考网易公开课暖色系） */
-html[data-color-theme="xiangye"]{--primary:#b45309;--primary-2:#f59e0b;--primary-deep:#7c2d12;--radar-main:#b45309;--hero-title-end:#fcd34d}
-/* 紫宸 · 紫微（参考清华雨课堂 / 智慧树） */
-html[data-color-theme="zichen"]{--primary:#5b3fc4;--primary-2:#a78bfa;--primary-deep:#3b2a86;--radar-main:#5b3fc4;--hero-title-end:#c4b5fd}
+/* 青衿 · 雾蓝 —— 冷蓝主色，薄荷/淡蓝/薰衣草/淡粉/暖杏过渡 */
+html[data-color-theme="qingjin"]{--primary:#3b6fd4;--primary-2:#6ea8f0;--primary-deep:#2a56ad;--radar-main:#3b6fd4;--hero-title-end:#e0a93f}
+html[data-theme="light"][data-color-theme="qingjin"]{
+  --tint-1:linear-gradient(135deg,#e9f9f3,#def3ee);
+  --tint-2:linear-gradient(135deg,#eaf2ff,#e0ecfb);
+  --tint-3:linear-gradient(135deg,#f2eeff,#e8e3fb);
+  --tint-4:linear-gradient(135deg,#fff1f3,#fbe6eb);
+  --tint-5:linear-gradient(135deg,#fff7ea,#fbedd9);
+  --glow-a:rgba(59,111,212,.055);--glow-b:rgba(139,124,246,.05);
+  --hero-a:#fbfaf6;--hero-b:#eef5fb;--hero-c:#f1eefc;
+  --hero-glow-a:rgba(110,168,240,.18);--hero-glow-b:rgba(139,124,246,.14);
+}
+/* 苍葭 · 薄荷 —— 青绿主色，薄荷/淡青/淡蓝/淡紫/浅绿过渡 */
+html[data-color-theme="cangjia"]{--primary:#1f9d8b;--primary-2:#5fcabb;--primary-deep:#17796c;--radar-main:#1f9d8b;--hero-title-end:#e6b64f}
+html[data-theme="light"][data-color-theme="cangjia"]{
+  --tint-1:linear-gradient(135deg,#e8f9f2,#d9f3ea);
+  --tint-2:linear-gradient(135deg,#e7f7f8,#d9eff2);
+  --tint-3:linear-gradient(135deg,#ecf3ff,#e2edfb);
+  --tint-4:linear-gradient(135deg,#f3f0ff,#eae4fb);
+  --tint-5:linear-gradient(135deg,#effaf1,#e2f5e7);
+  --glow-a:rgba(31,157,139,.06);--glow-b:rgba(95,202,187,.05);
+  --hero-a:#fbfaf6;--hero-b:#eaf8f3;--hero-c:#e9f4f8;
+  --hero-glow-a:rgba(31,157,139,.16);--hero-glow-b:rgba(95,202,187,.14);
+}
+/* 紫宸 · 藕荷 —— 淡紫主色，淡紫/薰衣草/淡蓝/薄荷/粉紫过渡 */
+html[data-color-theme="zichen"]{--primary:#7b5cc7;--primary-2:#a98fe0;--primary-deep:#5f44a5;--radar-main:#7b5cc7;--hero-title-end:#e0a93f}
+html[data-theme="light"][data-color-theme="zichen"]{
+  --tint-1:linear-gradient(135deg,#f2eeff,#e8e2fb);
+  --tint-2:linear-gradient(135deg,#f5f0ff,#ece5fc);
+  --tint-3:linear-gradient(135deg,#edf2ff,#e4ecfb);
+  --tint-4:linear-gradient(135deg,#ebf9f4,#e0f4ee);
+  --tint-5:linear-gradient(135deg,#fdf0f7,#f7e4ef);
+  --glow-a:rgba(123,92,199,.055);--glow-b:rgba(169,143,224,.05);
+  --hero-a:#fbfaf7;--hero-b:#f0edfb;--hero-c:#ebf1fb;
+  --hero-glow-a:rgba(123,92,199,.14);--hero-glow-b:rgba(169,143,224,.14);
+}
+/* 晴岚 · 天青 —— 青蓝主色，淡青/薄荷/淡蓝/淡紫/浅蓝过渡 */
+html[data-color-theme="qinglan"]{--primary:#2f8fae;--primary-2:#6fc4da;--primary-deep:#246f88;--radar-main:#2f8fae;--hero-title-end:#e6b64f}
+html[data-theme="light"][data-color-theme="qinglan"]{
+  --tint-1:linear-gradient(135deg,#e8f7fa,#dbf0f6);
+  --tint-2:linear-gradient(135deg,#eaf9f4,#dff4ee);
+  --tint-3:linear-gradient(135deg,#ecf4ff,#e2edfb);
+  --tint-4:linear-gradient(135deg,#f2f0ff,#e9e5fb);
+  --tint-5:linear-gradient(135deg,#edf8fd,#e1f2fa);
+  --glow-a:rgba(47,143,174,.06);--glow-b:rgba(111,196,218,.055);
+  --hero-a:#fbfaf6;--hero-b:#ecf8fa;--hero-c:#eaf4fb;
+  --hero-glow-a:rgba(47,143,174,.15);--hero-glow-b:rgba(111,196,218,.15);
+}
+/* 远山 · 青灰 —— 青灰主色，灰蓝/淡青/淡紫/薄荷/浅灰蓝过渡 */
+html[data-color-theme="yuanshan"]{--primary:#4f7f9e;--primary-2:#82b3c9;--primary-deep:#3a627c;--radar-main:#4f7f9e;--hero-title-end:#dcae57}
+html[data-theme="light"][data-color-theme="yuanshan"]{
+  --tint-1:linear-gradient(135deg,#eef3f7,#e3ebf2);
+  --tint-2:linear-gradient(135deg,#ecf7f8,#e0f1f3);
+  --tint-3:linear-gradient(135deg,#f2f1f9,#e9e7f3);
+  --tint-4:linear-gradient(135deg,#eef8f3,#e3f2ec);
+  --tint-5:linear-gradient(135deg,#f1f4f7,#e7edf2);
+  --glow-a:rgba(79,127,158,.055);--glow-b:rgba(130,179,201,.05);
+  --hero-a:#fbfaf7;--hero-b:#eef4f7;--hero-c:#eef2f7;
+  --hero-glow-a:rgba(79,127,158,.14);--hero-glow-b:rgba(130,179,201,.14);
+}
+/* 兼容旧值：缃叶已并入远山 */
+html[data-color-theme="xiangye"]{--primary:#4f7f9e;--primary-2:#82b3c9;--primary-deep:#3a627c;--radar-main:#4f7f9e;--hero-title-end:#dcae57}
+/* 深色模式主色（保留） */
 html[data-theme="dark"][data-color-theme="qingjin"]{--primary:#6fa8f0;--primary-2:#9dc7f5;--primary-deep:#0f2f5c;--radar-main:#6fa8f0;--hero-title-end:#fbbf24}
 html[data-theme="dark"][data-color-theme="cangjia"]{--primary:#2dd4bf;--primary-2:#5eead4;--primary-deep:#0b3a35;--radar-main:#2dd4bf;--hero-title-end:#99f6e4}
-html[data-theme="dark"][data-color-theme="xiangye"]{--primary:#fbbf24;--primary-2:#fcd34d;--primary-deep:#4a2108;--radar-main:#fbbf24;--hero-title-end:#fde68a}
 html[data-theme="dark"][data-color-theme="zichen"]{--primary:#a78bfa;--primary-2:#c4b5fd;--primary-deep:#2e1065;--radar-main:#a78bfa;--hero-title-end:#ddd6fe}
+html[data-theme="dark"][data-color-theme="qinglan"]{--primary:#67c6de;--primary-2:#9adcea;--primary-deep:#0d3a4a;--radar-main:#67c6de;--hero-title-end:#fde68a}
+html[data-theme="dark"][data-color-theme="yuanshan"]{--primary:#8fb4c9;--primary-2:#b1cdda;--primary-deep:#22394a;--radar-main:#8fb4c9;--hero-title-end:#f0cf88}
 
 /* 雷达默认跟随主题 */
 :root{--radar-main:var(--primary);--radar-alt:var(--accent)}

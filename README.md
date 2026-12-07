@@ -10,7 +10,7 @@
 [![Release](https://img.shields.io/github/v/release/tsingke/OOP-Course?style=flat-square&label=Release&color=2EA44F)](https://github.com/tsingke/OOP-Course/releases)
 [![授权](https://img.shields.io/badge/授权-课程学习使用-8B5CF6?style=flat-square)](#版权与致谢)
 
-<img src="assets/screens/show-home.jpg" alt="面向对象程序设计课程学习平台首页" width="92%">
+<img src="assets/screens/show-home.jpg?v=202612168" alt="面向对象程序设计课程学习平台首页" width="92%">
 
 <sub>固定导航 · 单页切换 · 纯静态部署</sub>
 
@@ -37,12 +37,35 @@
 - **公式与 Markdown**：题干、选项、解析支持 `$…$`、`$$…$$` 公式与 Markdown 排版，由自托管 KaTeX 与 marked + DOMPurify 渲染。
 - **全部资源自托管**：PDF.js、Prism、KaTeX、marked、DOMPurify 均放在仓库内，不依赖外部 CDN，校内网络与离线环境同样可用。
 
+## 配色与主题
+
+平台内置五款浅色冷主题与独立深色模式，切换后自动记忆。页面主色会同步驱动首页水泡、卡片色板、统计图、按钮与侧栏激活态；深色模式下自动切换为主题色玻璃质感。
+
+<img src="assets/screens/show-themes.jpg?v=202612168" alt="五款页面主题与深色模式" width="100%">
+
+| 主题 | 主色 | 气质 |
+| :--- | :--- | :--- |
+| 青衿 · 雾蓝 | `#3B6FD4` | 学术蓝，冷静克制 |
+| 苍葭 · 薄荷 | `#1F9D8B` | 青碧绿，清爽 |
+| 紫宸 · 藕荷 | `#7B5CC7` | 藕荷紫，典雅 |
+| 晴岚 · 天青 | `#2F8FAE` | 天青蓝，通透 |
+| 远山 · 青灰 | `#4F7F9E` | 远山灰蓝，低调 |
+
+代码高亮另设 14 套主题，练习页代码块与教材源码工作台共用；随页面深浅模式自动切换，也可在「配色」菜单中手动选择，深浅两套偏好分别记忆。
+
+<img src="assets/screens/show-code-themes.jpg?v=202612168" alt="代码主题示例：深海、暗夜、森语、浅色、纸张、Xcode" width="100%">
+
+| 类型 | 主题 |
+| :--- | :--- |
+| 深色 9 套 | 深海、暗夜、北境、复古、东京夜、摩卡、石墨、森语、神奈川 |
+| 浅色 5 套 | 浅色、纸张、日光、素雅、Xcode |
+
 ## 界面预览
 
 <table>
   <tr>
-    <td width="50%"><img src="assets/screens/show-home.jpg" alt="课程首页与数据看板" width="100%"></td>
-    <td width="50%"><img src="assets/screens/show-library.jpg" alt="课程资料库" width="100%"></td>
+    <td width="50%"><img src="assets/screens/show-home.jpg?v=202612168" alt="课程首页与数据看板" width="100%"></td>
+    <td width="50%"><img src="assets/screens/show-library.jpg?v=202612168" alt="课程资料库" width="100%"></td>
   </tr>
   <tr>
     <td align="center"><sub><b>课程首页</b> · 章节图卡与数据看板</sub></td>
@@ -52,8 +75,8 @@
 
 <table>
   <tr>
-    <td width="50%"><img src="assets/screens/show-viewer.jpg" alt="PDF 阅读器" width="100%"></td>
-    <td width="50%"><img src="assets/screens/show-present.jpg" alt="全屏演示模式" width="100%"></td>
+    <td width="50%"><img src="assets/screens/show-viewer.jpg?v=202612168" alt="PDF 阅读器" width="100%"></td>
+    <td width="50%"><img src="assets/screens/show-present.jpg?v=202612168" alt="全屏演示模式" width="100%"></td>
   </tr>
   <tr>
     <td align="center"><sub><b>PDF 阅读器</b> · 缩略图（移动端侧滑）+ 连续滚动 + 视口懒加载</sub></td>
@@ -63,8 +86,8 @@
 
 <table>
   <tr>
-    <td width="50%"><img src="assets/screens/show-practice.jpg" alt="选择题练习与答案解析" width="100%"></td>
-    <td width="50%"><img src="assets/screens/show-program.jpg" alt="程序设计题参考代码与运行结果" width="100%"></td>
+    <td width="50%"><img src="assets/screens/show-practice.jpg?v=202612168" alt="选择题练习与答案解析" width="100%"></td>
+    <td width="50%"><img src="assets/screens/show-program.jpg?v=202612168" alt="程序设计题参考代码与运行结果" width="100%"></td>
   </tr>
   <tr>
     <td align="center"><sub><b>选择题练习</b> · 即时判分与逐项解析</sub></td>
@@ -74,8 +97,8 @@
 
 <table>
   <tr>
-    <td width="50%"><img src="assets/screens/show-stats.jpg" alt="学习统计" width="100%"></td>
-    <td width="50%"><img src="assets/screens/show-contact.jpg" alt="联系我们" width="100%"></td>
+    <td width="50%"><img src="assets/screens/show-stats.jpg?v=202612168" alt="学习统计" width="100%"></td>
+    <td width="50%"><img src="assets/screens/show-contact.jpg?v=202612168" alt="联系我们" width="100%"></td>
   </tr>
   <tr>
     <td align="center"><sub><b>学习统计</b> · 完成度、正确率与题型分布</sub></td>
@@ -85,7 +108,7 @@
 
 **教材源码工作台**：全屏固定视口，章节与文件双栏导航可折叠；支持文件搜索、C++ 高亮、行号、文件行数与编码信息、复制、单文件下载与整包 ZIP。移动端目录改为侧滑抽屉，代码区始终占满屏幕。
 
-<img src="assets/screens/show-code.jpg" alt="教材源码浏览器" width="100%">
+<img src="assets/screens/show-code.jpg?v=202612168" alt="教材源码全屏工作台" width="100%">
 
 ## 题库与资料
 
@@ -105,6 +128,21 @@
 - 期末复习综合指导 1 份
 - 推荐阅读 2 项（教材封面、C++ 之父签名）
 - 教材源码 2 套（第 2 版 9 章 141 文件、第 3 版 7 章 195 文件）
+
+## 配套习题集
+
+平台与《面向对象程序设计综合辅导与练习》配套：321 道题按六章与知识点编排，提供「答案解析版」与「学生练习版」两个 PDF——前者含完整解答与运行截图，后者隐藏解答，适合课堂练习与自测。
+
+<table>
+  <tr>
+    <td width="50%"><img src="assets/screens/show-book-answer.jpg?v=202612168" alt="答案解析版封面" width="100%"></td>
+    <td width="50%"><img src="assets/screens/show-book-student.jpg?v=202612168" alt="学生练习版封面" width="100%"></td>
+  </tr>
+  <tr>
+    <td align="center"><sub><b>答案解析版</b> · 84 页，含完整解答与运行截图</sub></td>
+    <td align="center"><sub><b>学生练习版</b> · 44 页，隐藏解答，适合课堂与自测</sub></td>
+  </tr>
+</table>
 
 ## 技术实现
 
@@ -160,7 +198,7 @@ Gitee Pages 服务已全平台下线，暂无恢复时间；Gitee 仓库作为�
 │   ├── library.js           # 资料库、PDF 阅读器、源码浏览器
 │   ├── styles.css           # 应用样式、深浅色与响应式
 │   ├── nav.css / shell.js   # 固定导航与 hash 路由
-│   ├── code.css / code-theme.js  # 代码高亮与三套配色
+│   ├── code.css / code-theme.js  # 代码高亮与 14 套代码主题
 │   ├── katex/ marked/ purify/    # 自托管公式与 Markdown
 │   ├── pdfjs/ prism/        # 自托管 PDF.js 与代码高亮
 │   └── screens/             # README 与页面使用的界面截图

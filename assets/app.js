@@ -246,6 +246,14 @@
       btn.className = 'qnav-close'; btn.textContent = '收起'; btn.onclick = close;
       head.appendChild(btn);
     }
+    const actions = document.createElement('div');
+    actions.className = 'qnav-actions';
+    actions.innerHTML = '<button data-mode="random">随机 20 题</button><button data-mode="wrong">错题本</button><button data-mode="bookmark">我的收藏</button>';
+    const legend = panel.querySelector('.qgrid-legend');
+    if (legend) legend.after(actions); else panel.appendChild(actions);
+    actions.querySelectorAll('button').forEach(b => b.onclick = () => {
+      close(); startMode(b.dataset.mode); scrollToCard();
+    });
     window.addEventListener('resize', () => { if (!isMobileLayout()) close(); });
   }
 

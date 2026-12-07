@@ -948,4 +948,9 @@
   }
 
   boot();
+
+  /* 数据加载后重放当前 hash 路由，避免直接打开 #practice/xxx 时早于数据就绪 */
+  window.addEventListener('load', () => {
+    setTimeout(() => { if (window.SPA && window.SPA.apply) window.SPA.apply(); }, 300);
+  });
 })();

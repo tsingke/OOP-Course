@@ -111,7 +111,7 @@
 | 数学公式 | 自托管 KaTeX | 行内与独立公式，字体随仓库分发 |
 | Markdown | marked + DOMPurify | 先解析再净化，代码块中的 `$` 与反斜杠不误解析 |
 | 数据存储 | localStorage | 作答、收藏、主题与进度均在本机，可导出迁移 |
-| 部署 | 静态托管 | GitHub Pages / Gitee Pages / 任意静态服务器 |
+| 部署 | 静态托管 | GitHub Pages / 任意静态服务器 |
 
 ## 快速开始
 
@@ -135,9 +135,11 @@ python3 -m http.server 8080
 
 推送 `main` 分支后自动发布，仓库根目录即站点根目录。
 
-**Gitee Pages（镜像）**
+**Gitee 仓库（镜像）**
 
-计划地址 `https://tsingke.gitee.io/oop-course/`，内容与 GitHub Pages 一致，部署完成后会在本 README 更新入口。
+<https://gitee.com/tsingke/oop-course>
+
+Gitee Pages 服务已全平台下线，暂无恢复时间；Gitee 仓库作为源码与内容镜像，线上站点仍以 GitHub Pages 为准。
 
 **班级同步版（可选，非公开）**
 
@@ -175,7 +177,7 @@ python3 -m http.server 8080
 - [x] 223 题题库、即时判分、错题本、收藏与学习统计
 - [x] 四款配色、深浅模式、公式与 Markdown 渲染
 - [x] JSON / CSV / Markdown 学习记录导出
-- [ ] Gitee Pages 镜像上线
+- [x] Gitee 仓库镜像（Gitee Pages 服务已下线）
 - [ ] 解析内容按知识点持续人工润色
 - [ ] 班级同步版（私有部署）功能完善
 

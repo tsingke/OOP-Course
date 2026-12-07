@@ -210,7 +210,8 @@
     view = v;
     $$('.view').forEach(el => el.hidden = el.id !== 'view-' + v);
     $$('.navlink').forEach(b => b.classList.toggle('is-active', b.dataset.view === v));
-    $$('#sideNav .side-link').forEach(b => b.classList.toggle('is-active', b.dataset.view === v));
+    /* 练习子视图（题型/模式）的激活态由 startPart/startMode 管理，此处不要清空 */
+    if (v !== 'practice') $$('#sideNav .side-link').forEach(b => b.classList.toggle('is-active', b.dataset.view === v));
     /* 同步单页外壳导航高亮 */
     if (window.SPA && window.SPA.setNav) window.SPA.setNav(v === 'stats' ? 'stats' : 'practice');
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -258,7 +259,7 @@
   }
 
   function startPart(part) {
-    $$('#sideNav .side-link').forEach(b => b.classList.toggle('is-active', b.dataset.part === part));
+    $$('.side-link').forEach(b => b.classList.toggle('is-active', b.dataset.part === part));
     filters = { diff: new Set(), status: new Set(), search: '' };
     $('#searchInput').value = '';
     list = Q.filter(q => q.part === part);
@@ -270,7 +271,7 @@
   }
 
   function startMode(mode) {
-    $$('#sideNav .side-link').forEach(b => b.classList.toggle('is-active', b.dataset.mode === mode));
+    $$('.side-link').forEach(b => b.classList.toggle('is-active', b.dataset.mode === mode));
     filters = { diff: new Set(), status: new Set(), search: '' };
     $('#searchInput').value = '';
     if (mode === 'random') {

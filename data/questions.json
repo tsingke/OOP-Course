@@ -524,7 +524,7 @@
     {
      "name": "题目代码 1.cpp",
      "lang": "cpp",
-     "content": "void mark(char c) { cout << \"C\"; }\nvoid mark(int n)  { cout << \"I\"; }"
+     "content": "void mark(char c)\n{\n    cout << \"C\";\n}\nvoid mark(int n)\n{\n    cout << \"I\";\n}"
     }
    ]
   },
@@ -853,7 +853,7 @@
     {
      "name": "题目代码 1.cpp",
      "lang": "cpp",
-     "content": "int* data = new int[4];\nfor (int i = 0; i < 4; ++i)\ndata[i] = (i + 1) * 3;\nint answer = *(data + 2);\ncout << answer << endl;\ndelete[] data;"
+     "content": "int *data = new int[4];\nfor (int i = 0; i < 4; ++i)\n    data[i] = (i + 1) * 3;\nint answer = *(data + 2);\ncout << answer << endl;\ndelete[] data;"
     }
    ]
   },
@@ -1314,7 +1314,7 @@
     {
      "name": "题目代码 1.cpp",
      "lang": "cpp",
-     "content": "class Ticket\n{\nstatic int next;\nint number;\npublic:\nTicket() : number(++next) { }\nint getNumber() const { return number; }\n};\nint Ticket::next = 40;\nint main()\n{\nTicket t1, t2;\ncout << t1.getNumber() << \" \" << t2.getNumber();\n}"
+     "content": "class Ticket\n{\n    static int next;\n    int number;\n\npublic:\n    Ticket() : number(++next)\n    {\n    }\n    int getNumber() const\n    {\n        return number;\n    }\n};\nint Ticket::next = 40;\nint main()\n{\n    Ticket t1, t2;\n    cout << t1.getNumber() << \" \" << t2.getNumber();\n}"
     }
    ]
   },
@@ -1832,7 +1832,7 @@
     {
      "name": "题目代码 1.cpp",
      "lang": "cpp",
-     "content": "class Core\n{\nprivate:\nint serial;\nprotected:\nint level;\npublic:\nint getSerial() const { return serial; }\n};\nclass Module : public Core { };"
+     "content": "class Core\n{\nprivate:\n    int serial;\n\nprotected:\n    int level;\n\npublic:\n    int getSerial() const\n    {\n        return serial;\n    }\n};\nclass Module : public Core\n{\n};"
     }
    ]
   },
@@ -1970,7 +1970,7 @@
     {
      "name": "题目代码 1.cpp",
      "lang": "cpp",
-     "content": "class Vehicle : public Motor\n{\nGear gear;\npublic:\nVehicle() : Motor(150), gear(4) { }\n};"
+     "content": "class Vehicle : public Motor\n{\n    Gear gear;\n\npublic:\n    Vehicle() : Motor(150), gear(4)\n    {\n    }\n};"
     }
    ]
   },
@@ -2087,7 +2087,7 @@
     {
      "name": "题目代码 1.cpp",
      "lang": "cpp",
-     "content": "class Child : public Parent\n{\nint code;\npublic:\nvoid printCode()\n{\ncout << code << \" \" << Parent::code;\n}\n};"
+     "content": "class Child : public Parent\n{\n    int code;\n\npublic:\n    void printCode()\n    {\n        cout << code << \" \" << Parent::code;\n    }\n};"
     }
    ]
   },

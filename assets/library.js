@@ -5,6 +5,7 @@
   var DATA = null;
   var activeCat = 'all';
   var pendingCat = null;
+  var pendingOpen = null;
   var query = '';
   var libSections = document.getElementById('libSections');
   var libEmpty = document.getElementById('libEmpty');
@@ -872,9 +873,16 @@
         activeCat = cat;
         $$('.lib-tab').forEach(function (t) { t.classList.toggle('is-on', t.dataset.cat === cat); });
         render();
+      },
+      /* 直接打开某份资料的阅读器（首页章节卡片用） */
+      open: function (id) {
+        if (!DATA) { pendingOpen = id; return; }
+        var item = itemById(id);
+        if (item) openPdf(item);
       }
     };
     if (pendingCat) window.Library.setCategory(pendingCat);
+    if (pendingOpen) { var pid = pendingOpen; pendingOpen = null; window.Library.open(pid); }
   }).catch(function () {
     libSections.innerHTML = '<div class="lib-empty"><h3>资料清单加载失败</h3><p>请检查网络后刷新页面重试。</p></div>';
     libEmpty.hidden = true;

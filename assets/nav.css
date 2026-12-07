@@ -38,7 +38,7 @@
 }
 .menu-toggle svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
 
-@media (max-width:980px){
+@media (max-width:1100px){
   .mainnav{
     position:absolute;left:0;right:0;top:100%;margin:0;padding:10px 16px 16px;
     flex-direction:column;align-items:stretch;gap:2px;

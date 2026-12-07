@@ -135,7 +135,7 @@
   /* ---------------- stats ---------------- */
   function stats() {
     const ids = Object.keys(state.answers);
-    const graded = ids.filter(id => BY_ID[id] && BY_ID[id].type !== 'program');
+    const graded = ids.filter(id => BY_ID[id] && !['program', 'reading'].includes(BY_ID[id].type));
     const correct = graded.filter(id => state.answers[id].correct).length;
     const wrong = ids.filter(id => BY_ID[id] && state.answers[id].correct === false).length;
     const done = ids.length;
@@ -353,8 +353,8 @@
   function renderCard(q) {
     const a = answered(q.id);
     const part = DATA.parts.find(p => p.id === q.part).name;
-    const typeLabel = { choice: '单选题', fill: '填空题', tf: '判断题', program: '程序设计题' }[q.type];
-    const badgeCls = q.type === 'tf' ? 'tf' : q.type === 'program' ? 'program' : '';
+    const typeLabel = { choice: '单选题', fill: '填空题', tf: '判断题', program: '程序设计题', reading: '程序阅读题' }[q.type];
+    const badgeCls = q.type === 'tf' ? 'tf' : ['program', 'reading'].includes(q.type) ? 'program' : '';
     let body = '';
 
     if (q.type === 'choice') {
@@ -378,6 +378,17 @@
         <button class="tf-btn ${a ? (q.answer === true ? 'is-correct' : (a.value === true ? 'is-wrong' : '')) : ''}" data-tf="true" ${a ? 'disabled' : ''}>正确<small>TRUE</small></button>
         <button class="tf-btn ${a ? (q.answer === false ? 'is-correct' : (a.value === false ? 'is-wrong' : '')) : ''}" data-tf="false" ${a ? 'disabled' : ''}>错误<small>FALSE</small></button>
       </div>`;
+    } else if (q.type === 'reading') {
+      const given = (q.given || []).map(c => codeBlockHTML(c, '阅读程序')).join('');
+      body = `${given ? `<div class="given-wrap">${given}</div>` : ''}<div class="program-hint">
+        <div class="hint-head" id="hintHead">✦ 阅读提示 <span style="margin-left:auto;font-size:11px;color:var(--faint)">点击展开</span></div>
+        <div class="hint-body" id="hintBody" hidden>${richBlock(q.hint)}</div>
+      </div>
+      <div id="solutionHost">${a ? readingSolutionHTML(q) : `<div class="self-mark">
+        <p>先阅读程序并写出运行结果，再完成自评以查看参考输出与解析。</p>
+        <button class="btn primary sm" data-mark="mastered">我已独立完成</button>
+        <button class="btn ghost sm" data-mark="review">标记为待复习</button>
+      </div>`}</div>`;
     } else {
       const given = (q.given || []).map(c => codeBlockHTML(c, '题目代码')).join('');
       body = `${given ? `<div class="given-wrap">${given}</div>` : ''}<div class="program-hint">
@@ -391,11 +402,12 @@
       </div>`}</div>`;
     }
 
-    const fb = a ? (q.type === 'program'
+    const selfType = ['program', 'reading'].includes(q.type);
+    const fb = a ? (selfType
       ? `<span class="feedback ${a.correct ? 'ok' : 'bad'}">${a.correct ? '已标记为掌握' : '已加入待复习'}</span>`
       : `<span class="feedback ${a.correct ? 'ok' : 'bad'}">${a.correct ? '回答正确' : '回答错误'}${q.type === 'choice' ? ' · 正确答案 ' + q.answer : ''}</span>`) : '';
 
-    const explain = a ? explainHTML(q) : '';
+    const explain = a && q.type !== 'reading' ? explainHTML(q) : '';
 
     $('#cardHost').innerHTML = `
       <article class="qcard" data-id="${q.id}">
@@ -409,11 +421,11 @@
           </button>
         </div>
         ${q.type === 'fill' ? '' : `<div class="stem">${stemHTML(q)}</div>`}
-        ${q.type === 'program' ? '' : givenHTML(q)}
+        ${['program', 'reading'].includes(q.type) ? '' : givenHTML(q)}
         ${body}
         <div class="actions-row">
           ${fb}
-          ${a || q.type === 'program' ? '' : `<button class="btn ghost sm" disabled title="请先作答本题">作答后查看解析</button>`}
+          ${a || ['program', 'reading'].includes(q.type) ? '' : `<button class="btn ghost sm" disabled title="请先作答本题">作答后查看解析</button>`}
           <span class="spacer"></span>
           ${a ? `<button class="btn ghost sm" id="redoBtn">重做本题</button>` : ''}
         </div>
@@ -464,7 +476,7 @@
         if (ok) { confetti(); autoNext(1400); }
       };
     }
-    if (q.type === 'program') {
+    if (q.type === 'program' || q.type === 'reading') {
       const head = $('#hintHead'), bodyEl = $('#hintBody');
       if (head) head.onclick = () => { bodyEl.hidden = !bodyEl.hidden; };
       const rev = $('#revealSolution');
@@ -593,6 +605,28 @@
       </div></div>`;
   }
 
+  function readingSolutionHTML(q) {
+    const out = q.output
+      ? codeBlockHTML({ name: 'output.txt', content: q.output }, '参考输出')
+      : '<p class="muted-line">本题以文字说明为主，请结合解析核对。</p>';
+    return `<div class="explain solution">
+      <div class="explain-head">
+        <div class="explain-label"><i class="explain-dot amber"></i>参考输出与解析</div>
+        <em>SOLUTION</em>
+      </div>
+      <div class="explain-body">
+        ${out}
+        <div class="explain-item"><h4>考察知识点</h4><div class="rich-text">${richBlock(q.knowledge)}</div></div>
+        <div class="explain-item"><h4>答案解析</h4><div class="rich-text">${richBlock(q.explanation)}</div></div>
+        ${q.extension ? `<div class="explain-item"><h4>范例拓展</h4><div class="rich-text">${richBlock(q.extension)}</div></div>` : ''}
+        <div class="solution-mark">
+          <span>完成自评，记录本题学习状态</span>
+          <button class="btn primary sm" data-mark="mastered">已掌握</button>
+          <button class="btn ghost sm" data-mark="review">加入待复习</button>
+        </div>
+      </div></div>`;
+  }
+
   /* ---------------- stats view ---------------- */
   function renderStats() {
     const s = stats();
@@ -672,8 +706,8 @@
   }
 
   /* ---------------- export ---------------- */
-  const TYPE_CN = { choice: '选择题', fill: '填空题', tf: '判断题', program: '程序设计题' };
-  const PART_ORDER = ['choice', 'fill', 'tf', 'program'];
+  const TYPE_CN = { choice: '选择题', fill: '填空题', tf: '判断题', program: '程序设计题', reading: '程序阅读题' };
+  const PART_ORDER = ['choice', 'fill', 'tf', 'reading', 'program'];
   function fmtTime(ts) {
     const d = new Date(ts);
     const p = n => String(n).padStart(2, '0');
@@ -684,7 +718,7 @@
     if (q.type === 'choice') return String(a.value);
     if (q.type === 'tf') return a.value === true ? '正确' : '错误';
     if (q.type === 'fill') return Array.isArray(a.value) ? a.value.join(' / ') : String(a.value);
-    if (q.type === 'program') return a.value === 'mastered' ? '已掌握' : '待复习';
+    if (q.type === 'program' || q.type === 'reading') return a.value === 'mastered' ? '已掌握' : '待复习';
     return String(a.value);
   }
   function answeredList() {
@@ -746,7 +780,7 @@
         const partList = list.filter(q => q.part === part);
         if (!partList.length) return;
         lines.push(`### ${TYPE_CN[part]}`, '');
-        if (part === 'program') {
+        if (part === 'program' || part === 'reading') {
           lines.push('| 题号 | 知识点 | 自评 | 状态 | 时间 |', '| --- | --- | --- | --- | --- |');
           partList.forEach(q => {
             const a = state.answers[q.id];
@@ -762,7 +796,7 @@
         lines.push('');
       });
       if (!list.length) lines.push('_暂无作答记录_', '');
-      lines.push('---', '', '✅ 正确 · ❌ 错误（程序题为自评状态）');
+      lines.push('---', '', '✅ 正确 · ❌ 错误（程序题与程序阅读题为自评状态）');
       download(`oop-report-${stamp}.md`, lines.join('\n'), 'text/markdown');
     }
     toast('已导出学习记录');
@@ -906,7 +940,7 @@
     }
 
     /* 供单页外壳路由调用 */
-    window.__startPart = part => { if (['choice', 'fill', 'tf', 'program'].includes(part)) startPart(part); };
+    window.__startPart = part => { if (['choice', 'fill', 'tf', 'program', 'reading'].includes(part)) startPart(part); };
     window.__showStats = () => setView('stats');
     window.__showPracticeHome = () => setView('home');
     /* 数据就绪后重新应用当前路由（防止首屏 hash 早于模块初始化） */

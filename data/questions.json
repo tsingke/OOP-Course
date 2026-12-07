@@ -2,31 +2,38 @@
  "meta": {
   "title": "面向对象程序设计综合辅导与练习",
   "subtitle": "2026—2027 学年第一学期 · 在线习题集",
-  "author": "张庆科 王红 康春萌",
-  "total": 223,
-  "version": "1.0.0"
+  "author": "张庆科",
+  "total": 318,
+  "version": "2.0.0"
  },
  "parts": [
   {
    "id": "choice",
    "name": "单选题",
    "en": "Single Choice",
-   "desc": "100 道选择题，覆盖面向对象概念与 C++ 语法细节",
-   "count": 100
+   "desc": "129 道选择题，覆盖面向对象概念与 C++ 语法细节",
+   "count": 129
   },
   {
    "id": "fill",
    "name": "填空题",
    "en": "Fill in the Blanks",
-   "desc": "30 道填空题，聚焦关键字与术语的准确表达",
-   "count": 30
+   "desc": "55 道填空题，聚焦关键字与术语的准确表达",
+   "count": 55
   },
   {
    "id": "tf",
    "name": "判断题",
    "en": "True or False",
-   "desc": "60 道判断题，训练对易混概念的辨析能力",
-   "count": 60
+   "desc": "78 道判断题，训练对易混概念的辨析能力",
+   "count": 78
+  },
+  {
+   "id": "reading",
+   "name": "程序阅读题",
+   "en": "Code Reading",
+   "desc": "23 道程序阅读题，训练读程序、析构状态与判断输出",
+   "count": 23
   },
   {
    "id": "program",
@@ -3927,6 +3934,1532 @@
    "explanation": "本题综合考查「类与对象」。先设计类的数据成员与对外接口，再实现构造、析构与核心成员函数，最后在 main 中构造对象并验证。",
    "extension": "",
    "result": "assets/results/p33.png"
+  },
+  {
+   "part": "choice",
+   "type": "choice",
+   "knowledge": "const 指针与常量",
+   "id": "c101",
+   "number": 101,
+   "stem": "已知有声明 const char* label = \"OOP\";。下列说法正确的是。",
+   "options": [
+    "可以通过 label[0] = 'C' 修改字符串首字符",
+    "label 必须始终指向同一地址",
+    "可以令 label 指向另一个 const char 数组",
+    "label 不能用于输出字符串内容"
+   ],
+   "answer": "C",
+   "difficulty": 1,
+   "explanation": "正确答案为 C。const char* 表示不能通过该指针修改所指字符，但指针本身可以改指向；可以使用 cout 输出其指向的字符串。",
+   "extension": "复习时把 const 放在 * 的左侧还是右侧作为判断口诀：const 在 * 左侧限制“所指对象”，const 在 * 右侧限制“指针本身”。再结合 const 成员函数与常对象，可覆盖本课程中绝大多数 const 考点。"
+  },
+  {
+   "part": "choice",
+   "type": "choice",
+   "knowledge": "函数重载与默认参数",
+   "id": "c102",
+   "number": 102,
+   "stem": "下列关于函数重载的描述，正确的是。",
+   "options": [
+    "只要函数返回类型不同，就可以构成重载",
+    "只要函数形参名称不同，就可以构成重载",
+    "只要函数默认参数值不同，就可以构成重载",
+    "同名函数可以通过形参个数、类型或参数类型顺序的不同形成重载"
+   ],
+   "answer": "D",
+   "difficulty": 1,
+   "explanation": "正确答案为 D。函数重载由参数列表区分，不能仅依靠返回类型、形参名称或默认参数值区分。",
+   "extension": "函数重载只看参数列表，返回类型、形参名、默认值都不参与区分；默认实参必须从右向左连续给出。复习时把“重载决议顺序”和“二义性调用”放在一起练习，能覆盖选择题与程序阅读题。"
+  },
+  {
+   "part": "choice",
+   "type": "choice",
+   "knowledge": "函数重载与默认参数",
+   "id": "c103",
+   "number": 103,
+   "stem": "已知函数声明为 int combine(int x, int y = 3, int z = 2);。执行 combine(4) 时，函数实际接收的三个参数值依次为。",
+   "options": [
+    "4、0、0",
+    "4、3、2",
+    "0、3、2",
+    "编译错误，调用时必须提供三个实参"
+   ],
+   "answer": "B",
+   "difficulty": 1,
+   "explanation": "正确答案为 B。调用时省略的尾部实参由声明中对应的默认值补足。",
+   "extension": "函数重载只看参数列表，返回类型、形参名、默认值都不参与区分；默认实参必须从右向左连续给出。复习时把“重载决议顺序”和“二义性调用”放在一起练习，能覆盖选择题与程序阅读题。"
+  },
+  {
+   "part": "choice",
+   "type": "choice",
+   "knowledge": "函数重载与默认参数",
+   "id": "c104",
+   "number": 104,
+   "stem": "已知函数重载如下：\n\n```cpp\nvoid mark(char c) { cout << \"C\"; }\nvoid mark(int n)  { cout << \"I\"; }\n```\n\n执行 char key = 'R'; mark(key); 时，调用的是。",
+   "options": [
+    "mark(char)",
+    "mark(int)",
+    "两个函数均不能匹配",
+    "编译器无法确定"
+   ],
+   "answer": "A",
+   "difficulty": 2,
+   "explanation": "正确答案为 A。实参 key 的类型为 char，与 mark(char) 完全匹配；调用 mark(int) 则需要进行整型提升。",
+   "extension": "函数重载只看参数列表，返回类型、形参名、默认值都不参与区分；默认实参必须从右向左连续给出。复习时把“重载决议顺序”和“二义性调用”放在一起练习，能覆盖选择题与程序阅读题。"
+  },
+  {
+   "part": "choice",
+   "type": "choice",
+   "knowledge": "引用与引用返回",
+   "id": "c105",
+   "number": 105,
+   "stem": "已知函数声明为 int& element(int data[], int index) { return data[index]; }。执行下列语句后，数组 data 的第二个元素为。\n\n```cpp\nint data[3] = {4, 7, 9};\nelement(data, 1) = 12;\n```",
+   "options": [
+    "4",
+    "7",
+    "9",
+    "12"
+   ],
+   "answer": "D",
+   "difficulty": 2,
+   "explanation": "正确答案为 D。函数返回数组元素的引用，函数调用表达式可作为左值，赋值会直接修改原数组对应元素。",
+   "extension": "引用在声明时必须初始化，之后始终绑定同一对象；返回引用时要确保被引用对象的生命周期长于引用本身。返回局部变量的引用、返回悬空指针都是常见的程序阅读陷阱。"
+  },
+  {
+   "part": "choice",
+   "type": "choice",
+   "knowledge": "引用与引用返回",
+   "id": "c106",
+   "number": 106,
+   "stem": "已知 int marks[3] = {60, 70, 80};，执行 int& best = marks[2]; best -= 5; 后，marks 数组第三个元素的值为。",
+   "options": [
+    "60",
+    "65",
+    "70",
+    "75"
+   ],
+   "answer": "D",
+   "difficulty": 2,
+   "explanation": "正确答案为 D。引用 best 是 marks[2] 的别名，对 best 的修改会直接作用于数组第三个元素。",
+   "extension": "引用在声明时必须初始化，之后始终绑定同一对象；返回引用时要确保被引用对象的生命周期长于引用本身。返回局部变量的引用、返回悬空指针都是常见的程序阅读陷阱。"
+  },
+  {
+   "part": "choice",
+   "type": "choice",
+   "knowledge": "封装与访问控制",
+   "id": "c107",
+   "number": 107,
+   "stem": "某设备类将内部参数设为不可直接访问，并通过公开的设置与读取函数管理参数。下列设计最符合 C++ 类接口设计原则的是。",
+   "options": [
+    "外部代码直接修改对象的私有数据",
+    "通过公开成员函数检查输入后再更新内部状态",
+    "将所有成员统一声明为 public",
+    "删除全部成员函数，只保留数据成员"
+   ],
+   "answer": "B",
+   "difficulty": 2,
+   "explanation": "正确答案为 B。类应根据使用需求提供受控接口。访问控制与成员函数配合，可以保护对象状态并降低外部代码对实现细节的依赖。",
+   "extension": "封装的核心是隐藏实现细节并提供受控接口，而不是简单地把成员改成 private。设计类时应先确定对外契约，再决定哪些成员公开、哪些用 friend 或成员函数访问。"
+  },
+  {
+   "part": "choice",
+   "type": "choice",
+   "knowledge": "静态成员",
+   "id": "c108",
+   "number": 108,
+   "stem": "某类中有普通数据成员 value。若将成员函数 getValue() 声明为 static，下列哪种实现方式不合法。",
+   "options": [
+    "函数返回类中的静态数据成员",
+    "函数调用另一个静态成员函数",
+    "函数直接返回非静态成员 value",
+    "函数通过显式传入的对象参数读取该对象的 value"
+   ],
+   "answer": "C",
+   "difficulty": 2,
+   "explanation": "正确答案为 C。静态成员函数没有 this 指针，不能直接使用某个对象的非静态成员；若需要访问，应通过对象参数显式指定对象。",
+   "extension": "静态数据成员属于类而不是某个对象，必须在类外定义并初始化；静态成员函数没有 this 指针，不能直接访问非静态成员。静态成员常与对象计数、单例模式和共享配置一起考查。"
+  },
+  {
+   "part": "choice",
+   "type": "choice",
+   "knowledge": "静态成员",
+   "id": "c109",
+   "number": 109,
+   "stem": "阅读下列程序。假设程序中的静态成员已按 C++98 规则在类外定义，程序输出的两个编号是。\n\n```cpp\nclass Ticket\n{\nstatic int next;\nint number;\npublic:\nTicket() : number(++next) { }\nint getNumber() const { return number; }\n};\nint Ticket::next = 40;\nint main()\n{\nTicket t1, t2;\ncout << t1.getNumber() << \" \" << t2.getNumber();\n}\n```",
+   "options": [
+    "40 40",
+    "41 42",
+    "1 2",
+    "0 1"
+   ],
+   "answer": "B",
+   "difficulty": 2,
+   "explanation": "正确答案为 B。静态数据成员由同一类的所有对象共享。next 初值为 40，两个对象构造时依次自增并保存编号 41、42。",
+   "extension": "静态数据成员属于类而不是某个对象，必须在类外定义并初始化；静态成员函数没有 this 指针，不能直接访问非静态成员。静态成员常与对象计数、单例模式和共享配置一起考查。"
+  },
+  {
+   "part": "choice",
+   "type": "choice",
+   "knowledge": "友元",
+   "id": "c110",
+   "number": 110,
+   "stem": "某函数需要比较两个类对象的私有编号。若不希望把该函数设计成类的成员函数，又需要它读取私有数据，可以采用的声明方式是。",
+   "options": [
+    "在类中将该函数声明为 friend",
+    "在类中将该函数声明为 static",
+    "在类中将该函数声明为 virtual",
+    "在类外再次定义一个同名函数"
+   ],
+   "answer": "A",
+   "difficulty": 2,
+   "explanation": "正确答案为 A。友元声明授予指定非成员函数访问该类非公有成员的权限，但不会改变该函数的非成员身份。",
+   "extension": "友元关系是单向的、不可传递的，也不会改变函数或类的作用域归属。友元可以访问私有成员，但不应滥用；运算符重载中的流插入/提取通常采用友元形式。"
+  },
+  {
+   "part": "choice",
+   "type": "choice",
+   "knowledge": "this 指针",
+   "id": "c111",
+   "number": 111,
+   "stem": "在 const 成员函数内部，若需要用一个指针变量保存当前对象的地址，下面哪种声明能够正确接收 this。",
+   "options": [
+    "int* self = this;",
+    "T* self = this;",
+    "const T* self = this;",
+    "void* self = this;"
+   ],
+   "answer": "C",
+   "difficulty": 2,
+   "explanation": "正确答案为 C。const 成员函数中的 this 指向 const 对象，因此可赋给 const T*。该指针不能用于修改对象的普通非静态数据成员。",
+   "extension": "this 是指向当前调用对象的指针，在非静态成员函数中隐含传入。const 成员函数中的 this 类型是“指向常对象的指针”，因此不能通过它修改普通成员；返回 *this 的引用可实现链式调用。"
+  },
+  {
+   "part": "choice",
+   "type": "choice",
+   "knowledge": "运算符重载",
+   "id": "c112",
+   "number": 112,
+   "stem": "若在类 T 内以成员函数方式重载一元负号运算符，合理的原型声明是。",
+   "options": [
+    "T operator-() const;",
+    "T operator-(T) const;",
+    "friend T operator-() const;",
+    "T operator-(T, T) const;"
+   ],
+   "answer": "A",
+   "difficulty": 2,
+   "explanation": "正确答案为 A。一元运算符以成员函数方式重载时，操作数由隐含的 this 对象提供，因此显式参数表为空。",
+   "extension": "运算符重载本质上是函数重载，不能改变优先级、结合性和操作数个数；::、.、.*、?:、sizeof 等运算符不可重载。成员函数形式的二元运算符只需一个显式参数，友元形式需要两个。"
+  },
+  {
+   "part": "choice",
+   "type": "choice",
+   "knowledge": "运算符重载",
+   "id": "c113",
+   "number": 113,
+   "stem": "若希望表达式 --item 先修改对象状态，再以引用形式返回修改后的对象，类内成员函数可声明为。",
+   "options": [
+    "Item operator--(int);",
+    "Item& operator--();",
+    "friend Item operator--(Item&);",
+    "Item operator--(Item, int);"
+   ],
+   "answer": "B",
+   "difficulty": 2,
+   "explanation": "正确答案为 B。前置自减通常返回当前对象的引用，成员函数不需要显式参数；后置形式才使用 int 占位参数。",
+   "extension": "运算符重载本质上是函数重载，不能改变优先级、结合性和操作数个数；::、.、.*、?:、sizeof 等运算符不可重载。成员函数形式的二元运算符只需一个显式参数，友元形式需要两个。"
+  },
+  {
+   "part": "choice",
+   "type": "choice",
+   "knowledge": "运算符重载",
+   "id": "c114",
+   "number": 114,
+   "stem": "若要重载输入运算符，使 cin >> obj 能够把数据读入类 T 对象，常用的非成员友元函数原型是。",
+   "options": [
+    "friend istream& operator>>(istream& in, T& obj);",
+    "friend ostream& operator>>(ostream& out, const T& obj);",
+    "T operator>>(istream& in);",
+    "friend istream operator>>(T obj, istream in);"
+   ],
+   "answer": "A",
+   "difficulty": 2,
+   "explanation": "正确答案为 A。输入流对象需要以引用方式传入并作为返回值，以支持连续输入；待读入对象通常使用非常量引用。",
+   "extension": "运算符重载本质上是函数重载，不能改变优先级、结合性和操作数个数；::、.、.*、?:、sizeof 等运算符不可重载。成员函数形式的二元运算符只需一个显式参数，友元形式需要两个。"
+  },
+  {
+   "part": "choice",
+   "type": "choice",
+   "knowledge": "继承与访问控制",
+   "id": "c115",
+   "number": 115,
+   "stem": "阅读下列类定义。关于派生类对象中继承自基类的数据成员，正确的是。\n\n```cpp\nclass Core\n{\nprivate:\nint serial;\nprotected:\nint level;\npublic:\nint getSerial() const { return serial; }\n};\nclass Module : public Core { };\n```",
+   "options": [
+    "Module 的成员函数可直接使用 serial",
+    "serial 不会成为 Module 对象基类部分的一部分",
+    "Module 的成员函数可以直接使用 level，但不能直接使用 serial",
+    "在 main 中可通过 Module 对象直接访问 level"
+   ],
+   "answer": "C",
+   "difficulty": 2,
+   "explanation": "正确答案为 C。基类私有成员仍存在于基类子对象中，但派生类不能直接访问；protected 成员可由派生类成员函数访问，不能由普通外部代码直接访问。",
+   "extension": "继承方式与成员原有访问属性共同决定派生类中的访问权限：public 继承保持 public/protected，protected 继承都降为 protected，private 继承都降为 private。基类 private 成员始终不能被派生类直接访问。"
+  },
+  {
+   "part": "choice",
+   "type": "choice",
+   "knowledge": "成员初始化列表",
+   "id": "c116",
+   "number": 116,
+   "stem": "某设备由基类 Motor 和成员对象 Gear 组成。两类均只提供带一个 int 参数的构造函数。下列 Vehicle 构造函数定义能够正确完成两部分初始化的是。\n\n```cpp\nclass Vehicle : public Motor\n{\nGear gear;\npublic:\nVehicle() : Motor(150), gear(4) { }\n};\n```",
+   "options": [
+    "Vehicle() { }",
+    "Vehicle() : Motor(), gear(4) { }",
+    "Vehicle() : Motor(150), gear(4) { }",
+    "Vehicle() : Motor(150) { }"
+   ],
+   "answer": "C",
+   "difficulty": 2,
+   "explanation": "正确答案为 C。基类 Motor 和成员对象 gear 均没有无参构造函数，因此必须分别在成员初始化列表中提供所需实参。",
+   "extension": "const 数据成员、引用成员和无默认构造函数的成员对象都必须在初始化列表中初始化。初始化列表的执行顺序由成员声明顺序决定，而不是书写顺序。"
+  },
+  {
+   "part": "choice",
+   "type": "choice",
+   "knowledge": "继承与访问控制",
+   "id": "c117",
+   "number": 117,
+   "stem": "阅读下列成员函数片段：\n\n```cpp\nclass Child : public Parent\n{\nint code;\npublic:\nvoid printCode()\n{\ncout << code << \" \" << Parent::code;\n}\n};\n```\n\n若 Child 和 Parent 均声明了名为 code 的可访问成员，则 Parent::code 的作用是。",
+   "options": [
+    "访问 Child 自身的 code",
+    "访问 Parent 中声明的 code",
+    "调用 Parent 的构造函数",
+    "访问名为 code 的全局变量"
+   ],
+   "answer": "B",
+   "difficulty": 2,
+   "explanation": "正确答案为 B。类名和作用域解析符组合用于明确指定基类作用域，从而访问被派生类同名成员隐藏的基类成员。",
+   "extension": "继承方式与成员原有访问属性共同决定派生类中的访问权限：public 继承保持 public/protected，protected 继承都降为 protected，private 继承都降为 private。基类 private 成员始终不能被派生类直接访问。"
+  },
+  {
+   "part": "choice",
+   "type": "choice",
+   "knowledge": "继承与访问控制",
+   "id": "c118",
+   "number": 118,
+   "stem": "基类采用 public 方式被派生类继承时，下列关于访问权限的描述正确的是。",
+   "options": [
+    "基类的 public 成员在派生类中仍可作为 public 接口使用",
+    "基类的 private 成员自动变为 protected",
+    "基类的 protected 成员在类外可通过派生类对象访问",
+    "基类所有成员在派生类中都变为 public"
+   ],
+   "answer": "A",
+   "difficulty": 2,
+   "explanation": "正确答案为 A。公有继承保持基类 public 成员的公有属性；protected 成员仍受保护，private 成员不能被派生类直接访问。",
+   "extension": "继承方式与成员原有访问属性共同决定派生类中的访问权限：public 继承保持 public/protected，protected 继承都降为 protected，private 继承都降为 private。基类 private 成员始终不能被派生类直接访问。"
+  },
+  {
+   "part": "choice",
+   "type": "choice",
+   "knowledge": "赋值兼容与对象切片",
+   "id": "c119",
+   "number": 119,
+   "stem": "已知 Taxi 公有继承 Transport。下列语句体现合法的隐式向上转换的是。",
+   "options": [
+    "Taxi cab; Transport& ref = cab;",
+    "Transport v; Taxi& ref = v;",
+    "Transport* p = new Taxi; Taxi* q = p;",
+    "Taxi* p = new Transport;"
+   ],
+   "answer": "A",
+   "difficulty": 2,
+   "explanation": "正确答案为 A。派生类对象可以绑定到基类引用，也可以转换为基类指针；反向转换通常需要显式且安全性需另行保证。",
+   "extension": "公有派生类对象可以赋给基类对象、基类引用或基类指针，但用基类对象接收派生类对象会发生对象切片，只保留基类部分。需要保留派生部分时应使用引用或指针。"
+  },
+  {
+   "part": "choice",
+   "type": "choice",
+   "knowledge": "赋值兼容与对象切片",
+   "id": "c120",
+   "number": 120,
+   "stem": "已知类 DeluxeItem 在 Item 的基础上增加了成员 guarantee。执行 Item simple; DeluxeItem premium; simple = premium; 后，simple 不会保存 guarantee。这种现象称为。",
+   "options": [
+    "动态绑定",
+    "对象切片",
+    "虚继承",
+    "函数隐藏"
+   ],
+   "answer": "B",
+   "difficulty": 2,
+   "explanation": "正确答案为 B。派生类对象赋值给基类对象时，只保留基类子对象部分，派生类新增的数据和行为不会进入基类对象。",
+   "extension": "公有派生类对象可以赋给基类对象、基类引用或基类指针，但用基类对象接收派生类对象会发生对象切片，只保留基类部分。需要保留派生部分时应使用引用或指针。"
+  },
+  {
+   "part": "choice",
+   "type": "choice",
+   "knowledge": "构造与析构顺序",
+   "id": "c121",
+   "number": 121,
+   "stem": "某类同时公有继承两个基类，并在类中声明一个成员对象。创建该类对象时，以下哪项对初始化先后顺序的描述正确。",
+   "options": [
+    "完全按照构造函数初始化列表的书写顺序",
+    "先执行派生类构造函数体，再构造基类",
+    "先构造虚基类，再按基类继承列表顺序构造直接基类，随后构造成员对象",
+    "先构造成员对象，再构造所有基类"
+   ],
+   "answer": "C",
+   "difficulty": 2,
+   "explanation": "正确答案为 C。C++ 对象构造有固定顺序：虚基类、直接基类、非静态数据成员，最后执行派生类构造函数体；同一层次的顺序由声明顺序决定。",
+   "extension": "构造顺序是：基类子对象 → 成员对象（按声明顺序）→ 派生类构造函数体；析构顺序与之相反。初始化列表的书写顺序不会改变实际构造顺序，这是程序阅读题的高频考点。"
+  },
+  {
+   "part": "choice",
+   "type": "choice",
+   "knowledge": "虚函数与动态多态",
+   "id": "c122",
+   "number": 122,
+   "stem": "在 C++ 中，要通过接口类指针调用具体实现类重写的成员函数并实现运行时多态，关键条件是。",
+   "options": [
+    "派生类必须包含静态数据成员",
+    "接口类中的对应成员函数必须声明为 virtual",
+    "派生类必须使用 private 继承",
+    "基类和派生类必须具有相同的构造函数参数"
+   ],
+   "answer": "B",
+   "difficulty": 2,
+   "explanation": "正确答案为 B。运行时多态通常通过虚函数、接口类指针或接口类引用实现。调用时根据指针或引用实际指向的对象类型进行动态绑定。",
+   "extension": "动态多态需要“虚函数 + 基类指针/引用 + 派生类重写”三个条件；通过对象直接调用不会发生动态绑定。虚函数表是实现机制，考试中更关注调用形式与绑定时机。"
+  },
+  {
+   "part": "choice",
+   "type": "choice",
+   "knowledge": "抽象类与纯虚函数",
+   "id": "c123",
+   "number": 123,
+   "stem": "某接口类含有纯虚函数 execute()。下列关于该类的描述正确的是。",
+   "options": [
+    "不能定义构造函数",
+    "不能包含普通数据成员",
+    "可以由派生类继承并在构造派生类对象时执行其构造函数",
+    "不能声明指向该类的指针"
+   ],
+   "answer": "C",
+   "difficulty": 2,
+   "explanation": "正确答案为 C。抽象类不能直接实例化，但可以定义构造函数、数据成员和普通成员函数，也可以声明其指针或引用。",
+   "extension": "含纯虚函数的类是抽象类，不能直接实例化，但可以定义指针或引用；派生类只有实现全部纯虚函数后才能成为具体类。抽象类可以有构造函数，用于初始化基类子对象。"
+  },
+  {
+   "part": "choice",
+   "type": "choice",
+   "knowledge": "抽象类与纯虚函数",
+   "id": "c124",
+   "number": 124,
+   "stem": "若基类包含两个纯虚函数，派生类只重写其中一个，则该派生类。",
+   "options": [
+    "自动成为普通具体类",
+    "仍然是抽象类",
+    "不能定义任何数据成员",
+    "构造函数不能被调用"
+   ],
+   "answer": "B",
+   "difficulty": 2,
+   "explanation": "正确答案为 B。派生类必须实现继承而来的全部纯虚函数，才能成为可实例化的具体类。",
+   "extension": "含纯虚函数的类是抽象类，不能直接实例化，但可以定义指针或引用；派生类只有实现全部纯虚函数后才能成为具体类。抽象类可以有构造函数，用于初始化基类子对象。"
+  },
+  {
+   "part": "choice",
+   "type": "choice",
+   "knowledge": "虚析构函数",
+   "id": "c125",
+   "number": 125,
+   "stem": "当通过 Device* 指针删除一个实际指向 SmartDevice 对象的动态对象时，为保证派生类和基类析构函数均能正确执行，Device 类应将析构函数声明为。",
+   "options": [
+    "virtual",
+    "static",
+    "friend",
+    "inline"
+   ],
+   "answer": "A",
+   "difficulty": 2,
+   "explanation": "正确答案为 A。通过基类指针删除派生类对象时，基类析构函数应为虚函数，以实现正确的动态析构；否则行为未定义。",
+   "extension": "通过基类指针 delete 派生类对象时，基类析构函数必须是虚函数，否则派生类析构函数不会被调用，行为未定义。只要类可能被多态使用，就应把析构函数声明为 virtual。"
+  },
+  {
+   "part": "choice",
+   "type": "choice",
+   "knowledge": "虚函数与动态多态",
+   "id": "c126",
+   "number": 126,
+   "stem": "下列关于静态多态和动态多态的描述，正确的是。",
+   "options": [
+    "函数重载属于动态多态，虚函数属于静态多态",
+    "二者均必须通过基类指针实现",
+    "二者均只能在程序运行时确定调用函数",
+    "函数重载通常在编译时确定，虚函数调用可在运行时动态绑定"
+   ],
+   "answer": "D",
+   "difficulty": 2,
+   "explanation": "正确答案为 D。函数重载体现编译时多态；通过虚函数和基类指针或引用实现的动态绑定体现运行时多态。",
+   "extension": "动态多态需要“虚函数 + 基类指针/引用 + 派生类重写”三个条件；通过对象直接调用不会发生动态绑定。虚函数表是实现机制，考试中更关注调用形式与绑定时机。"
+  },
+  {
+   "part": "choice",
+   "type": "choice",
+   "knowledge": "动态内存管理",
+   "id": "c127",
+   "number": 127,
+   "stem": "阅读下列动态数组操作。执行后，变量 answer 的值为。\n\n```cpp\nint* data = new int[4];\nfor (int i = 0; i < 4; ++i)\ndata[i] = (i + 1) * 3;\nint answer = *(data + 2);\ncout << answer << endl;\ndelete[] data;\n```",
+   "options": [
+    "3",
+    "6",
+    "9",
+    "12"
+   ],
+   "answer": "C",
+   "difficulty": 2,
+   "explanation": "正确答案为 C。data[i] 与 *(data+i) 等价；第三个元素下标为 2，其值为 9。程序随后使用 delete[] 释放动态数组。",
+   "extension": "new/new[] 与 delete/delete[] 必须配对；动态数组的下标访问等价于指针偏移。管理动态资源的类应遵循“三法则”：析构函数、拷贝构造函数、赋值运算符都要正确处理资源。"
+  },
+  {
+   "part": "choice",
+   "type": "choice",
+   "knowledge": "动态内存管理",
+   "id": "c128",
+   "number": 128,
+   "stem": "若需要一次性申请能够容纳 6 个 int 元素的动态数组，下列表达式正确的是。",
+   "options": [
+    "new int(6)",
+    "new int[6]",
+    "new[6] int",
+    "new int{6}"
+   ],
+   "answer": "B",
+   "difficulty": 2,
+   "explanation": "正确答案为 B。new int[6] 申请含 6 个元素的动态数组；new int(6) 只申请一个 int 对象并以 6 初始化。",
+   "extension": "new/new[] 与 delete/delete[] 必须配对；动态数组的下标访问等价于指针偏移。管理动态资源的类应遵循“三法则”：析构函数、拷贝构造函数、赋值运算符都要正确处理资源。"
+  },
+  {
+   "part": "choice",
+   "type": "choice",
+   "knowledge": "拷贝构造与深拷贝",
+   "id": "c129",
+   "number": 129,
+   "stem": "对于内部使用 new 动态分配数组的类，复制构造函数若要实现深拷贝，应当。",
+   "options": [
+    "为新对象分配独立存储空间，并复制原对象中的元素值",
+    "直接将原对象的数组指针赋给新对象",
+    "只复制数组首地址，不复制元素",
+    "将原对象的析构函数调用一次"
+   ],
+   "answer": "A",
+   "difficulty": 2,
+   "explanation": "正确答案为 A。深拷贝要求两个对象拥有相互独立的动态存储空间，避免析构时重复释放同一地址以及对象间意外共享数据。",
+   "extension": "拷贝构造函数用同类型已有对象初始化新对象；若类管理动态资源，默认的浅拷贝会导致两个对象共享同一块内存，析构时重复释放。深拷贝需要重新申请资源并逐项复制。"
+  },
+  {
+   "part": "fill",
+   "type": "fill",
+   "knowledge": "const 指针与常量",
+   "id": "f31",
+   "number": 31,
+   "stem": "声明 const double* ptr = values; 后，表达式 *ptr = 3.5; 不能通过编译，原因是 ptr 指向的对象被视为{{blank}}。",
+   "answers": [
+    "常量（const 对象）"
+   ],
+   "difficulty": 2,
+   "explanation": "const double* 是指向常量 double 的指针，限制通过该指针修改目标值。",
+   "extension": "复习时把 const 放在 * 的左侧还是右侧作为判断口诀：const 在 * 左侧限制“所指对象”，const 在 * 右侧限制“指针本身”。再结合 const 成员函数与常对象，可覆盖本课程中绝大多数 const 考点。"
+  },
+  {
+   "part": "fill",
+   "type": "fill",
+   "knowledge": "输入流状态",
+   "id": "f32",
+   "number": 32,
+   "stem": "若执行 cin >> value 时输入流遇到无法转换为整数的字符序列，提取操作失败，随后在 if(cin) 中进行判断，其结果为{{blank}}。",
+   "answers": [
+    "false"
+   ],
+   "difficulty": 2,
+   "explanation": "流对象的条件状态反映输入操作是否成功；格式转换失败会设置 failbit。",
+   "extension": "cin 的条件判断取决于流状态位，而不是目标变量原来的值；格式错误会置 failbit，并可能留下未消费的字符。实际编程中应在读取失败后 clear() 并 ignore()，再决定是否重试。"
+  },
+  {
+   "part": "fill",
+   "type": "fill",
+   "knowledge": "函数重载与默认参数",
+   "id": "f33",
+   "number": 33,
+   "stem": "下列两个函数声明能够同时出现在同一作用域中形成重载：\n\n```cpp\nint convert(int value, double scale);\nint convert(double scale, int value);\n```\n\n它们的参数类型次序{{blank}}，因此可以构成函数重载。",
+   "answers": [
+    "不同"
+   ],
+   "difficulty": 2,
+   "explanation": "函数重载依据参数列表区分，参数类型顺序不同属于有效差异。",
+   "extension": "函数重载只看参数列表，返回类型、形参名、默认值都不参与区分；默认实参必须从右向左连续给出。复习时把“重载决议顺序”和“二义性调用”放在一起练习，能覆盖选择题与程序阅读题。"
+  },
+  {
+   "part": "fill",
+   "type": "fill",
+   "knowledge": "引用与引用返回",
+   "id": "f34",
+   "number": 34,
+   "stem": "对于只需读取对象而不需要复制对象的函数参数，常使用 const T&，以避免不必要的对象{{blank}}。",
+   "answers": [
+    "复制（拷贝）"
+   ],
+   "difficulty": 2,
+   "explanation": "常引用可以减少按值传参的复制开销，同时限制函数通过该参数修改对象。",
+   "extension": "引用在声明时必须初始化，之后始终绑定同一对象；返回引用时要确保被引用对象的生命周期长于引用本身。返回局部变量的引用、返回悬空指针都是常见的程序阅读陷阱。"
+  },
+  {
+   "part": "fill",
+   "type": "fill",
+   "knowledge": "拷贝构造与深拷贝",
+   "id": "f35",
+   "number": 35,
+   "stem": "执行语句 Packet second(first);，其中 first 是已经存在的 Packet 对象。用于初始化 second 的特殊构造函数称为{{blank}}。",
+   "answers": [
+    "复制构造函数（拷贝构造函数）"
+   ],
+   "difficulty": 2,
+   "explanation": "用同类型的已有对象初始化新对象时，若未被其他规则替代，将调用复制构造函数。",
+   "extension": "拷贝构造函数用同类型已有对象初始化新对象；若类管理动态资源，默认的浅拷贝会导致两个对象共享同一块内存，析构时重复释放。深拷贝需要重新申请资源并逐项复制。"
+  },
+  {
+   "part": "fill",
+   "type": "fill",
+   "knowledge": "this 指针",
+   "id": "f36",
+   "number": 36,
+   "stem": "在普通非静态成员函数中，表达式 this 表示当前调用对象的{{blank}}。",
+   "answers": [
+    "地址"
+   ],
+   "difficulty": 2,
+   "explanation": "this 是指向当前对象的指针，可用于区分成员变量与同名形参。",
+   "extension": "this 是指向当前调用对象的指针，在非静态成员函数中隐含传入。const 成员函数中的 this 类型是“指向常对象的指针”，因此不能通过它修改普通成员；返回 *this 的引用可实现链式调用。"
+  },
+  {
+   "part": "fill",
+   "type": "fill",
+   "knowledge": "静态成员",
+   "id": "f37",
+   "number": 37,
+   "stem": "若类中声明 static int created;，该成员由该类的所有对象{{blank}}，而不是每个对象各自保存一份。",
+   "answers": [
+    "共享"
+   ],
+   "difficulty": 2,
+   "explanation": "静态数据成员具有类级别的存储与生命周期，需要在类外按规定定义。",
+   "extension": "静态数据成员属于类而不是某个对象，必须在类外定义并初始化；静态成员函数没有 this 指针，不能直接访问非静态成员。静态成员常与对象计数、单例模式和共享配置一起考查。"
+  },
+  {
+   "part": "fill",
+   "type": "fill",
+   "knowledge": "常成员与常对象",
+   "id": "f38",
+   "number": 38,
+   "stem": "在 const 成员函数中，不能通过 this 修改对象的普通非静态{{blank}}成员。",
+   "answers": [
+    "数据"
+   ],
+   "difficulty": 2,
+   "explanation": "常成员函数承诺不通过该成员函数修改对象的普通状态；mutable 成员属于特殊情况。",
+   "extension": "const 成员函数承诺不修改对象的普通非静态成员，常对象只能调用 const 成员函数。mutable 成员是例外，但应谨慎使用；const 数据成员必须在构造函数初始化列表中初始化。"
+  },
+  {
+   "part": "fill",
+   "type": "fill",
+   "knowledge": "常成员与常对象",
+   "id": "f39",
+   "number": 39,
+   "stem": "当常对象通过对象表达式调用非静态成员函数时，被调用的成员函数必须声明为{{blank}}。",
+   "answers": [
+    "const（常成员函数）"
+   ],
+   "difficulty": 2,
+   "explanation": "常对象不能调用可能修改其状态的非 const 非静态成员函数；静态成员函数不依赖具体对象，可通过类名调用。",
+   "extension": "const 成员函数承诺不修改对象的普通非静态成员，常对象只能调用 const 成员函数。mutable 成员是例外，但应谨慎使用；const 数据成员必须在构造函数初始化列表中初始化。"
+  },
+  {
+   "part": "fill",
+   "type": "fill",
+   "knowledge": "成员初始化列表",
+   "id": "f40",
+   "number": 40,
+   "stem": "C++98 中，类的 const 数据成员通常应在构造函数的{{blank}}中完成初始化。",
+   "answers": [
+    "成员初始化列表"
+   ],
+   "difficulty": 2,
+   "explanation": "const 数据成员不能在构造函数体内通过普通赋值方式完成初始化。",
+   "extension": "const 数据成员、引用成员和无默认构造函数的成员对象都必须在初始化列表中初始化。初始化列表的执行顺序由成员声明顺序决定，而不是书写顺序。"
+  },
+  {
+   "part": "fill",
+   "type": "fill",
+   "knowledge": "友元",
+   "id": "f41",
+   "number": 41,
+   "stem": "友元函数可以访问被授权类的非公有成员，但它本身仍然不是该类的{{blank}}。",
+   "answers": [
+    "成员函数"
+   ],
+   "difficulty": 2,
+   "explanation": "友元关系只改变访问权限，不改变函数的作用域归属，也不会为其提供 this 指针。",
+   "extension": "友元关系是单向的、不可传递的，也不会改变函数或类的作用域归属。友元可以访问私有成员，但不应滥用；运算符重载中的流插入/提取通常采用友元形式。"
+  },
+  {
+   "part": "fill",
+   "type": "fill",
+   "knowledge": "虚函数与动态多态",
+   "id": "f42",
+   "number": 42,
+   "stem": "对于重载函数在编译阶段选定调用版本的现象，通常称为{{blank}}多态；通过虚函数在运行阶段依据实际对象类型选择函数版本的现象，称为{{blank}}多态。",
+   "answers": [
+    "静态",
+    "动态"
+   ],
+   "difficulty": 2,
+   "explanation": "函数重载体现编译时多态，虚函数动态绑定体现运行时多态。",
+   "extension": "动态多态需要“虚函数 + 基类指针/引用 + 派生类重写”三个条件；通过对象直接调用不会发生动态绑定。虚函数表是实现机制，考试中更关注调用形式与绑定时机。"
+  },
+  {
+   "part": "fill",
+   "type": "fill",
+   "knowledge": "抽象类与纯虚函数",
+   "id": "f43",
+   "number": 43,
+   "stem": "含有纯虚函数的类不能直接创建对象；当某个派生类实现了继承来的全部纯虚函数后，该派生类才可能成为{{blank}}类。",
+   "answers": [
+    "具体（非抽象）"
+   ],
+   "difficulty": 2,
+   "explanation": "只要仍有未实现的纯虚函数，派生类就仍是抽象类。",
+   "extension": "含纯虚函数的类是抽象类，不能直接实例化，但可以定义指针或引用；派生类只有实现全部纯虚函数后才能成为具体类。抽象类可以有构造函数，用于初始化基类子对象。"
+  },
+  {
+   "part": "fill",
+   "type": "fill",
+   "knowledge": "虚析构函数",
+   "id": "f44",
+   "number": 44,
+   "stem": "为保证通过基类指针删除派生类对象时能够正确调用析构函数，基类析构函数通常应声明为{{blank}}析构函数。",
+   "answers": [
+    "虚（virtual）"
+   ],
+   "difficulty": 2,
+   "explanation": "虚析构函数使析构过程具有动态绑定特性。",
+   "extension": "通过基类指针 delete 派生类对象时，基类析构函数必须是虚函数，否则派生类析构函数不会被调用，行为未定义。只要类可能被多态使用，就应把析构函数声明为 virtual。"
+  },
+  {
+   "part": "fill",
+   "type": "fill",
+   "knowledge": "运算符重载",
+   "id": "f45",
+   "number": 45,
+   "stem": "为使自定义类型对象能够参与 cout << object << endl 这样的连续输出，重载插入运算符的函数通常应返回{{blank}}。",
+   "answers": [
+    "ostream&"
+   ],
+   "difficulty": 2,
+   "explanation": "返回输出流引用可以保留流对象本身，使多个插入操作能够连续执行；常见实现为非成员友元函数。",
+   "extension": "运算符重载本质上是函数重载，不能改变优先级、结合性和操作数个数；::、.、.*、?:、sizeof 等运算符不可重载。成员函数形式的二元运算符只需一个显式参数，友元形式需要两个。"
+  },
+  {
+   "part": "fill",
+   "type": "fill",
+   "knowledge": "运算符重载",
+   "id": "f46",
+   "number": 46,
+   "stem": "对象 obj-- 对应后置自减形式。若以成员函数方式重载该运算符，函数参数表中用于区分后置形式的占位参数类型为{{blank}}。",
+   "answers": [
+    "int"
+   ],
+   "difficulty": 2,
+   "explanation": "后置自减使用一个 int 占位参数；该参数并不由表达式显式传入。",
+   "extension": "运算符重载本质上是函数重载，不能改变优先级、结合性和操作数个数；::、.、.*、?:、sizeof 等运算符不可重载。成员函数形式的二元运算符只需一个显式参数，友元形式需要两个。"
+  },
+  {
+   "part": "fill",
+   "type": "fill",
+   "knowledge": "运算符重载",
+   "id": "f47",
+   "number": 47,
+   "stem": "以成员函数方式重载一个二元运算符时，除隐含的左操作数外，函数参数表通常还需要{{blank}}个显式参数。",
+   "answers": [
+    "1"
+   ],
+   "difficulty": 2,
+   "explanation": "成员函数的调用对象充当左操作数，显式参数表示右操作数。",
+   "extension": "运算符重载本质上是函数重载，不能改变优先级、结合性和操作数个数；::、.、.*、?:、sizeof 等运算符不可重载。成员函数形式的二元运算符只需一个显式参数，友元形式需要两个。"
+  },
+  {
+   "part": "fill",
+   "type": "fill",
+   "knowledge": "虚继承",
+   "id": "f48",
+   "number": 48,
+   "stem": "设 Resource 是虚基类，Readable 和 Writable 均以虚方式继承 Resource，Document 再按 public Readable、public Writable 的顺序派生。创建 Document 对象时，最先构造的类是{{blank}}。",
+   "answers": [
+    "Resource"
+   ],
+   "difficulty": 2,
+   "explanation": "虚基类子对象在最底层派生类对象构造时优先初始化。",
+   "extension": "虚继承用于解决菱形继承中的公共基类重复子对象问题；最底层派生类负责初始化虚基类，虚基类子对象只保留一份。构造顺序上虚基类优先于非虚基类。"
+  },
+  {
+   "part": "fill",
+   "type": "fill",
+   "knowledge": "继承与访问控制",
+   "id": "f49",
+   "number": 49,
+   "stem": "若派生类和基类具有同名成员，需要显式访问基类版本时，可使用“{{blank}}::成员名”的限定形式。",
+   "answers": [
+    "基类名称"
+   ],
+   "difficulty": 2,
+   "explanation": "作用域解析符可消除派生类同名成员造成的隐藏。",
+   "extension": "继承方式与成员原有访问属性共同决定派生类中的访问权限：public 继承保持 public/protected，protected 继承都降为 protected，private 继承都降为 private。基类 private 成员始终不能被派生类直接访问。"
+  },
+  {
+   "part": "fill",
+   "type": "fill",
+   "knowledge": "继承与访问控制",
+   "id": "f50",
+   "number": 50,
+   "stem": "若采用 protected 方式继承一个基类，则该基类原有的 public 和 protected 成员在派生类中的直接访问属性均变为{{blank}}。",
+   "answers": [
+    "protected"
+   ],
+   "difficulty": 2,
+   "explanation": "保护继承会将基类的 public、protected 成员在派生类中按 protected 方式继承。基类 private 成员仍不能被派生类直接访问。",
+   "extension": "继承方式与成员原有访问属性共同决定派生类中的访问权限：public 继承保持 public/protected，protected 继承都降为 protected，private 继承都降为 private。基类 private 成员始终不能被派生类直接访问。"
+  },
+  {
+   "part": "fill",
+   "type": "fill",
+   "knowledge": "构造与析构顺序",
+   "id": "f51",
+   "number": 51,
+   "stem": "一个类包含多个成员对象时，这些成员对象的实际构造先后顺序由它们在类定义中的{{blank}}决定。",
+   "answers": [
+    "声明顺序"
+   ],
+   "difficulty": 2,
+   "explanation": "成员初始化列表的书写顺序不会改变成员对象按声明顺序构造的规则。",
+   "extension": "构造顺序是：基类子对象 → 成员对象（按声明顺序）→ 派生类构造函数体；析构顺序与之相反。初始化列表的书写顺序不会改变实际构造顺序，这是程序阅读题的高频考点。"
+  },
+  {
+   "part": "fill",
+   "type": "fill",
+   "knowledge": "动态内存管理",
+   "id": "f52",
+   "number": 52,
+   "stem": "使用 int* buffer = new int[n]; 动态申请数组后，访问第 k 个元素（从 0 开始计数）可写成 buffer[{{blank}}]。",
+   "answers": [
+    "k"
+   ],
+   "difficulty": 2,
+   "explanation": "数组下标运算与指针偏移等价，buffer[k] 等价于 *(buffer + k)。",
+   "extension": "new/new[] 与 delete/delete[] 必须配对；动态数组的下标访问等价于指针偏移。管理动态资源的类应遵循“三法则”：析构函数、拷贝构造函数、赋值运算符都要正确处理资源。"
+  },
+  {
+   "part": "fill",
+   "type": "fill",
+   "knowledge": "动态内存管理",
+   "id": "f53",
+   "number": 53,
+   "stem": "已知 Node 类提供 Node(int) 构造函数，若要在堆区创建一个初值为 8 的 Node 对象，并由指针 p 保存其地址，应填写：Node* p = {{blank}}。",
+   "answers": [
+    "new Node(8)"
+   ],
+   "difficulty": 2,
+   "explanation": "new 表达式动态创建单个对象并返回其地址；对象使用完毕后应通过 delete p 释放。",
+   "extension": "new/new[] 与 delete/delete[] 必须配对；动态数组的下标访问等价于指针偏移。管理动态资源的类应遵循“三法则”：析构函数、拷贝构造函数、赋值运算符都要正确处理资源。"
+  },
+  {
+   "part": "fill",
+   "type": "fill",
+   "knowledge": "拷贝构造与深拷贝",
+   "id": "f54",
+   "number": 54,
+   "stem": "若类的成员指针 data 指向一块动态数组，复制构造函数要避免两个对象共享同一数组，应为目标对象申请新的空间并逐项复制，这种复制方式称为{{blank}}。",
+   "answers": [
+    "深拷贝"
+   ],
+   "difficulty": 2,
+   "explanation": "深拷贝使两个对象分别拥有独立资源，避免重复释放和相互干扰。",
+   "extension": "拷贝构造函数用同类型已有对象初始化新对象；若类管理动态资源，默认的浅拷贝会导致两个对象共享同一块内存，析构时重复释放。深拷贝需要重新申请资源并逐项复制。"
+  },
+  {
+   "part": "fill",
+   "type": "fill",
+   "knowledge": "动态内存管理",
+   "id": "f55",
+   "number": 55,
+   "stem": "对使用 new[] 分配的数组进行释放时，应使用{{blank}}运算符。",
+   "answers": [
+    "delete[]"
+   ],
+   "difficulty": 2,
+   "explanation": "new[] 与 delete[] 配对使用，不能用普通 delete 替代。",
+   "extension": "new/new[] 与 delete/delete[] 必须配对；动态数组的下标访问等价于指针偏移。管理动态资源的类应遵循“三法则”：析构函数、拷贝构造函数、赋值运算符都要正确处理资源。"
+  },
+  {
+   "part": "tf",
+   "type": "tf",
+   "knowledge": "输入流状态",
+   "id": "t61",
+   "number": 61,
+   "stem": "若 cin 从输入流中读取整数时发生格式错误，后续条件判断仍会因为变量原有数值非零而判定为成功。",
+   "answer": false,
+   "difficulty": 1,
+   "explanation": "流条件由流状态决定，而不是由目标变量原有值是否为零决定。格式提取失败会使流状态变为失败。",
+   "extension": "cin 的条件判断取决于流状态位，而不是目标变量原来的值；格式错误会置 failbit，并可能留下未消费的字符。实际编程中应在读取失败后 clear() 并 ignore()，再决定是否重试。"
+  },
+  {
+   "part": "tf",
+   "type": "tf",
+   "knowledge": "函数重载与默认参数",
+   "id": "t62",
+   "number": 62,
+   "stem": "两个函数只要返回类型不同，即使参数列表完全相同，也可以构成函数重载。",
+   "answer": false,
+   "difficulty": 1,
+   "explanation": "函数重载不能仅依靠返回类型区分。",
+   "extension": "函数重载只看参数列表，返回类型、形参名、默认值都不参与区分；默认实参必须从右向左连续给出。复习时把“重载决议顺序”和“二义性调用”放在一起练习，能覆盖选择题与程序阅读题。"
+  },
+  {
+   "part": "tf",
+   "type": "tf",
+   "knowledge": "函数重载与默认参数",
+   "id": "t63",
+   "number": 63,
+   "stem": "函数声明中的默认实参可以省略在调用语句中，但默认实参应在声明中从右向左连续给出。",
+   "answer": true,
+   "difficulty": 1,
+   "explanation": "具有默认值的形参右侧形参也必须具有默认值。",
+   "extension": "函数重载只看参数列表，返回类型、形参名、默认值都不参与区分；默认实参必须从右向左连续给出。复习时把“重载决议顺序”和“二义性调用”放在一起练习，能覆盖选择题与程序阅读题。"
+  },
+  {
+   "part": "tf",
+   "type": "tf",
+   "knowledge": "引用与引用返回",
+   "id": "t64",
+   "number": 64,
+   "stem": "函数返回局部变量的引用通常是安全的，因为函数结束后局部变量仍会自动保留到引用使用完毕。",
+   "answer": false,
+   "difficulty": 1,
+   "explanation": "局部变量在函数返回时生命周期结束，返回其引用会产生悬空引用。",
+   "extension": "引用在声明时必须初始化，之后始终绑定同一对象；返回引用时要确保被引用对象的生命周期长于引用本身。返回局部变量的引用、返回悬空指针都是常见的程序阅读陷阱。"
+  },
+  {
+   "part": "tf",
+   "type": "tf",
+   "knowledge": "封装与访问控制",
+   "id": "t65",
+   "number": 65,
+   "stem": "若类的内部状态由 private 数据成员保存，而外部程序通过 public 成员函数读取或修改该状态，这种设计体现了封装思想。",
+   "answer": true,
+   "difficulty": 2,
+   "explanation": "封装强调隐藏实现细节并提供受控接口，访问权限可按成员职责分别设置。",
+   "extension": "封装的核心是隐藏实现细节并提供受控接口，而不是简单地把成员改成 private。设计类时应先确定对外契约，再决定哪些成员公开、哪些用 friend 或成员函数访问。"
+  },
+  {
+   "part": "tf",
+   "type": "tf",
+   "knowledge": "静态成员",
+   "id": "t66",
+   "number": 66,
+   "stem": "静态成员函数可以直接访问类的静态数据成员，但不能在没有具体对象的情况下直接访问非静态数据成员。",
+   "answer": true,
+   "difficulty": 2,
+   "explanation": "静态成员函数没有 this 指针，不依赖某个对象实例。",
+   "extension": "静态数据成员属于类而不是某个对象，必须在类外定义并初始化；静态成员函数没有 this 指针，不能直接访问非静态成员。静态成员常与对象计数、单例模式和共享配置一起考查。"
+  },
+  {
+   "part": "tf",
+   "type": "tf",
+   "knowledge": "常成员与常对象",
+   "id": "t67",
+   "number": 67,
+   "stem": "常成员函数不能通过隐含的 this 指针修改对象的普通非静态数据成员。",
+   "answer": true,
+   "difficulty": 2,
+   "explanation": "常成员函数中的 this 指向常对象；本题讨论普通非静态数据成员，不涉及 mutable 成员。",
+   "extension": "const 成员函数承诺不修改对象的普通非静态成员，常对象只能调用 const 成员函数。mutable 成员是例外，但应谨慎使用；const 数据成员必须在构造函数初始化列表中初始化。"
+  },
+  {
+   "part": "tf",
+   "type": "tf",
+   "knowledge": "友元",
+   "id": "t68",
+   "number": 68,
+   "stem": "在类定义中写出 friend void inspect(const Box&); 后，inspect 仍是普通非成员函数，只是获得访问 Box 非公有成员的权限。",
+   "answer": true,
+   "difficulty": 2,
+   "explanation": "友元声明不改变函数的成员身份。",
+   "extension": "友元关系是单向的、不可传递的，也不会改变函数或类的作用域归属。友元可以访问私有成员，但不应滥用；运算符重载中的流插入/提取通常采用友元形式。"
+  },
+  {
+   "part": "tf",
+   "type": "tf",
+   "knowledge": "运算符重载",
+   "id": "t69",
+   "number": 69,
+   "stem": "C++ 允许通过定义 operator::() 成员函数来改变作用域解析符的含义。",
+   "answer": false,
+   "difficulty": 2,
+   "explanation": "作用域解析符 :: 属于不可重载运算符。",
+   "extension": "运算符重载本质上是函数重载，不能改变优先级、结合性和操作数个数；::、.、.*、?:、sizeof 等运算符不可重载。成员函数形式的二元运算符只需一个显式参数，友元形式需要两个。"
+  },
+  {
+   "part": "tf",
+   "type": "tf",
+   "knowledge": "运算符重载",
+   "id": "t70",
+   "number": 70,
+   "stem": "对象执行后置自减 obj-- 时，通常先保存原对象状态，再完成自减，并将旧状态作为表达式结果。",
+   "answer": true,
+   "difficulty": 2,
+   "explanation": "后置自减返回自减前的值，常用 int 占位参数与前置形式区分。",
+   "extension": "运算符重载本质上是函数重载，不能改变优先级、结合性和操作数个数；::、.、.*、?:、sizeof 等运算符不可重载。成员函数形式的二元运算符只需一个显式参数，友元形式需要两个。"
+  },
+  {
+   "part": "tf",
+   "type": "tf",
+   "knowledge": "继承与访问控制",
+   "id": "t71",
+   "number": 71,
+   "stem": "派生类对象中包含基类子对象；即使基类某个数据成员声明为 private，该成员仍然存在，只是派生类成员函数不能直接按名称访问它。",
+   "answer": true,
+   "difficulty": 2,
+   "explanation": "private 限制访问权限，不会使基类子对象中的数据成员消失。",
+   "extension": "继承方式与成员原有访问属性共同决定派生类中的访问权限：public 继承保持 public/protected，protected 继承都降为 protected，private 继承都降为 private。基类 private 成员始终不能被派生类直接访问。"
+  },
+  {
+   "part": "tf",
+   "type": "tf",
+   "knowledge": "虚继承",
+   "id": "t72",
+   "number": 72,
+   "stem": "若两个中间类对同一公共基类采用虚继承，最底层派生类通常只包含一份该公共虚基类子对象。",
+   "answer": true,
+   "difficulty": 2,
+   "explanation": "虚继承用于共享公共基类子对象，解决菱形继承中的重复基类子对象问题。",
+   "extension": "虚继承用于解决菱形继承中的公共基类重复子对象问题；最底层派生类负责初始化虚基类，虚基类子对象只保留一份。构造顺序上虚基类优先于非虚基类。"
+  },
+  {
+   "part": "tf",
+   "type": "tf",
+   "knowledge": "构造与析构顺序",
+   "id": "t73",
+   "number": 73,
+   "stem": "即使派生类构造函数初始化列表把第二个基类写在前面，实际构造顺序仍以派生类继承列表中基类的声明次序为准。",
+   "answer": true,
+   "difficulty": 2,
+   "explanation": "初始化列表书写顺序不会改变直接基类的构造次序。",
+   "extension": "构造顺序是：基类子对象 → 成员对象（按声明顺序）→ 派生类构造函数体；析构顺序与之相反。初始化列表的书写顺序不会改变实际构造顺序，这是程序阅读题的高频考点。"
+  },
+  {
+   "part": "tf",
+   "type": "tf",
+   "knowledge": "构造与析构顺序",
+   "id": "t74",
+   "number": 74,
+   "stem": "对象的析构顺序通常与其构造顺序相反。",
+   "answer": true,
+   "difficulty": 2,
+   "explanation": "后构造的子对象先析构，先构造的子对象后析构。",
+   "extension": "构造顺序是：基类子对象 → 成员对象（按声明顺序）→ 派生类构造函数体；析构顺序与之相反。初始化列表的书写顺序不会改变实际构造顺序，这是程序阅读题的高频考点。"
+  },
+  {
+   "part": "tf",
+   "type": "tf",
+   "knowledge": "虚函数与动态多态",
+   "id": "t75",
+   "number": 75,
+   "stem": "若基类成员函数声明为 virtual，且派生类提供了匹配的重写版本，那么通过基类引用调用该函数时也可以发生动态绑定。",
+   "answer": true,
+   "difficulty": 2,
+   "explanation": "虚函数可通过基类指针或基类引用实现运行时多态。",
+   "extension": "动态多态需要“虚函数 + 基类指针/引用 + 派生类重写”三个条件；通过对象直接调用不会发生动态绑定。虚函数表是实现机制，考试中更关注调用形式与绑定时机。"
+  },
+  {
+   "part": "tf",
+   "type": "tf",
+   "knowledge": "虚析构函数",
+   "id": "t76",
+   "number": 76,
+   "stem": "基类析构函数不是虚函数时，通过基类指针删除实际指向的派生类对象仍然能够保证派生类析构函数被正确调用。",
+   "answer": false,
+   "difficulty": 2,
+   "explanation": "通过基类指针删除派生类对象时，若基类析构函数非虚，程序行为未定义。",
+   "extension": "通过基类指针 delete 派生类对象时，基类析构函数必须是虚函数，否则派生类析构函数不会被调用，行为未定义。只要类可能被多态使用，就应把析构函数声明为 virtual。"
+  },
+  {
+   "part": "tf",
+   "type": "tf",
+   "knowledge": "抽象类与纯虚函数",
+   "id": "t77",
+   "number": 77,
+   "stem": "抽象基类可以包含构造函数；创建具体派生类对象时，仍需先构造该对象中的基类子对象。",
+   "answer": true,
+   "difficulty": 2,
+   "explanation": "抽象类不能直接实例化，但其构造函数会参与派生类对象的构造过程。",
+   "extension": "含纯虚函数的类是抽象类，不能直接实例化，但可以定义指针或引用；派生类只有实现全部纯虚函数后才能成为具体类。抽象类可以有构造函数，用于初始化基类子对象。"
+  },
+  {
+   "part": "tf",
+   "type": "tf",
+   "knowledge": "抽象类与纯虚函数",
+   "id": "t78",
+   "number": 78,
+   "stem": "只要一个类包含纯虚函数，就不能定义该类的指针或引用。",
+   "answer": false,
+   "difficulty": 2,
+   "explanation": "抽象类不能创建对象，但可以定义指向抽象类的指针或引用，并用于指向具体派生类对象。",
+   "extension": "含纯虚函数的类是抽象类，不能直接实例化，但可以定义指针或引用；派生类只有实现全部纯虚函数后才能成为具体类。抽象类可以有构造函数，用于初始化基类子对象。"
+  },
+  {
+   "part": "reading",
+   "type": "reading",
+   "knowledge": "命名空间与作用域",
+   "id": "r1",
+   "number": 1,
+   "stem": "**程序阅读：bool 类型、命名空间、输入输出、const 常量与域解析符**\n\n假设键盘输入整数 3，阅读程序并写出程序执行结果。",
+   "given": [
+    {
+     "name": "reading.cpp",
+     "content": "#include <iostream>\nusing namespace std;\n\nconst int LIMIT = 10;\n\nnamespace Demo\n{\n    int add(int a, int b)\n    {\n        return a + b;\n    }\n}\n\nint main()\n{\n    int n;\n    cin >> n;\n    bool ok = (n < LIMIT);\n\n    cout << Demo::add(n, 2) << \" \"\n         << boolalpha << ok << \" \"\n         << ::LIMIT << endl;\n\n    return 0;\n}"
+    }
+   ],
+   "output": "5 true 10",
+   "hint": "按执行顺序跟踪构造/析构、函数绑定与输出格式，逐行写出结果后再对照参考输出。",
+   "difficulty": 2,
+   "explanation": "（1）n < LIMIT 的结果为 true，因此 bool 变量 ok 为 true。\n\n（2）Demo::add(3, 2) 调用命名空间 Demo 中的函数，返回 5。\n\n（3）boolalpha 将 bool 值按 true 或 false 输出。\n\n（4）::LIMIT 使用全局作用域解析符，访问全局常量 LIMIT，其值为 10。",
+   "extension": "命名空间、作用域解析符 :: 与局部/全局同名变量的隐藏规则经常一起考查。使用 ::name 可显式访问全局名字，使用 Namespace::name 可访问命名空间成员，避免依赖 using namespace 带来的歧义。"
+  },
+  {
+   "part": "reading",
+   "type": "reading",
+   "knowledge": "异常处理",
+   "id": "r2",
+   "number": 2,
+   "stem": "**程序阅读：异常处理 try-catch**\n\n阅读程序，写出程序执行结果。",
+   "given": [
+    {
+     "name": "reading.cpp",
+     "content": "#include <iostream>\nusing namespace std;\n\nint main()\n{\n    try\n    {\n        int x = 0;\n        if (x == 0)\n            throw x;\n\n        cout << \"normal \";\n    }\n    catch (int e)\n    {\n        cout << \"caught:\" << e << \" \";\n    }\n\n    cout << \"end\" << endl;\n    return 0;\n}"
+    }
+   ],
+   "output": "caught:0 end",
+   "hint": "按执行顺序跟踪构造/析构、函数绑定与输出格式，逐行写出结果后再对照参考输出。",
+   "difficulty": 2,
+   "explanation": "（1）x 的值为 0，执行 throw x，抛出一个 int 类型的异常。\n\n（2）异常抛出后，try 语句块中 throw 后面的语句不再执行，因此不输出 normal。\n\n（3）catch(int e) 与抛出的异常类型匹配，输出 caught:0。\n\n（4）异常被捕获并处理后，程序继续执行 try-catch 结构之后的语句，输出 end。",
+   "extension": "异常处理要与函数返回错误码区分：throw 负责抛出，try 划定监测范围，catch 按类型匹配并处理。注意栈展开时会析构已构造的局部对象，这也是异常安全设计的基础。"
+  },
+  {
+   "part": "reading",
+   "type": "reading",
+   "knowledge": "函数重载与默认参数",
+   "id": "r3",
+   "number": 3,
+   "stem": "**程序阅读：函数重载、默认参数与内联函数**\n\n阅读程序，写出程序执行结果。",
+   "given": [
+    {
+     "name": "reading.cpp",
+     "content": "#include <iostream>\nusing namespace std;\n\ninline int calc(int a, int b = 2)\n{\n    return a + b;\n}\n\ndouble calc(double a, double b = 0.5)\n{\n    return a + b;\n}\n\nint main()\n{\n    cout << calc(3) << \" \"\n         << calc(2.0) << \" \"\n         << calc(3, 4) << endl;\n\n    return 0;\n}"
+    }
+   ],
+   "output": "5 2.5 7",
+   "hint": "按执行顺序跟踪构造/析构、函数绑定与输出格式，逐行写出结果后再对照参考输出。",
+   "difficulty": 2,
+   "explanation": "（1）calc(3) 匹配 int 版本，第二个参数采用默认值 2，结果为 5。\n\n（2）calc(2.0) 匹配 double 版本，第二个参数采用默认值 0.5，结果为 2.5。\n\n（3）calc(3, 4) 匹配 int 版本，结果为 7。\n\n（4）int 版本声明为 inline，表示建议编译器在适当情况下进行内联展开；是否实际展开由编译器决定。\n\n\n\n二、类和对象程序阅读",
+   "extension": "函数重载只看参数列表，返回类型、形参名、默认值都不参与区分；默认实参必须从右向左连续给出。复习时把“重载决议顺序”和“二义性调用”放在一起练习，能覆盖选择题与程序阅读题。"
+  },
+  {
+   "part": "reading",
+   "type": "reading",
+   "knowledge": "函数重载与默认参数",
+   "id": "r4",
+   "number": 4,
+   "stem": "**程序阅读：函数重载的编译时选择**\n\n阅读程序，写出运行结果。",
+   "given": [
+    {
+     "name": "reading.cpp",
+     "content": "#include <iostream>\nusing namespace std;\n\nvoid describe(int n)\n{\n    cout << \"number=\" << n << \" \";\n}\n\nvoid describe(const char* text)\n{\n    cout << \"text=\" << text << \" \";\n}\n\nint main()\n{\n    describe(8);\n    describe(\"C++\");\n    cout << endl;\n    return 0;\n}"
+    }
+   ],
+   "output": "number=8 text=C++",
+   "hint": "按执行顺序跟踪构造/析构、函数绑定与输出格式，逐行写出结果后再对照参考输出。",
+   "difficulty": 2,
+   "explanation": "（1）整型实参匹配 describe(int)。\n\n（2）字符串字面量可转换为 const char*，匹配第二个重载版本。\n\n（3）编译器根据实参类型选择重载函数，属于编译时多态。",
+   "extension": "函数重载只看参数列表，返回类型、形参名、默认值都不参与区分；默认实参必须从右向左连续给出。复习时把“重载决议顺序”和“二义性调用”放在一起练习，能覆盖选择题与程序阅读题。"
+  },
+  {
+   "part": "reading",
+   "type": "reading",
+   "knowledge": "构造与析构顺序",
+   "id": "r5",
+   "number": 5,
+   "stem": "**程序阅读：成员对象的构造与析构**\n\n阅读程序，写出运行结果。",
+   "given": [
+    {
+     "name": "reading.cpp",
+     "content": "#include <iostream>\nusing namespace std;\n\nclass Battery\n{\n    int capacity;\npublic:\n    Battery(int c = 60) : capacity(c)\n    {\n        cout << \"B\" << capacity << \" \";\n    }\n    ~Battery()\n    {\n        cout << \"~B\" << capacity << \" \";\n    }\n};\n\nclass Device\n{\n    int number;\n    Battery cell;\npublic:\n    Device(int n, int c) : number(n), cell(c)\n    {\n        cout << \"D\" << number << \" \";\n    }\n    ~Device()\n    {\n        cout << \"~D\" << number << \" \";\n    }\n};\n\nint main()\n{\n    Device unit(3, 90);\n    cout << \"| \";\n    return 0;\n}"
+    }
+   ],
+   "output": "B90 D3 | ~D3 ~B90",
+   "hint": "按执行顺序跟踪构造/析构、函数绑定与输出格式，逐行写出结果后再对照参考输出。",
+   "difficulty": 3,
+   "explanation": "（1）构造 Device 对象时，先构造成员对象 cell，再执行 Device 构造函数体。\n\n（2）析构时先执行 Device 析构函数体，再析构成员对象 cell。\n\n（3）成员对象的构造顺序由其在类中的声明顺序决定。",
+   "extension": "构造顺序是：基类子对象 → 成员对象（按声明顺序）→ 派生类构造函数体；析构顺序与之相反。初始化列表的书写顺序不会改变实际构造顺序，这是程序阅读题的高频考点。"
+  },
+  {
+   "part": "reading",
+   "type": "reading",
+   "knowledge": "友元",
+   "id": "r6",
+   "number": 6,
+   "stem": "**程序阅读：友元函数访问类的私有数据**\n\n阅读程序，写出运行结果，并说明函数 totalUnits 是否属于 Inventory 类的成员函数。",
+   "given": [
+    {
+     "name": "reading.cpp",
+     "content": "#include <iostream>\nusing namespace std;\n\nclass Inventory\n{\n    int quantity;\npublic:\n    Inventory(int n) : quantity(n) { }\n    friend int totalUnits(const Inventory& a, const Inventory& b);\n};\n\nint totalUnits(const Inventory& a, const Inventory& b)\n{\n    return a.quantity + b.quantity;\n}\n\nint main()\n{\n    Inventory x(14), y(9);\n    cout << totalUnits(x, y) << endl;\n    return 0;\n}"
+    }
+   ],
+   "output": "23",
+   "hint": "按执行顺序跟踪构造/析构、函数绑定与输出格式，逐行写出结果后再对照参考输出。",
+   "difficulty": 2,
+   "explanation": "（1）totalUnits 被声明为 Inventory 的友元函数，因此可以读取两个对象的私有成员 quantity。\n\n（2）友元函数定义在类外，仍然是普通非成员函数，不具有 this 指针。\n\n（3）函数返回 14+9，结果为 23。",
+   "extension": "友元关系是单向的、不可传递的，也不会改变函数或类的作用域归属。友元可以访问私有成员，但不应滥用；运算符重载中的流插入/提取通常采用友元形式。"
+  },
+  {
+   "part": "reading",
+   "type": "reading",
+   "knowledge": "构造与析构顺序",
+   "id": "r7",
+   "number": 7,
+   "stem": "**程序阅读：类、默认参数构造函数、对象数组与析构函数**\n\n阅读程序，写出程序执行结果。",
+   "given": [
+    {
+     "name": "reading.cpp",
+     "content": "#include <iostream>\nusing namespace std;\n\nclass Item\n{\nprivate:\n    int id;\n\npublic:\n    Item(int n = 0) : id(n)\n    {\n        cout << \"C\" << id << \" \";\n    }\n\n    ~Item()\n    {\n        cout << \"D\" << id << \" \";\n    }\n\n    void set(int n)\n    {\n        id = n;\n    }\n\n    void show() const\n    {\n        cout << id << \" \";\n    }\n};\n\nint main()\n{\n    Item a[2];\n\n    a[0].set(3);\n    a[1].set(5);\n\n    a[0].show();\n    a[1].show();\n    cout << endl;\n\n    return 0;\n}"
+    }
+   ],
+   "output": "C0 C0 3 5\nD5 D3",
+   "hint": "按执行顺序跟踪构造/析构、函数绑定与输出格式，逐行写出结果后再对照参考输出。",
+   "difficulty": 2,
+   "explanation": "（1）定义对象数组 a[2] 时，两个数组元素分别调用 Item(int n = 0) 构造函数，输出两次 C0。\n\n（2）set() 修改两个对象的 id，随后 show() 依次输出 3 和 5。\n\n（3）main 函数结束时，数组元素按构造顺序的逆序析构，因此先析构 a[1]，再析构 a[0]，输出 D5 D3。",
+   "extension": "构造顺序是：基类子对象 → 成员对象（按声明顺序）→ 派生类构造函数体；析构顺序与之相反。初始化列表的书写顺序不会改变实际构造顺序，这是程序阅读题的高频考点。"
+  },
+  {
+   "part": "reading",
+   "type": "reading",
+   "knowledge": "拷贝构造与深拷贝",
+   "id": "r8",
+   "number": 8,
+   "stem": "**程序阅读：构造函数、拷贝构造函数与对象析构**\n\n阅读程序，写出程序执行结果。",
+   "given": [
+    {
+     "name": "reading.cpp",
+     "content": "#include <iostream>\nusing namespace std;\n\nclass Data\n{\nprivate:\n    int value;\n\npublic:\n    Data(int n = 1) : value(n)\n    {\n        cout << \"C\" << value << \" \";\n    }\n\n    Data(const Data& other) : value(other.value)\n    {\n        cout << \"K\" << value << \" \";\n    }\n\n    ~Data()\n    {\n        cout << \"D\" << value << \" \";\n    }\n\n    int get() const\n    {\n        return value;\n    }\n};\n\nint main()\n{\n    Data a(7);\n    Data b = a;\n\n    cout << b.get() << endl;\n    return 0;\n}"
+    }
+   ],
+   "output": "C7 K7 7\nD7 D7",
+   "hint": "按执行顺序跟踪构造/析构、函数绑定与输出格式，逐行写出结果后再对照参考输出。",
+   "difficulty": 3,
+   "explanation": "（1）a(7) 调用普通构造函数，输出 C7。\n\n（2）Data b = a; 使用 a 初始化新对象 b，调用拷贝构造函数，输出 K7。\n\n（3）b.get() 返回 7。\n\n（4）函数结束时先析构 b，再析构 a。两个对象的 value 均为 7，因此输出 D7 D7。",
+   "extension": "拷贝构造函数用同类型已有对象初始化新对象；若类管理动态资源，默认的浅拷贝会导致两个对象共享同一块内存，析构时重复释放。深拷贝需要重新申请资源并逐项复制。"
+  },
+  {
+   "part": "reading",
+   "type": "reading",
+   "knowledge": "引用与引用返回",
+   "id": "r9",
+   "number": 9,
+   "stem": "**程序阅读：对象指针与对象引用**\n\n阅读程序，写出程序执行结果。",
+   "given": [
+    {
+     "name": "reading.cpp",
+     "content": "#include <iostream>\nusing namespace std;\n\nclass Number\n{\nprivate:\n    int value;\n\npublic:\n    Number(int n) : value(n) { }\n\n    void add(int n)\n    {\n        value += n;\n    }\n\n    int get() const\n    {\n        return value;\n    }\n};\n\nint main()\n{\n    Number a(4);\n    Number* p = &a;\n    Number& r = a;\n\n    p->add(3);\n    r.add(2);\n\n    cout << a.get() << endl;\n    return 0;\n}"
+    }
+   ],
+   "output": "9",
+   "hint": "按执行顺序跟踪构造/析构、函数绑定与输出格式，逐行写出结果后再对照参考输出。",
+   "difficulty": 2,
+   "explanation": "（1）p 是指向对象 a 的指针，p->add(3) 将 a.value 修改为 7。\n\n（2）r 是对象 a 的引用，r.add(2) 继续将同一个对象的 value 修改为 9。\n\n（3）指针和引用均未创建新的 Number 对象，最终输出 a.get() 的结果 9。",
+   "extension": "引用在声明时必须初始化，之后始终绑定同一对象；返回引用时要确保被引用对象的生命周期长于引用本身。返回局部变量的引用、返回悬空指针都是常见的程序阅读陷阱。"
+  },
+  {
+   "part": "reading",
+   "type": "reading",
+   "knowledge": "静态成员",
+   "id": "r10",
+   "number": 10,
+   "stem": "**程序阅读：静态成员、常数据成员与常对象**\n\n阅读程序，写出运行结果。",
+   "given": [
+    {
+     "name": "reading.cpp",
+     "content": "#include <iostream>\nusing namespace std;\n\nclass Sensor\n{\n    const int code;\n    int reading;\n    static int threshold;\npublic:\n    Sensor(int c, int r) : code(c), reading(r) { }\n\n    void update(int r)\n    {\n        reading = r;\n    }\n\n    int getCode() const\n    {\n        return code;\n    }\n\n    int getReading() const\n    {\n        return reading;\n    }\n\n    static int getThreshold()\n    {\n        return threshold;\n    }\n};\n\nint Sensor::threshold = 25;\n\nint main()\n{\n    Sensor s1(4, 12);\n    const Sensor s2(7, 18);\n\n    s1.update(15);\n\n    cout << s1.getCode() << \":\" << s1.getReading() << \" \"\n         << s2.getCode() << \":\" << s2.getReading() << \" \"\n         << Sensor::getThreshold() << endl;\n    return 0;\n}"
+    }
+   ],
+   "output": "4:15 7:18 25",
+   "hint": "按执行顺序跟踪构造/析构、函数绑定与输出格式，逐行写出结果后再对照参考输出。",
+   "difficulty": 2,
+   "explanation": "（1）code 是常数据成员，在构造函数成员初始化列表中初始化。\n\n（2）s2 是常对象，只能调用 const 成员函数；update 不是 const 成员函数，因此不能通过 s2 调用。\n\n（3）threshold 是静态数据成员，由 Sensor 类的所有对象共享，并在类外定义。\n\n（4）getThreshold 是静态成员函数，可以通过类名调用，不依赖某个具体对象。",
+   "extension": "静态数据成员属于类而不是某个对象，必须在类外定义并初始化；静态成员函数没有 this 指针，不能直接访问非静态成员。静态成员常与对象计数、单例模式和共享配置一起考查。"
+  },
+  {
+   "part": "reading",
+   "type": "reading",
+   "knowledge": "运算符重载",
+   "id": "r11",
+   "number": 11,
+   "stem": "**程序阅读：下标运算符重载与引用返回**\n\n阅读程序，写出运行结果。",
+   "given": [
+    {
+     "name": "reading.cpp",
+     "content": "#include <iostream>\nusing namespace std;\n\nclass Table\n{\n    int values[3];\npublic:\n    Table()\n    {\n        values[0] = 2;\n        values[1] = 4;\n        values[2] = 6;\n    }\n\n    int& operator[](int index)\n    {\n        return values[index];\n    }\n};\n\nint main()\n{\n    Table t;\n    t[1] = 9;\n    cout << t[0] << \" \" << t[1] << \" \" << t[2] << endl;\n    return 0;\n}"
+    }
+   ],
+   "output": "2 9 6",
+   "hint": "按执行顺序跟踪构造/析构、函数绑定与输出格式，逐行写出结果后再对照参考输出。",
+   "difficulty": 2,
+   "explanation": "（1）t[index] 调用成员函数 operator[]。\n\n（2）operator[] 返回数组元素的引用，因此 t[1] = 9 能直接修改对象内部数组。\n\n（3）下标运算符重载常用于为自定义容器提供类似数组的访问方式。",
+   "extension": "运算符重载本质上是函数重载，不能改变优先级、结合性和操作数个数；::、.、.*、?:、sizeof 等运算符不可重载。成员函数形式的二元运算符只需一个显式参数，友元形式需要两个。"
+  },
+  {
+   "part": "reading",
+   "type": "reading",
+   "knowledge": "运算符重载",
+   "id": "r12",
+   "number": 12,
+   "stem": "**程序阅读：复合赋值与关系运算符重载**\n\n阅读程序，写出运行结果，并指出比较运算符由哪种形式的函数实现。",
+   "given": [
+    {
+     "name": "reading.cpp",
+     "content": "#include <iostream>\nusing namespace std;\n\nclass Meter\n{\n    int centimeters;\npublic:\n    Meter(int n = 0) : centimeters(n) { }\n\n    Meter& operator+=(int n)\n    {\n        centimeters += n;\n        return *this;\n    }\n\n    friend bool operator==(const Meter& a, const Meter& b);\n\n    int value() const\n    {\n        return centimeters;\n    }\n};\n\nbool operator==(const Meter& a, const Meter& b)\n{\n    return a.centimeters == b.centimeters;\n}\n\nint main()\n{\n    Meter a(11), b(15);\n    a += 4;\n    cout << a.value() << \" \" << boolalpha << (a == b) << endl;\n    return 0;\n}"
+    }
+   ],
+   "output": "15 true",
+   "hint": "按执行顺序跟踪构造/析构、函数绑定与输出格式，逐行写出结果后再对照参考输出。",
+   "difficulty": 2,
+   "explanation": "（1）a += 4 调用成员函数 operator+=，将 a 的数值增加 4。\n\n（2）operator== 以非成员友元函数形式实现，可以访问 Meter 的私有成员。\n\n（3）两个对象的数值均为 15，因此比较结果为 true。",
+   "extension": "运算符重载本质上是函数重载，不能改变优先级、结合性和操作数个数；::、.、.*、?:、sizeof 等运算符不可重载。成员函数形式的二元运算符只需一个显式参数，友元形式需要两个。"
+  },
+  {
+   "part": "reading",
+   "type": "reading",
+   "knowledge": "运算符重载",
+   "id": "r13",
+   "number": 13,
+   "stem": "**程序阅读：成员函数方式重载乘法运算符**\n\n阅读程序，写出运行结果。",
+   "given": [
+    {
+     "name": "reading.cpp",
+     "content": "#include <iostream>\nusing namespace std;\n\nclass Fraction\n{\n    int numerator;\n    int denominator;\npublic:\n    Fraction(int n = 0, int d = 1)\n        : numerator(n), denominator(d) { }\n\n    Fraction operator*(const Fraction& other) const\n    {\n        return Fraction(numerator * other.numerator,\n                        denominator * other.denominator);\n    }\n\n    void print() const\n    {\n        cout << numerator << \"/\" << denominator << endl;\n    }\n};\n\nint main()\n{\n    Fraction f1(2, 3);\n    Fraction f2(3, 5);\n    Fraction f3 = f1 * f2;\n    f3.print();\n    return 0;\n}"
+    }
+   ],
+   "output": "6/15",
+   "hint": "按执行顺序跟踪构造/析构、函数绑定与输出格式，逐行写出结果后再对照参考输出。",
+   "difficulty": 2,
+   "explanation": "（1）f1 * f2 调用 f1 的成员函数 operator*，f2 作为显式参数传入。\n\n（2）分子相乘得到 2×3=6，分母相乘得到 3×5=15。\n\n（3）运算符重载在编译阶段根据操作数类型确定调用形式，属于静态多态。",
+   "extension": "运算符重载本质上是函数重载，不能改变优先级、结合性和操作数个数；::、.、.*、?:、sizeof 等运算符不可重载。成员函数形式的二元运算符只需一个显式参数，友元形式需要两个。"
+  },
+  {
+   "part": "reading",
+   "type": "reading",
+   "knowledge": "继承与访问控制",
+   "id": "r14",
+   "number": 14,
+   "stem": "**程序阅读：保护继承与派生类访问权限**\n\n阅读程序，写出运行结果，并判断能否在 main 函数中直接使用 s.serial。",
+   "given": [
+    {
+     "name": "reading.cpp",
+     "content": "#include <iostream>\nusing namespace std;\n\nclass Machine\n{\npublic:\n    int serial;\n    Machine(int n) : serial(n) { }\n};\n\nclass Scanner : protected Machine\n{\npublic:\n    Scanner(int n) : Machine(n) { }\n\n    int readSerial() const\n    {\n        return serial;\n    }\n};\n\nint main()\n{\n    Scanner s(27);\n    cout << s.readSerial() << endl;\n    return 0;\n}"
+    }
+   ],
+   "output": "27",
+   "hint": "按执行顺序跟踪构造/析构、函数绑定与输出格式，逐行写出结果后再对照参考输出。",
+   "difficulty": 2,
+   "explanation": "（1）Machine 的 serial 原本是 public 成员；Scanner 采用 protected 继承后，该成员在 Scanner 中变为 protected。\n\n（2）Scanner 的成员函数可以访问继承来的 serial，因此 readSerial() 能返回 27。\n\n（3）main 函数不能通过 Scanner 对象直接访问 s.serial，因为该成员在 Scanner 中不再是 public。",
+   "extension": "继承方式与成员原有访问属性共同决定派生类中的访问权限：public 继承保持 public/protected，protected 继承都降为 protected，private 继承都降为 private。基类 private 成员始终不能被派生类直接访问。"
+  },
+  {
+   "part": "reading",
+   "type": "reading",
+   "knowledge": "构造与析构顺序",
+   "id": "r15",
+   "number": 15,
+   "stem": "**程序阅读：单继承中构造函数与析构函数的调用顺序**\n\n阅读程序，写出程序执行结果。",
+   "given": [
+    {
+     "name": "reading.cpp",
+     "content": "#include <iostream>\nusing namespace std;\n\nclass Appliance\n{\npublic:\n    Appliance()  { cout << \"A+ \"; }\n    ~Appliance() { cout << \"A- \"; }\n};\n\nclass SmartAppliance : public Appliance\n{\npublic:\n    SmartAppliance()  { cout << \"S+ \"; }\n    ~SmartAppliance() { cout << \"S- \"; }\n};\n\nint main()\n{\n    SmartAppliance unit;\n    cout << \"| \";\n    return 0;\n}"
+    }
+   ],
+   "output": "A+ S+ | S- A-",
+   "hint": "按执行顺序跟踪构造/析构、函数绑定与输出格式，逐行写出结果后再对照参考输出。",
+   "difficulty": 2,
+   "explanation": "（1）创建派生类 Derived 对象时，先调用基类 Base 的构造函数，再调用派生类 Derived 的构造函数。\n\n（2）对象销毁时，先调用派生类析构函数，再调用基类析构函数。\n\n（3）析构顺序与构造顺序相反。",
+   "extension": "构造顺序是：基类子对象 → 成员对象（按声明顺序）→ 派生类构造函数体；析构顺序与之相反。初始化列表的书写顺序不会改变实际构造顺序，这是程序阅读题的高频考点。"
+  },
+  {
+   "part": "reading",
+   "type": "reading",
+   "knowledge": "构造与析构顺序",
+   "id": "r16",
+   "number": 16,
+   "stem": "**程序阅读：多重继承中基类构造与析构的调用顺序**\n\n阅读程序，写出程序执行结果。",
+   "given": [
+    {
+     "name": "reading.cpp",
+     "content": "#include <iostream>\nusing namespace std;\n\nclass A\n{\npublic:\n    A()  { cout << \"A+ \"; }\n    ~A() { cout << \"A- \"; }\n};\n\nclass B\n{\npublic:\n    B()  { cout << \"B+ \"; }\n    ~B() { cout << \"B- \"; }\n};\n\nclass C : public A, public B\n{\npublic:\n    C() : B(), A()\n    {\n        cout << \"C+ \";\n    }\n\n    ~C()\n    {\n        cout << \"C- \";\n    }\n};\n\nint main()\n{\n    C obj;\n    cout << \"| \";\n    return 0;\n}"
+    }
+   ],
+   "output": "A+ B+ C+ | C- B- A-",
+   "hint": "按执行顺序跟踪构造/析构、函数绑定与输出格式，逐行写出结果后再对照参考输出。",
+   "difficulty": 3,
+   "explanation": "（1）C 以 public A、public B 的顺序继承两个基类，因此先构造 A，再构造 B，最后执行 C 的构造函数体。\n\n（2）虽然初始化列表写为 B(), A()，但不改变基类实际构造顺序。\n\n（3）析构时先执行 C 的析构函数，再依次析构 B 和 A。",
+   "extension": "构造顺序是：基类子对象 → 成员对象（按声明顺序）→ 派生类构造函数体；析构顺序与之相反。初始化列表的书写顺序不会改变实际构造顺序，这是程序阅读题的高频考点。"
+  },
+  {
+   "part": "reading",
+   "type": "reading",
+   "knowledge": "虚继承",
+   "id": "r17",
+   "number": 17,
+   "stem": "**程序阅读：虚继承结构中的对象构造与析构**\n\n阅读程序，写出运行结果。",
+   "given": [
+    {
+     "name": "reading.cpp",
+     "content": "#include <iostream>\nusing namespace std;\n\nclass Resource\n{\npublic:\n    Resource(int n) { cout << \"R\" << n << \" \"; }\n    ~Resource() { cout << \"~R \"; }\n};\n\nclass Readable : virtual public Resource\n{\npublic:\n    Readable() : Resource(1) { cout << \"Read+ \"; }\n    ~Readable() { cout << \"Read- \"; }\n};\n\nclass Writable : virtual public Resource\n{\npublic:\n    Writable() : Resource(2) { cout << \"Write+ \"; }\n    ~Writable() { cout << \"Write- \"; }\n};\n\nclass Document : public Readable, public Writable\n{\npublic:\n    Document() : Resource(9), Writable(), Readable()\n    {\n        cout << \"Doc+ \";\n    }\n    ~Document() { cout << \"Doc- \"; }\n};\n\nint main()\n{\n    Document doc;\n    cout << \"| \";\n    return 0;\n}"
+    }
+   ],
+   "output": "R9 Read+ Write+ Doc+ | Doc- Write- Read- ~R",
+   "hint": "按执行顺序跟踪构造/析构、函数绑定与输出格式，逐行写出结果后再对照参考输出。",
+   "difficulty": 3,
+   "explanation": "（1）Readable 和 Writable 均虚继承 Resource，因此 Document 对象中共享一份 Resource 子对象。\n\n（2）最底层派生类 Document 负责初始化虚基类，故输出 R9；中间类构造函数中的 Resource(1)、Resource(2) 不负责本次虚基类初始化。\n\n（3）随后按继承列表顺序构造 Readable、Writable，最后执行 Document 构造函数体。\n\n（4）析构顺序与构造顺序相反。",
+   "extension": "虚继承用于解决菱形继承中的公共基类重复子对象问题；最底层派生类负责初始化虚基类，虚基类子对象只保留一份。构造顺序上虚基类优先于非虚基类。"
+  },
+  {
+   "part": "reading",
+   "type": "reading",
+   "knowledge": "虚函数与动态多态",
+   "id": "r18",
+   "number": 18,
+   "stem": "**程序阅读：抽象接口与派生类的动态绑定**\n\n阅读程序，写出运行结果。",
+   "given": [
+    {
+     "name": "reading.cpp",
+     "content": "#include <iostream>\nusing namespace std;\n\nclass OutputTarget\n{\npublic:\n    virtual void run() const = 0;\n    virtual ~OutputTarget() { }\n};\n\nclass TextOutputTarget : public OutputTarget\n{\npublic:\n    void run() const\n    {\n        cout << \"PLAIN \";\n    }\n};\n\nclass XmlOutputTarget : public OutputTarget\n{\npublic:\n    void run() const\n    {\n        cout << \"STRUCT \";\n    }\n};\n\nint main()\n{\n    OutputTarget* list[2];\n    list[0] = new TextOutputTarget;\n    list[1] = new XmlOutputTarget;\n\n    list[0]->run();\n    list[1]->run();\n    cout << endl;\n\n    delete list[0];\n    delete list[1];\n    return 0;\n}"
+    }
+   ],
+   "output": "PLAIN STRUCT",
+   "hint": "按执行顺序跟踪构造/析构、函数绑定与输出格式，逐行写出结果后再对照参考输出。",
+   "difficulty": 2,
+   "explanation": "（1）OutputTarget 含有纯虚函数 run()，属于抽象类，不能直接创建对象。\n\n（2）PlainTarget 和 StructuredTarget 两个派生类分别实现 run()，因此可以实例化。\n\n（3）通过基类指针调用虚函数时，根据指针实际指向的对象类型进行动态绑定。\n\n（4）基类析构函数为虚函数，能够通过基类指针安全地删除派生类对象。",
+   "extension": "动态多态需要“虚函数 + 基类指针/引用 + 派生类重写”三个条件；通过对象直接调用不会发生动态绑定。虚函数表是实现机制，考试中更关注调用形式与绑定时机。"
+  },
+  {
+   "part": "reading",
+   "type": "reading",
+   "knowledge": "虚析构函数",
+   "id": "r19",
+   "number": 19,
+   "stem": "**程序阅读：虚析构函数与基类指针删除派生类对象**\n\n阅读程序，写出程序执行结果。",
+   "given": [
+    {
+     "name": "reading.cpp",
+     "content": "#include <iostream>\nusing namespace std;\n\nclass FileNode\n{\npublic:\n    FileNode() { cout << \"F+ \"; }\n\n    virtual ~FileNode()\n    {\n        cout << \"F- \";\n    }\n};\n\nclass ArchiveNode : public FileNode\n{\npublic:\n    ArchiveNode() { cout << \"A+ \"; }\n\n    ~ArchiveNode()\n    {\n        cout << \"A- \";\n    }\n};\n\nint main()\n{\n    FileNode* p = new ArchiveNode;\n    delete p;\n\n    cout << \"end\" << endl;\n    return 0;\n}"
+    }
+   ],
+   "output": "F+ A+ A- F- end",
+   "hint": "按执行顺序跟踪构造/析构、函数绑定与输出格式，逐行写出结果后再对照参考输出。",
+   "difficulty": 3,
+   "explanation": "（1）new Derived 创建派生类对象时，先执行 Base 构造函数，再执行 Derived 构造函数。\n\n（2）FileNode 的析构函数声明为 virtual，因此 delete p 会按照实际对象类型执行析构过程。\n\n（3）先执行 ArchiveNode 析构函数，再执行 Base 析构函数。\n\n\n\n四、C++ 多态程序阅读",
+   "extension": "通过基类指针 delete 派生类对象时，基类析构函数必须是虚函数，否则派生类析构函数不会被调用，行为未定义。只要类可能被多态使用，就应把析构函数声明为 virtual。"
+  },
+  {
+   "part": "reading",
+   "type": "reading",
+   "knowledge": "虚函数与动态多态",
+   "id": "r20",
+   "number": 20,
+   "stem": "**程序阅读：动态多态——虚函数与基类指针**\n\n阅读程序，写出程序执行结果。",
+   "given": [
+    {
+     "name": "reading.cpp",
+     "content": "#include <iostream>\nusing namespace std;\n\nclass Creature\n{\npublic:\n    virtual void sound() const\n    {\n        cout << \"Creature \";\n    }\n\n    virtual ~Creature() { }\n};\n\nclass Parrot : public Creature\n{\npublic:\n    void sound() const\n    {\n        cout << \"Parrot \";\n    }\n};\n\nint main()\n{\n    Parrot d;\n    Creature* p = &d;\n\n    p->sound();\n    cout << endl;\n\n    return 0;\n}"
+    }
+   ],
+   "output": "Parrot",
+   "hint": "按执行顺序跟踪构造/析构、函数绑定与输出格式，逐行写出结果后再对照参考输出。",
+   "difficulty": 2,
+   "explanation": "（1）p 是基类 Animal 指针，但实际指向派生类 Parrot 对象 d。\n\n（2）sound() 在基类中声明为 virtual，调用时根据对象的实际类型进行动态绑定。\n\n（3）因此执行 Parrot::sound()，输出 Parrot。",
+   "extension": "动态多态需要“虚函数 + 基类指针/引用 + 派生类重写”三个条件；通过对象直接调用不会发生动态绑定。虚函数表是实现机制，考试中更关注调用形式与绑定时机。"
+  },
+  {
+   "part": "reading",
+   "type": "reading",
+   "knowledge": "虚函数与动态多态",
+   "id": "r21",
+   "number": 21,
+   "stem": "**程序阅读：动态多态——虚函数与基类引用**\n\n阅读程序，写出程序执行结果。",
+   "given": [
+    {
+     "name": "reading.cpp",
+     "content": "#include <iostream>\nusing namespace std;\n\nclass Graphic\n{\npublic:\n    virtual int area() const = 0;\n    virtual ~Graphic() { }\n};\n\nclass Panel : public Graphic\n{\nprivate:\n    int width, height;\n\npublic:\n    Panel(int w, int h) : width(w), height(h) { }\n\n    int area() const\n    {\n        return width * height;\n    }\n};\n\nint main()\n{\n    Panel panel(3, 4);\n    Graphic& g = panel;\n\n    cout << g.area() << endl;\n    return 0;\n}"
+    }
+   ],
+   "output": "12",
+   "hint": "按执行顺序跟踪构造/析构、函数绑定与输出格式，逐行写出结果后再对照参考输出。",
+   "difficulty": 2,
+   "explanation": "（1）Graphic 是抽象类，包含纯虚函数 area()，不能直接创建 Graphic 对象。\n\n（2）Panel 实现了 area()，因此是具体派生类，可以创建对象。\n\n（3）s 是基类 Graphic 的引用，但实际引用 Panel 对象 r。\n\n（4）通过基类引用调用虚函数 area() 时发生动态绑定，执行 Panel::area()，返回 3×4=12。",
+   "extension": "动态多态需要“虚函数 + 基类指针/引用 + 派生类重写”三个条件；通过对象直接调用不会发生动态绑定。虚函数表是实现机制，考试中更关注调用形式与绑定时机。"
+  },
+  {
+   "part": "reading",
+   "type": "reading",
+   "knowledge": "拷贝构造与深拷贝",
+   "id": "r22",
+   "number": 22,
+   "stem": "**程序阅读：动态数组类的复制构造与深拷贝**\n\n阅读程序，写出运行结果，并说明修改原对象后，副本中的数据是否随之变化。",
+   "given": [
+    {
+     "name": "reading.cpp",
+     "content": "#include <iostream>\nusing namespace std;\n\nclass IntBuffer\n{\n    int* data;\n    int size;\npublic:\n    IntBuffer(int n) : size(n)\n    {\n        data = new int[size];\n        for (int i = 0; i < size; ++i)\n            data[i] = 0;\n    }\n\n    IntBuffer(const IntBuffer& other) : size(other.size)\n    {\n        data = new int[size];\n        for (int i = 0; i < size; ++i)\n            data[i] = other.data[i];\n    }\n\n    ~IntBuffer()\n    {\n        delete[] data;\n    }\n\n    void set(int i, int value)\n    {\n        if (i >= 0 && i < size)\n            data[i] = value;\n    }\n\n    int sum() const\n    {\n        int total = 0;\n        for (int i = 0; i < size; ++i)\n            total += data[i];\n        return total;\n    }\n};\n\nint main()\n{\n    IntBuffer first(3);\n    first.set(0, 2);\n    first.set(1, 4);\n    first.set(2, 6);\n\n    IntBuffer second(first);\n    first.set(1, 10);\n\n    cout << first.sum() << \" \" << second.sum() << endl;\n    return 0;\n}"
+    }
+   ],
+   "output": "18 12",
+   "hint": "按执行顺序跟踪构造/析构、函数绑定与输出格式，逐行写出结果后再对照参考输出。",
+   "difficulty": 3,
+   "explanation": "（1）second 由 first 复制构造，复制构造函数为 second 另行申请数组，并逐个复制元素。\n\n（2）修改 first 的第二个元素后，second 的数组不受影响。\n\n（3）first 的元素和为 2+10+6=18；second 的元素和为 2+4+6=12。\n\n（4）两个对象分别管理独立的动态数组，析构时各自使用 delete[] 释放。",
+   "extension": "拷贝构造函数用同类型已有对象初始化新对象；若类管理动态资源，默认的浅拷贝会导致两个对象共享同一块内存，析构时重复释放。深拷贝需要重新申请资源并逐项复制。"
+  },
+  {
+   "part": "reading",
+   "type": "reading",
+   "knowledge": "const 指针与常量",
+   "id": "r23",
+   "number": 23,
+   "stem": "**程序阅读：const 指针与动态内存申请、释放**\n\n阅读程序，写出程序执行结果，并说明 p 和 q 的指针类型特点。",
+   "given": [
+    {
+     "name": "reading.cpp",
+     "content": "#include <iostream>\nusing namespace std;\n\nint main()\n{\n    int* const p = new int[3];\n\n    p[0] = 2;\n    p[1] = 4;\n    p[2] = 6;\n\n    const int* q = p;\n\n    cout << q[0] + q[2] << \" \";\n    p[1] = 5;\n    cout << q[1] << endl;\n\n    delete[] p;\n    return 0;\n}"
+    }
+   ],
+   "output": "8 5",
+   "hint": "按执行顺序跟踪构造/析构、函数绑定与输出格式，逐行写出结果后再对照参考输出。",
+   "difficulty": 2,
+   "explanation": "（1）int* const p 表示指针 p 本身为常量，不能重新指向其他地址，但可以通过 p 修改所指向的整数。\n\n（2）const int* q 表示不能通过 q 修改其指向的整数，但 q 本身可以重新指向其他地址。\n\n（3）q[0] + q[2] 为 2 + 6，结果为 8。\n\n（4）通过 p 将第二个元素修改为 5 后，q 指向的同一数组元素也变为 5。\n\n（5）new[] 分配的数组空间使用 delete[] 释放。",
+   "extension": "复习时把 const 放在 * 的左侧还是右侧作为判断口诀：const 在 * 左侧限制“所指对象”，const 在 * 右侧限制“指针本身”。再结合 const 成员函数与常对象，可覆盖本课程中绝大多数 const 考点。"
   }
  ]
 }

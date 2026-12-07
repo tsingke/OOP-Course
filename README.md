@@ -5,7 +5,7 @@
 **把课程讲义、在线练习与学习数据，装进一个无需登录的网页。**
 
 [![在线访问](https://img.shields.io/badge/在线访问-tsingke.github.io%2FOOP--Course-155EEF?style=flat-square&logo=github&logoColor=white)](https://tsingke.github.io/OOP-Course/)
-[![题库](https://img.shields.io/badge/题库-223%20道-0EA5E9?style=flat-square)](https://tsingke.github.io/OOP-Course/#practice)
+[![题库](https://img.shields.io/badge/题库-318%20道-0EA5E9?style=flat-square)](https://tsingke.github.io/OOP-Course/#practice)
 [![课件](https://img.shields.io/badge/课件-6%20章%20·%20499%20页-10B981?style=flat-square)](https://tsingke.github.io/OOP-Course/#library)
 [![Release](https://img.shields.io/github/v/release/tsingke/OOP-Course?style=flat-square&label=Release&color=2EA44F)](https://github.com/tsingke/OOP-Course/releases)
 [![授权](https://img.shields.io/badge/授权-课程学习使用-8B5CF6?style=flat-square)](#版权与致谢)
@@ -20,7 +20,7 @@
 
 一门课的讲义散在网盘里，练习册躺在 PDF 里，错题记在纸上，进度只能靠自己估。这个平台把它们收进同一个页面：**打开浏览器就能读、能练、能看进度**，不需要注册账号，也不需要安装任何软件。
 
-面向对象程序设计课程学习平台把 6 章 499 页课件、223 道自测题、两版教材源码与学习统计整合为一个纯静态单页应用。首页、课程资料、答题练习、学习统计、联系我们五个模块在同一文档内切换，顶部导航固定不重建。学习记录保存在本机浏览器，可随时导出备份。
+面向对象程序设计课程学习平台把 6 章 499 页课件、318 道自测题、两版教材源码与学习统计整合为一个纯静态单页应用。首页、课程资料、答题练习、学习统计、联系我们五个模块在同一文档内切换，顶部导航固定不重建。学习记录保存在本机浏览器，可随时导出备份。
 
 ## 核心特色
 
@@ -28,6 +28,7 @@
 - **内置 PDF 阅读器**：左侧页面缩略图、右侧连续滚动，滚动停止后按需渲染当前页；支持缩放、页码跳转、全屏演示与激光笔。线上 PDF 经线性化处理，配合 Range 流式加载，首屏无需等待整本课件。
 - **完整的答题闭环**：单选点选即判、填空逐空校验、判断双按钮作答；答对自动跳题、答错停留解析。未作答锁定解析，作答后展示正确答案、知识点与拓展。
 - **程序设计题深度呈现**：思路提示、参考实现、C++ 语法高亮、行号与复制下载，32 道题附运行结果截图，点击可放大。
+- **程序阅读专项**：23 道程序阅读题覆盖语言基础、函数、类与对象、运算符重载、继承、多态和动态内存；先读程序写结果，再核对参考输出与逐条解析。
 - **学习统计与专业导出**：完成度、正确率、连续学习天数、题型与难度分布；一键导出 JSON / CSV / Markdown，CSV 使用中文表头与 ✅ / ❌ 状态，Excel 打开不乱码。
 - **四款配色 × 深浅模式**：青衿 · 学术蓝、苍葭 · 青碧、缃叶 · 秋金、紫宸 · 紫微，与深浅色独立组合并自动记忆。
 - **公式与 Markdown**：题干、选项、解析支持 `$…$`、`$$…$$` 公式与 Markdown 排版，由自托管 KaTeX 与 marked + DOMPurify 渲染。
@@ -87,11 +88,12 @@
 
 | 题型 | 数量 | 呈现方式 |
 | :--- | ---: | :--- |
-| 单选题 | 100 | 题干可内嵌代码，选项即时判分 |
-| 填空题 | 30 | 逐空校验，聚焦关键词与术语 |
-| 判断题 | 60 | 易混概念辨析，答错进入错题本 |
+| 单选题 | 129 | 题干可内嵌代码，选项即时判分 |
+| 填空题 | 55 | 逐空校验，聚焦关键词与术语 |
+| 判断题 | 78 | 易混概念辨析，答错进入错题本 |
+| 程序阅读题 | 23 | 阅读完整程序，写出输出并核对逐条解析 |
 | 程序设计题 | 33 | 思路提示、参考实现、32 张运行结果截图 |
-| **合计** | **223** | 覆盖概念、语法、程序阅读与综合设计 |
+| **合计** | **318** | 覆盖概念、语法、程序阅读与综合设计 |
 
 课程资料共 12 项：
 
@@ -159,7 +161,7 @@ Gitee Pages 服务已全平台下线，暂无恢复时间；Gitee 仓库作为�
 │   ├── katex/ marked/ purify/    # 自托管公式与 Markdown
 │   ├── pdfjs/ prism/        # 自托管 PDF.js 与代码高亮
 │   └── screens/             # README 与页面使用的界面截图
-├── data/questions.json      # 223 题结构化题库
+├── data/questions.json      # 318 题结构化题库
 ├── library/                 # 课件 PDF、导图、复习资料与源码
 └── README.md
 ```
@@ -174,7 +176,7 @@ Gitee Pages 服务已全平台下线，暂无恢复时间；Gitee 仓库作为�
 ## 路线图
 
 - [x] 单页应用、课程资料库、PDF 阅读器与全屏演示
-- [x] 223 题题库、即时判分、错题本、收藏与学习统计
+- [x] 318 题题库、即时判分、错题本、收藏与学习统计
 - [x] 四款配色、深浅模式、公式与 Markdown 渲染
 - [x] JSON / CSV / Markdown 学习记录导出
 - [x] Gitee 仓库镜像（Gitee Pages 服务已下线）

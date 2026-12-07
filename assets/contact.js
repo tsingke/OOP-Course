@@ -115,5 +115,5 @@
   var corr = document.getElementById('toCorrection');
   if (corr) corr.addEventListener('click', function (e) { focusForm('勘误建议', e); });
   var plat = document.getElementById('toPlatform');
-  if (plat) plat.addEventListener('click', function (e) { focusForm('平台建议', e); });
+  if (plat) plat.addEventListener('click', function (e) { focusForm('平台建设', e); });
 })();

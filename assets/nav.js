@@ -17,18 +17,18 @@
     });
   }
 
-  // 移动端：首次点击父级链接展开子菜单，再次点击进入页面
-  document.querySelectorAll('.mainnav .has-menu > .nav-link').forEach(function (link) {
-    link.addEventListener('click', function (e) {
+  // 移动端：父级链接直接进入模块；右侧箭头单独展开子菜单
+  document.querySelectorAll('.mainnav .has-menu > .nav-link .chev').forEach(function (chev) {
+    chev.addEventListener('click', function (e) {
       if (window.innerWidth > 980) return;
-      var item = link.parentElement;
-      if (!item.classList.contains('is-expanded')) {
-        e.preventDefault();
-        document.querySelectorAll('.mainnav .has-menu').forEach(function (i) {
-          if (i !== item) i.classList.remove('is-expanded');
-        });
-        item.classList.add('is-expanded');
-      }
+      e.preventDefault();
+      e.stopPropagation();
+      var item = chev.closest('.nav-item');
+      var was = item.classList.contains('is-expanded');
+      document.querySelectorAll('.mainnav .has-menu').forEach(function (i) {
+        if (i !== item) i.classList.remove('is-expanded');
+      });
+      item.classList.toggle('is-expanded', !was);
     });
   });
 
@@ -74,6 +74,7 @@
       suppressTimer = setTimeout(clearSuppress, 1800);
     }
     document.addEventListener('click', function (e) {
+      if (e.defaultPrevented) return; // 父级菜单首次点击用于展开，不在此处收起
       var a = e.target.closest ? e.target.closest('.mainnav a') : null;
       if (!a) return;
       suppress(a.closest('.nav-item'));

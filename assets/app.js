@@ -204,6 +204,9 @@
 
   /* ---------------- navigation ---------------- */
   function setView(v) {
+    if (v !== 'practice' && window.__closeQnav) window.__closeQnav();
+    const fabView = document.getElementById('qnavFab');
+    if (fabView && v !== 'practice') fabView.style.display = 'none';
     view = v;
     $$('.view').forEach(el => el.hidden = el.id !== 'view-' + v);
     $$('.navlink').forEach(b => b.classList.toggle('is-active', b.dataset.view === v));
@@ -215,6 +218,37 @@
     if (v === 'home') { renderHome(); updateGlobalStats(); }
   }
 
+  function isMobileLayout() { return window.innerWidth <= 980; }
+  function scrollToCard() {
+    if (!isMobileLayout()) return;
+    const el = document.querySelector('#cardHost .qcard') || document.querySelector('.practice-main');
+    if (!el) return;
+    const y = el.getBoundingClientRect().top + window.scrollY - 76;
+    window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+  }
+  function initQnavSheet() {
+    const panel = document.querySelector('.qgrid-panel');
+    if (!panel || document.getElementById('qnavFab')) return;
+    const fab = document.createElement('button');
+    fab.id = 'qnavFab'; fab.className = 'qnav-fab';
+    fab.innerHTML = '题目导航 <b id="qnavFabCount">0/0</b>';
+    const backdrop = document.createElement('div');
+    backdrop.id = 'qnavBackdrop'; backdrop.className = 'qnav-backdrop';
+    document.body.append(backdrop, fab);
+    const close = () => { panel.classList.remove('open'); backdrop.classList.remove('show'); document.body.classList.remove('qnav-open'); };
+    const open = () => { panel.classList.add('open'); backdrop.classList.add('show'); document.body.classList.add('qnav-open'); };
+    window.__closeQnav = close;
+    fab.onclick = () => panel.classList.contains('open') ? close() : open();
+    backdrop.onclick = close;
+    const head = panel.querySelector('.qgrid-head');
+    if (head) {
+      const btn = document.createElement('button');
+      btn.className = 'qnav-close'; btn.textContent = '收起'; btn.onclick = close;
+      head.appendChild(btn);
+    }
+    window.addEventListener('resize', () => { if (!isMobileLayout()) close(); });
+  }
+
   function startPart(part) {
     $$('#sideNav .side-link').forEach(b => b.classList.toggle('is-active', b.dataset.part === part));
     filters = { diff: new Set(), status: new Set(), search: '' };
@@ -224,6 +258,7 @@
     if (index < 0) index = 0;
     setView('practice');
     renderPractice();
+    scrollToCard();
   }
 
   function startMode(mode) {
@@ -240,7 +275,7 @@
       list = Q.filter(q => isBookmarked(q.id));
       if (!list.length) { toast('还没有收藏题目'); return; }
     }
-    index = 0; setView('practice'); renderPractice();
+    index = 0; setView('practice'); renderPractice(); scrollToCard();
   }
 
   /* ---------------- practice list ---------------- */
@@ -284,6 +319,7 @@
     const pos = currentId ? list.findIndex(q => q.id === currentId) : 0;
     index = pos >= 0 ? pos : 0;
     renderPractice();
+    scrollToCard();
   }
 
   function renderPractice() {
@@ -292,6 +328,7 @@
       $('#pagerInfo').textContent = '0 / 0';
       $('#crumbs').innerHTML = '练习';
       $('#listProgress').style.width = '0%';
+      const fabEmpty = document.getElementById('qnavFab'); if (fabEmpty) fabEmpty.style.display = 'none';
       return;
     }
     const q = list[index];
@@ -302,6 +339,7 @@
     state.lastId = q.id; save();
     renderCard(q);
     renderQGrid(q);
+    const fab = document.getElementById('qnavFab'); if (fab) fab.style.display = '';
   }
 
   function renderQGrid(cur) {
@@ -310,6 +348,8 @@
     const qs = Q.filter(q => q.part === part);
     const done = qs.filter(q => answered(q.id)).length;
     $('#qgridMeta').textContent = `${done}/${qs.length}`;
+    const fab = document.getElementById('qnavFab');
+    if (fab) { const cnt = fab.querySelector('b'); if (cnt) cnt.textContent = `${done}/${qs.length}`; fab.style.display = ''; }
     grid.innerHTML = qs.map(q => {
       const a = answered(q.id);
       const cls = ['qbtn'];
@@ -325,7 +365,8 @@
       $('#searchInput').value = '';
       $$('#filters .chip').forEach(c => c.classList.remove('is-on'));
       list = qs2; index = idx; renderPractice();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (window.__closeQnav) window.__closeQnav();
+      setTimeout(scrollToCard, 60);
     });
   }
 
@@ -532,7 +573,7 @@
       if (index < list.length - 1) {
         index++;
         renderPractice();
-        $('#main').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        scrollToCard();
       } else {
         toast('本节题目已全部完成');
       }
@@ -852,8 +893,8 @@
     const brandEl = $('#brand');
     if (brandEl) brandEl.onclick = e => { e.preventDefault(); location.href = 'index.html'; };
     $('#startBtn').onclick = () => startPart('choice');
-    $('#prevBtn').onclick = () => { cancelAutoNext(); if (index > 0) { index--; renderPractice(); } };
-    $('#nextBtn').onclick = () => { cancelAutoNext(); if (index < list.length - 1) { index++; renderPractice(); } else toast('已经是最后一题'); };
+    $('#prevBtn').onclick = () => { cancelAutoNext(); if (index > 0) { index--; renderPractice(); scrollToCard(); } };
+    $('#nextBtn').onclick = () => { cancelAutoNext(); if (index < list.length - 1) { index++; renderPractice(); scrollToCard(); } else toast('已经是最后一题'); };
     $('#filterBtn').onclick = () => { $('#filters').hidden = !$('#filters').hidden; };
     $$('#filters .chip').forEach(ch => ch.onclick = () => {
       const key = ch.dataset.diff ? 'diff' : 'status';
@@ -938,6 +979,8 @@
       window.addEventListener('resize', syncPanel);
       syncPanel();
     }
+
+    initQnavSheet();
 
     /* 供单页外壳路由调用 */
     window.__startPart = part => { if (['choice', 'fill', 'tf', 'program', 'reading'].includes(part)) startPart(part); };

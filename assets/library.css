@@ -517,3 +517,12 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
 .viewer-bar{position:relative;z-index:8}
 .viewer.presenting .viewer-bar{opacity:0;pointer-events:none;transition:opacity .3s}
 .viewer.presenting.bar-visible .viewer-bar{opacity:1;pointer-events:auto}
+
+/* 移动端 PDF 阅读器：隐藏缩略图，保留翻页与工具栏 */
+@media (max-width:680px){
+  .pdf-thumbs{display:none}
+  .viewer-scroll{padding:8px 4px 28px}
+  .viewer-title{max-width:34vw}
+  .viewer-tools{gap:2px}
+  .pdf-pages{padding:6px 2px 36px;gap:10px}
+}

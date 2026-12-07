@@ -100,6 +100,7 @@
 
   function apply() {
     var st = parse();
+    document.body.dataset.spaView = st.view;
     showView(st.view);
     if (st.view === 'library') {
       if (window.Library) window.Library.setCategory(st.sub || 'all');

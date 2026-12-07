@@ -853,3 +853,68 @@ html[data-theme="dark"][data-color-theme="yuanshan"]{--primary:#8fb4c9;--primary
 @media (max-width:640px){
   .path-grid,.build-row{grid-template-columns:1fr}
 }
+
+/* ---------- 首页 Hero：透明水泡特色图 ---------- */
+.home-hero{
+  display:grid;grid-template-columns:1.02fr .98fr;gap:clamp(24px,3vw,44px);
+  align-items:center;text-align:left
+}
+.home-hero .hero-copy{max-width:640px}
+.home-hero .hero-sub{max-width:600px}
+.home-hero .hero-visual{min-height:420px;display:flex;align-items:center;justify-content:center}
+.bubble-scene{position:relative;width:100%;max-width:500px;aspect-ratio:500/430;margin:0 auto}
+.bubble-links{position:absolute;inset:0;width:100%;height:100%;overflow:visible;z-index:0}
+.bubble-links path{
+  fill:none;stroke:color-mix(in srgb,var(--primary) 34%,transparent);
+  stroke-width:1.1;stroke-dasharray:4 7;stroke-linecap:round;
+  animation:bubbleFlow 16s linear infinite
+}
+@keyframes bubbleFlow{to{stroke-dashoffset:-220}}
+.bubble-core{
+  position:absolute;left:50%;top:50%;width:132px;height:132px;margin:-66px 0 0 -66px;
+  border-radius:50%;display:grid;place-items:center;text-align:center;z-index:3;
+  background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.95),rgba(255,255,255,.35) 40%,color-mix(in srgb,var(--primary) 26%,transparent) 100%);
+  border:1px solid rgba(255,255,255,.9);
+  box-shadow:0 22px 50px -20px color-mix(in srgb,var(--primary) 38%,transparent),inset 0 1px 0 rgba(255,255,255,.95);
+  backdrop-filter:blur(10px);color:var(--primary);
+  animation:bubbleFloat 8s ease-in-out infinite
+}
+.bubble-core b{display:block;font-family:var(--display);font-size:16px;font-weight:800;letter-spacing:.5px}
+.bubble-core small{display:block;margin-top:3px;font-size:10px;letter-spacing:1.6px;color:var(--muted)}
+.bubble-item{
+  position:absolute;border-radius:50%;display:grid;place-items:center;text-align:center;
+  z-index:2;font-size:11.5px;font-weight:600;line-height:1.3;color:var(--ink-2);
+  background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.72),rgba(255,255,255,.20) 46%,color-mix(in srgb,var(--primary) 8%,transparent) 100%);
+  border:1px solid rgba(255,255,255,.7);
+  box-shadow:0 14px 32px -20px color-mix(in srgb,var(--primary) 26%,transparent),inset 0 1px 0 rgba(255,255,255,.85);
+  backdrop-filter:blur(10px);
+  animation:bubbleFloat 9s ease-in-out infinite;
+  transition:transform .3s,box-shadow .3s
+}
+.bubble-item:hover{transform:scale(1.08);box-shadow:0 20px 40px -20px color-mix(in srgb,var(--primary) 45%,transparent),inset 0 1px 0 rgba(255,255,255,.95);z-index:4}
+.b1{left:52px;top:57px;width:96px;height:96px;animation-delay:-1s}
+.b2{left:346px;top:46px;width:88px;height:88px;animation-delay:-2.6s}
+.b3{left:372px;top:200px;width:100px;height:100px;animation-delay:-4.2s}
+.b4{left:310px;top:320px;width:90px;height:90px;animation-delay:-5.8s}
+.b5{left:163px;top:333px;width:94px;height:94px;animation-delay:-7.4s}
+.b6{left:47px;top:217px;width:86px;height:86px;animation-delay:-3.4s}
+@keyframes bubbleFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+[data-theme="dark"] .bubble-item{
+  background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14);color:var(--ink-2);
+  box-shadow:0 16px 34px -22px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.12)
+}
+[data-theme="dark"] .bubble-core{
+  background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.20),rgba(255,255,255,.06) 40%,color-mix(in srgb,var(--primary) 30%,transparent) 100%);
+  border-color:rgba(255,255,255,.18);
+  box-shadow:0 22px 50px -22px rgba(0,0,0,.75),inset 0 1px 0 rgba(255,255,255,.2)
+}
+[data-theme="dark"] .bubble-links path{stroke:color-mix(in srgb,var(--primary) 34%,transparent)}
+@media (prefers-reduced-motion: reduce){.bubble-core,.bubble-item,.bubble-links path{animation:none}}
+@media (max-width:1180px){
+  .home-hero{grid-template-columns:1fr;gap:28px}
+  .home-hero .hero-visual{min-height:0}
+  .bubble-scene{max-width:460px}
+}
+@media (max-width:720px){
+  .home-hero .hero-visual{display:none}
+}

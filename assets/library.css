@@ -526,3 +526,6 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
   .viewer-tools{gap:2px}
   .pdf-pages{padding:6px 2px 36px;gap:10px}
 }
+
+/* 全屏演示：点击上下半屏翻页，触摸滑动翻页 */
+.viewer.presenting .pdf-pages{touch-action:none;cursor:pointer}

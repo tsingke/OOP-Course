@@ -565,12 +565,38 @@
     laserPos = { x: e.clientX - r.left, y: e.clientY - r.top };
     drawLaser();
   });
+  /* 全屏演示：上半屏点击上一页，下半屏点击下一页；单指上/下滑翻页 */
+  var touchStart = null, suppressPresentClickUntil = 0;
+  function presentPageByY(clientY) {
+    var r = pdfPages.getBoundingClientRect();
+    if (clientY - r.top < r.height / 2) setPresentPage(pdfState.current - 1);
+    else setPresentPage(pdfState.current + 1);
+  }
   pdfPages.addEventListener('click', function (e) {
     if (!presenting) return;
-    var r = pdfPages.getBoundingClientRect();
-    if (e.clientX - r.left < r.width / 2) setPresentPage(pdfState.current - 1);
-    else setPresentPage(pdfState.current + 1);
+    if (Date.now() < suppressPresentClickUntil) return;
+    presentPageByY(e.clientY);
   });
+  pdfPages.addEventListener('touchstart', function (e) {
+    if (!presenting || e.touches.length !== 1) return;
+    var t = e.touches[0];
+    touchStart = { x: t.clientX, y: t.clientY, time: Date.now() };
+  }, { passive: true });
+  pdfPages.addEventListener('touchend', function (e) {
+    if (!presenting || !touchStart) return;
+    var t = e.changedTouches[0];
+    var dx = t.clientX - touchStart.x;
+    var dy = t.clientY - touchStart.y;
+    var dt = Date.now() - touchStart.time;
+    touchStart = null;
+    if (Math.abs(dy) > 45 && Math.abs(dy) > Math.abs(dx) * 1.2 && dt < 900) {
+      e.preventDefault();
+      suppressPresentClickUntil = Date.now() + 500;
+      if (dy < 0) setPresentPage(pdfState.current + 1);
+      else setPresentPage(pdfState.current - 1);
+    }
+  }, { passive: false });
+  pdfPages.addEventListener('touchcancel', function () { touchStart = null; });
   window.addEventListener('resize', function () {
     if (viewer.hidden) return;
     resizeLaser();

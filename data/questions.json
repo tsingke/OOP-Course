@@ -272,14 +272,14 @@
    "stem": "主函数内使用f(10)调用下列各重载函数时,将导致二义性结果的是（　）。",
    "options": [
     "void f(int x) 和 void f(double x);",
-    "void f(const int& x) 和 void f(in x, int y=0);",
+    "void f(const int& x) 和 void f(int x, int y=0);",
     "void f(int x) 和 void f(double x, double y);",
     "void f(int x) 和 void f(double x,char *y);"
    ],
    "answer": "B",
    "difficulty": 2,
    "knowledge": "重载决议的二义性：const 引用绑定右值与默认实参造成的同等匹配",
-   "explanation": "正确答案：B。\nA. 错误（不选）。f(10) 与 f(int) 精确匹配，f(double) 需要 int→double 标准转换，前者更优，不存在二义性。\nB. 正确（本题选 B）。候选一是 f(const int&)，用 10 初始化 const 引用属于恒等转换；候选二是 f(int, int = 0)，第一个参数精确匹配并使用默认实参补齐第二个参数。两者实参序列的转换等级相同，编译器无法比较优劣，调用产生二义性。（选项中的“in x”应为“int x”，属排版笔误。）\nC. 错误（不选）。f(double, double) 需要两个实参，f(10) 只提供一个且第二参数无默认值，该候选不可行，只剩 f(int)。\nD. 错误（不选）。同理 f(double, char*) 需要两个实参，在 f(10) 下不可行，只有 f(int) 参与决议。\n考点定位：重载决议先收集可行候选，再比较各实参的转换等级；默认实参能让多参数函数以一个实参调用，从而与单参数版本正面竞争。\n易错提醒：把 const 引用绑定右值误认为“需要转换”而判它更差——它是精确匹配；另外注意默认参数只补右侧，不能让左侧参数缺省。",
+   "explanation": "正确答案：B。\nA. 错误（不选）。f(10) 与 f(int) 精确匹配，f(double) 需要 int→double 标准转换，前者更优，不存在二义性。\nB. 正确（本题选 B）。候选一是 f(const int&)，用 10 初始化 const 引用属于恒等转换；候选二是 f(int, int = 0)，第一个参数精确匹配并使用默认实参补齐第二个参数。两者实参序列的转换等级相同，编译器无法比较优劣，调用产生二义性。\nC. 错误（不选）。f(double, double) 需要两个实参，f(10) 只提供一个且第二参数无默认值，该候选不可行，只剩 f(int)。\nD. 错误（不选）。同理 f(double, char*) 需要两个实参，在 f(10) 下不可行，只有 f(int) 参与决议。\n考点定位：重载决议先收集可行候选，再比较各实参的转换等级；默认实参能让多参数函数以一个实参调用，从而与单参数版本正面竞争。\n易错提醒：把 const 引用绑定右值误认为“需要转换”而判它更差——它是精确匹配；另外注意默认参数只补右侧，不能让左侧参数缺省。",
    "extension": "默认实参是二义性的常见来源：void g(int, int = 0); void g(int); 调用 g(1) 会报 ambiguous。消除办法是删掉其中一个重载，或调整参数类型使某个候选严格更优，例如把其中一个改为 long。",
    "module": "B",
    "moduleName": "C++ 对 C 的改进和扩展"
@@ -394,13 +394,13 @@
    "options": [
     "int x=1, y=2; func(x,y)=3;",
     "int x=1, y=2, int z=func(x, y+=x);",
-    "int x=1, y=2; func(x,4) = y;",
+    "int x=1, y=2; func(x, y) += 3;",
     "int x=1, y=2; x=func(x,y);"
    ],
    "answer": "B",
    "difficulty": 2,
    "knowledge": "非 const 左值引用只能绑定左值及返回引用函数的左值性质",
-   "explanation": "正确答案：B。\nA. 错误（不选）。func 返回 int&，函数调用是左值，func(x, y) = 3 合法，会把 3 写入返回的那个引用。\nB. 正确（本题选 B）。在同一条声明语句中写成 int x = 1, y = 2, int z = ...，重复出现类型说明符 int，语法错误；声明列表中后续声明符前不能再写 int。\nC. 错误（不选）。严格按标准，func(x, 4) 中字面量 4 是右值，不能绑定到 int& 形参，同样无法编译；本题存在两个错误项，按给定答案取 B。\nD. 错误（不选）。x = func(x, y) 把返回引用的值赋给 x，类型与语义都合法。\n考点定位：非 const 左值引用只能绑定左值；返回引用的函数调用可作为左值；一条声明语句中类型说明符只写一次。\n易错提醒：本题命题存在疏漏——C 在标准 C++ 下也非法，因为引用形参不能接受字面量。若考试遇到应优先选语法层面最直接的 B，并记住“字面量不能传非 const 引用”。",
+   "explanation": "正确答案：B。\nA. 错误（不选）。func 返回 int&，函数调用是左值，func(x, y) = 3 合法，会把 3 写入返回的那个引用。\nB. 正确（本题选 B）。在同一条声明语句中写成 int x = 1, y = 2, int z = ...，重复出现类型说明符 int，语法错误；声明列表中后续声明符前不能再写 int。\nC. 错误（不选）。func(x, y) 返回 int&，函数调用是左值，对其执行 += 3 合法，会把结果写回返回的引用；该语句本身正确。\nD. 错误（不选）。x = func(x, y) 把返回引用的值赋给 x，类型与语义都合法。\n考点定位：非 const 左值引用只能绑定左值；返回引用的函数调用可作为左值；一条声明语句中类型说明符只写一次。\n易错提醒：一条声明语句中类型说明符只能出现一次；int x=1, y=2, int z=... 中的第二个 int 是语法错误。另注意非 const 引用形参不能绑定字面量，如 func(x,4) 本身非法。",
    "extension": "引用返回常用于支持下标赋值：int& at(int i) { return data[i]; } 之后 at(0) = 5 合法。但要避免返回局部变量的引用；形参需要接受字面量时应改为 const int&，例如 void print(const int& v) 可以写 print(4)。",
    "given": [
     {
@@ -481,13 +481,13 @@
    "options": [
     "int* p = new int;",
     "int* p = new int(10) ;",
-    "int* p = new int[10]0;",
+    "int* p = new int[10];",
     "int** p = new int**;"
    ],
    "answer": "D",
    "difficulty": 2,
    "knowledge": "new 的三种合法形式及指针级数匹配",
-   "explanation": "正确答案：D。\nA. 错误（不选）。int* p = new int 分配一个未初始化的 int，类型匹配，合法。\nB. 错误（不选）。new int(10) 分配一个 int 并初始化为 10，返回 int*，合法。\nC. 错误（不选）。原题排版为 new int[10]0;，多出的 0 是笔误，命题意图是 new int[10]，分配 10 个 int 的数组并返回 int*，本身合法。\nD. 正确（本题选 D）。int** p = new int** 中 new int** 分配的是 int** 类型对象，表达式类型为 int***，无法赋给 int**，类型不匹配导致编译错误。\n考点定位：new T 返回 T*，指针的级数必须与分配对象的类型严格对应。\n易错提醒：与第 8 题对照——正确写法是 int** p = new int*；本题 C 的排版错误不能当作考点，D 才是结构性错误。",
+   "explanation": "正确答案：D。\nA. 错误（不选）。int* p = new int 分配一个未初始化的 int，类型匹配，合法。\nB. 错误（不选）。new int(10) 分配一个 int 并初始化为 10，返回 int*，合法。\nC. 错误（不选）。new int[10] 分配 10 个 int 的连续数组并返回 int*，与 int* p 类型匹配，合法。\nD. 正确（本题选 D）。int** p = new int** 中 new int** 分配的是 int** 类型对象，表达式类型为 int***，无法赋给 int**，类型不匹配导致编译错误。\n考点定位：new T 返回 T*，指针的级数必须与分配对象的类型严格对应。\n易错提醒：new int[10] 与 new int(10) 含义完全不同：方括号表示数组元素个数，圆括号表示单个对象的初值；二级指针应写 int** p = new int*。",
    "extension": "现代 C++ 更推荐用智能指针管理动态内存：auto p = std::make_unique&lt;int&gt;(10) 或 auto arr = std::make_unique&lt;int[]&gt;(10)，既保证成对释放，也避免 new/delete 形式配错。",
    "module": "B",
    "moduleName": "C++ 对 C 的改进和扩展"
@@ -634,13 +634,13 @@
    "answer": "C",
    "difficulty": 3,
    "knowledge": "const 对象只能调用 const 成员函数（const 正确性）",
-   "explanation": "正确答案：C。\nA. 错误（不选）。语句 1 让 const 对象 Obj1 调用 const 成员函数 print，const 对象只能调用 const 成员函数，这一句本身合法（原代码中 Obj1 被写成 obj1，属录入不一致）。\nB. 错误（不选）。语句 2 用普通对象 obj2 调用 const 成员函数 print，非 const 对象可以调用 const 成员函数，合法。\nC. 正确（本题选 C）。语句 3 中 obj1 是 const Myclass 对象，而 set 未加 const 修饰，const 对象不允许调用可能修改自身状态的普通成员函数，编译失败；此外 set 需要一个 int 实参，这里还漏写了实参。\nD. 错误（不选）。语句 4 用普通对象 obj2 调用普通成员函数 set，合法。\n考点定位：const 对象的 const 正确性——const 对象只能调用 const 成员函数，普通对象两者皆可调用；const 成员函数内 this 的类型是 const T*。\n易错提醒：原代码还有 using namesapce std 的拼写错误与 Obj1/obj1 大小写不一致，这些是录入瑕疵；本题考查的核心是语句 3 的 const 对象调用非 const 成员函数。",
+   "explanation": "正确答案：C。\nA. 错误（不选）。语句 1 让 const 对象 Obj1 调用 const 成员函数 print，const 对象只能调用 const 成员函数，这一句本身合法。\nB. 错误（不选）。语句 2 用普通对象 obj2 调用 const 成员函数 print，非 const 对象可以调用 const 成员函数，合法。\nC. 正确（本题选 C）。语句 3 中 obj1 是 const Myclass 对象，而 set 未加 const 修饰，const 对象不允许调用可能修改自身状态的普通成员函数，编译失败；此外 set 需要一个 int 实参，这里还漏写了实参。\nD. 错误（不选）。语句 4 用普通对象 obj2 调用普通成员函数 set，合法。\n考点定位：const 对象的 const 正确性——const 对象只能调用 const 成员函数，普通对象两者皆可调用；const 成员函数内 this 的类型是 const T*。\n易错提醒：原代码还有 using namesapce std 的拼写错误与 Obj1/obj1 大小写不一致，这些是录入瑕疵；本题考查的核心是语句 3 的 const 对象调用非 const 成员函数。",
    "extension": "const 成员函数内 this 是 const Myclass*，只能读成员、不能改。若确实需要在 const 成员函数中修改某个成员，可把该成员声明为 mutable。声明 const Myclass o(10); 之后，o 只能调用带 const 后缀的成员函数。",
    "given": [
     {
      "name": "题目代码 1.cpp",
      "lang": "cpp",
-     "content": "#include <iostream>\nusing namesapce std;\nclass Myclass\n{\nprivate:\n    int val;\n\npublic:\n    Myclass(int x) : val(x)\n    {\n    }\n    void set(int x)\n    {\n        val = x;\n    }\n    void print() const\n    {\n        cout << \"val = \" << val << endl;\n    }\n};\nint main()\n{\n    const Myclass Obj1(10);\n    Myclass obj2(20);\n\n    obj1.print(); //语句1\n    obj2.print(); //语句2\n    obj1.set();   //语句3\n    obj2.set();   //语句4\n}"
+     "content": "#include <iostream>\nusing namespace std;\nclass Myclass\n{\nprivate:\n    int val;\n\npublic:\n    Myclass(int x) : val(x)\n    {\n    }\n    void set(int x)\n    {\n        val = x;\n    }\n    void print() const\n    {\n        cout << \"val = \" << val << endl;\n    }\n};\nint main()\n{\n    const Myclass Obj1(10);\n    Myclass obj2(20);\n\n    Obj1.print(); //语句1\n    obj2.print(); //语句2\n    Obj1.set();   //语句3\n    obj2.set();   //语句4\n}"
     }
    ],
    "module": "B",
@@ -667,7 +667,7 @@
     {
      "name": "题目代码 1.cpp",
      "lang": "cpp",
-     "content": "#include <iostream>\nusing namesapce std;\nclass Circle\n{\nprivate:\n    int radius;\n    static int total;\n    const double PI;\n\npublic:\n    Circle() // 1\n    {\n        radius = 0.0;\n        total++;   // 2\n        PI = 3.14; // 3\n    }\n    static int GetPI()\n    {\n        return PI;\n    }\n    double area() const\n    {\n        return PI * radius * radius;\n    }\n};\nstatic int Circle::total = 0; // 4\nint main()\n{\n    Circle c;\n    cout << \"c.area() = \" << c.area() << endl; // 5\n    return 0;\n}"
+     "content": "#include <iostream>\nusing namespace std;\nclass Circle\n{\nprivate:\n    int radius;\n    static int total;\n    const double PI;\n\npublic:\n    Circle() // 1\n    {\n        radius = 0.0;\n        total++;   // 2\n        PI = 3.14; // 3\n    }\n    static int GetPI()\n    {\n        return PI;\n    }\n    double area() const\n    {\n        return PI * radius * radius;\n    }\n};\nstatic int Circle::total = 0; // 4\nint main()\n{\n    Circle c;\n    cout << \"c.area() = \" << c.area() << endl; // 5\n    return 0;\n}"
     }
    ],
    "module": "B",
@@ -888,11 +888,18 @@
    ],
    "answer": "B",
    "difficulty": 1,
-   "knowledge": "构造函数执行顺序（基类/成员对象先于外层构造体）与析构输出的区分",
-   "explanation": "正确答案：B。\n说明：题干写“有如下程序”，但题库数据中并未附带该程序代码，无法逐行追踪；按答案 B 给出的输出序列 B1→A2 可以确定，程序的关键执行顺序是先构造名为 B 的基类或成员对象并输出 B1，再进入外层类 A 的构造函数体输出 A2，即“先基类/成员、后自身构造体”。\nA. 错误（不选）。A1A2 表示先输出 A 的构造信息、再输出 B 的，与“先基类/成员、后自身”的构造顺序相反。\nB. 正确（本题选 B）。构造顺序决定了 B1 先于 A2 出现，与答案一致。\nC. 错误（不选）。B1B2 中第二个输出 B2 只可能来自 B 的析构函数或另一个 B 对象，而题目问的是构造阶段的输出，不会出现 B2。\nD. 错误（不选）。A1B2 既颠倒了 B 与 A 的先后，又把析构输出混入了构造序列。\n考点定位：构造函数的执行顺序——基类先于派生类、成员对象先于外层类构造体；析构顺序与之完全相反。\n易错提醒：本题数据缺失代码，属于题库录入缺陷；作答时应依据“先构造后自身”的规则判断。遇到 ~A、~B 这类析构输出要与构造输出严格区分，选项中同一字母可能代表不同阶段。",
-   "extension": "构造/析构顺序的通用口诀：构造“虚基类→直接基类→成员→自身”，析构完全逆序。写含成员对象的类时，若成员类型与基类类型同名，输出序列很容易多数或漏数一个字母，建议按对象逐个列清单再拼接。",
+   "knowledge": "成员对象与外层对象的构造顺序",
+   "explanation": "正确答案：B。\n代码中 A 含有一个成员对象 B b。定义 A a 时，先构造成员对象 b，执行 B 的构造函数输出 B1；随后进入 A 的构造函数体，输出 A2，因此最终输出 B1A2。\nA. 错误。A1A2 表示先执行 A 的构造信息再构造 B；成员对象先于外层类构造，顺序相反。\nB. 正确。成员对象 b 先构造输出 B1，再执行 A 构造函数体输出 A2。\nC. 错误。B1B2 中的 B2 只能来自 B 的析构函数；程序运行结束时才会析构，且题目只问构造阶段输出。\nD. 错误。A1B2 既颠倒了 A 与 B 的先后，又把析构输出 B2 混入构造序列。\n考点定位：成员对象的构造顺序由类内声明顺序决定，成员对象先于外层类构造函数体构造；析构顺序完全相反。\n易错提醒：不要看到类 A 就认为 A1 一定先出现；成员对象的构造发生在进入 A 的函数体之前。B2 是析构输出，不会出现在构造阶段。",
+   "extension": "把 A 改为 `class A { B b1, b2; public: A(){ cout << \"A2\"; } };` 后，构造输出为 B1B1A2，说明同类多个成员按声明顺序构造。若 B 还有析构输出 B2，程序结束时会先析构 b2、b1，再进入 A 的析构。",
    "module": "B",
-   "moduleName": "C++ 对 C 的改进和扩展"
+   "moduleName": "C++ 对 C 的改进和扩展",
+   "given": [
+    {
+     "name": "题目代码 1.cpp",
+     "lang": "cpp",
+     "content": "#include <iostream>\nusing namespace std;\nclass B\n{\npublic:\n    B() { cout << \"B1\"; }\n};\nclass A\n{\n    B b;\npublic:\n    A() { cout << \"A2\"; }\n};\nint main()\n{\n    A a;\n    return 0;\n}"
+    }
+   ]
   },
   {
    "id": "c100",
@@ -1336,7 +1343,7 @@
     {
      "name": "题目代码 1.cpp",
      "lang": "cpp",
-     "content": "#include <iostream>\nusing namesapce std;\nclass Myclass\n{\nprivate:\n    int m;\n\npublic:\n    Myclass(int x) : m(x)\n    {\n    }\n    void print()\n    {\n        cout << \"m = \" << m << endl;\n    }\n    void print() const\n    {\n        cout << \"const: m = \" << m << endl;\n    }\n};\nint main()\n{\n    Myclass obj1(100);\n    const Myclass obj2(200);\n\n    obj1.print();\n    obj2.print();\n\n    return 0;\n}"
+     "content": "#include <iostream>\nusing namespace std;\nclass Myclass\n{\nprivate:\n    int m;\n\npublic:\n    Myclass(int x) : m(x)\n    {\n    }\n    void print()\n    {\n        cout << \"m = \" << m << endl;\n    }\n    void print() const\n    {\n        cout << \"const: m = \" << m << endl;\n    }\n};\nint main()\n{\n    Myclass obj1(100);\n    const Myclass obj2(200);\n\n    obj1.print();\n    obj2.print();\n\n    return 0;\n}"
     }
    ],
    "module": "C",
@@ -1363,7 +1370,7 @@
     {
      "name": "题目代码 1.cpp",
      "lang": "cpp",
-     "content": "#include <iostream>\nusing namesapce std;\nclass Myclass\n{\nprivate:\n    int val;\n\npublic:\n    Myclass(int x) : val(x)\n    {\n    }\n    void set(int x)\n    {\n        val = x;\n    }\n    void print() const\n    {\n        cout << \"val = \" << val << endl;\n    }\n};\nint main()\n{\n    const Myclass Obj1(10);\n    Myclass obj2(20);\n\n    obj1.print(); //语句1\n    obj2.print(); //语句2\n    obj1.set();   //语句3\n    obj2.set();   //语句4\n}"
+     "content": "#include <iostream>\nusing namespace std;\nclass Myclass\n{\nprivate:\n    int val;\n\npublic:\n    Myclass(int x) : val(x)\n    {\n    }\n    void set(int x)\n    {\n        val = x;\n    }\n    void print() const\n    {\n        cout << \"val = \" << val << endl;\n    }\n};\nint main()\n{\n    const Myclass Obj1(10);\n    Myclass obj2(20);\n\n    Obj1.print(); //语句1\n    obj2.print(); //语句2\n    Obj1.set();   //语句3\n    obj2.set();   //语句4\n}"
     }
    ],
    "module": "C",
@@ -1510,7 +1517,7 @@
     {
      "name": "题目代码 1.cpp",
      "lang": "cpp",
-     "content": "#include <iostream>\nusing namesapce std;\nclass AA\n{\nprivate:\n    int a;\n\npublic:\n    AA(int x = 0)\n    {\n        this->a = x;\n    }\n};\nclass BB : public AA\n{\npublic:\n    BB(int n)\n    _____________;\n};"
+     "content": "#include <iostream>\nusing namespace std;\nclass AA\n{\nprivate:\n    int a;\n\npublic:\n    AA(int x = 0)\n    {\n        this->a = x;\n    }\n};\nclass BB : public AA\n{\npublic:\n    BB(int n)\n    _____________;\n};"
     }
    ],
    "module": "C",
@@ -1584,7 +1591,7 @@
     {
      "name": "题目代码 1.cpp",
      "lang": "cpp",
-     "content": "#include <iostream>\nusing namesapce std;\nclass AA\n{\nprivate:\n    int a;\n\npublic:\n    AA(int x = 0)\n    {\n        this->a = x;\n    }\n};\nclass BB : public AA\n{\npublic:\n    BB(int n)\n    _____________;\n};"
+     "content": "#include <iostream>\nusing namespace std;\nclass AA\n{\nprivate:\n    int a;\n\npublic:\n    AA(int x = 0)\n    {\n        this->a = x;\n    }\n};\nclass BB : public AA\n{\npublic:\n    BB(int n)\n    _____________;\n};"
     }
    ],
    "module": "C",
@@ -2506,15 +2513,15 @@
    "number": 115,
    "stem": "在一个抽象类中，一定包含有（　）。",
    "options": [
-    "虚函数",
+    "普通虚函数",
     "纯虚函数",
     "模板函数",
     "重载函数"
    ],
    "answer": "B",
    "difficulty": 1,
-   "knowledge": "抽象类与纯虚函数的定义关系",
-   "explanation": "正确答案：B。\nA. 错误（按本题设问）。抽象类确实含有虚函数（纯虚函数本身也是虚函数），但“含有虚函数”不是抽象类的定义性特征——只含普通虚函数的类仍然可以实例化；本题要选的是使类成为抽象类的成员。\nB. 正确。抽象类的定义就是含有至少一个纯虚函数的类，纯虚函数是抽象类必然包含的成员。\nC. 错误。抽象类与模板函数无关，可以完全没有模板成员。\nD. 错误。抽象类不要求有重载函数，普通成员函数即可。\n考点定位：抽象类的判定标准：类中至少声明了一个纯虚函数；抽象类不能实例化，只能作为基类。\n易错提醒：严格按标准，由于纯虚函数也是虚函数，A 的字面表述同样成立，本题设问不够严密；考试中应按“抽象类的定义性特征”选 B。",
+   "knowledge": "抽象类的定义性特征：至少一个纯虚函数",
+   "explanation": "正确答案：B。\nA. 错误。只含普通虚函数的类仍然可以实例化，不会自动成为抽象类；“含有虚函数”不是抽象类的定义性特征。\nB. 正确。抽象类的定义就是含有至少一个纯虚函数的类，纯虚函数是抽象类必然包含的成员。\nC. 错误。抽象类与模板函数无关，可以完全没有模板成员。\nD. 错误。抽象类不要求有重载函数，普通成员函数即可。\n考点定位：抽象类的判定标准：类中至少声明了一个纯虚函数；抽象类不能实例化，只能作为基类。\n易错提醒：不要把“虚函数”与“纯虚函数”混为一谈；只有至少一个纯虚函数才使类成为抽象类。",
    "extension": "class A { public: virtual void f(); }; 有虚函数但无纯虚函数，A 仍是具体类，可以创建对象；class B { public: virtual void g() = 0; }; 有纯虚函数，B 才是抽象类。判断时数的是 =0 的个数，而不是 virtual 的个数。",
    "module": "E",
    "moduleName": "多态性"
@@ -2640,15 +2647,15 @@
    "number": 121,
    "stem": "下列类中的哪些函数可以成为虚函数（　）。",
    "options": [
-    "内联函数",
+    "构造函数",
     "友元函数",
     "静态成员函数",
-    "某个被公有继承的函数"
+    "非静态成员函数"
    ],
    "answer": "D",
    "difficulty": 1,
-   "knowledge": "可作为虚函数的成员函数范围（排除静态成员、友元与构造函数）",
-   "explanation": "正确答案：D。\nA. 错误（按本题判定标准）。内联函数在语法上可以与 virtual 同时出现，但虚调用要在运行期确定目标，无法在调用点内联展开，因此它不能有效承担虚函数的动态绑定职责。\nB. 错误。友元函数不是类的成员，没有 this 指针，不能声明为 virtual。\nC. 错误。静态成员函数属于类而不属于对象，没有 this，无法动态绑定，不能是虚函数。\nD. 正确。被公有继承的成员函数在派生类中可以通过声明为 virtual 参与动态绑定（若基类已声明 virtual 则自动继承虚函数性质），这是四者中唯一可行的。\n考点定位：虚函数的资格：必须是类的非静态成员函数；构造函数、静态成员函数、友元函数被排除；析构函数可以且常常应为虚函数。\n易错提醒：本题按“能有效作为虚函数”的标准作答；严格按标准，inline virtual 的写法是合法的，只是失去内联意义，这一点命题表述不够严密。",
+   "knowledge": "虚函数的资格：非静态成员函数（构造函数除外）",
+   "explanation": "正确答案：D。\nA. 错误。构造函数不能声明为 virtual：对象尚在构造、动态类型尚未完全建立，虚表机制无法在构造期间完成动态绑定。\nB. 错误。友元函数不是类的成员，没有 this 指针，不能声明为 virtual。\nC. 错误。静态成员函数属于类而不属于对象，没有 this，无法动态绑定，不能是虚函数。\nD. 正确。非静态成员函数具有 this 指针，可以声明为 virtual（析构函数也可以且常常应为虚函数）；这是四者中唯一可行的。\n考点定位：虚函数的资格：必须是类的非静态成员函数；构造函数、静态成员函数、友元函数被排除；析构函数可以且常常应为虚函数。\n易错提醒：构造函数、静态成员函数、友元函数都不能成为虚函数；析构函数可以声明为 virtual，且基类析构通常应声明为虚。",
    "extension": "class B { public: virtual void f(); }; class D : public B { public: void f() override; }; 这里 D::f 是公有继承来的成员函数被声明为虚函数的典型。而 static void g();、friend void h(); 与构造函数都无法进入虚函数表。",
    "module": "E",
    "moduleName": "多态性"

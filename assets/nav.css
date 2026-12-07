@@ -143,15 +143,6 @@
   }
   .top-actions{margin-left:auto;justify-self:auto}
 }
-/* 顶部主按钮：更明显的渐变与柔光 */
-.top-actions .btn.primary{
-  background:linear-gradient(120deg,var(--primary) 0%,var(--primary-2) 58%,color-mix(in srgb,var(--primary-2) 55%,#fff) 100%);
-  box-shadow:0 12px 26px -14px color-mix(in srgb,var(--primary) 78%,transparent)
-}
-.top-actions .btn.primary:hover{
-  background:linear-gradient(120deg,color-mix(in srgb,var(--primary) 88%,#000) 0%,var(--primary-2) 62%,color-mix(in srgb,var(--primary-2) 70%,#fff) 100%);
-  box-shadow:0 16px 32px -14px color-mix(in srgb,var(--primary) 85%,transparent)
-}
 
 /* 顶栏与正文容器对齐（logo 左缘 = 正文左缘），并加入搜索框 */
 @media (min-width:981px){

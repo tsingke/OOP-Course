@@ -380,7 +380,7 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
 }
 .pdf-thumb:hover{border-color:rgba(125,211,252,.55)}
 .pdf-thumb.active{border-color:#38bdf8;box-shadow:0 0 0 2px rgba(56,189,248,.25)}
-.pdf-thumb canvas{display:block;width:100%;height:auto}
+.pdf-thumb canvas{display:block;width:100%!important;max-width:100%;height:auto!important}
 .pdf-thumb span{
   position:absolute;right:4px;bottom:4px;font-size:10px;line-height:1;
   background:rgba(6,14,28,.65);color:#dbe6f5;padding:2px 6px;border-radius:6px

@@ -233,8 +233,9 @@
     if (pdfState.task) { try { pdfState.task.destroy(); } catch (e) {} }
     pdfState.task = window.pdfjsLib.getDocument({
       url: url,
-      /* 按需拉取分块，避免手机上先把整份 PDF 下载完才显示首页 */
-      disableAutoFetch: true,
+      /* 线性化 PDF 配合自动预取（Range 请求），首屏快且后续页数据已就绪，
+         避免快速翻页时 getPage 数据未加载而渲染失败导致白屏 */
+      disableAutoFetch: false,
       disableStream: false,
       rangeChunkSize: 65536
     });
@@ -437,7 +438,20 @@
       return paintPage(page, canvas, vp, dpr);
     }).then(function () {
       if (gen === pdfState.gen) pe.classList.add('rendered');
-    }).catch(function () { pdfState.rendered.delete(n); });
+    }).catch(function () {
+      pdfState.rendered.delete(n);
+      /* 渲染失败：清空 canvas 并自动重试一次，避免永久白屏 */
+      var canvas = pe.querySelector('canvas');
+      cancelCanvasTask(canvas);
+      if (canvas) { canvas.width = 0; canvas.height = 0; canvas.style.width = ''; canvas.style.height = ''; }
+      var tries = (canvas && canvas._retry || 0);
+      if (tries < 2) {
+        if (canvas) canvas._retry = tries + 1;
+        setTimeout(function () {
+          if (pdfState.doc && !presenting && !pdfState.rendered.has(n)) renderPage(n);
+        }, 300);
+      }
+    });
   }
 
   function renderThumb(n) {
@@ -447,10 +461,17 @@
     if (!te) return;
     pdfState.doc.getPage(n).then(function (page) {
       var vp = page.getViewport({ scale: 1 });
-      var tw = isNarrowViewer() ? 92 : 120;
+      /* 用缩略图按钮的实际宽度渲染，填满侧栏且清晰（按 DPR 提采样） */
+      var tw = te.clientWidth || (isNarrowViewer() ? 92 : 120);
       var v = page.getViewport({ scale: tw / vp.width });
-      return paintPage(page, te.querySelector('canvas'), v, 1);
-    }).catch(function () { pdfState.thumbRendered.delete(n); });
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      return paintPage(page, te.querySelector('canvas'), v, dpr);
+    }).catch(function () {
+      pdfState.thumbRendered.delete(n);
+      var c = te.querySelector('canvas');
+      cancelCanvasTask(c);
+      if (c) { c.width = 0; c.height = 0; }
+    });
   }
 
   function gotoPage(n) {
@@ -629,11 +650,20 @@
       if (!presenting || pdfState.current !== n) return;
       paintPage(page, canvas, vp, dpr).then(function () {
         canvas._presentReady = n;
+        canvas._retry = 0;
       }).catch(function () {
         canvas._presentReady = false;
         cancelCanvasTask(canvas);
         canvas.width = 0; canvas.height = 0;
         canvas.style.width = ''; canvas.style.height = '';
+        /* 演示渲染失败自动重试，避免快速翻页时留下白屏 */
+        var tries = canvas._retry || 0;
+        if (tries < 2) {
+          canvas._retry = tries + 1;
+          setTimeout(function () {
+            if (presenting && pdfState.current === n) renderPresentPage(n, true);
+          }, 300);
+        }
       });
     });
   }
@@ -662,6 +692,9 @@
           resolve();
         }).catch(function () {
           canvas._presentReady = false;
+          cancelCanvasTask(canvas);
+          canvas.width = 0; canvas.height = 0;
+          canvas.style.width = ''; canvas.style.height = '';
           resolve();
         });
       });

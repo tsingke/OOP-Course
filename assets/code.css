@@ -168,7 +168,7 @@ html[data-code-theme="xcode"]{
 pre.line-numbers{position:relative;padding-left:3.8em;counter-reset:linenumber}
 pre.line-numbers>code{position:relative;display:block;white-space:pre}
 .line-numbers .line-numbers-rows{
-  position:absolute;pointer-events:none;top:0;bottom:0;left:-3.8em;width:3.2em;
+  position:absolute;pointer-events:none;top:-16px;left:-3.8em;width:3.2em;
   border-right:1px solid var(--code-line);background:var(--code-head);
   padding-top:16px;
   -webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none

@@ -2,7 +2,7 @@
 
 # 面向对象程序设计 · 课程学习平台
 
-**把课程讲义、在线练习与学习数据，装进一个无需登录的网页。**
+**课程讲义、思维导图、复习总结、源代码、在线题库、题目解析、自查自测**
 
 [![在线访问](https://img.shields.io/badge/在线访问-tsingke.github.io%2FOOP--Course-155EEF?style=flat-square&logo=github&logoColor=white)](https://tsingke.github.io/OOP-Course/)
 [![题库](https://img.shields.io/badge/题库-321%20道-0EA5E9?style=flat-square)](https://tsingke.github.io/OOP-Course/#practice)

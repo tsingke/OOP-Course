@@ -1,6 +1,6 @@
 <div align="center">
 
-# 面向对象程序设计 · 课程学习平台
+# 面向对象课程学习平台 · PlatOOP
 
 **把课程讲义、在线练习与学习数据，装进一个无需登录的网页。**
 
@@ -10,7 +10,7 @@
 [![Release](https://img.shields.io/github/v/release/tsingke/OOP-Course?style=flat-square&label=Release&color=2EA44F)](https://github.com/tsingke/OOP-Course/releases)
 [![授权](https://img.shields.io/badge/授权-课程学习使用-8B5CF6?style=flat-square)](#版权与致谢)
 
-<img src="assets/screens/show-home.jpg?v=202612168" alt="面向对象程序设计课程学习平台首页" width="92%">
+<img src="assets/screens/show-home.jpg?v=202612168" alt="面向对象课程学习平台首页" width="92%">
 
 <sub>固定导航 · 单页切换 · 纯静态部署</sub>
 
@@ -20,7 +20,7 @@
 
 一门课的讲义散在网盘里，练习册躺在 PDF 里，错题记在纸上，进度只能靠自己估。这个平台把它们收进同一个页面：**打开浏览器就能读、能练、能看进度**，不需要注册账号，也不需要安装任何软件。
 
-面向对象程序设计课程学习平台把 6 章 499 页课件、321 道自测题、两版教材源码与学习统计整合为一个纯静态单页应用。首页、课程资料、答题练习、学习统计、联系我们五个模块在同一文档内切换，顶部导航固定不重建。学习记录保存在本机浏览器，可随时导出备份。
+面向对象课程学习平台把 6 章 499 页课件、321 道自测题、两版教材源码与学习统计整合为一个纯静态单页应用。首页、课程资料、答题练习、学习统计、联系我们五个模块在同一文档内切换，顶部导航固定不重建。学习记录保存在本机浏览器，可随时导出备份。
 
 ## 核心特色
 

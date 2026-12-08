@@ -273,6 +273,11 @@
         te.className = 'pdf-thumb';
         te.dataset.page = i;
         var tc = document.createElement('canvas');
+        /* 未渲染时也用页面宽高比撑出正确高度，保证 offsetTop 准确，
+           缩略图居中定位不会因懒加载而偏移 */
+        if (pdfState.baseW && pdfState.baseH) {
+          tc.style.aspectRatio = (pdfState.baseW / pdfState.baseH).toFixed(4);
+        }
         te.appendChild(tc);
         var tn = document.createElement('span');
         tn.textContent = i;
@@ -377,30 +382,40 @@
     canvas._renderTask = null;
   }
 
-  /* 统一绘制入口：同一 canvas 新任务开始前取消旧任务，避免并发渲染导致空白 */
+  /* 统一绘制入口：同一 canvas 的渲染任务串行执行。
+     先请求取消旧任务，再等旧任务真正结束后才开始新任务，
+     避免 PDF.js 在同一 canvas 上并发渲染而抛错，导致页面永久空白。 */
   function paintPage(page, canvas, vp, dpr) {
     if (!canvas) return Promise.resolve();
     cancelCanvasTask(canvas);
-    canvas.width = Math.round(vp.width * dpr);
-    canvas.height = Math.round(vp.height * dpr);
-    canvas.style.width = Math.round(vp.width) + 'px';
-    canvas.style.height = Math.round(vp.height) + 'px';
-    var ctx = canvas.getContext('2d');
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    var task;
-    try {
-      task = page.render({ canvasContext: ctx, viewport: vp });
-    } catch (e) {
-      return Promise.reject(e);
-    }
-    canvas._renderTask = task;
-    return task.promise.then(function () {
-      if (canvas._renderTask === task) canvas._renderTask = null;
-    }, function (err) {
-      if (canvas._renderTask === task) canvas._renderTask = null;
-      if (err && err.name === 'RenderingCancelledException') return;
-      throw err;
+    var gen = (canvas._paintGen || 0) + 1;
+    canvas._paintGen = gen;
+    var queue = canvas._paintQueue || Promise.resolve();
+    var job = queue.catch(function () {}).then(function () {
+      if (gen !== canvas._paintGen) return; /* 已被更新的绘制请求取代 */
+      canvas.width = Math.round(vp.width * dpr);
+      canvas.height = Math.round(vp.height * dpr);
+      canvas.style.width = Math.round(vp.width) + 'px';
+      canvas.style.height = Math.round(vp.height) + 'px';
+      var ctx = canvas.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var task;
+      try {
+        task = page.render({ canvasContext: ctx, viewport: vp });
+      } catch (e) {
+        throw e;
+      }
+      canvas._renderTask = task;
+      return task.promise.then(function () {
+        if (canvas._renderTask === task) canvas._renderTask = null;
+      }, function (err) {
+        if (canvas._renderTask === task) canvas._renderTask = null;
+        if (err && err.name === 'RenderingCancelledException') return;
+        throw err;
+      });
     });
+    canvas._paintQueue = job.catch(function () {});
+    return job;
   }
 
   function renderPage(n) {
@@ -441,26 +456,30 @@
     if (!pdfState.doc) return;
     n = Math.min(Math.max(n, 1), pdfState.doc.numPages);
     var pe = pdfState.pageEls[n - 1];
-    if (pe) pe.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    /* 用 instant 定位：容器有 scroll-behavior:smooth，直接赋值 scrollTop
+       会变成平滑滚动，滚动过程中 current 被滚动监听覆盖成中间页。
+       这里必须显式 instant 才能精确落到目标页。 */
+    if (pe) pdfPages.scrollTo({ top: pe.offsetTop, behavior: 'instant' });
     pdfState.current = n;
     pageInput.value = n;
     updateThumbActive();
+    centerThumb(n);
     renderPage(n);
-    if (isNarrowViewer()) closeThumbs();
+  }
+
+  /* 让指定页码的缩略图滚动到侧栏中间，方便继续点选前后页 */
+  function centerThumb(n) {
+    var te = pdfState.thumbEls[n - 1];
+    if (!te) return;
+    var h = pdfThumbs.clientHeight;
+    var target = Math.max(0, te.offsetTop - h / 2 + te.offsetHeight / 2);
+    pdfThumbs.scrollTo({ top: target, behavior: 'auto' });
   }
 
   function updateThumbActive() {
     pdfState.thumbEls.forEach(function (te) {
       te.classList.toggle('active', +te.dataset.page === pdfState.current);
     });
-    var active = pdfState.thumbEls[pdfState.current - 1];
-    if (active) {
-      var top = active.offsetTop;
-      var h = pdfThumbs.clientHeight;
-      if (top < pdfThumbs.scrollTop || top > pdfThumbs.scrollTop + h - 60) {
-        pdfThumbs.scrollTo({ top: Math.max(0, top - h / 2 + 40), behavior: 'smooth' });
-      }
-    }
   }
 
   function closeViewer() {
@@ -539,8 +558,7 @@
   /* ---------- 全屏演示与激光笔 ---------- */
   var presentBtn = $('#presentBtn'), laserBtn = $('#laserBtn');
   var presentHud = $('#presentHud'), presentPageEl = $('#presentPage');
-  var presentTotalEl = $('#presentTotal'), presentTip = $('#presentTip');
-  var presentTipTimer = null, presentTipShown = false;
+  var presentTotalEl = $('#presentTotal'), presentClose = $('#presentClose');
   var laserCanvas = $('#laserCanvas'), laserCtx = laserCanvas ? laserCanvas.getContext('2d') : null;
   var presenting = false, laserOn = false, laserPoints = [], laserRAF = null, usingFullscreen = false;
 
@@ -599,7 +617,12 @@
       var vp = page.getViewport({ scale: scale });
       var dpr = Math.min(window.devicePixelRatio || 1, 2);
       return paintPage(page, pe.querySelector('canvas'), vp, dpr);
-    }).catch(function () {});
+    }).catch(function () {
+      /* 渲染失败时清空该页 canvas，下次翻到它时从干净状态重试，避免留下白屏 */
+      var c = pe.querySelector('canvas');
+      cancelCanvasTask(c);
+      if (c) { c.width = 0; c.height = 0; c.style.width = ''; c.style.height = ''; }
+    });
   }
 
   function setPresentPage(n) {
@@ -611,14 +634,7 @@
     pdfState.pageEls.forEach(function (pe, i) { pe.classList.toggle('current', i + 1 === n); });
     renderPresentPage(n);
     updateThumbActive();
-  }
-
-  function showPresentTip() {
-    if (!presentTip || presentTipShown) return;
-    presentTipShown = true;
-    presentTip.classList.add('show');
-    clearTimeout(presentTipTimer);
-    presentTipTimer = setTimeout(function () { presentTip.classList.remove('show'); }, 3800);
+    centerThumb(n);
   }
 
   function enterPresent() {
@@ -633,16 +649,18 @@
     viewer.classList.add('presenting');
     if (presentBtn) {
       presentBtn.classList.add('active');
-      presentBtn.title = '退出演示（Esc）';
+      presentBtn.title = '退出演示';
       presentBtn.setAttribute('aria-label', '退出演示');
     }
     if (presentTotalEl) presentTotalEl.textContent = pdfState.doc.numPages;
     setPresentPage(pdfState.current || 1);
-    showPresentTip();
     resizeLaser();
     showBar();
+    /* 移动端不进入系统全屏：viewer 本身已是固定全屏布局，
+       这样能彻底规避 iOS 从上往下滑动退出全屏的手势，避免意外退出；
+       桌面端仍申请系统全屏以获得沉浸式体验。 */
     usingFullscreen = false;
-    if (viewer.requestFullscreen) {
+    if (!isNarrowViewer() && viewer.requestFullscreen) {
       try {
         var p = viewer.requestFullscreen();
         if (p && p.then) {
@@ -665,8 +683,6 @@
       presentBtn.title = '全屏演示';
       presentBtn.setAttribute('aria-label', '全屏演示');
     }
-    if (presentTip) presentTip.classList.remove('show');
-    clearTimeout(presentTipTimer);
     if (document.fullscreenElement && document.exitFullscreen) {
       var p = document.exitFullscreen();
       if (p && p.catch) p.catch(function () {});
@@ -676,14 +692,16 @@
     layoutPages();
     /* 回到进入演示时的页面，而不是停在首屏 */
     var curPe = pdfState.pageEls[pdfState.current - 1];
-    if (curPe) pdfPages.scrollTop = curPe.offsetTop;
+    if (curPe) pdfPages.scrollTo({ top: curPe.offsetTop, behavior: 'instant' });
     pageInput.value = pdfState.current;
     renderPage(pdfState.current);
     renderVisible();
     renderThumbsVisible();
+    centerThumb(pdfState.current);
   }
 
   if (presentBtn) presentBtn.addEventListener('click', function () { presenting ? exitPresent() : enterPresent(); });
+  if (presentClose) presentClose.addEventListener('click', exitPresent);
   if (laserBtn) laserBtn.addEventListener('click', function () { setLaser(!laserOn); });
   document.addEventListener('fullscreenchange', function () {
     if (!document.fullscreenElement && presenting && usingFullscreen) exitPresent();

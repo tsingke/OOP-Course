@@ -553,6 +553,7 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
 .viewer.presenting .pdf-thumbs{display:none}
 .viewer.presenting .viewer-bar{
   position:absolute;left:0;right:0;top:0;z-index:7;
+  padding-top:calc(9px + env(safe-area-inset-top, 0px));
   background:rgba(10,18,32,.62);backdrop-filter:blur(12px);
   border-bottom-color:rgba(255,255,255,.12);color:#eaf2ff
 }
@@ -573,6 +574,35 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
   background:#fff;border-radius:6px;box-shadow:0 30px 80px -26px rgba(0,0,0,.55);margin:auto
 }
 .viewer.presenting .pdf-pno{display:none}
+
+/* 演示模式：页码 HUD、手势提示与翻页动效 */
+.present-hud{display:none}
+.viewer.presenting .present-hud{
+  display:flex;position:absolute;left:50%;bottom:calc(14px + env(safe-area-inset-bottom, 0px));transform:translateX(-50%);z-index:5;
+  align-items:baseline;gap:4px;padding:5px 12px;border-radius:999px;
+  background:rgba(8,16,32,.5);backdrop-filter:blur(8px);color:#eaf2ff;
+  font-size:12px;pointer-events:none
+}
+.present-hud b{font-size:15px;font-weight:700}
+.present-hud em{font-style:normal;color:#a9bfd8}
+.present-tip{display:none}
+.viewer.presenting .present-tip{
+  display:block;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:6;
+  max-width:82vw;padding:10px 16px;border-radius:12px;
+  background:rgba(8,16,32,.7);backdrop-filter:blur(10px);color:#eaf2ff;
+  font-size:13px;line-height:1.7;text-align:center;opacity:0;pointer-events:none;
+  transition:opacity .35s
+}
+.viewer.presenting .present-tip.show{opacity:1}
+.viewer.presenting .pdf-page.current canvas{animation:presentIn .28s ease}
+/* 演示中把「全屏」按钮显示为带文字的「退出」，避免用户找不到退出入口 */
+.viewer.presenting #presentBtn{width:auto;padding:0 9px;gap:4px;display:inline-flex;align-items:center}
+.viewer.presenting #presentBtn::after{content:"退出";font-size:11px;letter-spacing:.5px}
+/* 演示时隐藏与翻页无关的控件，工具栏更清爽 */
+.viewer.presenting #zoomOut,.viewer.presenting #zoomIn,.viewer.presenting .vzoom,
+.viewer.presenting #thumbToggle,.viewer.presenting .vdivider{display:none!important}
+@keyframes presentIn{from{opacity:.35;transform:scale(.985)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.viewer.presenting .pdf-page.current canvas{animation:none}}
 
 /* ---------- 激光笔 ---------- */
 #laserCanvas{position:absolute;inset:0;z-index:6;pointer-events:none;display:none}
@@ -627,4 +657,4 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
 }
 
 /* 全屏演示：点击上下半屏翻页，触摸滑动翻页 */
-.viewer.presenting .pdf-pages{touch-action:none;cursor:pointer}
+.viewer.presenting .pdf-pages{touch-action:none;cursor:pointer;overscroll-behavior:none}

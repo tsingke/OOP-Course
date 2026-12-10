@@ -386,15 +386,17 @@
 
   /* 统一绘制入口：同一 canvas 的渲染任务串行执行。
      先请求取消旧任务，再等旧任务真正结束后才开始新任务，
-     避免 PDF.js 在同一 canvas 上并发渲染而抛错，导致页面永久空白。 */
+     避免 PDF.js 在同一 canvas 上并发渲染而抛错，导致页面永久空白。
+     返回值约定：true 表示本 canvas 已真正画好；false 表示被更新的请求取代
+     或被取消（此时画布可能是空白/半成品），调用方不得据此认定“已就绪”。 */
   function paintPage(page, canvas, vp, dpr) {
-    if (!canvas) return Promise.resolve();
+    if (!canvas) return Promise.resolve(false);
     cancelCanvasTask(canvas);
     var gen = (canvas._paintGen || 0) + 1;
     canvas._paintGen = gen;
     var queue = canvas._paintQueue || Promise.resolve();
     var job = queue.catch(function () {}).then(function () {
-      if (gen !== canvas._paintGen) return; /* 已被更新的绘制请求取代 */
+      if (gen !== canvas._paintGen) return false; /* 已被更新的绘制请求取代 */
       canvas.width = Math.round(vp.width * dpr);
       canvas.height = Math.round(vp.height * dpr);
       canvas.style.width = Math.round(vp.width) + 'px';
@@ -410,9 +412,10 @@
       canvas._renderTask = task;
       return task.promise.then(function () {
         if (canvas._renderTask === task) canvas._renderTask = null;
+        return true;
       }, function (err) {
         if (canvas._renderTask === task) canvas._renderTask = null;
-        if (err && err.name === 'RenderingCancelledException') return;
+        if (err && err.name === 'RenderingCancelledException') return false;
         throw err;
       });
     });
@@ -436,8 +439,12 @@
       /* 手机上降低像素比，显著减少单页渲染耗时 */
       var dpr = Math.min(window.devicePixelRatio || 1, isNarrowViewer() ? 1.25 : 1.5);
       return paintPage(page, canvas, vp, dpr);
-    }).then(function () {
-      if (gen === pdfState.gen) pe.classList.add('rendered');
+    }).then(function (painted) {
+      if (gen !== pdfState.gen) return;
+      /* 被后续绘制请求取代时画布尚未画好，不能标记为已渲染，
+         否则骨架层会撤掉而露出空白画布，形成“白屏” */
+      if (painted) pe.classList.add('rendered');
+      else pdfState.rendered.delete(n);
     }).catch(function () {
       pdfState.rendered.delete(n);
       /* 渲染失败：清空 canvas 并自动重试一次，避免永久白屏 */
@@ -466,6 +473,8 @@
       var v = page.getViewport({ scale: tw / vp.width });
       var dpr = Math.min(window.devicePixelRatio || 1, 2);
       return paintPage(page, te.querySelector('canvas'), v, dpr);
+    }).then(function (painted) {
+      if (!painted) pdfState.thumbRendered.delete(n);
     }).catch(function () {
       pdfState.thumbRendered.delete(n);
       var c = te.querySelector('canvas');
@@ -648,9 +657,13 @@
     if (!force && canvas && canvas._presentReady === n) return;
     presentViewport(pdfState.doc, n, function (page, vp, dpr) {
       if (!presenting || pdfState.current !== n) return;
-      paintPage(page, canvas, vp, dpr).then(function () {
+      paintPage(page, canvas, vp, dpr).then(function (painted) {
+        /* 画面真正画好才标记就绪并撤掉加载骨架。
+           被更新请求取代（false）时什么都不做，交给取代它的那次绘制收尾 */
+        if (!painted) return;
         canvas._presentReady = n;
         canvas._retry = 0;
+        pe.classList.add('rendered');
       }).catch(function () {
         canvas._presentReady = false;
         cancelCanvasTask(canvas);
@@ -687,8 +700,10 @@
     return new Promise(function (resolve) {
       presentViewport(pdfState.doc, n, function (page, vp, dpr) {
         if (!presenting) { resolve(); return; }
-        paintPage(page, canvas, vp, dpr).then(function () {
+        paintPage(page, canvas, vp, dpr).then(function (painted) {
+          if (!painted) { resolve(); return; }
           canvas._presentReady = n;
+          pe.classList.add('rendered');
           resolve();
         }).catch(function () {
           canvas._presentReady = false;
@@ -779,6 +794,7 @@
     usingFullscreen = false;
     prefetchQueue = [];
     if (prefetchTimer) { clearTimeout(prefetchTimer); prefetchTimer = null; }
+    if (presentResizeTimer) { clearTimeout(presentResizeTimer); presentResizeTimer = null; }
     viewer.classList.remove('presenting');
     viewer.classList.remove('bar-visible');
     clearTimeout(barHideTimer);
@@ -908,20 +924,29 @@
   }, { passive: false });
 
   pdfPages.addEventListener('touchcancel', function () { touchStart = null; });
+  /* 演示模式下的尺寸变化（桌面进入/退出系统全屏时 resize 会连发几十次）。
+     逐帧重绘会互相取消，反而长时间停留在空白画布上；
+     这里等尺寸稳定后再统一重绘一次。 */
+  var presentResizeTimer = null;
   window.addEventListener('resize', function () {
     if (viewer.hidden) return;
     resizeLaser();
     if (!isNarrowViewer()) closeThumbs();
     var w = pdfPages.clientWidth;
     if (presenting) {
-      /* 尺寸变化后旧预渲染已失效，清除就绪标记，重新渲染当前页并重新预取 */
-      pdfState.pageEls.forEach(function (pe) {
-        var c = pe.querySelector('canvas');
-        if (c) c._presentReady = false;
-      });
-      renderPresentPage(pdfState.current, true);
-      schedulePrefetch();
       lastViewerWidth = w;
+      if (presentResizeTimer) clearTimeout(presentResizeTimer);
+      presentResizeTimer = setTimeout(function () {
+        presentResizeTimer = null;
+        if (!presenting) return;
+        /* 尺寸变化后旧预渲染已失效，清除就绪标记，重新渲染当前页并重新预取 */
+        pdfState.pageEls.forEach(function (pe) {
+          var c = pe.querySelector('canvas');
+          if (c) c._presentReady = false;
+        });
+        renderPresentPage(pdfState.current, true);
+        schedulePrefetch();
+      }, 150);
       return;
     }
     if (w && w !== lastViewerWidth) {

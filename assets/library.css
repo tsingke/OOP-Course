@@ -573,6 +573,10 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
 .viewer.presenting .pdf-page canvas{
   background:#fff;border-radius:6px;box-shadow:0 30px 80px -26px rgba(0,0,0,.55);margin:auto
 }
+/* 演示时 .pdf-page 就是整块屏幕，加载骨架（z-index:2）会盖住已画好的 canvas（z-index:1），
+   表现为整屏白底——这里直接关掉骨架，未画好的页暂时隐藏画布，等画好再显示。 */
+.viewer.presenting .pdf-page::before{display:none}
+.viewer.presenting .pdf-page:not(.rendered) canvas{visibility:hidden}
 .viewer.presenting .pdf-pno{display:none}
 
 /* 演示模式：页码 HUD、手势提示与翻页动效 */

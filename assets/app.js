@@ -12,6 +12,9 @@
   let list = [], index = 0;
   let filters = { diff: new Set(), status: new Set(), search: '' };
   let state = { answers: {}, bookmarks: [], theme: 'light' };
+  /* 随机测试 = 一次新的自测会话：只显示本次会话内的作答，隐藏历史痕迹 */
+  let sessionMode = false;
+  let sessionAnswered = new Set();
   const API = '';
   let auth = { token: localStorage.getItem('oop-token') || '', user: null };
   try { auth.user = JSON.parse(localStorage.getItem('oop-user') || 'null'); } catch (e) { auth.user = null; }
@@ -110,6 +113,12 @@
   }
   const answered = id => state.answers[id];
   const isBookmarked = id => state.bookmarks.includes(id);
+  /* 当前题目应展示的作答：随机自测会话中，未在本次会话作答的题一律视为未作答 */
+  const cardAnswer = id => {
+    if (!state.answers[id]) return null;
+    if (sessionMode && !sessionAnswered.has(id)) return null;
+    return state.answers[id];
+  };
 
   /* ---------------- data ---------------- */
   async function boot() {
@@ -259,6 +268,7 @@
   }
 
   function startPart(part) {
+    sessionMode = false;
     $$('.side-link').forEach(b => b.classList.toggle('is-active', b.dataset.part === part));
     filters = { diff: new Set(), status: new Set(), search: '' };
     $('#searchInput').value = '';
@@ -271,6 +281,8 @@
   }
 
   function startMode(mode) {
+    sessionMode = mode === 'random';
+    sessionAnswered = new Set();
     $$('.side-link').forEach(b => b.classList.toggle('is-active', b.dataset.mode === mode));
     filters = { diff: new Set(), status: new Set(), search: '' };
     $('#searchInput').value = '';
@@ -298,7 +310,7 @@
     if (filters.diff.size) base = base.filter(q => filters.diff.has(String(q.difficulty)));
     if (filters.status.size) {
       base = base.filter(q => {
-        const a = answered(q.id);
+        const a = cardAnswer(q.id);
         return [...filters.status].some(st =>
           st === 'todo' ? !a : st === 'wrong' ? !!a && a.correct === false : st === 'done' ? !!a : st === 'bookmark' ? isBookmarked(q.id) : true
         );
@@ -318,7 +330,7 @@
     if (filters.diff.size) base = base.filter(q => filters.diff.has(String(q.difficulty)));
     if (filters.status.size) {
       base = base.filter(q => {
-        const a = answered(q.id);
+        const a = cardAnswer(q.id);
         return [...filters.status].some(st =>
           st === 'todo' ? !a : st === 'wrong' ? !!a && a.correct === false : st === 'done' ? !!a : st === 'bookmark' ? isBookmarked(q.id) : true
         );
@@ -372,12 +384,12 @@
     const grid = $('#qgrid'); if (!grid) return;
     const part = cur.part;
     const qs = Q.filter(q => q.part === part);
-    const done = qs.filter(q => answered(q.id)).length;
+    const done = qs.filter(q => cardAnswer(q.id)).length;
     $('#qgridMeta').textContent = `${done}/${qs.length}`;
     const fab = document.getElementById('qnavFab');
     if (fab) { const cnt = fab.querySelector('b'); if (cnt) cnt.textContent = `${done}/${qs.length}`; fab.style.display = ''; }
     grid.innerHTML = qs.map(q => {
-      const a = answered(q.id);
+      const a = cardAnswer(q.id);
       const cls = ['qbtn'];
       if (a) cls.push(a.correct ? 'ok' : 'bad');
       if (q.id === cur.id) cls.push('cur');
@@ -387,6 +399,8 @@
       const qs2 = Q.filter(q => q.part === part);
       const idx = qs2.findIndex(q => q.id === btn.dataset.qid);
       if (idx < 0) return;
+      /* 从题目导航跳转即回到常规练习，恢复历史作答显示 */
+      sessionMode = false;
       filters = { diff: new Set(), status: new Set(), search: '' };
       $('#searchInput').value = '';
       $$('#filters .chip').forEach(c => c.classList.remove('is-on'));
@@ -419,7 +433,7 @@
   }
 
   function renderCard(q) {
-    const a = answered(q.id);
+    const a = cardAnswer(q.id);
     const part = DATA.parts.find(p => p.id === q.part).name;
     const typeLabel = { choice: '单选题', fill: '填空题', tf: '判断题', program: '程序设计题', reading: '程序阅读题' }[q.type];
     const badgeCls = q.type === 'tf' ? 'tf' : ['program', 'reading'].includes(q.type) ? 'program' : '';
@@ -579,6 +593,7 @@
     $$('[data-mark]', $('#cardHost')).forEach(btn => btn.onclick = () => {
       const ok = btn.dataset.mark === 'mastered';
       state.answers[q.id] = { value: ok ? 'mastered' : 'review', correct: ok, ts: Date.now(), self: true };
+      sessionAnswered.add(q.id);
       save(); updateGlobalStats(); renderCard(q);
       if (ok) confetti();
     });
@@ -586,6 +601,7 @@
 
   function record(q, value, correct) {
     state.answers[q.id] = { value, correct: !!correct, ts: Date.now() };
+    sessionAnswered.add(q.id);
     save(); updateGlobalStats();
     refreshPartBars();
     if (auth.token) {
@@ -984,7 +1000,7 @@
       if (view !== 'practice' || !list.length) return;
       if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
       const q = list[index];
-      if (q.type === 'choice' && !answered(q.id)) {
+      if (q.type === 'choice' && !cardAnswer(q.id)) {
         const i = 'ABCD'.indexOf(e.key.toUpperCase());
         if (i >= 0 && q.options[i]) {
           const pick = 'ABCD'[i];

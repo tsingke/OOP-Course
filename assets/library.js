@@ -177,7 +177,8 @@
   var pdfState = {
     doc: null, task: null, zoom: 1, item: null,
     pageEls: [], thumbEls: [], rendered: new Set(), thumbRendered: new Set(),
-    pageIO: null, thumbIO: null, baseW: 0, baseH: 0, current: 1, startPage: 1, gen: 0
+    pageIO: null, thumbIO: null, baseW: 0, baseH: 0, current: 1,
+    startPage: 1, startRatio: 0, startZoom: 1, startRestore: false, gen: 0
   };
 
   /* ---------- 阅读位置记忆与本地 PDF 缓存 ---------- */
@@ -190,22 +191,36 @@
   }
 
   function loadReadingPos(item) {
-    if (!item) return 0;
+    if (!item) return null;
     try {
       var raw = localStorage.getItem(POS_PREFIX + posKey(item));
-      if (!raw) return 0;
+      if (!raw) return null;
       var obj = JSON.parse(raw);
-      var page = parseInt(obj && obj.page, 10);
-      return page > 0 ? page : 0;
-    } catch (e) { return 0; }
+      if (!obj || !(parseInt(obj.page, 10) > 0)) return null;
+      return {
+        page: parseInt(obj.page, 10),
+        ratio: typeof obj.ratio === 'number' && isFinite(obj.ratio) ? obj.ratio : 0,
+        zoom: typeof obj.zoom === 'number' && obj.zoom > 0 ? obj.zoom : 1
+      };
+    } catch (e) { return null; }
   }
 
   function saveReadingPosNow() {
     if (posSaveTimer) { clearTimeout(posSaveTimer); posSaveTimer = null; }
     if (!pdfState.item || !pdfState.doc) return;
+    /* 记录当前页 + 页内相对偏移 + 缩放比例，保证恢复到退出前的同一画面 */
+    var page = pdfState.current || 1;
+    var ratio = 0;
+    var pe = pdfState.pageEls[page - 1];
+    if (!presenting && pe && pe.offsetHeight) {
+      ratio = (pdfPages.scrollTop - pe.offsetTop) / pe.offsetHeight;
+      if (!isFinite(ratio)) ratio = 0;
+      ratio = Math.min(Math.max(ratio, -0.5), 1);
+    }
     try {
       localStorage.setItem(POS_PREFIX + posKey(pdfState.item), JSON.stringify({
-        page: pdfState.current, total: pdfState.doc.numPages, ts: Date.now()
+        page: page, ratio: +ratio.toFixed(4), zoom: +pdfState.zoom.toFixed(3),
+        total: pdfState.doc.numPages, ts: Date.now()
       }));
     } catch (e) {}
   }
@@ -332,10 +347,13 @@
     $('#viewerDownload').setAttribute('download', '');
     $('#viewerNewtab').href = item.file;
     var saved = loadReadingPos(item);
-    pdfState.startPage = saved > 0 ? saved : 1;
+    pdfState.startPage = saved ? saved.page : 1;
+    pdfState.startRatio = saved ? saved.ratio : 0;
+    pdfState.startZoom = saved ? Math.min(Math.max(saved.zoom, 0.6), 2.2) : 1;
+    pdfState.startRestore = !!saved;
     pageInput.value = pdfState.startPage;
     pageTotal.textContent = item.pages || '?';
-    zoomLabel.textContent = '100%';
+    zoomLabel.textContent = Math.round(pdfState.startZoom * 100) + '%';
     var oldTip = viewer.querySelector('.pdf-resume-tip');
     if (oldTip) oldTip.parentNode.removeChild(oldTip);
     stateBox.hidden = false;
@@ -343,7 +361,7 @@
     pdfPages.innerHTML = ''; pdfThumbs.innerHTML = '';
     pdfState.pageEls = []; pdfState.thumbEls = [];
     pdfState.rendered.clear(); pdfState.thumbRendered.clear();
-    pdfState.zoom = 1; pdfState.current = 1;
+    pdfState.zoom = pdfState.startZoom; pdfState.current = 1;
     loadPdf(item);
   }
 
@@ -452,12 +470,23 @@
       pdfPages.appendChild(fragP);
       pdfThumbs.appendChild(fragT);
       layoutPages();
-      /* 恢复到上次退出时的页码（越界则落到末页 / 第 1 页） */
+      /* 恢复到上次退出时的页码、页内偏移与缩放（越界则落到末页 / 第 1 页） */
       var start = Math.min(Math.max(pdfState.startPage || 1, 1), doc.numPages);
-      pdfState.startPage = 1;
-      if (start > 1) gotoPage(start);
+      var ratio = pdfState.startRatio || 0;
+      var restored = pdfState.startRestore && (start > 1 || Math.abs(ratio) > 0.0001);
+      pdfState.startPage = 1; pdfState.startRatio = 0; pdfState.startRestore = false;
+      if (restored) {
+        var pe = pdfState.pageEls[start - 1];
+        var top = pe ? pe.offsetTop + ratio * pe.offsetHeight : 0;
+        pdfPages.scrollTo({ top: Math.max(0, top), behavior: 'instant' });
+        pdfState.current = start;
+        pageInput.value = start;
+        updateThumbActive();
+        centerThumb(start);
+        renderPage(start);
+      }
       setupObservers();
-      if (start > 1) {
+      if (restored) {
         renderVisible();
         renderThumbsVisible();
         showResumeTip(start);
@@ -719,6 +748,7 @@
     layoutPages();
     renderVisible();
     renderPage(pdfState.current);
+    saveReadingPosSoon();
   }
 
   /* 屏幕宽度变化（旋转/分屏）后按新宽度重排页面 */

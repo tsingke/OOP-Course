@@ -186,8 +186,20 @@
   var POS_PREFIX = 'oop-pdf-pos:';
   var posSaveTimer = null;
 
+  /* NAS 版通过 NasStore 按登录账号隔离阅读位置与文档缓存；GitHub 版无此对象，scope 为空 */
+  function readerScope() {
+    try {
+      if (window.NasStore && typeof window.NasStore.owner === 'function') {
+        return String(window.NasStore.owner() || '');
+      }
+    } catch (e) {}
+    return '';
+  }
+
   function posKey(item) {
-    return item ? item.id + ':' + (item.size || '0') : '';
+    if (!item) return '';
+    var scope = readerScope();
+    return (scope ? scope + ':' : '') + item.id + ':' + (item.size || '0');
   }
 
   function loadReadingPos(item) {
@@ -243,11 +255,16 @@
   }
 
   function pdfCacheKey(item) {
+    var scope = readerScope();
     try {
       var u = new URL(item.file, location.href);
       u.searchParams.set('v', String(item.size || '0'));
+      if (scope) u.searchParams.set('u', scope);
       return u.href;
-    } catch (e) { return item.file + '?v=' + (item.size || '0'); }
+    } catch (e) {
+      var k = item.file + '?v=' + (item.size || '0');
+      return scope ? k + '&u=' + encodeURIComponent(scope) : k;
+    }
   }
 
   function readCacheMeta() {

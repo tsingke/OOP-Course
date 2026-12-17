@@ -177,8 +177,122 @@
   var pdfState = {
     doc: null, task: null, zoom: 1, item: null,
     pageEls: [], thumbEls: [], rendered: new Set(), thumbRendered: new Set(),
-    pageIO: null, thumbIO: null, baseW: 0, baseH: 0, current: 1, gen: 0
+    pageIO: null, thumbIO: null, baseW: 0, baseH: 0, current: 1, startPage: 1, gen: 0
   };
+
+  /* ---------- 阅读位置记忆与本地 PDF 缓存 ---------- */
+  /* 每份资料按 id + 文件大小记住上次阅读页码；课件重编后 size 变化，旧位置自动失效 */
+  var POS_PREFIX = 'oop-pdf-pos:';
+  var posSaveTimer = null;
+
+  function posKey(item) {
+    return item ? item.id + ':' + (item.size || '0') : '';
+  }
+
+  function loadReadingPos(item) {
+    if (!item) return 0;
+    try {
+      var raw = localStorage.getItem(POS_PREFIX + posKey(item));
+      if (!raw) return 0;
+      var obj = JSON.parse(raw);
+      var page = parseInt(obj && obj.page, 10);
+      return page > 0 ? page : 0;
+    } catch (e) { return 0; }
+  }
+
+  function saveReadingPosNow() {
+    if (posSaveTimer) { clearTimeout(posSaveTimer); posSaveTimer = null; }
+    if (!pdfState.item || !pdfState.doc) return;
+    try {
+      localStorage.setItem(POS_PREFIX + posKey(pdfState.item), JSON.stringify({
+        page: pdfState.current, total: pdfState.doc.numPages, ts: Date.now()
+      }));
+    } catch (e) {}
+  }
+
+  function saveReadingPosSoon() {
+    if (!pdfState.item || !pdfState.doc) return;
+    if (posSaveTimer) clearTimeout(posSaveTimer);
+    posSaveTimer = setTimeout(saveReadingPosNow, 350);
+  }
+
+  /* 用 Cache Storage 缓存整份 PDF，再次打开时直接从本地内存解析，不再等待网络。
+     缓存键附带 size 作为版本标识，课件更新后自动重新缓存。 */
+  var PDF_CACHE_NAME = 'oop-pdf-v1';
+  var PDF_CACHE_META_KEY = 'oop-pdf-cache-meta';
+  var PDF_CACHE_MAX_BYTES = 180 * 1024 * 1024;
+  var pdfLoadSeq = 0;
+
+  function pdfCacheSupported() {
+    return typeof window.caches !== 'undefined' && window.isSecureContext !== false;
+  }
+
+  function pdfCacheKey(item) {
+    try {
+      var u = new URL(item.file, location.href);
+      u.searchParams.set('v', String(item.size || '0'));
+      return u.href;
+    } catch (e) { return item.file + '?v=' + (item.size || '0'); }
+  }
+
+  function readCacheMeta() {
+    try { return JSON.parse(localStorage.getItem(PDF_CACHE_META_KEY) || '{}') || {}; }
+    catch (e) { return {}; }
+  }
+
+  function writeCacheMeta(meta) {
+    try { localStorage.setItem(PDF_CACHE_META_KEY, JSON.stringify(meta)); } catch (e) {}
+  }
+
+  function touchCacheMeta(key, size) {
+    var meta = readCacheMeta();
+    meta[key] = { size: size || 0, ts: Date.now() };
+    writeCacheMeta(meta);
+  }
+
+  function prunePdfCache(keepKey) {
+    var meta = readCacheMeta();
+    var keys = Object.keys(meta);
+    var total = keys.reduce(function (s, k) { return s + (meta[k].size || 0); }, 0);
+    if (total <= PDF_CACHE_MAX_BYTES) return;
+    keys.sort(function (a, b) { return (meta[a].ts || 0) - (meta[b].ts || 0); });
+    var victims = [];
+    for (var i = 0; i < keys.length && total > PDF_CACHE_MAX_BYTES; i++) {
+      if (keys[i] === keepKey) continue;
+      total -= meta[keys[i]].size || 0;
+      victims.push(keys[i]);
+      delete meta[keys[i]];
+    }
+    writeCacheMeta(meta);
+    if (victims.length && pdfCacheSupported()) {
+      window.caches.open(PDF_CACHE_NAME).then(function (cache) {
+        victims.forEach(function (k) { cache.delete(k).catch(function () {}); });
+      }).catch(function () {});
+    }
+  }
+
+  function deleteCachedPdf(key) {
+    if (!pdfCacheSupported()) return;
+    window.caches.open(PDF_CACHE_NAME).then(function (cache) { return cache.delete(key); }).catch(function () {});
+    var meta = readCacheMeta();
+    if (meta[key]) { delete meta[key]; writeCacheMeta(meta); }
+  }
+
+  /* 网络加载成功后后台缓存整份 PDF：不阻塞当前渲染，失败静默忽略 */
+  function cachePdfInBackground(item, key) {
+    if (!pdfCacheSupported() || !window.fetch) return;
+    setTimeout(function () {
+      fetch(item.file).then(function (res) {
+        if (!res.ok) throw new Error('fetch failed');
+        return window.caches.open(PDF_CACHE_NAME).then(function (cache) {
+          return cache.put(key, res);
+        });
+      }).then(function () {
+        touchCacheMeta(key, item.size);
+        prunePdfCache(key);
+      }).catch(function () {});
+    }, 1200);
+  }
   var viewer = $('#viewer'), viewerBody = $('#viewerBody');
   var pdfPages = $('#pdfPages'), pdfThumbs = $('#pdfThumbs');
   var thumbToggle = $('#thumbToggle'), thumbBackdrop = $('#thumbBackdrop');
@@ -205,7 +319,11 @@
   }
 
   function showViewer(item) {
+    /* 切换资料前把上一份的页码落盘 */
+    saveReadingPosNow();
     pdfState.item = item;
+    pdfLoadSeq++;
+    pdfState.gen++;
     viewer.hidden = false;
     setThumbsOpen(false);
     document.body.style.overflow = 'hidden';
@@ -213,40 +331,84 @@
     $('#viewerDownload').href = item.file;
     $('#viewerDownload').setAttribute('download', '');
     $('#viewerNewtab').href = item.file;
-    pageInput.value = '1';
+    var saved = loadReadingPos(item);
+    pdfState.startPage = saved > 0 ? saved : 1;
+    pageInput.value = pdfState.startPage;
     pageTotal.textContent = item.pages || '?';
     zoomLabel.textContent = '100%';
+    var oldTip = viewer.querySelector('.pdf-resume-tip');
+    if (oldTip) oldTip.parentNode.removeChild(oldTip);
     stateBox.hidden = false;
     stateText.textContent = '正在加载资料…';
     pdfPages.innerHTML = ''; pdfThumbs.innerHTML = '';
     pdfState.pageEls = []; pdfState.thumbEls = [];
     pdfState.rendered.clear(); pdfState.thumbRendered.clear();
     pdfState.zoom = 1; pdfState.current = 1;
-    loadPdf(item.file);
+    loadPdf(item);
   }
 
-  function loadPdf(url) {
+  function loadPdf(item) {
     if (!window.pdfjsLib) {
       stateText.textContent = '阅读器脚本未能加载，请刷新页面后重试。';
       return;
     }
     if (pdfState.task) { try { pdfState.task.destroy(); } catch (e) {} }
-    pdfState.task = window.pdfjsLib.getDocument({
-      url: url,
-      /* 线性化 PDF 配合自动预取（Range 请求），首屏快且后续页数据已就绪，
-         避免快速翻页时 getPage 数据未加载而渲染失败导致白屏 */
-      disableAutoFetch: false,
-      disableStream: false,
-      rangeChunkSize: 65536
-    });
-    pdfState.task.promise.then(function (doc) {
-      pdfState.doc = doc;
-      pageTotal.textContent = doc.numPages;
-      buildPages(doc);
-      stateBox.hidden = true;
-    }).catch(function () {
-      stateText.textContent = '资料加载失败，可点击右上角「新窗口打开」或下载后查看。';
-    });
+    var seq = ++pdfLoadSeq;
+    var url = item.file;
+    var key = pdfCacheKey(item);
+
+    function openFromSource(source, fromCache) {
+      if (seq !== pdfLoadSeq) return;
+      var opts = source
+        ? { data: source }
+        : {
+            url: url,
+            /* 线性化 PDF 配合自动预取（Range 请求），首屏快且后续页数据已就绪，
+               避免快速翻页时 getPage 数据未加载而渲染失败导致白屏 */
+            disableAutoFetch: false,
+            disableStream: false,
+            rangeChunkSize: 65536
+          };
+      var task = window.pdfjsLib.getDocument(opts);
+      pdfState.task = task;
+      task.promise.then(function (doc) {
+        if (seq !== pdfLoadSeq) { try { doc.destroy(); } catch (e) {} return; }
+        pdfState.doc = doc;
+        pageTotal.textContent = doc.numPages;
+        buildPages(doc);
+        stateBox.hidden = true;
+        if (fromCache) touchCacheMeta(key, item.size);
+        else cachePdfInBackground(item, key);
+      }).catch(function () {
+        if (seq !== pdfLoadSeq) return;
+        if (fromCache) {
+          /* 缓存损坏：清掉后回退到网络加载 */
+          deleteCachedPdf(key);
+          openFromSource(null, false);
+          return;
+        }
+        stateText.textContent = '资料加载失败，可点击右上角「新窗口打开」或下载后查看。';
+      });
+    }
+
+    /* 优先读本地缓存；没有或不可用时走网络流式加载 */
+    if (pdfCacheSupported()) {
+      window.caches.open(PDF_CACHE_NAME).then(function (cache) {
+        return cache.match(key);
+      }).then(function (res) {
+        if (seq !== pdfLoadSeq) return;
+        if (!res) { openFromSource(null, false); return; }
+        return res.arrayBuffer().then(function (buf) {
+          if (seq !== pdfLoadSeq) return;
+          openFromSource(buf, true);
+        });
+      }).catch(function () {
+        if (seq !== pdfLoadSeq) return;
+        openFromSource(null, false);
+      });
+    } else {
+      openFromSource(null, false);
+    }
   }
 
   function buildPages(doc) {
@@ -290,10 +452,32 @@
       pdfPages.appendChild(fragP);
       pdfThumbs.appendChild(fragT);
       layoutPages();
+      /* 恢复到上次退出时的页码（越界则落到末页 / 第 1 页） */
+      var start = Math.min(Math.max(pdfState.startPage || 1, 1), doc.numPages);
+      pdfState.startPage = 1;
+      if (start > 1) gotoPage(start);
       setupObservers();
-      renderPage(1);
-      updateThumbActive();
+      if (start > 1) {
+        renderVisible();
+        renderThumbsVisible();
+        showResumeTip(start);
+      } else {
+        pdfState.current = 1;
+        pageInput.value = 1;
+        renderPage(1);
+        updateThumbActive();
+      }
     });
+  }
+
+  function showResumeTip(page) {
+    if (!viewer) return;
+    var tip = document.createElement('div');
+    tip.className = 'pdf-resume-tip';
+    tip.textContent = '已回到上次阅读的第 ' + page + ' 页';
+    viewer.appendChild(tip);
+    setTimeout(function () { tip.classList.add('out'); }, 2200);
+    setTimeout(function () { if (tip.parentNode) tip.parentNode.removeChild(tip); }, 2800);
   }
 
   function layoutPages() {
@@ -496,6 +680,7 @@
     updateThumbActive();
     centerThumb(n);
     renderPage(n);
+    saveReadingPosSoon();
   }
 
   /* 让指定页码的缩略图滚动到侧栏中间，方便继续点选前后页 */
@@ -515,6 +700,8 @@
 
   function closeViewer() {
     if (presenting) exitPresent();
+    saveReadingPosNow();
+    pdfLoadSeq++;
     closeThumbs();
     viewer.hidden = true;
     document.body.style.overflow = '';
@@ -562,6 +749,7 @@
       pdfState.current = best;
       pageInput.value = best;
       updateThumbActive();
+      saveReadingPosSoon();
     }
   }
   var thumbTick = false;
@@ -753,6 +941,7 @@
     schedulePrefetch();
     updateThumbActive();
     centerThumb(n);
+    saveReadingPosSoon();
   }
 
   function enterPresent() {
@@ -982,6 +1171,11 @@
     }
   });
   viewer.addEventListener('click', function (e) { if (e.target === viewer) closeViewer(); });
+  /* 关闭标签页 / 切到后台 / 刷新时立即落盘阅读位置 */
+  window.addEventListener('pagehide', saveReadingPosNow);
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'hidden') saveReadingPosNow();
+  });
 
   /* ---------- 图片灯箱 ---------- */
   var lightbox = $('#lightbox');

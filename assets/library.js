@@ -822,6 +822,8 @@
       pdfState.current = best;
       pageInput.value = best;
       updateThumbActive();
+      /* 正文滚动翻页时，左侧缩略图栏同步跟随并居中当前页缩略图 */
+      centerThumb(best);
       saveReadingPosSoon();
     }
   }

@@ -293,20 +293,47 @@
     if (meta[key]) { delete meta[key]; writeCacheMeta(meta); }
   }
 
-  /* 网络加载成功后后台缓存整份 PDF：不阻塞当前渲染，失败静默忽略 */
-  function cachePdfInBackground(item, key) {
-    if (!pdfCacheSupported() || !window.fetch) return;
+  var persistAsked = false;
+  /* 申请持久化存储，降低浏览器在存储紧张时清掉课件缓存的概率 */
+  function requestPersistentStorage() {
+    if (persistAsked) return;
+    persistAsked = true;
+    try {
+      if (navigator.storage && navigator.storage.persist) {
+        navigator.storage.persist().catch(function () {});
+      }
+    } catch (e) {}
+  }
+
+  /* 网络加载成功后后台缓存整份 PDF：不阻塞当前渲染，失败静默忽略。
+     优先复用 PDF.js 已下载的完整字节（doc.getData），避免二次下载占用带宽；
+     取不到时再回退到独立 fetch。文档解析完成即启动（只让出一帧首屏绘制时间），
+     避免用户看完快速关页时缓存还没写完。 */
+  function cachePdfInBackground(item, key, doc) {
+    if (!pdfCacheSupported()) return;
     setTimeout(function () {
-      fetch(item.file).then(function (res) {
-        if (!res.ok) throw new Error('fetch failed');
+      var p = doc && doc.getData ? doc.getData() : Promise.reject(new Error('no getData'));
+      p.then(function (bytes) {
+        if (!bytes || !bytes.length) throw new Error('empty data');
+        var blob = new Blob([bytes], { type: 'application/pdf' });
+        var res = new Response(blob, { headers: { 'Content-Type': 'application/pdf' } });
         return window.caches.open(PDF_CACHE_NAME).then(function (cache) {
           return cache.put(key, res);
+        });
+      }).catch(function () {
+        if (!window.fetch) return Promise.reject(new Error('no fetch'));
+        return fetch(item.file).then(function (res) {
+          if (!res.ok) throw new Error('fetch failed');
+          return window.caches.open(PDF_CACHE_NAME).then(function (cache) {
+            return cache.put(key, res);
+          });
         });
       }).then(function () {
         touchCacheMeta(key, item.size);
         prunePdfCache(key);
+        requestPersistentStorage();
       }).catch(function () {});
-    }, 1200);
+    }, 200);
   }
   var viewer = $('#viewer'), viewerBody = $('#viewerBody');
   var pdfPages = $('#pdfPages'), pdfThumbs = $('#pdfThumbs');
@@ -396,7 +423,7 @@
         buildPages(doc);
         stateBox.hidden = true;
         if (fromCache) touchCacheMeta(key, item.size);
-        else cachePdfInBackground(item, key);
+        else cachePdfInBackground(item, key, doc);
       }).catch(function () {
         if (seq !== pdfLoadSeq) return;
         if (fromCache) {
@@ -488,7 +515,6 @@
       setupObservers();
       if (restored) {
         renderVisible();
-        renderThumbsVisible();
         showResumeTip(start);
       } else {
         pdfState.current = 1;
@@ -570,8 +596,8 @@
   }
 
   function setupObservers() {
-    var n = isNarrowViewer() ? 2 : Math.min(8, pdfState.thumbEls.length);
-    for (var i = 1; i <= n; i++) renderThumb(i);
+    /* 首屏只渲染正文可视页；缩略图延后到主页面画好后再按可视区域渲染，
+       避免恢复深页码时先渲染第 1~8 页缩略图，和正文抢渲染资源 */
     renderVisible();
     setTimeout(function () { renderVisible(); renderThumbsVisible(); }, 120);
   }
